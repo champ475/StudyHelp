@@ -90,6 +90,8 @@ class GroqLLMProvider:
             "analogy_hint": request.analogy_hint,
             "is_concept_check": request.is_concept_check,
         }
+        if request.textbook_context is not None:
+            payload["textbook_context"] = request.textbook_context
         if request.regeneration_feedback is not None:
             payload["regeneration_feedback"] = request.regeneration_feedback
         user_content = json.dumps(payload)

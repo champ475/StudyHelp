@@ -133,6 +133,10 @@ async def upsert_problems(session: AsyncSession, problems: list[Problem]) -> Non
             ncert_class=problem.ncert_ref.ncert_class,
             ncert_chapter=problem.ncert_ref.chapter,
             ncert_chapter_title=problem.ncert_ref.chapter_title,
+            ncert_chapter_legacy=problem.ncert_ref_legacy.chapter if problem.ncert_ref_legacy else None,
+            ncert_chapter_title_legacy=problem.ncert_ref_legacy.chapter_title
+            if problem.ncert_ref_legacy
+            else None,
             topic=problem.ncert_ref.topic,
             display_label=problem.display_label,
             given=problem.given,
@@ -146,6 +150,8 @@ async def upsert_problems(session: AsyncSession, problems: list[Problem]) -> Non
                 "ncert_class": stmt.excluded.ncert_class,
                 "ncert_chapter": stmt.excluded.ncert_chapter,
                 "ncert_chapter_title": stmt.excluded.ncert_chapter_title,
+                "ncert_chapter_legacy": stmt.excluded.ncert_chapter_legacy,
+                "ncert_chapter_title_legacy": stmt.excluded.ncert_chapter_title_legacy,
                 "topic": stmt.excluded.topic,
                 "display_label": stmt.excluded.display_label,
                 "given": stmt.excluded.given,

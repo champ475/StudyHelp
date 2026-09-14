@@ -12,6 +12,13 @@ COPY alembic.ini ./
 COPY alembic ./alembic
 COPY scripts ./scripts
 
+# CPU-only torch first, from PyTorch's own CPU wheel index -- sentence-
+# transformers (ARCHITECTURE.md D83, local embeddings for the RAG stage)
+# pulls in torch, and letting pip resolve it from the default index grabs
+# the full CUDA-enabled build (multi-GB) for a container that only ever
+# does small-batch CPU inference on an 80MB embedding model.
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
 RUN pip install --no-cache-dir -e ".[dev]"
 
 EXPOSE 8000

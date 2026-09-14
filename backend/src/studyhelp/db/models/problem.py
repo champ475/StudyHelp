@@ -18,8 +18,16 @@ class ProblemModel(Base):
 
     id: Mapped[str] = mapped_column(String(128), primary_key=True)
     ncert_class: Mapped[int] = mapped_column(Integer)
-    ncert_chapter: Mapped[int] = mapped_column(Integer)
-    ncert_chapter_title: Mapped[str] = mapped_column(String(256))
+    ncert_chapter: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    """`None` when this topic has no counterpart chapter in the current
+    edition (ARCHITECTURE.md D82) — `subtraction_with_borrowing`/`decimals`/
+    `boxes_sketches`. Was non-nullable before D82; see migration 0004."""
+    ncert_chapter_title: Mapped[str | None] = mapped_column(String(256), nullable=True)
+    ncert_chapter_legacy: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    """The pre-D82 "Math-Magic" edition chapter this problem was originally
+    authored against — audit trail only, never read by the verifier/
+    dialogue pipeline (ARCHITECTURE.md D82)."""
+    ncert_chapter_title_legacy: Mapped[str | None] = mapped_column(String(256), nullable=True)
     topic: Mapped[str] = mapped_column(String(128), index=True)
     display_label: Mapped[str] = mapped_column(String(256))
     given: Mapped[dict[str, Any]] = mapped_column(JSONB)

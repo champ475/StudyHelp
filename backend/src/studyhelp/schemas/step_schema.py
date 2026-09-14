@@ -32,8 +32,13 @@ class NcertRef(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     ncert_class: int = Field(alias="class")
-    chapter: int
-    chapter_title: str
+    chapter: int | None
+    """`None` means this topic has no real counterpart chapter in the
+    referenced edition (ARCHITECTURE.md D82 — `subtraction_with_borrowing`/
+    `decimals`/`boxes_sketches` in the current "Maths Mela" edition). Left
+    required-but-nullable rather than defaulted, so a fixture author must
+    make the absence an explicit choice, not an accidental omission."""
+    chapter_title: str | None
     topic: str
 
 
@@ -53,6 +58,11 @@ class AltPath(BaseModel):
 class Problem(BaseModel):
     problem_id: str
     ncert_ref: NcertRef
+    ncert_ref_legacy: NcertRef | None = None
+    """The pre-D82 "Math-Magic" edition reference this problem was
+    originally authored against, kept for audit trail — `ncert_ref` itself
+    now always points at the current "Maths Mela" edition (or has a `None`
+    chapter/chapter_title where D82 found no real counterpart)."""
     display_label: str
     given: dict[str, Any]
     final_answer: Any

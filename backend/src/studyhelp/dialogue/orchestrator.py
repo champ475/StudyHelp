@@ -39,6 +39,7 @@ from studyhelp.llm.client import (
 )
 from studyhelp.logging import get_logger
 from studyhelp.protected_fields import PROTECTED_INT_KEYS, PROTECTED_STR_VALUES_BY_KEY
+from studyhelp.rag.retrieval import retrieve_textbook_context
 from studyhelp.schemas.verify import VerifyResult
 
 logger = get_logger(__name__)
@@ -482,6 +483,13 @@ async def handle_step_submission(
         )
     )
 
+    textbook_retrieval = retrieve_textbook_context(
+        topic=topic,
+        step_type=step_type,
+        given=resolved_given,
+        correct_fields=correct_fields,
+    )
+
     protected_values = _protected_values(correct_fields)
     message = await _run_gated_generate(
         llm_client=llm_client,
@@ -496,6 +504,7 @@ async def handle_step_submission(
             protected_values=protected_values,
             repeat_count=consecutive,
             analogy_hint=analogy_hint,
+            textbook_context=textbook_retrieval.text,
             regeneration_feedback=feedback,
         ),
         protected_values=protected_values,

@@ -16,6 +16,9 @@ dependencies = [
     "structlog>=24.4",
     "textstat>=0.7",
     "groq>=0.13",
+    "pypdf>=5.1",
+    "numpy>=2.1",
+    "sentence-transformers>=3.3",
 ]
 
 [project.optional-dependencies]
@@ -56,7 +59,7 @@ plugins = ["pydantic.mypy"]
 exclude = ["tests/", "alembic/"]
 
 [[tool.mypy.overrides]]
-module = ["sympy.*", "textstat.*"]
+module = ["sympy.*", "textstat.*", "sentence_transformers.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

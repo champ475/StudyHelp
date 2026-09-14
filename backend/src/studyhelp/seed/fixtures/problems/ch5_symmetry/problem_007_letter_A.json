@@ -1,11 +1,33 @@
 {
   "problem_id": "symmetry-007",
-  "ncert_ref": { "class": 5, "chapter": 5, "chapter_title": "Does it Look the Same?", "topic": "symmetry" },
+  "ncert_ref": {
+    "class": 5,
+    "chapter": 10,
+    "chapter_title": "Symmetrical Designs",
+    "topic": "symmetry"
+  },
   "display_label": "Symmetry of the letter A",
-  "given": { "question": "Does the capital letter A have a line of symmetry? Answer yes or no." },
-  "final_answer": { "answer": "yes" },
+  "given": {
+    "question": "Does the capital letter A have a line of symmetry? Answer yes or no."
+  },
+  "final_answer": {
+    "answer": "yes"
+  },
   "step_graph": [
-    { "step_id": "s1_answer", "type": "symmetry_answer", "expected_state": { "answer": "yes" }, "next": [] }
+    {
+      "step_id": "s1_answer",
+      "type": "symmetry_answer",
+      "expected_state": {
+        "answer": "yes"
+      },
+      "next": []
+    }
   ],
-  "alt_paths": []
+  "alt_paths": [],
+  "ncert_ref_legacy": {
+    "class": 5,
+    "chapter": 5,
+    "chapter_title": "Does it Look the Same?",
+    "topic": "symmetry"
+  }
 }

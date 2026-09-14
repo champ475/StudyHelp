@@ -8,6 +8,7 @@ function problemWith(topic: string, given: Record<string, unknown>): PublicProbl
   return {
     problem_id: "p1",
     ncert_ref: { class: 5, chapter: 1, chapter_title: "Test", topic },
+    ncert_ref_legacy: null,
     display_label: "Test problem",
     given,
     step_graph: [],

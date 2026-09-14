@@ -31,6 +31,12 @@ class ProblemSummaryOut(BaseModel):
 
     problem_id: str
     ncert_ref: NcertRef
+    ncert_ref_legacy: NcertRef | None = None
+    """Populated only for the 3 topics with no current-edition chapter
+    (ARCHITECTURE.md D82) — lets the frontend's chapter picker group/label
+    those problems by their pre-D82 chapter instead of collapsing them all
+    under a single `null` bucket. Display-only; never used for textbook
+    grounding (that stays confidence-gated via `rag/retrieval.py`)."""
     display_label: str
 
 
@@ -41,7 +47,10 @@ async def list_problems_public(
     summaries = await list_problems(session)
     return [
         ProblemSummaryOut(
-            problem_id=s.problem_id, ncert_ref=s.ncert_ref, display_label=s.display_label
+            problem_id=s.problem_id,
+            ncert_ref=s.ncert_ref,
+            ncert_ref_legacy=s.ncert_ref_legacy,
+            display_label=s.display_label,
         )
         for s in summaries
     ]
@@ -70,6 +79,7 @@ class PublicStepNode(BaseModel):
 class PublicProblem(BaseModel):
     problem_id: str
     ncert_ref: NcertRef
+    ncert_ref_legacy: NcertRef | None = None
     display_label: str
     given: dict[str, Any]
     step_graph: list[PublicStepNode]
@@ -133,6 +143,7 @@ async def get_problem_public(
     return PublicProblem(
         problem_id=problem.problem_id,
         ncert_ref=problem.ncert_ref,
+        ncert_ref_legacy=problem.ncert_ref_legacy,
         display_label=problem.display_label,
         given=_public_given(problem),
         step_graph=[

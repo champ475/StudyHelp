@@ -26,6 +26,25 @@ class Settings(BaseSettings):
     dialogue_turn_budget: int = 4
     readability_max_grade: float = 5.0
 
+    rag_corpus_dir: str = "src/studyhelp/seed/fixtures/rag_corpus"
+    rag_index_dir: str = "src/studyhelp/seed/fixtures/rag_index"
+    rag_embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    """Local, offline embedding model (ARCHITECTURE.md D83) — no new API key,
+    consistent with the existing Groq-only/no-OpenAI-or-Anthropic-direct
+    stance. Small enough (~80MB) to run comfortably in the API container."""
+    rag_confidence_threshold: float = 0.3
+    """Minimum top-1 cosine similarity for a retrieved passage to be passed
+    to generate() as `textbook_context`. Below this, retrieval returns no
+    context rather than force-fitting a weak match (ARCHITECTURE.md D83,
+    same bias-toward-false-negative pattern as D2's verifier thresholds).
+    Empirically calibrated, not a round-number guess: measured directly
+    against the built corpus (`sentence-transformers/all-MiniLM-L6-v2`),
+    genuinely on-topic queries scored 0.34-0.56 against this PDF-extracted,
+    notation-heavy textbook corpus (clean prose solution-bank passages score
+    higher, ~0.57-0.82), while a deliberately mismatched-topic control
+    scored 0.12 — 0.3 sits with comfortable margin below every on-topic
+    score observed and above the mismatched control."""
+
 
 @lru_cache
 def get_settings() -> Settings:

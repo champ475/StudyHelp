@@ -7,18 +7,36 @@ import type { ProblemSummary } from "./types";
 interface Chapter {
   chapter: number;
   chapterTitle: string;
+  isLegacy: boolean;
   problems: ProblemSummary[];
+}
+
+// `ncert_ref.chapter` is null for the 3 topics with no chapter in the
+// current NCERT edition (ARCHITECTURE.md D82) — fall back to
+// `ncert_ref_legacy` (the pre-D82 edition's chapter) so the picker still
+// groups/labels these problems sensibly instead of collapsing them all
+// into one `null` bucket.
+function resolvedChapter(problem: ProblemSummary): { chapter: number; chapterTitle: string; isLegacy: boolean } {
+  const { chapter, chapter_title } = problem.ncert_ref;
+  if (chapter !== null && chapter_title !== null) {
+    return { chapter, chapterTitle: chapter_title, isLegacy: false };
+  }
+  const legacy = problem.ncert_ref_legacy;
+  if (legacy && legacy.chapter !== null && legacy.chapter_title !== null) {
+    return { chapter: legacy.chapter, chapterTitle: legacy.chapter_title, isLegacy: true };
+  }
+  return { chapter: -1, chapterTitle: "Uncategorized", isLegacy: true };
 }
 
 function groupByChapter(problems: ProblemSummary[]): Chapter[] {
   const byChapter = new Map<number, Chapter>();
   for (const problem of problems) {
-    const { chapter, chapter_title: chapterTitle } = problem.ncert_ref;
+    const { chapter, chapterTitle, isLegacy } = resolvedChapter(problem);
     const existing = byChapter.get(chapter);
     if (existing) {
       existing.problems.push(problem);
     } else {
-      byChapter.set(chapter, { chapter, chapterTitle, problems: [problem] });
+      byChapter.set(chapter, { chapter, chapterTitle, isLegacy, problems: [problem] });
     }
   }
   return Array.from(byChapter.values()).sort((a, b) => a.chapter - b.chapter);
@@ -40,7 +58,7 @@ export default function App() {
         setProblems(loaded);
         const first = loaded[0];
         if (first) {
-          setSelectedChapter(first.ncert_ref.chapter);
+          setSelectedChapter(resolvedChapter(first).chapter);
           setProblemId(first.problem_id);
         }
       })
@@ -89,7 +107,9 @@ export default function App() {
               >
                 {chapters.map((chapter) => (
                   <option key={chapter.chapter} value={chapter.chapter}>
-                    {chapter.chapter}. {chapter.chapterTitle}
+                    {chapter.isLegacy
+                      ? `${chapter.chapterTitle} (older NCERT edition)`
+                      : `${chapter.chapter}. ${chapter.chapterTitle}`}
                   </option>
                 ))}
               </select>

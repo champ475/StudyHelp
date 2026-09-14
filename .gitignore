@@ -17,6 +17,16 @@ backend/.env
 # docker-compose.yml is the real dev/deploy path (ARCHITECTURE.md D34).
 .local-e2e/
 
+# NCERT textbook source PDFs + raw scraped solution pages, and every RAG
+# corpus/index artifact derived from them (ARCHITECTURE.md D83) — copyrighted
+# source material; regenerate via scripts/build_rag_corpus.py +
+# scripts/build_rag_index.py rather than commit at any stage.
+Class-5-NCERT-Textbook/
+backend/data/ncert_raw/
+backend/data/scrape_cache/
+backend/src/studyhelp/seed/fixtures/rag_corpus/
+backend/src/studyhelp/seed/fixtures/rag_index/
+
 # Node / frontend
 node_modules/
 frontend/dist/

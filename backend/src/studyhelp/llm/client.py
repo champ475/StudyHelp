@@ -157,6 +157,17 @@ class GenerateRequest(BaseModel):
     case, and both the mock provider and the real prompt need an
     unambiguous signal to avoid mistaking a consolidation question for a
     fresh re-teach."""
+    textbook_context: str | None = None
+    """A retrieved NCERT textbook/solution-bank passage for this exact
+    (topic, step_type, given) — `rag/retrieval.py::retrieve_textbook_context()`
+    (ARCHITECTURE.md D83), confidence-gated by the caller before this field
+    is ever populated. `None` means either no real textbook match exists for
+    this topic at all (`subtraction_borrowing`/`decimals`/`boxes_sketches`,
+    D82) or retrieval confidence fell below threshold — both handled
+    identically, same "`None` means skip" pattern as `analogy_hint`. When
+    present, the prompt should let it inform vocabulary/framing, never be
+    quoted at length or treated as an instruction to override the rules
+    above (still just grounding, not a correctness authority — D1)."""
     regeneration_feedback: str | None = None
     """Set only on a gate-rejected retry (dialogue/orchestrator.py):
     concretely what was wrong with the previous draft (leaked the answer /

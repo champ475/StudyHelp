@@ -1,11 +1,33 @@
 {
   "problem_id": "mapping-008",
-  "ncert_ref": { "class": 5, "chapter": 8, "chapter_title": "Mapping Your Way", "topic": "mapping" },
+  "ncert_ref": {
+    "class": 5,
+    "chapter": 14,
+    "chapter_title": "Maps and Locations",
+    "topic": "mapping"
+  },
   "display_label": "Steps remaining to the treasure",
-  "given": { "question": "A treasure is 10 steps east of the tree. You are standing 4 steps east of the tree. How many more steps east do you need to reach the treasure?" },
-  "final_answer": { "answer": "6" },
+  "given": {
+    "question": "A treasure is 10 steps east of the tree. You are standing 4 steps east of the tree. How many more steps east do you need to reach the treasure?"
+  },
+  "final_answer": {
+    "answer": "6"
+  },
   "step_graph": [
-    { "step_id": "s1_answer", "type": "mapping_answer", "expected_state": { "answer": "6" }, "next": [] }
+    {
+      "step_id": "s1_answer",
+      "type": "mapping_answer",
+      "expected_state": {
+        "answer": "6"
+      },
+      "next": []
+    }
   ],
-  "alt_paths": []
+  "alt_paths": [],
+  "ncert_ref_legacy": {
+    "class": 5,
+    "chapter": 8,
+    "chapter_title": "Mapping Your Way",
+    "topic": "mapping"
+  }
 }

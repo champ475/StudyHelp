@@ -21,16 +21,22 @@ export interface PublicStepNode {
   hint: string;
 }
 
+// `chapter`/`chapter_title` are `null` for the 3 topics with no chapter in
+// the current NCERT edition (ARCHITECTURE.md D82 — subtraction-with-
+// borrowing, decimals, boxes/sketches). `ncert_ref_legacy` below (same
+// shape, always fully populated when present) is what the picker falls
+// back to display/group by for those problems.
 export interface NcertRef {
   class: number;
-  chapter: number;
-  chapter_title: string;
+  chapter: number | null;
+  chapter_title: string | null;
   topic: string;
 }
 
 export interface PublicProblem {
   problem_id: string;
   ncert_ref: NcertRef;
+  ncert_ref_legacy: NcertRef | null;
   display_label: string;
   given: Record<string, unknown>;
   step_graph: PublicStepNode[];
@@ -43,6 +49,7 @@ export interface PublicProblem {
 export interface ProblemSummary {
   problem_id: string;
   ncert_ref: NcertRef;
+  ncert_ref_legacy: NcertRef | null;
   display_label: string;
 }
 

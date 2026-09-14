@@ -9,11 +9,13 @@ const PROBLEMS: ProblemSummary[] = [
   {
     problem_id: "subtraction-borrow-001",
     ncert_ref: { class: 5, chapter: 1, chapter_title: "The Fish Tale", topic: "subtraction_with_borrowing" },
+    ncert_ref_legacy: null,
     display_label: "52 − 25 (single borrow)",
   },
   {
     problem_id: "fractions-add-001",
     ncert_ref: { class: 5, chapter: 4, chapter_title: "Parts and Wholes", topic: "fractions_addition" },
+    ncert_ref_legacy: null,
     display_label: "1/4 + 1/6",
   },
 ];
@@ -21,6 +23,7 @@ const PROBLEMS: ProblemSummary[] = [
 const PUBLIC_PROBLEM: PublicProblem = {
   problem_id: "subtraction-borrow-001",
   ncert_ref: { class: 5, chapter: 1, chapter_title: "The Fish Tale", topic: "subtraction_with_borrowing" },
+  ncert_ref_legacy: null,
   display_label: "52 − 25 (single borrow)",
   given: { minuend: 52, subtrahend: 25 },
   step_graph: [

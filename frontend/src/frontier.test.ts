@@ -5,6 +5,7 @@ import type { PublicProblem } from "./types";
 const problem: PublicProblem = {
   problem_id: "p",
   ncert_ref: { class: 5, chapter: 1, chapter_title: "x", topic: "subtraction_with_borrowing" },
+  ncert_ref_legacy: null,
   display_label: "52 − 25",
   given: { minuend: 52, subtrahend: 25 },
   step_graph: [

@@ -7,6 +7,7 @@ import type { PublicProblem } from "../types";
 const testProblem: PublicProblem = {
   problem_id: "p1",
   ncert_ref: { class: 5, chapter: 1, chapter_title: "Test", topic: "fractions_addition" },
+  ncert_ref_legacy: null,
   display_label: "Test problem",
   given: {},
   step_graph: [],
