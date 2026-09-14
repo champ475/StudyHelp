@@ -266,6 +266,29 @@ async def _pipeline_events(
         for chunk in _chunk_message(dialogue_result.message):
             yield "message_chunk", {"text": chunk}
 
+    # Pipeline-transparency instrumentation (ARCHITECTURE.md D84) — one row
+    # per step submission, deterministic/derived scores only (never LLM
+    # self-reported, see classification/classifier.py and
+    # dialogue/confidence.py for why), research-log only: never streamed to
+    # the client, never shown to the child. `None` for a stage means it
+    # didn't run this turn, not "ran and produced zero confidence" — a real
+    # 0.0 (e.g. a "novel" classification, or below-threshold retrieval) is
+    # always distinguishable from "no attempt was made."
+    await log_event(
+        db,
+        event_type="pipeline_confidence",
+        session_id=session_uuid,
+        problem_id=problem.problem_id,
+        step_id=effective_verify_result.matched_step_id,
+        payload={
+            "verify": effective_verify_result.confidence,
+            "classify": classification.pipeline_confidence if classification is not None else None,
+            "textbook_lookup": dialogue_result.textbook_lookup_confidence,
+            "decide": dialogue_result.decide_confidence,
+            "generate": dialogue_result.generate_confidence,
+        },
+    )
+
     yield (
         "turn_complete",
         {

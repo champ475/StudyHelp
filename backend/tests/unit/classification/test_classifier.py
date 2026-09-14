@@ -23,3 +23,4 @@ async def test_rule_match_short_circuits_before_touching_db_or_llm() -> None:
     assert result.source == "rule"
     assert result.confidence == "high"
     assert result.bug_code == "B1-smaller-from-larger"
+    assert result.pipeline_confidence == 1.0

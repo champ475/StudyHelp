@@ -5,12 +5,15 @@ migrated + seeded (matches CI's `test` job order). Skips gracefully
 without a local Postgres, same as every other integration test.
 """
 
+import uuid
 from collections.abc import AsyncIterator
 
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from studyhelp.db.models import Event
 from studyhelp.main import app
 
 
@@ -46,7 +49,9 @@ async def test_create_session_returns_ids(client: AsyncClient) -> None:
     assert "user_id" in body
 
 
-async def test_full_wrong_then_correct_step_round_trip(client: AsyncClient) -> None:
+async def test_full_wrong_then_correct_step_round_trip(
+    client: AsyncClient, db_session: AsyncSession
+) -> None:
     created = await client.post("/sessions", json={"display_name": "dev-tester"})
     session_id = created.json()["session_id"]
 
@@ -68,6 +73,9 @@ async def test_full_wrong_then_correct_step_round_trip(client: AsyncClient) -> N
     assert "verdict" in event_names
     assert "classification" in event_names
     assert "turn_complete" in event_names
+    # Pipeline-transparency confidence scores (ARCHITECTURE.md D84) are
+    # research-log only -- never streamed to the client.
+    assert "pipeline_confidence" not in event_names
 
     import json
 
@@ -78,6 +86,28 @@ async def test_full_wrong_then_correct_step_round_trip(client: AsyncClient) -> N
     assert turn_complete_data["dialogue_event"] == "explaining"
     assert turn_complete_data["message"] is not None
     assert turn_complete_data["expects_retry"] is True
+
+    # Logged to the DB even though never streamed (ARCHITECTURE.md D84).
+    confidence_rows = (
+        (
+            await db_session.execute(
+                select(Event).where(
+                    Event.event_type == "pipeline_confidence",
+                    Event.session_id == uuid.UUID(session_id),
+                )
+            )
+        )
+        .scalars()
+        .all()
+    )
+    assert len(confidence_rows) == 1
+    payload = confidence_rows[0].payload
+    assert set(payload.keys()) == {"verify", "classify", "textbook_lookup", "decide", "generate"}
+    # Same confidence the "verdict" SSE event already carried, not a
+    # separately re-derived value.
+    assert payload["verify"] == verdict_data["confidence"]
+    assert payload["decide"] == 1.0  # first attempt on this step
+    assert payload["generate"] == 1.0  # mock provider clears both gates on the first try
 
     correct_response = await client.post(
         f"/sessions/{session_id}/steps",

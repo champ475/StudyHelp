@@ -30,6 +30,21 @@ class ClassificationResult:
     bug_code: str | None
     confidence: Literal["high", "low"]
     rationale: str | None = None
+    pipeline_confidence: float = 0.0
+    """Deterministic/derived stage-confidence score (pipeline-transparency
+    instrumentation, not the `confidence: "high"/"low"` categorical field
+    above, which predates this and gates trust-tier behavior elsewhere).
+    Never LLM self-reported — literature (docs/literature_survey.md thread
+    C) flags self-reported LLM confidence as unreliable even for frontier
+    models, so this is derived from real pipeline signals instead:
+    `source="rule"` -> 1.0 (an exact, deterministic signature match).
+    `source="novel"` -> 0.0 (explicit no-match; routed to the review queue,
+    D5 — zero is the honest value, not a placeholder).
+    `source="llm"` -> `1 / len(candidates)` at the moment of the call: a
+    pick among fewer retrieved candidates carries less a priori ambiguity
+    than a pick among many, which is the only real signal available here
+    without asking the model to self-rate (which the literature above
+    argues against trusting)."""
 
 
 async def classify_error(
@@ -50,6 +65,7 @@ async def classify_error(
             misconception_id=rule_match.buggy_rule_id,
             bug_code=rule_match.bug_code,
             confidence="high",
+            pipeline_confidence=1.0,
         )
 
     candidates = await get_candidates(session, topic=topic, step_type=step_type)
@@ -91,12 +107,14 @@ async def classify_error(
             bug_code=None,
             confidence="low",
             rationale=response.rationale,
+            pipeline_confidence=0.0,
         )
 
     return ClassificationResult(
         source="llm",
         misconception_id=misconception_id,
         bug_code=None,
+        pipeline_confidence=round(1.0 / len(candidates), 4) if candidates else 0.0,
         confidence="low",
         rationale=response.rationale,
     )

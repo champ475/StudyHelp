@@ -68,6 +68,58 @@ async def test_correct_step_with_no_active_dialogue_is_a_no_op(store: DialogueSt
     assert result.event == "no_action"
 
 
+async def test_no_action_has_no_pipeline_confidence_scores(store: DialogueStateStore) -> None:
+    """No decide()/generate()/retrieval attempt happened this turn — every
+    stage confidence stays `None` ("didn't run"), not a real 0.0
+    ("ran and produced zero confidence")."""
+    result = await handle_step_submission(
+        state_store=store,
+        llm_client=MockLLMProvider(),
+        session_id="s1",
+        problem_id="p1",
+        topic="subtraction_with_borrowing",
+        step_type="subtract_column",
+        correct_fields=_CORRECT_FIELDS,
+        student_fields=_CORRECT_FIELDS,
+        verify_result=_VALID_RESULT,
+        classification=None,
+        timing_policy=InterventionPolicy.IMMEDIATE,
+        problem_is_complete=False,
+    )
+    assert result.event == "no_action"
+    assert result.decide_confidence is None
+    assert result.generate_confidence is None
+    assert result.textbook_lookup_confidence is None
+
+
+async def test_explaining_turn_carries_all_three_pipeline_confidence_scores(
+    store: DialogueStateStore,
+) -> None:
+    result = await handle_step_submission(
+        state_store=store,
+        llm_client=MockLLMProvider(),
+        session_id="s1",
+        problem_id="p1",
+        topic="subtraction_with_borrowing",
+        step_type="subtract_column",
+        correct_fields=_CORRECT_FIELDS,
+        student_fields=_WRONG_FIELDS,
+        verify_result=_INVALID_RESULT,
+        classification=None,
+        timing_policy=InterventionPolicy.IMMEDIATE,
+        problem_is_complete=False,
+        turn_budget=4,
+    )
+    assert result.event == "explaining"
+    # First attempt, no regeneration needed (mock provider passes both
+    # gates on the first try) -> both full confidence.
+    assert result.decide_confidence == 1.0
+    assert result.generate_confidence == 1.0
+    # subtraction_with_borrowing has no RAG corpus at all (ARCHITECTURE.md
+    # D82) -- a real, meaningful 0.0, not None (retrieval DID run this turn).
+    assert result.textbook_lookup_confidence == 0.0
+
+
 async def test_immediate_policy_intervenes_on_first_wrong_step(store: DialogueStateStore) -> None:
     result = await handle_step_submission(
         state_store=store,
@@ -216,6 +268,13 @@ async def test_resolved_dialogue_includes_a_post_correct_concept_check_message(
     # box exists for a reply, so this must never read as a question the
     # student is expected to answer before continuing).
     assert "?" not in resolved.message
+    # The concept-check message DOES call generate() (real gate-regeneration
+    # loop), unlike "no_action"/"escalated" -- but deliberately skips a real
+    # decide() call and never touches retrieval (see
+    # _generate_concept_check_message's docstring).
+    assert resolved.generate_confidence == 1.0
+    assert resolved.decide_confidence is None
+    assert resolved.textbook_lookup_confidence is None
 
 
 async def test_clean_first_try_correct_answer_has_no_concept_check_message(
@@ -371,6 +430,11 @@ async def test_turn_budget_exhausted_escalates_with_worked_example(
     )  # the worked example reveals the answer, by design
     assert "You've worked hard" in escalated.message  # warm framing, not a raw field dump
     assert await store.get("s1", "p1") is None  # cleared, not left dangling
+    # Deterministic, non-LLM worked-example fallback -- decide()/generate()/
+    # retrieval never ran this turn at all, not "ran and scored 0".
+    assert escalated.decide_confidence is None
+    assert escalated.generate_confidence is None
+    assert escalated.textbook_lookup_confidence is None
 
 
 async def test_consecutive_error_count_resets_on_a_different_step(
@@ -443,6 +507,9 @@ async def test_gate_rejection_falls_back_to_safe_message(store: DialogueStateSto
     )
     assert result.message == _FALLBACK_MESSAGE
     assert result.message != leaky_response.message
+    # Every attempt rejected -> canned fallback shown, which isn't this
+    # call's output at all -- 0.0 regardless of how many attempts ran.
+    assert result.generate_confidence == 0.0
 
 
 async def test_misconception_from_classification_reaches_the_decide_call(

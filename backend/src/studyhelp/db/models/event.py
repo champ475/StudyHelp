@@ -12,8 +12,14 @@ from studyhelp.db.base import Base
 class Event(Base):
     """Append-only event log — the research dataset (technical_architecture.md
     §8). `event_type` values used from Phase 1: "step_submitted", "verdict".
-    Reserved for later phases: "error_type", "turn", "resolution",
-    "escalation". Never updated in place; only ever inserted."""
+    Phase 3 added "classification" (streamed as an SSE event, not currently
+    also logged as a DB row — see api/routes/sessions.py). ARCHITECTURE.md
+    D84 added "pipeline_confidence": one row per step submission, a
+    `{stage: score | null}` payload of deterministic/derived per-stage
+    confidence scores (verify/classify/textbook_lookup/decide/generate) —
+    research-log only, never streamed to the client. Reserved for later
+    phases: "turn", "resolution", "escalation". Never updated in place;
+    only ever inserted."""
 
     __tablename__ = "events"
     __table_args__ = (

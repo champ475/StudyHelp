@@ -18,6 +18,7 @@ from typing import Any, Literal
 
 from studyhelp.classification.classifier import ClassificationResult
 from studyhelp.config import get_settings
+from studyhelp.dialogue.confidence import decide_confidence, generate_confidence
 from studyhelp.dialogue.diagram_hint import should_attach_diagram_hint, should_reveal_symmetry_lines
 from studyhelp.dialogue.leakage_filter import contains_leakage
 from studyhelp.dialogue.readability_gate import flesch_kincaid_grade, passes_readability
@@ -96,6 +97,28 @@ class DialogueTurnResult:
     deliberately narrow (a raw field value, not a general `correct_step`
     passthrough) so this stays a scoped, auditable exception rather than a
     new general leak surface."""
+    decide_confidence: float | None = None
+    """Derived/deterministic pipeline-transparency score for this turn's
+    `decide()` call (`dialogue/confidence.py`) — `None` when no `decide()`
+    call happened this turn ("no_action", "resolved" [the concept-check
+    message deliberately skips a real `decide()` call, see
+    `_generate_concept_check_message`'s docstring], and "escalated" [turn
+    budget exceeded before `decide()`/`generate()` are ever called])."""
+    generate_confidence: float | None = None
+    """Same pattern for `generate()` — derived from how many leakage/
+    readability gate regeneration attempts this turn's message needed
+    (`dialogue/confidence.py`), 0.0 if every attempt was rejected and a
+    canned fallback was shown instead. `None` only for "no_action" and
+    "escalated" (the worked-example fallback is deterministic, non-LLM
+    text — there is no `generate()` call to score); "resolved" DOES call
+    `generate()` (the concept-check message) and gets a real value."""
+    textbook_lookup_confidence: float | None = None
+    """The RAG textbook-grounding stage's own retrieval confidence
+    (`rag/retrieval.py::RetrievalResult.confidence` — top-1 cosine
+    similarity, or 0.0 when the topic has no corpus at all).
+    `None` only when no retrieval attempt was made this turn ("no_action",
+    "resolved", "escalated"); populated even when retrieval found nothing
+    usable (a real, meaningful 0.0-ish score, not "did not run")."""
 
 
 def _protected_values(correct_fields: dict[str, Any]) -> list[int | str]:
@@ -176,6 +199,20 @@ def _worked_example_message(correct_fields: dict[str, Any]) -> str:
     )
 
 
+@dataclasses.dataclass(frozen=True)
+class _GatedGenerateResult:
+    message: str | None
+    attempts_used: int
+    """0-indexed attempt number the accepted draft was produced on (0 =
+    passed both gates on the first try). Equal to `MAX_GATE_REGENERATION_ATTEMPTS
+    + 1` when `exhausted` is true (every attempt was tried and rejected)."""
+    exhausted: bool
+    """True if every attempt was rejected and `message` is `None` — the
+    caller falls back to its own safe canned message, which is NOT this
+    call's output at all (`dialogue/confidence.py::generate_confidence`
+    scores that case as 0.0 regardless of `attempts_used`)."""
+
+
 async def _run_gated_generate(
     *,
     llm_client: LLMClient,
@@ -184,11 +221,11 @@ async def _run_gated_generate(
     resolved_max_grade: float,
     session_id: str,
     problem_id: str,
-) -> str | None:
+) -> _GatedGenerateResult:
     """Shared leakage/readability regeneration loop (D8/D9) behind both the
     normal explaining-turn generate() call and the post-resolution concept
     check below — same gates, same bounded-retry behavior, one place to get
-    it right. Returns `None` if every attempt was rejected, letting the
+    it right. `message` is `None` if every attempt was rejected, letting the
     caller fall back to its own safe canned message."""
     regeneration_feedback: str | None = None
     for attempt in range(MAX_GATE_REGENERATION_ATTEMPTS + 1):
@@ -238,8 +275,10 @@ async def _run_gated_generate(
                 "Rewrite it using shorter sentences and simpler, more common words."
             )
             continue
-        return generated.message
-    return None
+        return _GatedGenerateResult(message=generated.message, attempts_used=attempt, exhausted=False)
+    return _GatedGenerateResult(
+        message=None, attempts_used=MAX_GATE_REGENERATION_ATTEMPTS + 1, exhausted=True
+    )
 
 
 async def _generate_concept_check_message(
@@ -254,8 +293,8 @@ async def _generate_concept_check_message(
     resolved_max_grade: float,
     session_id: str,
     problem_id: str,
-) -> str:
-    """One follow-up message after a student's retry resolves an error
+) -> tuple[str, float]:
+    """Returns `(message, generate_confidence)`. One follow-up message after a student's retry resolves an error
     dialogue (open-ended review finding #3): a short, warm, REFLECTIVE
     aside about why the fix works — not a question requiring a typed reply
     (there is no input box for one; the student just proceeds to the next
@@ -286,7 +325,7 @@ async def _generate_concept_check_message(
         ),
     )
     protected_values = _protected_values(correct_fields)
-    message = await _run_gated_generate(
+    gated = await _run_gated_generate(
         llm_client=llm_client,
         build_request=lambda feedback: GenerateRequest(
             decision=decision,
@@ -305,14 +344,19 @@ async def _generate_concept_check_message(
         session_id=session_id,
         problem_id=problem_id,
     )
-    if message is None:
+    confidence = generate_confidence(
+        attempts_used=gated.attempts_used,
+        exhausted=gated.exhausted,
+        max_attempts=MAX_GATE_REGENERATION_ATTEMPTS,
+    )
+    if gated.message is None:
         logger.warning(
             "concept_check_gates_exhausted_fallback_used",
             session_id=session_id,
             problem_id=problem_id,
         )
-        return _CONCEPT_CHECK_FALLBACK_MESSAGE
-    return message
+        return _CONCEPT_CHECK_FALLBACK_MESSAGE, confidence
+    return gated.message, confidence
 
 
 async def handle_step_submission(
@@ -362,7 +406,7 @@ async def handle_step_submission(
             # on the first try (including a clean skip-ahead to the final
             # answer, Bug3): those never had `existing` in the first place
             # and take the plain "no_action" path below untouched.
-            concept_check_message = await _generate_concept_check_message(
+            concept_check_message, concept_check_confidence = await _generate_concept_check_message(
                 llm_client=llm_client,
                 topic=topic,
                 step_type=step_type,
@@ -380,6 +424,7 @@ async def handle_step_submission(
                 message=concept_check_message,
                 turn_count=existing.turn_count,
                 expects_retry=False,
+                generate_confidence=concept_check_confidence,
             )
         return DialogueTurnResult(
             event="no_action", state=None, message=None, turn_count=0, expects_retry=False
@@ -491,7 +536,7 @@ async def handle_step_submission(
     )
 
     protected_values = _protected_values(correct_fields)
-    message = await _run_gated_generate(
+    gated = await _run_gated_generate(
         llm_client=llm_client,
         build_request=lambda feedback: GenerateRequest(
             decision=decision,
@@ -512,7 +557,16 @@ async def handle_step_submission(
         session_id=session_id,
         problem_id=problem_id,
     )
+    turn_generate_confidence = generate_confidence(
+        attempts_used=gated.attempts_used,
+        exhausted=gated.exhausted,
+        max_attempts=MAX_GATE_REGENERATION_ATTEMPTS,
+    )
+    turn_decide_confidence = decide_confidence(
+        repeat_count=consecutive, turn_budget=resolved_turn_budget
+    )
 
+    message = gated.message
     if message is None:
         message = _FALLBACK_MESSAGE
         logger.warning(
@@ -550,4 +604,7 @@ async def handle_step_submission(
         expects_retry=True,
         diagram_hint=diagram_hint,
         diagram_hint_reveal_answer=diagram_hint_reveal_answer,
+        decide_confidence=turn_decide_confidence,
+        generate_confidence=turn_generate_confidence,
+        textbook_lookup_confidence=textbook_retrieval.confidence,
     )
