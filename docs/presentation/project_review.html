@@ -1,0 +1,847 @@
+<title>StudyHelp Review</title>
+<style>
+  :root {
+    --bg: #eef1ef;
+    --surface: #ffffff;
+    --surface-soft: #e6e9e3;
+    --ink: #182521;
+    --ink-soft: #4b5c56;
+    --ink-faint: #7c8a84;
+    --accent: #2b6e6e;
+    --accent-ink: #163f3f;
+    --accent-soft: #dcebe9;
+    --correction: #b5622a;
+    --correction-soft: #f4e3d5;
+    --line: #d7dbd4;
+    --shadow: 0 1px 2px rgba(24,37,33,0.06), 0 8px 24px -12px rgba(24,37,33,0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11181a;
+      --surface: #1a2226;
+      --surface-soft: #212b2c;
+      --ink: #e9ede9;
+      --ink-soft: #aab6b0;
+      --ink-faint: #7c8f89;
+      --accent: #62b8b3;
+      --accent-ink: #cdeae6;
+      --accent-soft: #1e3535;
+      --correction: #e0985a;
+      --correction-soft: #3a2a1e;
+      --line: #2a3436;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px -12px rgba(0,0,0,0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11181a;
+    --surface: #1a2226;
+    --surface-soft: #212b2c;
+    --ink: #e9ede9;
+    --ink-soft: #aab6b0;
+    --ink-faint: #7c8f89;
+    --accent: #62b8b3;
+    --accent-ink: #cdeae6;
+    --accent-soft: #1e3535;
+    --correction: #e0985a;
+    --correction-soft: #3a2a1e;
+    --line: #2a3436;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px -12px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  ::selection { background: var(--accent-soft); color: var(--accent-ink); }
+
+  h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; font-weight: 400; text-wrap: balance; margin: 0; color: var(--ink); }
+  .mono { font-family: "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .eyebrow {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.6em;
+    height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  /* progress rail */
+  .rail {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 50;
+  }
+  .rail a {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+    opacity: 0.35;
+    display: block;
+    transition: opacity 0.2s, background 0.2s, transform 0.2s;
+  }
+  .rail a:hover { opacity: 1; background: var(--accent); transform: scale(1.3); }
+  @media (max-width: 860px) { .rail { display: none; } }
+
+  section.slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 9vw;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  section.slide.tight { padding-top: 8vh; padding-bottom: 8vh; }
+  .slide-inner { max-width: 980px; width: 100%; margin: 0 auto; }
+  .slide-index {
+    position: absolute;
+    top: 6vh;
+    right: 9vw;
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+  }
+  @media (max-width: 700px) {
+    section.slide { padding: 8vh 6vw; }
+    .slide-index { right: 6vw; top: 3vh; }
+  }
+
+  h2.headline { font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin-top: 0.4em; max-width: 26ch; }
+  .subhead { font-family: Georgia, "Iowan Old Style", serif; font-style: italic; font-size: 1.15rem; color: var(--ink-soft); margin-top: 0.4em; }
+  p.lede { font-size: 1.1rem; color: var(--ink-soft); max-width: 64ch; margin-top: 1em; }
+
+  /* ---- title slide ---- */
+  .title-slide { background: var(--surface); }
+  .title-slide .kicker { font-family: "Cascadia Code", Consolas, monospace; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+  .title-slide h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); margin-top: 0.3em; line-height: 1.05; }
+  .title-slide .subtitle { font-size: 1.2rem; color: var(--ink-soft); margin-top: 0.7em; max-width: 52ch; }
+  .title-meta {
+    margin-top: 3.5em;
+    display: flex;
+    gap: 3em;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 1.4em;
+  }
+  .title-meta div { display: flex; flex-direction: column; gap: 0.3em; }
+  .title-meta .k { font-family: "Cascadia Code", Consolas, monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
+  .title-meta .v { font-size: 1rem; color: var(--ink); }
+
+  /* correction mark motif */
+  .strike-wrap { position: relative; display: inline-block; }
+  .strike-mark { color: var(--correction); font-family: Georgia, serif; font-style: italic; }
+
+  /* ---- generic content blocks ---- */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2em; margin-top: 2.2em; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4em; margin-top: 2.2em; }
+  @media (max-width: 760px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.5em 1.6em;
+    box-shadow: var(--shadow);
+  }
+  .card h3 { font-size: 1.1rem; margin-bottom: 0.5em; }
+  .card p { color: var(--ink-soft); font-size: 0.96rem; margin: 0; }
+  .card .tag {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.7em;
+  }
+
+  ul.plain { list-style: none; margin: 1.4em 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.9em; }
+  ul.plain li { padding-left: 1.6em; position: relative; color: var(--ink-soft); }
+  ul.plain li::before {
+    content: "";
+    position: absolute; left: 0; top: 0.55em;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  ul.plain li b { color: var(--ink); font-weight: 600; }
+
+  /* thread rows for lit review */
+  .thread {
+    display: grid;
+    grid-template-columns: 3.4em 1fr;
+    gap: 1.1em;
+    padding: 1.1em 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .thread:last-child { border-bottom: 1px solid var(--line); }
+  .thread .letter {
+    font-family: Georgia, serif;
+    font-size: 1.6rem;
+    color: var(--accent);
+  }
+  .thread h4 { margin: 0 0 0.35em; font-size: 1.02rem; font-family: "Segoe UI", sans-serif; font-weight: 600; }
+  .thread p { margin: 0; color: var(--ink-soft); font-size: 0.94rem; }
+  .thread .cite { color: var(--ink-faint); font-size: 0.82rem; font-family: "Cascadia Code", Consolas, monospace; margin-top: 0.4em; display: block; }
+
+  .gap-box {
+    margin-top: 2em;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.6em 1.8em;
+  }
+  .gap-box .tag { color: var(--accent-ink); }
+  .gap-box p { color: var(--ink); margin: 0; font-size: 1rem; }
+
+  /* pipeline diagram — two fixed rows (4 + 3 steps), never an orphaned wrap */
+  .pipeline-group { margin-top: 2.4em; display: flex; flex-direction: column; align-items: stretch; }
+  .pipeline-row { display: flex; align-items: stretch; gap: 0; }
+  .row-connector {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--ink-faint);
+    font-size: 0.72rem;
+    font-family: "Cascadia Code", Consolas, monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.6em 0 0.6em 1.4em;
+  }
+  .row-connector .glyph { font-size: 1.1rem; color: var(--accent); }
+  .pstep {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1em 1.1em;
+    flex: 1 1 0;
+    min-width: 0;
+    box-shadow: var(--shadow);
+  }
+  .pstep .n { font-family: "Cascadia Code", Consolas, monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.08em; }
+  .pstep h4 { margin: 0.35em 0 0.3em; font-size: 0.95rem; font-family: "Segoe UI", sans-serif; font-weight: 600; }
+  .pstep p { margin: 0; font-size: 0.82rem; color: var(--ink-soft); }
+  .pstep.gate { border-color: var(--correction); background: var(--correction-soft); }
+  .pstep.gate .n { color: var(--correction); }
+  .arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-faint);
+    font-size: 1.3rem;
+    padding: 0 0.3em;
+    flex: 0 0 auto;
+  }
+  @media (max-width: 760px) {
+    .pipeline-row { flex-direction: column; }
+    .pipeline-row .arrow { transform: rotate(90deg); padding: 0.2em 0; }
+    .row-connector { padding-left: 0; }
+  }
+
+  /* system design diagram */
+  .sysdiagram {
+    margin-top: 2.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+  .sd-row { display: flex; gap: 1em; justify-content: center; flex-wrap: wrap; width: 100%; }
+  .sd-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.9em 1.1em;
+    font-size: 0.88rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .sd-box.client { font-family: "Cascadia Code", Consolas, monospace; font-size: 0.8rem; background: var(--surface-soft); }
+  .sd-box.api { border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .sd-connector { width: 1px; height: 26px; background: var(--line); }
+  .sd-services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8em; width: 100%; margin-top: 0.4em; }
+  @media (max-width: 760px) { .sd-services { grid-template-columns: repeat(2, 1fr); } }
+  .sd-svc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 0.7em 0.85em;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  .sd-svc b { display: block; color: var(--ink); font-size: 0.85rem; margin-bottom: 0.15em; font-family: "Segoe UI", sans-serif; }
+  .sd-store-row { display: flex; gap: 0.8em; margin-top: 0.9em; justify-content: center; width: 100%; }
+  .sd-store { background: var(--surface-soft); border: 1px dashed var(--ink-faint); border-radius: 6px; padding: 0.55em 1.2em; font-size: 0.78rem; color: var(--ink-soft); font-family: "Cascadia Code", Consolas, monospace; }
+
+  table.modtable { width: 100%; border-collapse: collapse; margin-top: 2em; font-size: 0.9rem; }
+  table.modtable th, table.modtable td { text-align: left; padding: 0.75em 0.9em; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.modtable th { font-family: "Cascadia Code", Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); font-weight: 400; }
+  table.modtable td.name { font-weight: 600; white-space: nowrap; }
+  table.modtable td { color: var(--ink-soft); }
+
+  .stack-row { display: flex; flex-wrap: wrap; gap: 0.6em; margin-top: 1.2em; }
+  .chip {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.78rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.4em 0.9em;
+    color: var(--ink-soft);
+  }
+
+  table.trace { width: 100%; border-collapse: collapse; margin-top: 2.2em; font-size: 0.88rem; }
+  table.trace th, table.trace td { text-align: left; padding: 0.85em 1em; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.trace th { font-family: "Cascadia Code", Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); font-weight: 400; }
+  table.trace td.stage { font-weight: 600; white-space: nowrap; width: 11em; }
+  table.trace td.stage .n { display: block; font-family: "Cascadia Code", Consolas, monospace; font-size: 0.66rem; color: var(--accent); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.2em; }
+  table.trace td.out { color: var(--ink-soft); font-family: "Cascadia Code", Consolas, monospace; font-size: 0.84rem; }
+  table.trace tr.reject td.out { color: var(--correction); }
+  table.trace tr.reject td.stage .n { color: var(--correction); }
+  .fig-caption { margin-top: 1em; font-size: 0.85rem; color: var(--ink-faint); max-width: 70ch; }
+  .fig-caption b { color: var(--ink-soft); font-weight: 600; }
+
+  .footline {
+    margin-top: auto;
+    padding-top: 3em;
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-faint);
+    font-size: 0.78rem;
+    font-family: "Cascadia Code", Consolas, monospace;
+  }
+
+  /* phased-timeline (Next Steps) */
+  .timeline { display: flex; align-items: stretch; gap: 0; margin-top: 2.4em; flex-wrap: wrap; }
+  .phase {
+    flex: 1 1 240px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.4em 1.5em;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .phase .ph-label {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .phase h4 { margin: 0.35em 0 1em; font-size: 1.15rem; font-family: Georgia, serif; font-weight: 400; }
+  .phase-item { padding: 0.85em 0 0; border-top: 1px solid var(--line); }
+  .phase-item:first-of-type { border-top: none; padding-top: 0; }
+  .phase-item h5 { margin: 0 0 0.25em; font-size: 0.92rem; font-weight: 600; color: var(--ink); }
+  .phase-item p { margin: 0; color: var(--ink-soft); font-size: 0.85rem; }
+  @media (max-width: 760px) { .timeline { flex-direction: column; } .timeline .arrow { transform: rotate(90deg); padding: 0.2em 0; } }
+
+  .closing { background: var(--surface); text-align: left; }
+  .closing .big { font-size: clamp(1.8rem, 4vw, 2.8rem); max-width: 20ch; }
+
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    html, body { background: var(--bg); }
+    nav.rail { display: none !important; }
+    section.slide {
+      display: block; /* flex + centering fragments unpredictably under Chrome print pagination */
+      min-height: 0;
+      height: auto;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: none;
+    }
+    section.slide .slide-inner { margin: 0 auto; }
+    section.slide:last-of-type { page-break-after: auto; break-after: auto; }
+    .card, .pstep, .phase, .sd-box, .sd-svc { box-shadow: none; }
+
+    /* never split a single block/row/card across two pages */
+    .card, .pstep, .phase, .phase-item, .sd-box, .sd-svc, .sd-store,
+    .thread, .gap-box, ul.plain li, tr, .fig-caption, .arrow, .row-connector,
+    .pipeline-row, .title-meta > div, .chip, p.lede {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table { break-inside: auto; }
+
+    /* keep a heading/intro glued to the content that follows it */
+    h1, h2.headline, .subhead, p.lede, table thead tr {
+      break-after: avoid-page;
+      page-break-after: avoid;
+    }
+  }
+</style>
+
+<nav class="rail" aria-hidden="true">
+  <a href="#s1"></a><a href="#s2"></a><a href="#s3"></a><a href="#s3-2"></a><a href="#s3-3"></a><a href="#s3-4"></a>
+  <a href="#s4"></a><a href="#s5"></a><a href="#s6"></a><a href="#s7"></a><a href="#s8"></a><a href="#s10"></a><a href="#s11"></a>
+</nav>
+
+<section class="slide title-slide" id="s1">
+  <div class="slide-inner">
+    <div class="kicker">Project Review — Research Design &amp; Methodology</div>
+    <h1>StudyHelp</h1>
+    <p class="subtitle">A proposed real-time, point-of-error math tutor for Class&nbsp;5 (NCERT/CBSE) students, designed to interrupt mistakes as they occur, diagnose the specific misconception behind them, and guide students back through Socratic dialogue rather than disclosing the answer.</p>
+    <div class="title-meta">
+      <div><span class="k">Presenter</span><span class="v">Arnav Mendiratta</span></div>
+      <div><span class="k">Track</span><span class="v">Applied AI in Education — Research Proposal</span></div>
+      <div><span class="k">Sections</span><span class="v">Problem Statement &middot; Literature Review &middot; Design of Proposed Methodology &middot; Module Description / System Design</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s2">
+  <span class="slide-index num">02 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§1</div>
+    <h2 class="headline">Problem Statement</h2>
+    <p class="lede">Most digital math practice tools, and most classroom correction, mark a <em>final</em> answer right or wrong after the fact. By that point the student has often repeated the same flawed step several times, and a bare "incorrect" verdict carries no information about <em>why</em> the step was wrong.</p>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag">Gap 1 — Timing</span>
+        <h3>Correction is post-hoc</h3>
+        <p>Errors are caught only after a full solution is submitted, well past the exact step where the student's reasoning went wrong.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Gap 2 — Diagnosis</span>
+        <h3>"Wrong" isn't a reason</h3>
+        <p>A right/wrong signal doesn't distinguish a careless slip from a systematic, named misconception (e.g. borrowing bias, "freshman's dream" fraction addition).</p>
+      </div>
+      <div class="card">
+        <span class="tag">Gap 3 — Trust</span>
+        <h3>LLMs alone aren't reliable graders</h3>
+        <p>Newer LLM tutors add dialogue, but often let the model itself judge correctness — a documented reliability and child-safety risk (see next section).</p>
+      </div>
+    </div>
+    <div class="gap-box">
+      <span class="eyebrow tag" style="margin-bottom:0.5em;">Thesis</span>
+      <p>Interrupting <b>at the exact point of error</b>, with a diagnosis grounded in a deterministic check rather than an LLM's own judgment, and guiding the student back via bounded, safety-gated Socratic dialogue, is under-explored for primary-age math learners and is a claim this project sets out to test.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s3">
+  <span class="slide-index num">03 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§2</div>
+    <h2 class="headline">Literature Review</h2>
+    <div class="subhead">Overview of the five threads</div>
+    <p class="lede">Approximately 45 papers surveyed across five threads: intelligent tutoring &amp; knowledge tracing, automated misconception diagnosis, LLM-based Socratic dialogue tutoring, feedback-timing psychology, and LLM reliability / child safety.</p>
+
+    <div style="margin-top:1.8em;">
+      <div class="thread">
+        <div class="letter">A</div>
+        <div>
+          <h4>Intelligent Tutoring Systems &amp; Knowledge Tracing</h4>
+          <p>Strong at predicting <em>whether</em> a student will get the next question right (Bayesian &amp; deep knowledge tracing), but feedback is typically hint-on-demand or after the fact — not a proactive interruption mid-step.</p>
+          <span class="cite">Corbett &amp; Anderson 1994 · Piech et al. 2015 · Létourneau et al. 2025 (systematic review)</span>
+        </div>
+      </div>
+      <div class="thread">
+        <div class="letter">B</div>
+        <div>
+          <h4>Automated Misconception Diagnosis</h4>
+          <p>Classic "buggy rules" work showed a large share of primary arithmetic errors are enumerable, named, systematic bugs — not noise. Modern LLMs are measurably unreliable at this same diagnosis task when unconstrained.</p>
+          <span class="cite">Brown &amp; Burton 1978 (DEBUGGY) · VanLehn 1990 (repair theory) · Jin et al. 2024 — all 16 tested LLMs scored F1&lt;0.5 on diagnosing error cause</span>
+        </div>
+      </div>
+      <div class="thread">
+        <div class="letter">C</div>
+        <div>
+          <h4>LLM-Based Socratic Dialogue Tutoring</h4>
+          <p>Rapidly improving at generating guiding dialogue once an error is known. One controlled study found responses conditioned on an explicit decide-then-generate framework preferred 76% more than unconditioned ones.</p>
+          <span class="cite">Macina et al. 2023 (MathDial) · Wang, Zhang, Robinson, Loeb &amp; Demszky 2024 (Bridge, NAACL)</span>
+        </div>
+      </div>
+      <div class="thread">
+        <div class="letter">D</div>
+        <div>
+          <h4>Feedback-Timing Psychology</h4>
+          <p>Genuinely unsettled: a 2026 meta-analysis of computer-assisted learning found no significant average effect of timing once heterogeneity is accounted for. Immediate isn't a safe default to hardcode.</p>
+          <span class="cite">Kandemir et al. 2026 (meta-analysis, g=0.03) · Metcalfe, Kornell &amp; Finn 2009</span>
+        </div>
+      </div>
+      <div class="thread">
+        <div class="letter">E</div>
+        <div>
+          <h4>LLM Reliability &amp; Child Safety</h4>
+          <p>Pedagogical-harm rate (mostly premature answer disclosure) rose from 17.7% at turn 1 to 77.8% by later dialogue turns, across every model tested. Prompting alone is not sufficient.</p>
+          <span class="cite">Hazra et al. 2026 (SafeTutors) · Davis &amp; Aaronson 2023 (tool-use interface failures)</span>
+        </div>
+      </div>
+    </div>
+    <p class="fig-caption" style="margin-top:1.6em;">Fifteen of the most load-bearing studies from across these five threads are reviewed individually on the following pages, each with its contribution and its specific limitation relative to StudyHelp's design.</p>
+  </div>
+</section>
+
+<section class="slide" id="s3-2">
+  <span class="slide-index num">04 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§2</div>
+    <h2 class="headline">Literature Review</h2>
+    <div class="subhead">Foundational tutoring &amp; diagnosis systems</div>
+    <p class="lede">The classic architectural precedents: real-time model tracing against buggy-rule libraries, the strongest available evidence on elementary-age ITS coverage, and the original demonstration that arithmetic errors are systematic, not random.</p>
+    <table class="modtable">
+      <thead><tr><th>Study</th><th>Contribution</th><th>Limitation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="name">Koedinger &amp; Corbett (2006)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">Cognitive Tutors</span></td>
+          <td>An ACT-R model-tracing system matching every student action in real time against production rules encoding both correct strategies and known bugs; deployed to ~500,000 students with 50–100% problem-solving score gains.</td>
+          <td>Feedback is templated hints, not open Socratic dialogue; buggy-rule libraries are hand-authored and domain-specific, labor-intensive to extend to a new topic.</td>
+        </tr>
+        <tr>
+          <td class="name">Létourneau et al. (2025)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">npj Science of Learning</span></td>
+          <td>Systematic review of 28 quasi-experimental K-12 ITS studies (n=4,597); finds ITS effects generally positive but modest, shrinking further against non-intelligent digital alternatives.</td>
+          <td>Only 14% of studies involved elementary-age students, none preschool; <b>no reviewed study addressed real-time error detection or misconception diagnosis</b>; no article discussed AI ethics.</td>
+        </tr>
+        <tr>
+          <td class="name">Shih, Chang, Kuo &amp; Huang (2023)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">Education &amp; Information Technologies</span></td>
+          <td>A dialogue-based ITS for 6th graders using "diagnostic teaching" against a misconception library built from 290 real students' errors; significant gains (n=66), concentrated among lower-performing students.</td>
+          <td>Keyboard/mouse input reported as "time-consuming and inconvenient" for young learners; rigid block/pattern matching couldn't capture all valid calculation orders.</td>
+        </tr>
+        <tr>
+          <td class="name">Brown &amp; Burton (1978)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">Cognitive Science — DEBUGGY</span></td>
+          <td>Foundational demonstration that children's subtraction errors are systematic, reproducible "bugs" (e.g. smaller-from-larger regardless of position), diagnosable from a hand-coded catalogue of ~100 bugs.</td>
+          <td>Offline/batch only; requires many problems from one student to diagnose a bug; doesn't generalize past subtraction.</td>
+        </tr>
+        <tr>
+          <td class="name">Feldman et al. (2018)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">CHI 2018</span></td>
+          <td>Reconstructs a student's likely buggy "thought process" as executable pseudocode from multiple solved problems, using program synthesis; replicated 70% of expert-curated subtraction misconceptions.</td>
+          <td>Not real-time (1–130 seconds, needs several problems, not a single in-progress step); assumes consistent bug application across problems.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="s3-3">
+  <span class="slide-index num">05 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§2</div>
+    <h2 class="headline">Literature Review</h2>
+    <div class="subhead">LLM-based diagnosis &amp; tutoring evidence</div>
+    <p class="lede">Quantified evidence that unconstrained LLM diagnosis is unreliable, and the single strongest controlled result on what actually improves LLM-generated remediation dialogue.</p>
+    <table class="modtable">
+      <thead><tr><th>Study</th><th>Contribution</th><th>Limitation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="name">Otero, Druga &amp; Lan (2025)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">Discover Education</span></td>
+          <td>A 55-misconception, teacher-validated benchmark; GPT-4-turbo accuracy rises from 52.96% (unconstrained) to 73.82–83.91% once the topic is constrained to a known candidate set.</td>
+          <td>Quantifies that open-ended LLM diagnosis is close to a coin flip — motivates closed-set retrieval, but constraining the set is left to the system designer, not solved by the model itself.</td>
+        </tr>
+        <tr>
+          <td class="name">Jin et al. (2024)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">COLM 2024</span></td>
+          <td>639 real student responses, 16 LLMs (GPT/Claude/Gemini/Llama/DeepSeek families) tested on diagnosing the cognitive cause of a math error.</td>
+          <td><b>All 16 models scored F1&lt;0.5</b>, with strong overconfidence specifically on incorrect diagnoses; tested on grades 7–9, not primary-age learners.</td>
+        </tr>
+        <tr>
+          <td class="name">Macina et al. (2023)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">EMNLP 2023 Findings — MathDial</span></td>
+          <td>The field's standard benchmark: 3,000 human-teacher + simulated-student tutoring dialogues on GSM8K-style problems, annotated with a "teacher moves" taxonomy; shows off-the-shelf GPT-3 fails as a tutor.</td>
+          <td>Dialogues are simulated, not real classroom deployment; skews middle/upper-elementary word problems, not confirmed Class-5 content.</td>
+        </tr>
+        <tr>
+          <td class="name">Wang, Zhang, Robinson, Loeb &amp; Demszky (2024)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">NAACL 2024 — Bridge</span></td>
+          <td>Encodes expert-tutor cognition as a 3-step decision framework (identify error &rarr; select strategy &rarr; form intent) before generating a response. GPT-4 conditioned on expert decisions was preferred <b>76% more</b> than unconditioned; randomly assigned decisions cut quality by 97%.</td>
+          <td>Evaluated via preference ratings on generated text, not a live deployment with real students correcting real mistakes.</td>
+        </tr>
+        <tr>
+          <td class="name">Wang, Ribeiro, Robinson, Loeb &amp; Demszky (2024)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">Stanford / EdWorkingPapers — Tutor CoPilot</span></td>
+          <td>Preregistered RCT: 900 tutors, 1,800 K-12 students (grades 3–8); real-time AI suggestions surfaced to human tutors raised exit-ticket pass rate by 4pp overall (+9pp for novice tutors).</td>
+          <td>Human-tutor-augmenting, not direct student-facing AI; no significant effect detected on end-of-year standardized tests.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="s3-4">
+  <span class="slide-index num">06 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§2</div>
+    <h2 class="headline">Literature Review</h2>
+    <div class="subhead">Reliability, feedback timing &amp; child safety</div>
+    <p class="lede">The evidence base for two of StudyHelp's least negotiable design choices: never letting the LLM self-judge correctness, and treating intervention timing as an open empirical question rather than an assumption.</p>
+    <table class="modtable">
+      <thead><tr><th>Study</th><th>Contribution</th><th>Limitation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="name">Srivatsa, Maurya &amp; Kochmar (2025)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">EMNLP 2025 (Main)</span></td>
+          <td>Tests first-error localization in stepwise student solutions across 1,002 + 80,000 incorrect solutions; SOTA LLMs (Llama-3.1-405B, GPT-4o) perform poorly even when given the correct final answer.</td>
+          <td>Problem-solving ability does not predict error-detection ability — the paper frames this as an open, unsolved LLM capability, not a proposed fix.</td>
+        </tr>
+        <tr>
+          <td class="name">Kandemir, Esposito, Gurgand &amp; Ramus (2026)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">Educational Psychology Review</span></td>
+          <td>First direct update to Kulik &amp; Kulik (1988) for computer-assisted learning specifically: 51 studies, 160 effect sizes, meta-regression 1988–2024.</td>
+          <td><b>No significant average effect of feedback timing</b> (g=0.03) once heterogeneity by level, domain, and response-time constraints is accounted for.</td>
+        </tr>
+        <tr>
+          <td class="name">VanLehn (2011)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">Educational Psychologist</span></td>
+          <td>Meta-review categorizing tutoring systems by feedback granularity — answer-based, step-based, substep-based; step-/substep-based systems approach human-tutor effectiveness.</td>
+          <td>Pre-LLM synthesis; addresses granularity of correctness feedback only, not misconception-specific diagnosis or dialogue quality.</td>
+        </tr>
+        <tr>
+          <td class="name">Davis &amp; Aaronson (2023)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">arXiv preprint</span></td>
+          <td>Stress-tests GPT-4 with WolframAlpha and Code Interpreter plug-ins on math/science problems; even tool-augmented GPT-4 performs like "a middling undergraduate."</td>
+          <td>Root cause is "interface failures" — the LLM mis-formulates the query sent to the tool — showing tool access alone doesn't guarantee reliability if the LLM controls invocation.</td>
+        </tr>
+        <tr>
+          <td class="name">Hazra et al. (2026)<br><span class="mono" style="font-weight:400;color:var(--ink-faint);font-size:0.72rem;">arXiv preprint — SafeTutors</span></td>
+          <td>An 11-dimension, 48-subrisk pedagogical-safety taxonomy and benchmark across math, physics, and chemistry tutoring.</td>
+          <td>Every tested model exceeded 60% harm rate on multiple dimensions; answer-leakage rate rose from 17.7% to 77.8% across dialogue turns, with "challenge" behavior near zero throughout.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="gap-box">
+      <span class="eyebrow tag" style="margin-bottom:0.5em;">The gap</span>
+      <p>No surveyed system combines: real-time step-level detection, deterministic (not LLM-judged) grounding, specific misconception diagnosis, multi-turn guidance with explicit leakage safeguards, <em>and</em> validation with real primary-age children. That combination is StudyHelp's claim.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <span class="slide-index num">07 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§3</div>
+    <h2 class="headline">Design of Proposed Methodology</h2>
+    <div class="subhead">Pipeline overview</div>
+    <p class="lede">Every step submission is required to pass through a fixed six-stage pipeline; the LLM is never treated as the sole judge of correctness. A deterministic symbolic/rule-based verifier checks every step before any LLM is involved, called directly by application code — never a tool the LLM decides whether to invoke.</p>
+
+    <div class="pipeline-group">
+      <div class="pipeline-row">
+        <div class="pstep gate"><span class="n">GATE 1</span><h4>Verify</h4><p>Sympy + per-topic rule engine. Deterministic. Biased toward false negatives over false positives.</p></div>
+        <div class="arrow">&rarr;</div>
+        <div class="pstep"><span class="n">STEP 2</span><h4>Classify</h4><p>Buggy-rule signature match first; closed-set LLM fallback only picks among retrieved candidates, or "none."</p></div>
+        <div class="arrow">&rarr;</div>
+        <div class="pstep"><span class="n">STEP 3</span><h4>Retrieve</h4><p>Misconception bank lookup by (topic, step_type, error_signature) — narrow context, not the whole bank.</p></div>
+        <div class="arrow">&rarr;</div>
+        <div class="pstep"><span class="n">STEP 4</span><h4>Decide</h4><p>Structured {error_type, remediation_strategy, instructional_intent} — before any child-facing text is generated.</p></div>
+      </div>
+      <div class="row-connector"><span class="glyph">&darr;</span>then</div>
+      <div class="pipeline-row">
+        <div class="pstep"><span class="n">STEP 5</span><h4>Generate</h4><p>Child-facing Socratic message, conditioned on the decision object. Never a script — grounded in this student's numbers.</p></div>
+        <div class="arrow">&rarr;</div>
+        <div class="pstep gate"><span class="n">GATE 2</span><h4>Filter &amp; Gate</h4><p>Deterministic answer-leakage check + Flesch-Kincaid readability gate. Reject-and-regenerate on failure.</p></div>
+        <div class="arrow">&rarr;</div>
+        <div class="pstep"><span class="n">STEP 6</span><h4>Log</h4><p>Every step, verdict, error type, turn, and outcome — append-only, the research dataset.</p></div>
+      </div>
+    </div>
+
+    <ul class="plain" style="margin-top:2.4em;">
+      <li><b>Re-verification on every retry</b> — a resubmission always goes back through Gate 1, never trusted on the LLM's say-so that "the student seems to get it now."</li>
+      <li><b>Turn budget with graceful fallback</b> — capped at 3–4 turns; after the cap, a fully worked example is shown and the step is logged as escalated, rather than leaving a child stuck.</li>
+      <li><b>Configurable intervention timing</b> — "interrupt on first error" / "interrupt after Nth repeat" / "wait for completion" is an orchestrator policy, not a hardcoded behavior, because thread D above shows immediacy is not a safe default to assume — and it is exactly the mechanism needed to run a future three-condition comparison study.</li>
+      <li><b>Step graph, not step list</b> — problems are authored as a DAG of acceptable states, so a correct-but-different valid method is never marked wrong.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s5">
+  <span class="slide-index num">08 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§3</div>
+    <h2 class="headline">Design of Proposed Methodology</h2>
+    <div class="subhead">Worked example</div>
+    <p class="lede">Illustrative trace of the pipeline for a single erroneous submission: solving 3/12&nbsp;+&nbsp;2/12, a student submits a step that sums the denominators instead of keeping them common — the "freshman's dream" bug (F2 in the buggy-rule library).</p>
+    <table class="trace">
+      <thead><tr><th>Stage</th><th>System output</th></tr></thead>
+      <tbody>
+        <tr class="reject">
+          <td class="stage"><span class="n">Gate 1</span>Verify</td>
+          <td class="out">is_valid: false &middot; confidence: 0.97 &middot; error_signal: value_mismatch (submitted 5/24)</td>
+        </tr>
+        <tr>
+          <td class="stage"><span class="n">Step 2</span>Classify</td>
+          <td class="out">buggy-rule match F2 — denominators summed instead of kept common</td>
+        </tr>
+        <tr>
+          <td class="stage"><span class="n">Step 3</span>Retrieve</td>
+          <td class="out">misconception-bank entry for (fractions_addition, add_numerators, F2)</td>
+        </tr>
+        <tr>
+          <td class="stage"><span class="n">Step 4</span>Decide</td>
+          <td class="out">{error_type: procedural, strategy: re-anchor on shared units, intent: prompt re-examination of the denominator}</td>
+        </tr>
+        <tr>
+          <td class="stage"><span class="n">Step 5</span>Generate</td>
+          <td class="out">"You added the bottom numbers too — but the pieces need to stay the same size to add them. What are the two denominators here, and are they already the same?"</td>
+        </tr>
+        <tr>
+          <td class="stage"><span class="n">Gate 2</span>Filter &amp; gate</td>
+          <td class="out">leakage filter: pass (no match against 5/12) &middot; readability gate: pass (grade 3.8)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="fig-caption"><b>Figure 1.</b> Pipeline trace for a single fraction-addition error, showing deterministic detection, closed-set diagnosis against a retrieved misconception entry, and a gated dialogue turn.</p>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <span class="slide-index num">09 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§4</div>
+    <h2 class="headline">Module Description / System Design</h2>
+    <div class="subhead">System architecture</div>
+    <p class="lede">Eight services sit behind a single API layer, backed by two datastores split by durability need.</p>
+    <div class="sysdiagram">
+      <div class="sd-box client">Client — React web app (step submission, streaming chat)</div>
+      <div class="sd-connector"></div>
+      <div class="sd-box api">API layer — FastAPI, async</div>
+      <div class="sd-connector"></div>
+      <div class="sd-services">
+        <div class="sd-svc"><b>Curriculum Service</b>problems, step schemas, NCERT chapter metadata</div>
+        <div class="sd-svc"><b>Verification Service</b>deterministic per-topic step checkers</div>
+        <div class="sd-svc"><b>Error Classification</b>buggy-rule matcher &rarr; LLM fallback</div>
+        <div class="sd-svc"><b>Misconception Bank</b>structured KB, retrieval by topic + error signature</div>
+        <div class="sd-svc"><b>Dialogue Orchestrator</b>state machine, decide/generate, gates, timing policy</div>
+        <div class="sd-svc"><b>Student Model</b>per-skill mastery, misconception history</div>
+        <div class="sd-svc"><b>Event / Analytics Log</b>every step, verdict, turn, outcome — append-only</div>
+        <div class="sd-svc"><b>Experiment Assignment</b>condition per student/session, for the future RCT</div>
+      </div>
+      <div class="sd-store-row">
+        <div class="sd-store">Postgres — durable source of truth</div>
+        <div class="sd-store">Redis — active per-step dialogue-state cache</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="s7">
+  <span class="slide-index num">10 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§4</div>
+    <h2 class="headline">Module Description / System Design</h2>
+    <div class="subhead">Module responsibilities</div>
+    <table class="modtable">
+      <thead><tr><th>Module</th><th>Responsibility</th><th>Key implementation detail</th></tr></thead>
+      <tbody>
+        <tr><td class="name">Verification Service</td><td>Checks a submitted step against every reachable node in the problem's step-graph, not just the prescribed next one.</td><td>Sympy symbolic equivalence + per-topic procedural rule engine, behind one uniform <span class="mono">verify_step()</span> interface.</td></tr>
+        <tr><td class="name">Error Classification</td><td>Names the specific error, closed-set only — never a freely-generated diagnosis.</td><td>Pattern-matchable buggy-rule library first; LLM only picks among retrieved candidates for that (topic, step_type).</td></tr>
+        <tr><td class="name">Misconception Bank</td><td>Structured, versioned knowledge base of named misconceptions per topic/step-type.</td><td>Postgres table: bug signature, typical mindset, remediation strategy, one-shot example dialogue, source, review status.</td></tr>
+        <tr><td class="name">Dialogue Orchestrator</td><td>Runs the bounded, multi-turn Socratic conversation as an explicit state machine.</td><td><span class="mono">ErrorDetected &rarr; Explaining &rarr; AwaitingRetry &rarr; {Resolved | Explaining | Escalated}</span>, decide-then-generate, turn-capped.</td></tr>
+        <tr><td class="name">Leakage &amp; Readability Gates</td><td>Blocks any generated message before it reaches the child.</td><td>Value/string match against the known correct step and answer; Flesch-Kincaid ceiling for a Class 5 reader.</td></tr>
+        <tr><td class="name">Event / Analytics Log</td><td>Records the full pipeline trace of every submission — the research dataset itself.</td><td>Structured JSON logging; step, verdict, error type, turn count, resolution, escalation, experiment condition.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" id="s8">
+  <span class="slide-index num">11 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§4</div>
+    <h2 class="headline">Module Description / System Design</h2>
+    <div class="subhead">Technology stack</div>
+    <div class="grid-2">
+      <div>
+        <h3 style="font-size:1.05rem;font-family:'Segoe UI',sans-serif;font-weight:600;margin-bottom:0.6em;">Backend &amp; data</h3>
+        <div class="stack-row">
+          <span class="chip">Python · FastAPI (async)</span>
+          <span class="chip">sympy</span>
+          <span class="chip">PostgreSQL + Alembic</span>
+          <span class="chip">Redis</span>
+          <span class="chip">Docker Compose</span>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem;font-family:'Segoe UI',sans-serif;font-weight:600;margin-bottom:0.6em;">LLM, frontend &amp; CI</h3>
+        <div class="stack-row">
+          <span class="chip">Groq API (llama-3.3-70b-versatile)</span>
+          <span class="chip">Provider-agnostic client interface</span>
+          <span class="chip">React (streaming chat UI)</span>
+          <span class="chip">ruff · mypy · pytest</span>
+          <span class="chip">eslint · vitest</span>
+        </div>
+      </div>
+    </div>
+    <ul class="plain" style="margin-top:2em;">
+      <li><b>Groq, not a direct frontier-model API</b> — fast inference, but a deliberate reliability tradeoff: verified structured-output support before committing, and leaned harder on the deterministic verifier and closed-set classification precisely because open-weight models are flagged in the literature as weaker at open-ended diagnosis.</li>
+      <li><b>Structured, math-aware step input</b> — never free-text math parsing at the notation level; sidesteps an entire class of ambiguity bugs (implicit multiplication, fraction-bar parsing) for very little research value.</li>
+      <li><b>Compliance flag, not an afterthought</b> — this handles data from children under 18 in India. DPDP Act 2023 + DPDP Rules 2025 (Rule&nbsp;10) require verifiable parental consent and restrict behavioral tracking of children's data. Qualified legal guidance is needed before any real student data is collected, even in a small pilot.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s10">
+  <span class="slide-index num">12 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§5</div>
+    <h2 class="headline">Next Steps</h2>
+    <p class="lede">The remaining work moves the design above from a specified pipeline validated on one pilot topic to a pilot-ready, evaluable system, in three phases.</p>
+    <div class="timeline">
+      <div class="phase">
+        <span class="ph-label">Phase 1</span>
+        <h4>Verify</h4>
+        <div class="phase-item">
+          <h5>Complete verification of the pilot topic</h5>
+          <p>Finish golden-regression and end-to-end testing on the fractions topic slice before extending the pipeline to further chapters.</p>
+        </div>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <div class="phase">
+        <span class="ph-label">Phase 2</span>
+        <h4>Extend</h4>
+        <div class="phase-item">
+          <h5>Extend topic coverage chapter by chapter</h5>
+          <p>Reuse the verifier interface and misconception-bank schema to add topics incrementally, rather than building the full syllabus at once.</p>
+        </div>
+        <div class="phase-item">
+          <h5>Establish the novel-error review queue</h5>
+          <p>Cluster LLM-flagged novel errors for semi-automated human triage before any are promoted into the trusted taxonomy.</p>
+        </div>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <div class="phase">
+        <span class="ph-label">Phase 3</span>
+        <h4>Study &amp; Comply</h4>
+        <div class="phase-item">
+          <h5>Obtain compliance sign-off</h5>
+          <p>Parental-consent flow and DPDP-compliant data handling, required before any real classroom pilot.</p>
+        </div>
+        <div class="phase-item">
+          <h5>Run the three-condition study</h5>
+          <p>Immediate interruption vs. delayed feedback vs. no-intervention control, using the timing policy already specified in the orchestrator design.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide closing" id="s11">
+  <span class="slide-index num">13 / 13</span>
+  <div class="slide-inner">
+    <div class="eyebrow">§6</div>
+    <h2 class="big">Discussion</h2>
+    <p class="lede">Questions on the problem framing, the literature synthesis, the methodology, or the system design are welcome.</p>
+    <div class="footline" style="margin-top:3em;padding-top:0;">
+      <span>StudyHelp — Project Review</span>
+      <span>Arnav Mendiratta</span>
+    </div>
+  </div>
+</section>
