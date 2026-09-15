@@ -81,53 +81,67 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1>StudyHelp</h1>
-      {!sessionId ? (
-        <>
-          <IdentityPicker onCreate={handleCreateSession} isCreating={isCreatingSession} />
-          {sessionError && <p className="error-banner">{sessionError}</p>}
-        </>
-      ) : catalogError ? (
-        <p className="error-banner">Could not load the problem catalog: {catalogError}</p>
-      ) : !problems || !problemId ? (
-        <p>Loading problems…</p>
-      ) : (
-        <>
-          <div className="catalog-picker">
-            <label>
-              Chapter:
-              <select
-                value={selectedChapter ?? ""}
-                onChange={(event) => {
-                  const chapter = Number(event.target.value);
-                  setSelectedChapter(chapter);
-                  const first = chapters.find((c) => c.chapter === chapter)?.problems[0];
-                  if (first) setProblemId(first.problem_id);
-                }}
-              >
-                {chapters.map((chapter) => (
-                  <option key={chapter.chapter} value={chapter.chapter}>
-                    {chapter.isLegacy
-                      ? `${chapter.chapterTitle} (older NCERT edition)`
-                      : `${chapter.chapter}. ${chapter.chapterTitle}`}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Problem:
-              <select value={problemId} onChange={(event) => setProblemId(event.target.value)}>
-                {currentChapter?.problems.map((problem) => (
-                  <option key={problem.problem_id} value={problem.problem_id}>
-                    {problem.display_label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <ProblemSolver key={problemId} sessionId={sessionId} problemId={problemId} />
-        </>
-      )}
+      <div className="app-topbar">
+        <span className="app-brand">
+          <span className="app-brand-mark" aria-hidden="true">
+            📘
+          </span>
+          StudyHelp
+        </span>
+        <div className="app-topbar-badges">
+          <span className="badge badge-dev" title="Local dev/tester build — not a real account or consent flow">
+            🛠️ Dev / Tester Build
+          </span>
+        </div>
+      </div>
+      <div className="app-main">
+        {!sessionId ? (
+          <>
+            <IdentityPicker onCreate={handleCreateSession} isCreating={isCreatingSession} />
+            {sessionError && <p className="error-banner">{sessionError}</p>}
+          </>
+        ) : catalogError ? (
+          <p className="error-banner">Could not load the problem catalog: {catalogError}</p>
+        ) : !problems || !problemId ? (
+          <p>Loading problems…</p>
+        ) : (
+          <>
+            <div className="catalog-picker">
+              <label>
+                Chapter:
+                <select
+                  value={selectedChapter ?? ""}
+                  onChange={(event) => {
+                    const chapter = Number(event.target.value);
+                    setSelectedChapter(chapter);
+                    const first = chapters.find((c) => c.chapter === chapter)?.problems[0];
+                    if (first) setProblemId(first.problem_id);
+                  }}
+                >
+                  {chapters.map((chapter) => (
+                    <option key={chapter.chapter} value={chapter.chapter}>
+                      {chapter.isLegacy
+                        ? `${chapter.chapterTitle} (older NCERT edition)`
+                        : `${chapter.chapter}. ${chapter.chapterTitle}`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                Problem:
+                <select value={problemId} onChange={(event) => setProblemId(event.target.value)}>
+                  {currentChapter?.problems.map((problem) => (
+                    <option key={problem.problem_id} value={problem.problem_id}>
+                      {problem.display_label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <ProblemSolver key={problemId} sessionId={sessionId} problemId={problemId} />
+          </>
+        )}
+      </div>
     </main>
   );
 }

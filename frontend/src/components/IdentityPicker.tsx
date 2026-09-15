@@ -14,7 +14,11 @@ export function IdentityPicker({ onCreate, isCreating }: IdentityPickerProps) {
 
   return (
     <div className="identity-picker">
+      <span className="identity-picker-icon" aria-hidden="true">
+        👋
+      </span>
       <h2>Who&apos;s solving today?</h2>
+      <p className="identity-picker-sub">Pick a name to start your math session.</p>
       <p className="dev-mode-notice">
         Dev mode only — a local name picker for testing, not a real account or consent flow.
       </p>

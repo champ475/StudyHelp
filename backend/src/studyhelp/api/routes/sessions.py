@@ -13,7 +13,14 @@ Event stream shape, per request:
     it is only ever emitted *after* `handle_step_submission()` has already
     cleared the leakage filter and readability gate — never a speculative
     stream of an unvetted draft (technical_architecture.md §6).
-  - "turn_complete": final structured summary of the dialogue turn.
+  - "turn_complete": final structured summary of the dialogue turn, now
+    including a `pipeline_confidence` field (ARCHITECTURE.md D85,
+    superseding D84's original "research-log only, never streamed" scope
+    for this dev/tester build) — the same per-stage scores already written
+    to the `events` table, surfaced to the frontend's dev/tester confidence
+    display. Still never a *separate* SSE event, and still absent from
+    "message_chunk" — the child-facing text itself carries no confidence
+    data embedded in it.
 
 Dev-mode only — no real auth/consent flow yet (ARCHITECTURE.md D18).
 Session creation here is a local identity picker for Phase 4, not
@@ -255,6 +262,17 @@ async def _pipeline_events(
                 "turn_count": 0,
                 "expects_retry": False,
                 "message": _LLM_UNAVAILABLE_MESSAGE,
+                # Nothing downstream of the verifier ran (that's the whole
+                # point of this fallback) -- every stage genuinely didn't
+                # run, not "ran and scored 0" (same None-vs-0.0 distinction
+                # as everywhere else, D84).
+                "pipeline_confidence": {
+                    "verify": verify_result.confidence,
+                    "classify": None,
+                    "textbook_lookup": None,
+                    "decide": None,
+                    "generate": None,
+                },
                 "diagram_hint": False,
                 "diagram_hint_reveal_answer": None,
             },
@@ -266,27 +284,31 @@ async def _pipeline_events(
         for chunk in _chunk_message(dialogue_result.message):
             yield "message_chunk", {"text": chunk}
 
-    # Pipeline-transparency instrumentation (ARCHITECTURE.md D84) — one row
-    # per step submission, deterministic/derived scores only (never LLM
+    # Pipeline-transparency instrumentation (ARCHITECTURE.md D84, D85) — one
+    # row per step submission, deterministic/derived scores only (never LLM
     # self-reported, see classification/classifier.py and
-    # dialogue/confidence.py for why), research-log only: never streamed to
-    # the client, never shown to the child. `None` for a stage means it
-    # didn't run this turn, not "ran and produced zero confidence" — a real
-    # 0.0 (e.g. a "novel" classification, or below-threshold retrieval) is
-    # always distinguishable from "no attempt was made."
+    # dialogue/confidence.py for why). Logged to the DB as the durable
+    # research artifact (D84) AND, as of D85, surfaced in the same
+    # `turn_complete` SSE payload below for this build's dev/tester UI —
+    # deliberately NOT the general production behavior D84 originally
+    # specified; see D85 for why this build relaxes it. `None` for a stage
+    # means it didn't run this turn, not "ran and produced zero confidence"
+    # — a real 0.0 (e.g. a "novel" classification, or below-threshold
+    # retrieval) is always distinguishable from "no attempt was made."
+    pipeline_confidence = {
+        "verify": effective_verify_result.confidence,
+        "classify": classification.pipeline_confidence if classification is not None else None,
+        "textbook_lookup": dialogue_result.textbook_lookup_confidence,
+        "decide": dialogue_result.decide_confidence,
+        "generate": dialogue_result.generate_confidence,
+    }
     await log_event(
         db,
         event_type="pipeline_confidence",
         session_id=session_uuid,
         problem_id=problem.problem_id,
         step_id=effective_verify_result.matched_step_id,
-        payload={
-            "verify": effective_verify_result.confidence,
-            "classify": classification.pipeline_confidence if classification is not None else None,
-            "textbook_lookup": dialogue_result.textbook_lookup_confidence,
-            "decide": dialogue_result.decide_confidence,
-            "generate": dialogue_result.generate_confidence,
-        },
+        payload=pipeline_confidence,
     )
 
     yield (
@@ -296,6 +318,7 @@ async def _pipeline_events(
             "turn_count": dialogue_result.turn_count,
             "expects_retry": dialogue_result.expects_retry,
             "message": dialogue_result.message,
+            "pipeline_confidence": pipeline_confidence,
             "diagram_hint": dialogue_result.diagram_hint,
             "diagram_hint_reveal_answer": dialogue_result.diagram_hint_reveal_answer,
         },

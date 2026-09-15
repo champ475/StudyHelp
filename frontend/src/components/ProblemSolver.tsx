@@ -96,6 +96,17 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
               const id = streamingMessageId;
               setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, isReflection: true } : m)));
             }
+            // Dev/tester confidence display (ARCHITECTURE.md D85) — attach
+            // this turn's per-stage scores to the message bubble it
+            // produced. No bubble exists for a "no_action" turn (nothing
+            // was wrong, nothing was generated), so there's nothing to
+            // attach to there — matches the "confidence per output shown"
+            // framing this was requested under.
+            if (streamingMessageId !== null) {
+              const id = streamingMessageId;
+              const confidence = event.data.pipeline_confidence;
+              setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, confidence } : m)));
+            }
             // Deterministic per the backend (`dialogue/diagram_hint.py`) —
             // re-shows the problem's own diagram under this specific
             // explanation when the classified misconception is one this
@@ -177,12 +188,29 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
   // every reachable type's grammar against the typed text (D41); this is
   // just UI copy, not a correctness decision.
   const frontierHint = computeFrontier(problem, acceptedStepIds)[0]?.hint;
+  const totalSteps = problem.step_graph.length || 1;
+  const progressPercent = Math.min(
+    100,
+    Math.round((acceptedStepIds.length / totalSteps) * 100),
+  );
 
   return (
     <div className="problem-solver">
       <h2>{problem.display_label}</h2>
       <DiagramPanel problem={problem} />
-      <p className="progress-note">Steps completed: {acceptedStepIds.length}</p>
+      <div className="progress-track">
+        <div
+          className="progress-bar"
+          role="progressbar"
+          aria-valuenow={acceptedStepIds.length}
+          aria-valuemin={0}
+          aria-valuemax={totalSteps}
+          aria-label="Problem progress"
+        >
+          <div className="progress-bar-fill" style={{ width: `${progressPercent}%` }} />
+        </div>
+        <p className="progress-note">Steps completed: {acceptedStepIds.length}</p>
+      </div>
 
       {lastVerdict && !lastVerdict.is_valid && (
         <p className="verdict-banner incorrect" role="alert">

@@ -89,11 +89,27 @@ export interface VerifyResult {
 
 export type DialogueEvent = "no_action" | "resolved" | "explaining" | "escalated";
 
+// Per-stage pipeline-transparency confidence scores (ARCHITECTURE.md D84,
+// surfaced to the frontend by D85 — dev/tester build only, see that
+// entry's note on revisiting before any real pilot). Each value is the
+// backend's own 0.0-1.0 float; the frontend converts to "out of 100" only
+// at render time (ConfidenceStrip), never stored pre-scaled. `null` means
+// that stage did not run this turn at all — distinct from a real low
+// score, and must be rendered as "not run", never as "0".
+export interface PipelineConfidence {
+  verify: number | null;
+  classify: number | null;
+  textbook_lookup: number | null;
+  decide: number | null;
+  generate: number | null;
+}
+
 export interface TurnComplete {
   dialogue_event: DialogueEvent;
   turn_count: number;
   expects_retry: boolean;
   message: string | null;
+  pipeline_confidence: PipelineConfidence;
   // Deterministically set by the backend (`dialogue/diagram_hint.py`), never
   // by the LLM — true only on an "explaining" turn whose classified
   // misconception is one of the curated, visually-clarifying ones. When

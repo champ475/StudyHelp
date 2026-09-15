@@ -1,5 +1,6 @@
 import { getDiagramRenderer } from "../diagrams";
-import type { PublicProblem } from "../types";
+import type { PipelineConfidence, PublicProblem } from "../types";
+import { ConfidenceStrip } from "./ConfidenceStrip";
 
 export interface ChatMessage {
   id: string;
@@ -14,10 +15,11 @@ export interface ChatMessage {
   // True only for the one-off post-resolution "think about why that
   // works" aside (backend's `turn_complete` "resolved" event with a
   // non-null message). Rendered visibly differently from a normal
-  // explanation bubble — lighter, with a reflective marker — so it never
-  // reads as a question the student must answer before they can continue
-  // (CLAUDE.md open-ended-review Issue C: there is no input path for a
-  // reply to it; the next step's input box is already active regardless).
+  // explanation bubble — lighter, with a 💭 avatar instead of the tutor's
+  // "T" — so it never reads as a question the student must answer before
+  // they can continue (CLAUDE.md open-ended-review Issue C: there is no
+  // input path for a reply to it; the next step's input box is already
+  // active regardless).
   isReflection?: boolean;
   // Mirrors the backend's `turn_complete.diagram_hint` (deterministic, see
   // `dialogue/diagram_hint.py`) — when true, this bubble re-shows the
@@ -30,6 +32,13 @@ export interface ChatMessage {
   // `showDiagram`'s renderer draws the actual line(s) of symmetry instead
   // of the bare shape. `undefined`/`null` for every other topic.
   revealAnswer?: string | null;
+  // Per-stage pipeline confidence for the turn that produced this message
+  // (ARCHITECTURE.md D85, dev/tester build only) — `undefined` until the
+  // turn_complete event carrying it arrives, then set once and never
+  // cleared. Absent entirely for a message that never gets a
+  // turn_complete of its own (there isn't one today, but this stays
+  // optional rather than assumed-always-present).
+  confidence?: PipelineConfidence;
 }
 
 interface ChatPanelProps {
@@ -59,17 +68,25 @@ export function ChatPanel({ messages, isThinking, problem }: ChatPanelProps) {
             key={message.id}
             className={`chat-message tutor${message.isReflection ? " reflection" : ""}`}
           >
-            {message.isReflection && <span className="reflection-marker" aria-hidden="true">💭 </span>}
-            {message.text}
-            {hintDiagram && <div className="diagram-panel diagram-hint">{hintDiagram}</div>}
+            <span className="chat-avatar" aria-hidden="true">
+              {message.isReflection ? "💭" : "T"}
+            </span>
+            <div className="chat-bubble">
+              <p className="chat-bubble-text">{message.text}</p>
+              {hintDiagram && <div className="diagram-panel diagram-hint">{hintDiagram}</div>}
+              {message.confidence && <ConfidenceStrip confidence={message.confidence} />}
+            </div>
           </div>
         );
       })}
       {isThinking && (
         <div className="chat-message thinking" aria-label="Tutor is thinking">
-          <span className="thinking-dot" />
-          <span className="thinking-dot" />
-          <span className="thinking-dot" />
+          <span className="chat-avatar" aria-hidden="true">T</span>
+          <div className="chat-bubble chat-bubble-thinking">
+            <span className="thinking-dot" />
+            <span className="thinking-dot" />
+            <span className="thinking-dot" />
+          </div>
         </div>
       )}
     </div>

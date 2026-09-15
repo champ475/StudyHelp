@@ -73,8 +73,9 @@ async def test_full_wrong_then_correct_step_round_trip(
     assert "verdict" in event_names
     assert "classification" in event_names
     assert "turn_complete" in event_names
-    # Pipeline-transparency confidence scores (ARCHITECTURE.md D84) are
-    # research-log only -- never streamed to the client.
+    # Pipeline-transparency confidence scores (ARCHITECTURE.md D84) never
+    # get their own SSE event -- as of D85 they ride inside "turn_complete"
+    # instead, for this build's dev/tester confidence display.
     assert "pipeline_confidence" not in event_names
 
     import json
@@ -86,8 +87,13 @@ async def test_full_wrong_then_correct_step_round_trip(
     assert turn_complete_data["dialogue_event"] == "explaining"
     assert turn_complete_data["message"] is not None
     assert turn_complete_data["expects_retry"] is True
+    # D85: turn_complete carries the same scores as the DB row below, so the
+    # dev/tester frontend can render them without a second round-trip.
+    assert turn_complete_data["pipeline_confidence"]["verify"] == verdict_data["confidence"]
+    assert turn_complete_data["pipeline_confidence"]["decide"] == 1.0
+    assert turn_complete_data["pipeline_confidence"]["generate"] == 1.0
 
-    # Logged to the DB even though never streamed (ARCHITECTURE.md D84).
+    # Also logged to the DB as the durable research artifact (ARCHITECTURE.md D84).
     confidence_rows = (
         (
             await db_session.execute(
