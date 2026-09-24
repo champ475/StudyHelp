@@ -16,6 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from studyhelp.calibration.artifact import rag_threshold
 from studyhelp.config import get_settings
 from studyhelp.logging import get_logger
 from studyhelp.rag.corpus import Passage, PassageFile
@@ -31,6 +32,13 @@ class RetrievalResult:
     confidence: float
     citation: str | None = None
     passage_id: str | None = None
+    has_corpus: bool = True
+    """False when the topic has no corpus/index at all (D82's three topics,
+    or an unbuilt dev checkout) — distinct from a built corpus whose best
+    match simply scored low."""
+    top_passage_id: str | None = None
+    """Top-1 passage id even when below threshold (and so not passed to
+    `generate()`) — the evaluation scripts need it to label relevance."""
 
 
 @dataclass(frozen=True)
@@ -89,7 +97,7 @@ def retrieve_textbook_context(
 ) -> RetrievalResult:
     corpus = _load_topic_corpus(topic)
     if corpus is None or len(corpus.index) == 0:
-        return RetrievalResult(text=None, confidence=0.0)
+        return RetrievalResult(text=None, confidence=0.0, has_corpus=False)
 
     query_vector = embed_one(_query_text(step_type, given, correct_fields))
     matches = corpus.index.query(query_vector, top_k=1)
@@ -97,7 +105,9 @@ def retrieve_textbook_context(
         return RetrievalResult(text=None, confidence=0.0)
 
     best = matches[0]
-    threshold = get_settings().rag_confidence_threshold
+    # Data-derived threshold from the calibration artifact when present
+    # (D86), else the configured fallback.
+    threshold = rag_threshold()
     if best.score < threshold:
         logger.info(
             "rag_retrieval_below_threshold",
@@ -106,7 +116,7 @@ def retrieve_textbook_context(
             score=round(best.score, 4),
             threshold=threshold,
         )
-        return RetrievalResult(text=None, confidence=best.score)
+        return RetrievalResult(text=None, confidence=best.score, top_passage_id=best.passage_id)
 
     passage = corpus.passages_by_id.get(best.passage_id)
     if passage is None:
@@ -120,4 +130,5 @@ def retrieve_textbook_context(
         confidence=best.score,
         citation=passage.citation,
         passage_id=passage.id,
+        top_passage_id=passage.id,
     )

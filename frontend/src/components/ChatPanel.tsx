@@ -1,5 +1,5 @@
 import { getDiagramRenderer } from "../diagrams";
-import type { PipelineConfidence, PublicProblem } from "../types";
+import type { PipelineConfidence, PipelineConfidenceDetail, PublicProblem } from "../types";
 import { ConfidenceStrip } from "./ConfidenceStrip";
 
 export interface ChatMessage {
@@ -39,6 +39,7 @@ export interface ChatMessage {
   // turn_complete of its own (there isn't one today, but this stays
   // optional rather than assumed-always-present).
   confidence?: PipelineConfidence;
+  confidenceDetail?: PipelineConfidenceDetail;
 }
 
 interface ChatPanelProps {
@@ -74,7 +75,7 @@ export function ChatPanel({ messages, isThinking, problem }: ChatPanelProps) {
             <div className="chat-bubble">
               <p className="chat-bubble-text">{message.text}</p>
               {hintDiagram && <div className="diagram-panel diagram-hint">{hintDiagram}</div>}
-              {message.confidence && <ConfidenceStrip confidence={message.confidence} />}
+              {message.confidence && <ConfidenceStrip confidence={message.confidence} detail={message.confidenceDetail} />}
             </div>
           </div>
         );

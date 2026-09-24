@@ -56,6 +56,10 @@ async def test_llm_fallback_picks_a_real_retrieved_candidate(db_session: AsyncSe
     # 1/N of the retrieved candidate set (ARCHITECTURE.md D84) — bounded,
     # not an exact expected value here since it depends on how many
     # candidates the seeded bank happens to retrieve for this step_type.
+    assert result.stage_confidence is not None
+    # Deterministic mock -> every self-consistency sample agrees (D86).
+    assert result.stage_confidence.signal == "llm:agreement=3/3"
+    assert result.pipeline_confidence is not None
     assert 0.0 < result.pipeline_confidence <= 1.0
     await db_session.rollback()
 
@@ -80,7 +84,8 @@ async def test_closed_set_violation_never_trusted_and_logged_as_novel(
     )
     assert result.source == "novel"
     assert result.misconception_id is None
-    assert result.pipeline_confidence == 0.0
+    assert result.stage_confidence is not None
+    assert result.stage_confidence.signal.startswith("novel:agreement=")
 
     rows = (
         (
@@ -127,7 +132,8 @@ async def test_no_candidates_routes_to_novel(db_session: AsyncSession) -> None:
         discrepant_fields=["minuend_digit", "borrow_needed"],
     )
     assert result.source == "novel"
-    assert result.pipeline_confidence == 0.0
+    assert result.stage_confidence is not None
+    assert result.stage_confidence.signal.startswith("novel:agreement=")
     await db_session.rollback()
 
 

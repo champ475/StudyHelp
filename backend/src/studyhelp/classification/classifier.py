@@ -14,7 +14,11 @@ from typing import Any, Literal
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from studyhelp.calibration.consistency import sample_with_consistency
+from studyhelp.calibration.scoring import score_classify_llm, score_classify_rule
+from studyhelp.calibration.stage import StageConfidence
 from studyhelp.classification.rule_matcher import match_buggy_rule
+from studyhelp.config import get_settings
 from studyhelp.db.repositories.misconception_repository import get_candidates
 from studyhelp.db.repositories.novel_error_repository import log_novel_error
 from studyhelp.llm.client import ClassifyRequest, LLMClient
@@ -30,21 +34,19 @@ class ClassificationResult:
     bug_code: str | None
     confidence: Literal["high", "low"]
     rationale: str | None = None
-    pipeline_confidence: float = 0.0
-    """Deterministic/derived stage-confidence score (pipeline-transparency
-    instrumentation, not the `confidence: "high"/"low"` categorical field
-    above, which predates this and gates trust-tier behavior elsewhere).
-    Never LLM self-reported — literature (docs/literature_survey.md thread
-    C) flags self-reported LLM confidence as unreliable even for frontier
-    models, so this is derived from real pipeline signals instead:
-    `source="rule"` -> 1.0 (an exact, deterministic signature match).
-    `source="novel"` -> 0.0 (explicit no-match; routed to the review queue,
-    D5 — zero is the honest value, not a placeholder).
-    `source="llm"` -> `1 / len(candidates)` at the moment of the call: a
-    pick among fewer retrieved candidates carries less a priori ambiguity
-    than a pick among many, which is the only real signal available here
-    without asking the model to self-rate (which the literature above
-    argues against trusting)."""
+    stage_confidence: StageConfidence | None = None
+    """Calibrated stage confidence (ARCHITECTURE.md D86, superseding D84's
+    hand-set 1.0 / 0.0 / 1-over-n values): an estimate of P(this
+    classification is correct), never LLM self-reported.
+    `source="rule"` -> the matched rule's measured precision on the
+    bug-injection evaluation set (`calibration/scoring.py::score_classify_rule`).
+    `source="llm"`/`"novel"` -> self-consistency agreement over
+    `SELF_CONSISTENCY_SAMPLES` closed-set classify calls, mapped through the
+    held-out-rule evaluation's calibrator (`score_classify_llm`)."""
+
+    @property
+    def pipeline_confidence(self) -> float | None:
+        return None if self.stage_confidence is None else self.stage_confidence.score
 
 
 async def classify_error(
@@ -65,21 +67,32 @@ async def classify_error(
             misconception_id=rule_match.buggy_rule_id,
             bug_code=rule_match.bug_code,
             confidence="high",
-            pipeline_confidence=1.0,
+            stage_confidence=score_classify_rule(rule_match.bug_code),
         )
 
     candidates = await get_candidates(session, topic=topic, step_type=step_type)
-    response = await llm_client.classify(
-        ClassifyRequest(
-            topic=topic,
-            step_type=step_type,
-            correct_step=correct_fields,
-            student_step=student_fields,
-            candidates=candidates,
-        )
-    )
-
     candidate_ids = {c.misconception_id for c in candidates}
+    request = ClassifyRequest(
+        topic=topic,
+        step_type=step_type,
+        correct_step=correct_fields,
+        student_step=student_fields,
+        candidates=candidates,
+    )
+    settings = get_settings()
+    consistency = await sample_with_consistency(
+        llm_client.classify,
+        primary_request=request,
+        sample_request=request.model_copy(
+            update={"sampling_temperature": settings.self_consistency_temperature}
+        ),
+        samples=settings.self_consistency_samples,
+        # Votes are compared after the same closed-set filter applied to
+        # the primary answer below, so an out-of-set id counts as "none".
+        answer_key=lambda r: r.misconception_id if r.misconception_id in candidate_ids else None,
+        stage="classify",
+    )
+    response = consistency.primary
     misconception_id = response.misconception_id
 
     if misconception_id is not None and misconception_id not in candidate_ids:
@@ -107,14 +120,18 @@ async def classify_error(
             bug_code=None,
             confidence="low",
             rationale=response.rationale,
-            pipeline_confidence=0.0,
+            stage_confidence=score_classify_llm(
+                source="novel", agreeing=consistency.agreeing, returned=consistency.returned
+            ),
         )
 
     return ClassificationResult(
         source="llm",
         misconception_id=misconception_id,
         bug_code=None,
-        pipeline_confidence=round(1.0 / len(candidates), 4) if candidates else 0.0,
         confidence="low",
         rationale=response.rationale,
+        stage_confidence=score_classify_llm(
+            source="llm", agreeing=consistency.agreeing, returned=consistency.returned
+        ),
     )

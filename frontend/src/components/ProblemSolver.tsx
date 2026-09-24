@@ -105,7 +105,10 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
             if (streamingMessageId !== null) {
               const id = streamingMessageId;
               const confidence = event.data.pipeline_confidence;
-              setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, confidence } : m)));
+              const confidenceDetail = event.data.pipeline_confidence_detail;
+              setMessages((prev) =>
+                prev.map((m) => (m.id === id ? { ...m, confidence, confidenceDetail } : m)),
+              );
             }
             // Deterministic per the backend (`dialogue/diagram_hint.py`) —
             // re-shows the problem's own diagram under this specific

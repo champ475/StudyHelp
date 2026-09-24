@@ -31,6 +31,15 @@ dev = [
     "asgi-lifespan>=2.1",
     "fakeredis>=2.26",
 ]
+# Offline confidence calibration/evaluation only (ARCHITECTURE.md D86) —
+# scripts/run_calibration.py. Never imported on the request path.
+eval = [
+    "fakeredis>=2.26",
+    "ragas==0.4.3",
+    # ragas 0.4.3 imports langchain_community.chat_models.vertexai, removed in 0.4.
+    "langchain-community>=0.3,<0.4",
+    "openai>=1.50",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -59,7 +68,7 @@ plugins = ["pydantic.mypy"]
 exclude = ["tests/", "alembic/"]
 
 [[tool.mypy.overrides]]
-module = ["sympy.*", "textstat.*", "sentence_transformers.*"]
+module = ["sympy.*", "textstat.*", "sentence_transformers.*", "ragas.*", "fakeredis.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

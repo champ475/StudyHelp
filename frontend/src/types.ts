@@ -104,12 +104,33 @@ export interface PipelineConfidence {
   generate: number | null;
 }
 
+// ARCHITECTURE.md D86: every score is a calibrated estimate of
+// P(stage output correct) when `calibrated` is true; otherwise it is the
+// stage's raw signal, not yet calibrated against labeled data.
+export interface StageConfidenceDetail {
+  score: number;
+  raw: number;
+  signal: string;
+  method: string;
+  calibrated: boolean;
+  n: number | null;
+  ci_low: number | null;
+  ci_high: number | null;
+  fallback: boolean;
+}
+
+export type PipelineConfidenceDetail = {
+  [K in keyof PipelineConfidence]: StageConfidenceDetail | null;
+};
+
 export interface TurnComplete {
   dialogue_event: DialogueEvent;
   turn_count: number;
   expects_retry: boolean;
   message: string | null;
   pipeline_confidence: PipelineConfidence;
+  // Optional so an older backend without D86 still renders.
+  pipeline_confidence_detail?: PipelineConfidenceDetail;
   // Deterministically set by the backend (`dialogue/diagram_hint.py`), never
   // by the LLM — true only on an "explaining" turn whose classified
   // misconception is one of the curated, visually-clarifying ones. When

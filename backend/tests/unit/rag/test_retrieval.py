@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 from studyhelp import config
+from studyhelp.calibration.artifact import rag_threshold
 from studyhelp.rag import retrieval
 from studyhelp.rag.index import FlatIndex
 
@@ -76,7 +77,7 @@ def test_below_threshold_match_returns_no_context(
     # against a 2-passage orthonormal index (cosine similarity ~0.707 to
     # the nearer one), so this exercises "found a match, but not confident
     # enough" rather than "found nothing at all".
-    monkeypatch.setenv("RAG_CONFIDENCE_THRESHOLD", "0.9")
+    monkeypatch.setenv("RAG_CONFIDENCE_THRESHOLD_OVERRIDE", "0.9")
     config.get_settings.cache_clear()
     monkeypatch.setattr(
         retrieval,
@@ -89,7 +90,7 @@ def test_below_threshold_match_returns_no_context(
     )
 
     assert result.text is None
-    assert result.confidence < config.get_settings().rag_confidence_threshold
+    assert result.confidence < rag_threshold()
 
 
 def test_above_threshold_match_returns_context_and_citation(

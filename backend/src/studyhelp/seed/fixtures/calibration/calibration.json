@@ -1,0 +1,1055 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-09-23T20:27:24Z",
+ "generated_by": "backend/scripts/run_calibration.py",
+ "git_commit": "7c467fa",
+ "seed": 7,
+ "folds": 5,
+ "models": {
+  "tutor": "openai/gpt-oss-120b",
+  "judge": "qwen/qwen3.8-27b",
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2"
+ },
+ "stages": {
+  "verify": {
+   "calibrator": {
+    "type": "binned",
+    "prior": "jeffreys_beta(0.5,0.5)",
+    "interval": "wilson_95",
+    "bins": {
+     "tier=exact_frontier": {
+      "successes": 371,
+      "n": 371,
+      "posterior_mean": 0.9987,
+      "ci95": [
+       0.9898,
+       1.0
+      ]
+     },
+     "tier=exact_non_adjacent": {
+      "successes": 521,
+      "n": 523,
+      "posterior_mean": 0.9952,
+      "ci95": [
+       0.9862,
+       0.999
+      ]
+     },
+     "tier=passthrough_low_agreement": {
+      "successes": 0,
+      "n": 71,
+      "posterior_mean": 0.0069,
+      "ci95": [
+       0.0,
+       0.0513
+      ]
+     },
+     "tier=reject_field_mismatch": {
+      "successes": 2560,
+      "n": 2560,
+      "posterior_mean": 0.9998,
+      "ci95": [
+       0.9985,
+       1.0
+      ]
+     },
+     "tier=reject_malformed": {
+      "successes": 762,
+      "n": 762,
+      "posterior_mean": 0.9993,
+      "ci95": [
+       0.995,
+       1.0
+      ]
+     }
+    }
+   },
+   "raw_signal": "verifier tier (decision path) \u2014 VerifyResult.confidence kept as raw",
+   "label": "verdict (is_valid) equals the independent oracle: submission equals some reachable node's correct step",
+   "dataset": {
+    "cases": 4287,
+    "origins": {
+     "correct": 882,
+     "slip": 1387,
+     "bug": 220,
+     "malformed": 999,
+     "distractor": 750,
+     "flip": 39,
+     "drop_last": 10
+    },
+    "topics": 14
+   },
+   "evaluation": {
+    "legacy_d84": {
+     "n": 4287,
+     "accuracy": 0.983,
+     "mean_confidence": 0.841,
+     "ece": 0.142,
+     "mce": 0.8,
+     "brier": 0.0753,
+     "auroc": 0.9463
+    },
+    "raw_d86": {
+     "n": 4287,
+     "accuracy": 0.983,
+     "mean_confidence": 0.938,
+     "ece": 0.051,
+     "mce": 0.5,
+     "brier": 0.0114,
+     "auroc": 0.9945
+    },
+    "calibrated_oof": {
+     "n": 4287,
+     "accuracy": 0.983,
+     "mean_confidence": 0.9826,
+     "ece": 0.0007,
+     "mce": 0.0088,
+     "brier": 0.0005,
+     "auroc": 0.9945
+    }
+   },
+   "reliability_calibrated_oof": [
+    {
+     "bin": "[0.0, 0.1]",
+     "n": 71,
+     "mean_confidence": 0.0088,
+     "accuracy": 0.0
+    },
+    {
+     "bin": "[0.9, 1.0]",
+     "n": 4216,
+     "mean_confidence": 0.999,
+     "accuracy": 0.9995
+    }
+   ],
+   "verdict_errors_outside_passthrough": [
+    {
+     "problem_id": "subtraction-borrow-014",
+     "accepted": [],
+     "text": "tens 4->3, units 2->12, result 6",
+     "origin": "slip:combined_result_digit+1",
+     "tier": "tier=exact_non_adjacent",
+     "truth_valid": false
+    },
+    {
+     "problem_id": "subtraction-borrow-014",
+     "accepted": [],
+     "text": "tens 4->3, units 2->12, result 4",
+     "origin": "slip:combined_result_digit-1",
+     "tier": "tier=exact_non_adjacent",
+     "truth_valid": false
+    }
+   ]
+  },
+  "classify_rule": {
+   "calibrator": {
+    "type": "table",
+    "entries": {
+     "rule=B4-stale-borrow-digit": {
+      "probability": 0.9976,
+      "ci95": [
+       0.9878,
+       1.0
+      ],
+      "n": 224
+     },
+     "rule=B1-smaller-from-larger": {
+      "probability": 0.9957,
+      "ci95": [
+       0.9784,
+       1.0
+      ],
+      "n": 224
+     },
+     "rule=B3-borrow-across-zero": {
+      "probability": 0.9103,
+      "ci95": [
+       0.8689,
+       0.9439
+      ],
+      "n": 206
+     },
+     "rule=B2-no-decrement-after-borrow": {
+      "probability": 0.9425,
+      "ci95": [
+       0.9074,
+       0.9698
+      ],
+      "n": 206
+     },
+     "rule=F1-no-common-denominator": {
+      "probability": 0.6202,
+      "ci95": [
+       0.5509,
+       0.6749
+      ],
+      "n": 84
+     },
+     "rule=F2-add-across": {
+      "probability": 0.9781,
+      "ci95": [
+       0.8964,
+       1.0
+      ],
+      "n": 28
+     },
+     "rule=F3-forgot-to-simplify": {
+      "probability": 0.9847,
+      "ci95": [
+       0.9237,
+       1.0
+      ],
+      "n": 39
+     },
+     "rule=F4-subtract-across": {
+      "probability": 0.9639,
+      "ci95": [
+       0.8326,
+       1.0
+      ],
+      "n": 17
+     },
+     "rule=F5-compares-numerators-only": {
+      "probability": 0.9561,
+      "ci95": [
+       0.7695,
+       1.0
+      ],
+      "n": 17
+     },
+     "rule=LH1-list-shifted-by-one": {
+      "probability": 0.9577,
+      "ci95": [
+       0.8129,
+       0.9999
+      ],
+      "n": 20
+     },
+     "rule=LH2-extra-non-common-value": {
+      "probability": 0.9574,
+      "ci95": [
+       0.8159,
+       1.0
+      ],
+      "n": 20
+     },
+     "rule=DEC1-tenths-written-as-hundredths": {
+      "probability": 0.9935,
+      "ci95": [
+       0.9675,
+       1.0
+      ],
+      "n": 87
+     },
+     "rule=DEC2-decimal-point-shifted": {
+      "probability": 0.9876,
+      "ci95": [
+       0.94,
+       1.0
+      ],
+      "n": 50
+     },
+     "rule=AP1-formula-confusion": {
+      "probability": 0.9464,
+      "ci95": [
+       0.8695,
+       0.9905
+      ],
+      "n": 52
+     },
+     "rule=AP2-forgot-times-two": {
+      "probability": 0.9883,
+      "ci95": [
+       0.9425,
+       1.0
+      ],
+      "n": 50
+     },
+     "rule=MD1-forgot-carry": {
+      "probability": 0.9894,
+      "ci95": [
+       0.9484,
+       1.0
+      ],
+      "n": 55
+     },
+     "rule=MD2-misplaced-remainder": {
+      "probability": 0.8976,
+      "ci95": [
+       0.7964,
+       0.9658
+      ],
+      "n": 47
+     },
+     "rule=ME1-wrong-direction": {
+      "probability": 0.9916,
+      "ci95": [
+       0.9584,
+       1.0
+      ],
+      "n": 70
+     },
+     "rule=ME2-wrong-factor": {
+      "probability": 0.9902,
+      "ci95": [
+       0.9514,
+       1.0
+      ],
+      "n": 70
+     },
+     "rule=SA1-acute-obtuse-swap": {
+      "probability": 0.8612,
+      "ci95": [
+       0.5528,
+       0.9998
+      ],
+      "n": 5
+     },
+     "rule=SYM1-assumes-nonzero-symmetry": {
+      "probability": 0.6375,
+      "ci95": [
+       0.1982,
+       0.9977
+      ],
+      "n": 1
+     },
+     "rule=B5-reversed-borrow-judgment": {
+      "probability": 0.9954,
+      "ci95": [
+       0.9771,
+       1.0
+      ],
+      "n": 137
+     },
+     "rule=B6-digit-order-reversed": {
+      "probability": 0.998,
+      "ci95": [
+       0.9897,
+       1.0
+      ],
+      "n": 275
+     },
+     "rule=AP3-area-as-sum": {
+      "probability": 0.9888,
+      "ci95": [
+       0.9446,
+       1.0
+      ],
+      "n": 52
+     },
+     "rule=AP5-perimeter-uses-area-formula": {
+      "probability": 0.9238,
+      "ci95": [
+       0.838,
+       0.9797
+      ],
+      "n": 50
+     },
+     "rule=MD4-divide-tens-drops-remainder": {
+      "probability": 0.9847,
+      "ci95": [
+       0.9255,
+       1.0
+      ],
+      "n": 39
+     },
+     "rule=SA2-right-straight-swap": {
+      "probability": 0.8821,
+      "ci95": [
+       0.5752,
+       0.9998
+      ],
+      "n": 5
+     },
+     "rule=DEC4-decimal-point-shifted-final": {
+      "probability": 0.9981,
+      "ci95": [
+       0.9904,
+       1.0
+      ],
+      "n": 275
+     },
+     "__pooled__": {
+      "probability": 0.9627,
+      "ci95": [
+       0.9547,
+       0.9699
+      ],
+      "n": 2405
+     }
+    },
+    "method": "bayes(sensitivity,false_fire_rate;prior=0.5)"
+   },
+   "raw_signal": "matched buggy-rule bug code (first match wins)",
+   "label": "fired rule == rule that generated the injected wrong step (slips: no rule)",
+   "prior": 0.5,
+   "dataset": {
+    "cases": 1575,
+    "bug_injections": 220,
+    "slips": 1355,
+    "per_bug_code": {
+     "B1-smaller-from-larger": 12,
+     "B2-no-decrement-after-borrow": 11,
+     "B3-borrow-across-zero": 9,
+     "B4-stale-borrow-digit": 19,
+     "B5-reversed-borrow-judgment": 28,
+     "B6-digit-order-reversed": 5,
+     "F1-no-common-denominator": 8,
+     "F2-add-across": 5,
+     "F3-forgot-to-simplify": 3,
+     "F4-subtract-across": 3,
+     "F5-compares-numerators-only": 1,
+     "LH1-list-shifted-by-one": 10,
+     "LH2-extra-non-common-value": 10,
+     "DEC1-tenths-written-as-hundredths": 7,
+     "DEC2-decimal-point-shifted": 10,
+     "DEC4-decimal-point-shifted-final": 10,
+     "AP1-formula-confusion": 5,
+     "AP3-area-as-sum": 5,
+     "AP2-forgot-times-two": 5,
+     "AP5-perimeter-uses-area-formula": 5,
+     "MD1-forgot-carry": 5,
+     "MD2-misplaced-remainder": 4,
+     "MD4-divide-tens-drops-remainder": 4,
+     "ME1-wrong-direction": 10,
+     "ME2-wrong-factor": 20,
+     "SA1-acute-obtuse-swap": 3,
+     "SA2-right-straight-swap": 2,
+     "SYM1-assumes-nonzero-symmetry": 1
+    }
+   },
+   "per_rule": [
+    {
+     "bug_code": "B4-stale-borrow-digit",
+     "step_type": "subtract_column",
+     "tp": 19,
+     "fn": 0,
+     "fp": 0,
+     "tn": 205,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.975,
+     "false_fire_rate": 0.0024,
+     "posterior_prior_0.5": 0.9976,
+     "ci95": [
+      0.9878,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9928,
+     "posterior_prior_0.75": 0.9992
+    },
+    {
+     "bug_code": "B1-smaller-from-larger",
+     "step_type": "subtract_column",
+     "tp": 7,
+     "fn": 5,
+     "fp": 0,
+     "tn": 212,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.5769,
+     "false_fire_rate": 0.0023,
+     "posterior_prior_0.5": 0.9957,
+     "ci95": [
+      0.9784,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9876,
+     "posterior_prior_0.75": 0.9986
+    },
+    {
+     "bug_code": "B3-borrow-across-zero",
+     "step_type": "borrow",
+     "tp": 9,
+     "fn": 0,
+     "fp": 18,
+     "tn": 179,
+     "false_fires_by_origin": {
+      "slip": 18
+     },
+     "sensitivity": 0.95,
+     "false_fire_rate": 0.0934,
+     "posterior_prior_0.5": 0.9103,
+     "ci95": [
+      0.8689,
+      0.9439
+     ],
+     "posterior_prior_0.25": 0.7732,
+     "posterior_prior_0.75": 0.9681
+    },
+    {
+     "bug_code": "B2-no-decrement-after-borrow",
+     "step_type": "borrow",
+     "tp": 11,
+     "fn": 0,
+     "fp": 11,
+     "tn": 184,
+     "false_fires_by_origin": {
+      "slip": 11
+     },
+     "sensitivity": 0.9583,
+     "false_fire_rate": 0.0587,
+     "posterior_prior_0.5": 0.9425,
+     "ci95": [
+      0.9074,
+      0.9698
+     ],
+     "posterior_prior_0.25": 0.8465,
+     "posterior_prior_0.75": 0.98
+    },
+    {
+     "bug_code": "F1-no-common-denominator",
+     "step_type": "rewrite_common_denominator",
+     "tp": 8,
+     "fn": 0,
+     "fp": 44,
+     "tn": 32,
+     "false_fires_by_origin": {
+      "slip": 44
+     },
+     "sensitivity": 0.9444,
+     "false_fire_rate": 0.5779,
+     "posterior_prior_0.5": 0.6202,
+     "ci95": [
+      0.5509,
+      0.6749
+     ],
+     "posterior_prior_0.25": 0.3535,
+     "posterior_prior_0.75": 0.8299
+    },
+    {
+     "bug_code": "F2-add-across",
+     "step_type": "add_numerators",
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 23,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9167,
+     "false_fire_rate": 0.0208,
+     "posterior_prior_0.5": 0.9781,
+     "ci95": [
+      0.8964,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9411,
+     "posterior_prior_0.75": 0.9924
+    },
+    {
+     "bug_code": "F3-forgot-to-simplify",
+     "step_type": "simplify_fraction",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "tn": 36,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.875,
+     "false_fire_rate": 0.0135,
+     "posterior_prior_0.5": 0.9847,
+     "ci95": [
+      0.9237,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9577,
+     "posterior_prior_0.75": 0.9947
+    },
+    {
+     "bug_code": "F4-subtract-across",
+     "step_type": "subtract_numerators",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "tn": 14,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.875,
+     "false_fire_rate": 0.0333,
+     "posterior_prior_0.5": 0.9639,
+     "ci95": [
+      0.8326,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.908,
+     "posterior_prior_0.75": 0.9871
+    },
+    {
+     "bug_code": "F5-compares-numerators-only",
+     "step_type": "compare_fractions",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "tn": 16,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.75,
+     "false_fire_rate": 0.0294,
+     "posterior_prior_0.5": 0.9561,
+     "ci95": [
+      0.7695,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.8955,
+     "posterior_prior_0.75": 0.9833
+    },
+    {
+     "bug_code": "LH1-list-shifted-by-one",
+     "step_type": "find_common_values",
+     "tp": 10,
+     "fn": 0,
+     "fp": 0,
+     "tn": 10,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9545,
+     "false_fire_rate": 0.0455,
+     "posterior_prior_0.5": 0.9577,
+     "ci95": [
+      0.8129,
+      0.9999
+     ],
+     "posterior_prior_0.25": 0.8937,
+     "posterior_prior_0.75": 0.9848
+    },
+    {
+     "bug_code": "LH2-extra-non-common-value",
+     "step_type": "find_common_values",
+     "tp": 10,
+     "fn": 0,
+     "fp": 0,
+     "tn": 10,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9545,
+     "false_fire_rate": 0.0455,
+     "posterior_prior_0.5": 0.9574,
+     "ci95": [
+      0.8159,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.893,
+     "posterior_prior_0.75": 0.9847
+    },
+    {
+     "bug_code": "DEC1-tenths-written-as-hundredths",
+     "step_type": "align_place_value",
+     "tp": 7,
+     "fn": 0,
+     "fp": 0,
+     "tn": 80,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9375,
+     "false_fire_rate": 0.0062,
+     "posterior_prior_0.5": 0.9935,
+     "ci95": [
+      0.9675,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9812,
+     "posterior_prior_0.75": 0.9978
+    },
+    {
+     "bug_code": "DEC2-decimal-point-shifted",
+     "step_type": "compute_result",
+     "tp": 10,
+     "fn": 0,
+     "fp": 0,
+     "tn": 40,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9545,
+     "false_fire_rate": 0.0122,
+     "posterior_prior_0.5": 0.9876,
+     "ci95": [
+      0.94,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.965,
+     "posterior_prior_0.75": 0.9958
+    },
+    {
+     "bug_code": "AP1-formula-confusion",
+     "step_type": "compute_area",
+     "tp": 5,
+     "fn": 0,
+     "fp": 2,
+     "tn": 45,
+     "false_fires_by_origin": {
+      "slip": 2
+     },
+     "sensitivity": 0.9167,
+     "false_fire_rate": 0.0521,
+     "posterior_prior_0.5": 0.9464,
+     "ci95": [
+      0.8695,
+      0.9905
+     ],
+     "posterior_prior_0.25": 0.859,
+     "posterior_prior_0.75": 0.9812
+    },
+    {
+     "bug_code": "AP2-forgot-times-two",
+     "step_type": "compute_perimeter",
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 45,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9167,
+     "false_fire_rate": 0.0109,
+     "posterior_prior_0.5": 0.9883,
+     "ci95": [
+      0.9425,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.967,
+     "posterior_prior_0.75": 0.996
+    },
+    {
+     "bug_code": "MD1-forgot-carry",
+     "step_type": "multiply_tens",
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 50,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9167,
+     "false_fire_rate": 0.0098,
+     "posterior_prior_0.5": 0.9894,
+     "ci95": [
+      0.9484,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9701,
+     "posterior_prior_0.75": 0.9964
+    },
+    {
+     "bug_code": "MD2-misplaced-remainder",
+     "step_type": "divide_units",
+     "tp": 4,
+     "fn": 0,
+     "fp": 4,
+     "tn": 39,
+     "false_fires_by_origin": {
+      "slip": 4
+     },
+     "sensitivity": 0.9,
+     "false_fire_rate": 0.1023,
+     "posterior_prior_0.5": 0.8976,
+     "ci95": [
+      0.7964,
+      0.9658
+     ],
+     "posterior_prior_0.25": 0.7513,
+     "posterior_prior_0.75": 0.9628
+    },
+    {
+     "bug_code": "ME1-wrong-direction",
+     "step_type": "identify_conversion_factor",
+     "tp": 10,
+     "fn": 0,
+     "fp": 0,
+     "tn": 60,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9545,
+     "false_fire_rate": 0.0082,
+     "posterior_prior_0.5": 0.9916,
+     "ci95": [
+      0.9584,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9759,
+     "posterior_prior_0.75": 0.9971
+    },
+    {
+     "bug_code": "ME2-wrong-factor",
+     "step_type": "identify_conversion_factor",
+     "tp": 20,
+     "fn": 0,
+     "fp": 0,
+     "tn": 50,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9762,
+     "false_fire_rate": 0.0098,
+     "posterior_prior_0.5": 0.9902,
+     "ci95": [
+      0.9514,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9721,
+     "posterior_prior_0.75": 0.9967
+    },
+    {
+     "bug_code": "SA1-acute-obtuse-swap",
+     "step_type": "shapes_angles_answer",
+     "tp": 3,
+     "fn": 0,
+     "fp": 0,
+     "tn": 2,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.875,
+     "false_fire_rate": 0.1667,
+     "posterior_prior_0.5": 0.8612,
+     "ci95": [
+      0.5528,
+      0.9998
+     ],
+     "posterior_prior_0.25": 0.7197,
+     "posterior_prior_0.75": 0.943
+    },
+    {
+     "bug_code": "SYM1-assumes-nonzero-symmetry",
+     "step_type": "symmetry_answer",
+     "tp": 1,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.75,
+     "false_fire_rate": 0.5,
+     "posterior_prior_0.5": 0.6375,
+     "ci95": [
+      0.1982,
+      0.9977
+     ],
+     "posterior_prior_0.25": 0.4378,
+     "posterior_prior_0.75": 0.8121
+    },
+    {
+     "bug_code": "B5-reversed-borrow-judgment",
+     "step_type": "compare_column",
+     "tp": 28,
+     "fn": 0,
+     "fp": 0,
+     "tn": 109,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9828,
+     "false_fire_rate": 0.0045,
+     "posterior_prior_0.5": 0.9954,
+     "ci95": [
+      0.9771,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9866,
+     "posterior_prior_0.75": 0.9985
+    },
+    {
+     "bug_code": "B6-digit-order-reversed",
+     "step_type": "write_final_answer",
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 270,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9167,
+     "false_fire_rate": 0.0018,
+     "posterior_prior_0.5": 0.998,
+     "ci95": [
+      0.9897,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9939,
+     "posterior_prior_0.75": 0.9993
+    },
+    {
+     "bug_code": "AP3-area-as-sum",
+     "step_type": "compute_area",
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 47,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9167,
+     "false_fire_rate": 0.0104,
+     "posterior_prior_0.5": 0.9888,
+     "ci95": [
+      0.9446,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9683,
+     "posterior_prior_0.75": 0.9962
+    },
+    {
+     "bug_code": "AP5-perimeter-uses-area-formula",
+     "step_type": "compute_perimeter",
+     "tp": 5,
+     "fn": 0,
+     "fp": 3,
+     "tn": 42,
+     "false_fires_by_origin": {
+      "slip": 3
+     },
+     "sensitivity": 0.9167,
+     "false_fire_rate": 0.0761,
+     "posterior_prior_0.5": 0.9238,
+     "ci95": [
+      0.838,
+      0.9797
+     ],
+     "posterior_prior_0.25": 0.8069,
+     "posterior_prior_0.75": 0.9729
+    },
+    {
+     "bug_code": "MD4-divide-tens-drops-remainder",
+     "step_type": "divide_tens",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "tn": 35,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9,
+     "false_fire_rate": 0.0139,
+     "posterior_prior_0.5": 0.9847,
+     "ci95": [
+      0.9255,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9577,
+     "posterior_prior_0.75": 0.9948
+    },
+    {
+     "bug_code": "SA2-right-straight-swap",
+     "step_type": "shapes_angles_answer",
+     "tp": 2,
+     "fn": 0,
+     "fp": 0,
+     "tn": 3,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.8333,
+     "false_fire_rate": 0.125,
+     "posterior_prior_0.5": 0.8821,
+     "ci95": [
+      0.5752,
+      0.9998
+     ],
+     "posterior_prior_0.25": 0.7554,
+     "posterior_prior_0.75": 0.9522
+    },
+    {
+     "bug_code": "DEC4-decimal-point-shifted-final",
+     "step_type": "write_final_answer",
+     "tp": 10,
+     "fn": 0,
+     "fp": 0,
+     "tn": 265,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9545,
+     "false_fire_rate": 0.0019,
+     "posterior_prior_0.5": 0.9981,
+     "ci95": [
+      0.9904,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9942,
+     "posterior_prior_0.75": 0.9993
+    }
+   ],
+   "confusion_fired_vs_true": {
+    "AP1-formula-confusion": {
+     "AP1-formula-confusion": 5,
+     "slip": 2
+    },
+    "AP2-forgot-times-two": {
+     "AP2-forgot-times-two": 5
+    },
+    "AP3-area-as-sum": {
+     "AP3-area-as-sum": 5
+    },
+    "AP5-perimeter-uses-area-formula": {
+     "AP5-perimeter-uses-area-formula": 5,
+     "slip": 3
+    },
+    "B1-smaller-from-larger": {
+     "B1-smaller-from-larger": 7
+    },
+    "B2-no-decrement-after-borrow": {
+     "B2-no-decrement-after-borrow": 11,
+     "slip": 11
+    },
+    "B3-borrow-across-zero": {
+     "B3-borrow-across-zero": 9,
+     "slip": 18
+    },
+    "B4-stale-borrow-digit": {
+     "B4-stale-borrow-digit": 19
+    },
+    "B5-reversed-borrow-judgment": {
+     "B5-reversed-borrow-judgment": 28
+    },
+    "B6-digit-order-reversed": {
+     "B6-digit-order-reversed": 5
+    },
+    "DEC1-tenths-written-as-hundredths": {
+     "DEC1-tenths-written-as-hundredths": 7
+    },
+    "DEC2-decimal-point-shifted": {
+     "DEC2-decimal-point-shifted": 10
+    },
+    "DEC4-decimal-point-shifted-final": {
+     "DEC4-decimal-point-shifted-final": 10
+    },
+    "F1-no-common-denominator": {
+     "F1-no-common-denominator": 8,
+     "slip": 44
+    },
+    "F2-add-across": {
+     "F2-add-across": 5
+    },
+    "F3-forgot-to-simplify": {
+     "F3-forgot-to-simplify": 3
+    },
+    "F4-subtract-across": {
+     "F4-subtract-across": 3
+    },
+    "F5-compares-numerators-only": {
+     "F5-compares-numerators-only": 1
+    },
+    "LH1-list-shifted-by-one": {
+     "LH1-list-shifted-by-one": 10
+    },
+    "LH2-extra-non-common-value": {
+     "LH2-extra-non-common-value": 10
+    },
+    "MD1-forgot-carry": {
+     "MD1-forgot-carry": 5
+    },
+    "MD2-misplaced-remainder": {
+     "MD2-misplaced-remainder": 4,
+     "slip": 4
+    },
+    "MD4-divide-tens-drops-remainder": {
+     "MD4-divide-tens-drops-remainder": 4
+    },
+    "ME1-wrong-direction": {
+     "ME1-wrong-direction": 10
+    },
+    "ME2-wrong-factor": {
+     "ME2-wrong-factor": 20
+    },
+    "SA1-acute-obtuse-swap": {
+     "SA1-acute-obtuse-swap": 3
+    },
+    "SA2-right-straight-swap": {
+     "SA2-right-straight-swap": 2
+    },
+    "SYM1-assumes-nonzero-symmetry": {
+     "SYM1-assumes-nonzero-symmetry": 1
+    }
+   },
+   "evaluation_on_fired_cases_unweighted_mix": {
+    "legacy_d84": {
+     "n": 297,
+     "accuracy": 0.7239,
+     "mean_confidence": 1.0,
+     "ece": 0.2761,
+     "mce": 0.2761,
+     "brier": 0.2761,
+     "auroc": 0.5
+    },
+    "calibrated": {
+     "n": 297,
+     "accuracy": 0.7239,
+     "mean_confidence": 0.9046,
+     "ece": 0.1807,
+     "mce": 0.4507,
+     "brier": 0.1711,
+     "auroc": 0.9298
+    }
+   }
+  }
+ },
+ "rag": {},
+ "judge_agreement": {}
+}

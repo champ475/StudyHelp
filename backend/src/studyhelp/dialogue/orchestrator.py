@@ -16,9 +16,11 @@ import dataclasses
 from collections.abc import Callable
 from typing import Any, Literal
 
+from studyhelp.calibration.consistency import sample_with_consistency
+from studyhelp.calibration.scoring import score_decide, score_generate, score_textbook_lookup
+from studyhelp.calibration.stage import StageConfidence
 from studyhelp.classification.classifier import ClassificationResult
 from studyhelp.config import get_settings
-from studyhelp.dialogue.confidence import decide_confidence, generate_confidence
 from studyhelp.dialogue.diagram_hint import should_attach_diagram_hint, should_reveal_symmetry_lines
 from studyhelp.dialogue.leakage_filter import contains_leakage
 from studyhelp.dialogue.readability_gate import flesch_kincaid_grade, passes_readability
@@ -69,6 +71,16 @@ _CONCEPT_CHECK_FALLBACK_MESSAGE = (
     "to the next step."
 )
 
+_NO_CORPUS_CONFIDENCE = StageConfidence(
+    score=0.0,
+    raw=0.0,
+    signal="no_corpus",
+    method="deterministic(no_corpus)",
+    calibrated=False,
+)
+"""Retrieval ran but the topic has no textbook corpus at all (D82) — a real
+zero, not a calibrated estimate and not "didn't run" (`None`)."""
+
 DialogueEvent = Literal["no_action", "resolved", "explaining", "escalated"]
 
 
@@ -97,28 +109,34 @@ class DialogueTurnResult:
     deliberately narrow (a raw field value, not a general `correct_step`
     passthrough) so this stays a scoped, auditable exception rather than a
     new general leak surface."""
-    decide_confidence: float | None = None
-    """Derived/deterministic pipeline-transparency score for this turn's
-    `decide()` call (`dialogue/confidence.py`) — `None` when no `decide()`
-    call happened this turn ("no_action", "resolved" [the concept-check
-    message deliberately skips a real `decide()` call, see
-    `_generate_concept_check_message`'s docstring], and "escalated" [turn
-    budget exceeded before `decide()`/`generate()` are ever called])."""
-    generate_confidence: float | None = None
-    """Same pattern for `generate()` — derived from how many leakage/
-    readability gate regeneration attempts this turn's message needed
-    (`dialogue/confidence.py`), 0.0 if every attempt was rejected and a
-    canned fallback was shown instead. `None` only for "no_action" and
-    "escalated" (the worked-example fallback is deterministic, non-LLM
-    text — there is no `generate()` call to score); "resolved" DOES call
-    `generate()` (the concept-check message) and gets a real value."""
-    textbook_lookup_confidence: float | None = None
-    """The RAG textbook-grounding stage's own retrieval confidence
-    (`rag/retrieval.py::RetrievalResult.confidence` — top-1 cosine
-    similarity, or 0.0 when the topic has no corpus at all).
-    `None` only when no retrieval attempt was made this turn ("no_action",
-    "resolved", "escalated"); populated even when retrieval found nothing
-    usable (a real, meaningful 0.0-ish score, not "did not run")."""
+    decide_confidence: StageConfidence | None = None
+    """Calibrated confidence for this turn's `decide()` call (ARCHITECTURE.md
+    D86, superseding D84's repeat-count proxy): self-consistency agreement
+    on `error_type` across `SELF_CONSISTENCY_SAMPLES` decide calls, mapped
+    through the decide calibrator (`calibration/scoring.py::score_decide`).
+    `None` when no `decide()` call happened this turn ("no_action",
+    "resolved" [the concept-check message deliberately skips a real
+    `decide()` call, see `_generate_concept_check_message`'s docstring],
+    and "escalated" [turn budget exceeded before `decide()`/`generate()`
+    are ever called])."""
+    generate_confidence: StageConfidence | None = None
+    """Calibrated P(the accepted message passes the tutoring rubric), Platt-
+    scaled over gate features (`score_generate`); 0.0 if every attempt was
+    rejected and a canned fallback was shown instead. `None` only for
+    "no_action" and "escalated" (the worked-example fallback is
+    deterministic, non-LLM text — there is no `generate()` call to score);
+    "resolved" DOES call `generate()` (the concept-check message) and gets
+    a real value."""
+    textbook_lookup_confidence: StageConfidence | None = None
+    """Calibrated P(top-1 retrieved passage is relevant), isotonic over the
+    top-1 cosine similarity (`score_textbook_lookup`), or a real 0.0-raw
+    score when the topic has no corpus at all. `None` only when no
+    retrieval attempt was made this turn ("no_action", "resolved",
+    "escalated")."""
+    textbook_passage_id: str | None = None
+    """Id of the passage actually passed to `generate()` (above threshold),
+    logged so RAGAS faithfulness/context metrics can later be computed on
+    real pilot turns (D86). Never shown to the child."""
 
 
 def _protected_values(correct_fields: dict[str, Any]) -> list[int | str]:
@@ -211,6 +229,9 @@ class _GatedGenerateResult:
     caller falls back to its own safe canned message, which is NOT this
     call's output at all (`dialogue/confidence.py::generate_confidence`
     scores that case as 0.0 regardless of `attempts_used`)."""
+    readability_grade: float | None = None
+    """Flesch-Kincaid grade of the accepted draft — one of the generate
+    calibrator's features (D86). `None` when `exhausted`."""
 
 
 async def _run_gated_generate(
@@ -275,7 +296,12 @@ async def _run_gated_generate(
                 "Rewrite it using shorter sentences and simpler, more common words."
             )
             continue
-        return _GatedGenerateResult(message=generated.message, attempts_used=attempt, exhausted=False)
+        return _GatedGenerateResult(
+            message=generated.message,
+            attempts_used=attempt,
+            exhausted=False,
+            readability_grade=flesch_kincaid_grade(generated.message),
+        )
     return _GatedGenerateResult(
         message=None, attempts_used=MAX_GATE_REGENERATION_ATTEMPTS + 1, exhausted=True
     )
@@ -293,7 +319,7 @@ async def _generate_concept_check_message(
     resolved_max_grade: float,
     session_id: str,
     problem_id: str,
-) -> tuple[str, float]:
+) -> tuple[str, StageConfidence]:
     """Returns `(message, generate_confidence)`. One follow-up message after a student's retry resolves an error
     dialogue (open-ended review finding #3): a short, warm, REFLECTIVE
     aside about why the fix works — not a question requiring a typed reply
@@ -344,10 +370,13 @@ async def _generate_concept_check_message(
         session_id=session_id,
         problem_id=problem_id,
     )
-    confidence = generate_confidence(
+    confidence = score_generate(
         attempts_used=gated.attempts_used,
         exhausted=gated.exhausted,
         max_attempts=MAX_GATE_REGENERATION_ATTEMPTS,
+        readability_grade=gated.readability_grade,
+        max_grade=resolved_max_grade,
+        textbook_grounded=False,
     )
     if gated.message is None:
         logger.warning(
@@ -514,19 +543,28 @@ async def handle_step_submission(
         else None
     )
 
-    decision = await llm_client.decide(
-        DecideRequest(
-            topic=topic,
-            step_type=step_type,
-            correct_step=correct_fields,
-            student_step=student_fields,
-            misconception=misconception_candidate,
-            turn_number=turn_count,
-            repeat_count=consecutive,
-            analogy_hint=analogy_hint,
-            given=resolved_given,
-        )
+    decide_request = DecideRequest(
+        topic=topic,
+        step_type=step_type,
+        correct_step=correct_fields,
+        student_step=student_fields,
+        misconception=misconception_candidate,
+        turn_number=turn_count,
+        repeat_count=consecutive,
+        analogy_hint=analogy_hint,
+        given=resolved_given,
     )
+    decide_consistency = await sample_with_consistency(
+        llm_client.decide,
+        primary_request=decide_request,
+        sample_request=decide_request.model_copy(
+            update={"sampling_temperature": settings.self_consistency_temperature}
+        ),
+        samples=settings.self_consistency_samples,
+        answer_key=lambda d: d.error_type,
+        stage="decide",
+    )
+    decision = decide_consistency.primary
 
     textbook_retrieval = retrieve_textbook_context(
         topic=topic,
@@ -557,13 +595,16 @@ async def handle_step_submission(
         session_id=session_id,
         problem_id=problem_id,
     )
-    turn_generate_confidence = generate_confidence(
+    turn_generate_confidence = score_generate(
         attempts_used=gated.attempts_used,
         exhausted=gated.exhausted,
         max_attempts=MAX_GATE_REGENERATION_ATTEMPTS,
+        readability_grade=gated.readability_grade,
+        max_grade=resolved_max_grade,
+        textbook_grounded=textbook_retrieval.text is not None,
     )
-    turn_decide_confidence = decide_confidence(
-        repeat_count=consecutive, turn_budget=resolved_turn_budget
+    turn_decide_confidence = score_decide(
+        agreeing=decide_consistency.agreeing, returned=decide_consistency.returned
     )
 
     message = gated.message
@@ -606,5 +647,10 @@ async def handle_step_submission(
         diagram_hint_reveal_answer=diagram_hint_reveal_answer,
         decide_confidence=turn_decide_confidence,
         generate_confidence=turn_generate_confidence,
-        textbook_lookup_confidence=textbook_retrieval.confidence,
+        textbook_lookup_confidence=(
+            score_textbook_lookup(textbook_retrieval.confidence)
+            if textbook_retrieval.has_corpus
+            else _NO_CORPUS_CONFIDENCE
+        ),
+        textbook_passage_id=textbook_retrieval.passage_id,
     )

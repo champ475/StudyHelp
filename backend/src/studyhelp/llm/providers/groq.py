@@ -54,7 +54,9 @@ class GroqLLMProvider:
                 "candidates": [c.model_dump() for c in request.candidates],
             }
         )
-        raw = await self._chat_json(_CLASSIFY_SYSTEM_PROMPT, user_content)
+        raw = await self._chat_json(
+            _CLASSIFY_SYSTEM_PROMPT, user_content, temperature=request.sampling_temperature
+        )
         return ClassifyResponse.model_validate(raw)
 
     async def decide(self, request: DecideRequest) -> DecideResponse:
@@ -73,7 +75,9 @@ class GroqLLMProvider:
                 "given": request.given,
             }
         )
-        raw = await self._chat_json(DECIDE_SYSTEM_PROMPT, user_content)
+        raw = await self._chat_json(
+            DECIDE_SYSTEM_PROMPT, user_content, temperature=request.sampling_temperature
+        )
         return DecideResponse.model_validate(raw)
 
     async def generate(self, request: GenerateRequest) -> GenerateResponse:

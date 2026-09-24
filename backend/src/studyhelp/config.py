@@ -43,7 +43,36 @@ class Settings(BaseSettings):
     notation-heavy textbook corpus (clean prose solution-bank passages score
     higher, ~0.57-0.82), while a deliberately mismatched-topic control
     scored 0.12 — 0.3 sits with comfortable margin below every on-topic
-    score observed and above the mismatched control."""
+    score observed and above the mismatched control.
+
+    Now only the *fallback* (ARCHITECTURE.md D86): when the calibration
+    artifact carries a data-derived threshold (lowest cosine whose
+    isotonic-calibrated relevance reaches the target precision, fitted by
+    `scripts/run_calibration.py`), that value is used instead — see
+    `calibration/artifact.py::rag_threshold()`."""
+    rag_confidence_threshold_override: float | None = None
+    """Explicit operator pin for the retrieval threshold. When set it beats
+    both the artifact's data-derived threshold and the fallback above."""
+
+    calibration_artifact_path: str = "src/studyhelp/seed/fixtures/calibration/calibration.json"
+    """Committed, reviewed calibration artifact (ARCHITECTURE.md D86),
+    written only by `scripts/run_calibration.py`. Relative to backend/."""
+
+    self_consistency_samples: int = 3
+    """k for self-consistency confidence on the LLM stages (classify's LLM
+    fallback and decide; ARCHITECTURE.md D86). Sample 0 is the usual
+    temperature-0 call whose answer the pipeline actually uses; samples
+    1..k-1 run in parallel at `self_consistency_temperature` and only
+    measure agreement. k=1 disables sampling (raw agreement is then 1/1)."""
+    self_consistency_temperature: float = 0.7
+
+    eval_judge_model: str = "qwen/qwen3.8-27b"
+    """Groq model used as the offline LLM judge (relevance labels, generate
+    rubric, RAGAS metrics). Deliberately a different model family (Alibaba
+    Qwen) from the tutor model (`GROQ_MODEL`, OpenAI gpt-oss) to limit
+    self-preference bias (Panickssery et al. 2024) — the only other
+    general-purpose family this Groq account can reach (checked 2026-09-24).
+    Never used on the live request path."""
 
 
 @lru_cache

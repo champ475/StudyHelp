@@ -89,9 +89,15 @@ async def test_full_wrong_then_correct_step_round_trip(
     assert turn_complete_data["expects_retry"] is True
     # D85: turn_complete carries the same scores as the DB row below, so the
     # dev/tester frontend can render them without a second round-trip.
-    assert turn_complete_data["pipeline_confidence"]["verify"] == verdict_data["confidence"]
-    assert turn_complete_data["pipeline_confidence"]["decide"] == 1.0
-    assert turn_complete_data["pipeline_confidence"]["generate"] == 1.0
+    detail = turn_complete_data["pipeline_confidence_detail"]
+    # The verify stage's raw signal is the verdict event's own confidence,
+    # not a separately re-derived value; the score is its calibration (D86).
+    assert detail["verify"]["raw"] == verdict_data["confidence"]
+    assert detail["verify"]["signal"] == "tier=reject_field_mismatch"
+    assert detail["decide"]["signal"] == "agreement=3/3"
+    assert detail["generate"]["raw"] == 1.0
+    for stage, score in turn_complete_data["pipeline_confidence"].items():
+        assert score == (detail[stage]["score"] if detail[stage] is not None else None)
 
     # Also logged to the DB as the durable research artifact (ARCHITECTURE.md D84).
     confidence_rows = (
@@ -108,12 +114,17 @@ async def test_full_wrong_then_correct_step_round_trip(
     )
     assert len(confidence_rows) == 1
     payload = confidence_rows[0].payload
-    assert set(payload.keys()) == {"verify", "classify", "textbook_lookup", "decide", "generate"}
-    # Same confidence the "verdict" SSE event already carried, not a
-    # separately re-derived value.
-    assert payload["verify"] == verdict_data["confidence"]
-    assert payload["decide"] == 1.0  # first attempt on this step
-    assert payload["generate"] == 1.0  # mock provider clears both gates on the first try
+    assert payload["schema"] == "stage_confidence.v2"
+    assert set(payload["scores"].keys()) == {
+        "verify",
+        "classify",
+        "textbook_lookup",
+        "decide",
+        "generate",
+    }
+    # The DB row and the SSE payload are the same dict, built once.
+    assert payload["scores"] == turn_complete_data["pipeline_confidence"]
+    assert payload["detail"] == turn_complete_data["pipeline_confidence_detail"]
 
     correct_response = await client.post(
         f"/sessions/{session_id}/steps",

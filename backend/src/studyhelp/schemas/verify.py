@@ -58,6 +58,19 @@ class VerifyResult(BaseModel):
     is_valid: bool
     matched_step_id: str | None
     confidence: float
+    """Confidence in the verdict issued (`is_valid`), on the same meaning for
+    every topic (ARCHITECTURE.md D86): 1.0 for a deterministic exact match
+    or an unambiguous grammar-parsed reject, `NON_ADJACENT_MATCH_CONFIDENCE`
+    for a skip-ahead match, and the field-agreement ratio where the verdict
+    itself is threshold-gated on it (subtraction's `REJECT_THRESHOLD`
+    reject/passthrough, D2/D22). This is the verifier's *raw* signal — the
+    calibrated probability logged per turn comes from
+    `calibration/scoring.py::score_verify`."""
+    field_agreement: float | None = None
+    """Fraction of the nearest reachable node's fields the submission got
+    right, on every `field_mismatch` result. Previously folded into
+    `confidence` as `1 - agreement` for six topics and as `agreement` for
+    subtraction — two opposite meanings under one name (D86)."""
     error_signal: ErrorSignal | None = None
     parsed_fields: dict[str, Any] | None = None
     """Populated only by topics whose `StudentStep.fields` isn't already the

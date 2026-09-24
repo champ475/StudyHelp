@@ -39,3 +39,9 @@ Thumbs.db
 # Editor
 .vscode/
 .idea/
+
+# Calibration/evaluation working files (ARCHITECTURE.md D86): LLM-call cache
+# and full per-case outputs (contain generated messages and textbook text —
+# D83). The committed record is the calibration artifact + docs/evaluation/.
+backend/eval_cache/
+backend/eval_output/

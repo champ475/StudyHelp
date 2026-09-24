@@ -157,6 +157,7 @@ class SubtractionBorrowingVerifier:
                 is_valid=False,
                 matched_step_id=None,
                 confidence=agreement,
+                field_agreement=agreement,
                 error_signal=ErrorSignal(
                     kind="field_mismatch",
                     discrepant_fields=discrepancies,
@@ -169,6 +170,7 @@ class SubtractionBorrowingVerifier:
             is_valid=True,
             matched_step_id=None,
             confidence=agreement,
+            field_agreement=agreement,
             error_signal=ErrorSignal(
                 kind="field_mismatch",
                 discrepant_fields=discrepancies,

@@ -111,13 +111,22 @@ async def test_explaining_turn_carries_all_three_pipeline_confidence_scores(
         turn_budget=4,
     )
     assert result.event == "explaining"
-    # First attempt, no regeneration needed (mock provider passes both
-    # gates on the first try) -> both full confidence.
-    assert result.decide_confidence == 1.0
-    assert result.generate_confidence == 1.0
+    # Raw signals are asserted, not calibrated scores: those depend on the
+    # committed calibration artifact (D86) and are tested in tests/unit/calibration.
+    # The deterministic mock gives the same error_type on every
+    # self-consistency sample -> full agreement over the default k=3.
+    assert result.decide_confidence is not None
+    assert result.decide_confidence.signal == "agreement=3/3"
+    assert result.decide_confidence.raw == 1.0
+    # First draft cleared both gates -> full gate-effort raw signal.
+    assert result.generate_confidence is not None
+    assert result.generate_confidence.raw == 1.0
+    assert "attempts_used=0" in result.generate_confidence.signal
     # subtraction_with_borrowing has no RAG corpus at all (ARCHITECTURE.md
     # D82) -- a real, meaningful 0.0, not None (retrieval DID run this turn).
-    assert result.textbook_lookup_confidence == 0.0
+    assert result.textbook_lookup_confidence is not None
+    assert result.textbook_lookup_confidence.score == 0.0
+    assert result.textbook_lookup_confidence.signal == "no_corpus"
 
 
 async def test_immediate_policy_intervenes_on_first_wrong_step(store: DialogueStateStore) -> None:
@@ -272,7 +281,8 @@ async def test_resolved_dialogue_includes_a_post_correct_concept_check_message(
     # loop), unlike "no_action"/"escalated" -- but deliberately skips a real
     # decide() call and never touches retrieval (see
     # _generate_concept_check_message's docstring).
-    assert resolved.generate_confidence == 1.0
+    assert resolved.generate_confidence is not None
+    assert resolved.generate_confidence.raw == 1.0
     assert resolved.decide_confidence is None
     assert resolved.textbook_lookup_confidence is None
 
@@ -509,7 +519,9 @@ async def test_gate_rejection_falls_back_to_safe_message(store: DialogueStateSto
     assert result.message != leaky_response.message
     # Every attempt rejected -> canned fallback shown, which isn't this
     # call's output at all -- 0.0 regardless of how many attempts ran.
-    assert result.generate_confidence == 0.0
+    assert result.generate_confidence is not None
+    assert result.generate_confidence.score == 0.0
+    assert result.generate_confidence.signal == "gates_exhausted"
 
 
 async def test_misconception_from_classification_reaches_the_decide_call(

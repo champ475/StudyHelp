@@ -39,6 +39,9 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from studyhelp.calibration.artifact import artifact_version
+from studyhelp.calibration.scoring import score_verify
+from studyhelp.calibration.stage import StageConfidence
 from studyhelp.classification.classifier import classify_error
 from studyhelp.db.base import get_session
 from studyhelp.db.models import ExperimentCondition, SessionModel, User, UserRole
@@ -267,7 +270,14 @@ async def _pipeline_events(
                 # run, not "ran and scored 0" (same None-vs-0.0 distinction
                 # as everywhere else, D84).
                 "pipeline_confidence": {
-                    "verify": verify_result.confidence,
+                    "verify": score_verify(verify_result).score,
+                    "classify": None,
+                    "textbook_lookup": None,
+                    "decide": None,
+                    "generate": None,
+                },
+                "pipeline_confidence_detail": {
+                    "verify": score_verify(verify_result).to_payload(),
                     "classify": None,
                     "textbook_lookup": None,
                     "decide": None,
@@ -284,23 +294,27 @@ async def _pipeline_events(
         for chunk in _chunk_message(dialogue_result.message):
             yield "message_chunk", {"text": chunk}
 
-    # Pipeline-transparency instrumentation (ARCHITECTURE.md D84, D85) — one
-    # row per step submission, deterministic/derived scores only (never LLM
-    # self-reported, see classification/classifier.py and
-    # dialogue/confidence.py for why). Logged to the DB as the durable
-    # research artifact (D84) AND, as of D85, surfaced in the same
-    # `turn_complete` SSE payload below for this build's dev/tester UI —
-    # deliberately NOT the general production behavior D84 originally
-    # specified; see D85 for why this build relaxes it. `None` for a stage
-    # means it didn't run this turn, not "ran and produced zero confidence"
-    # — a real 0.0 (e.g. a "novel" classification, or below-threshold
-    # retrieval) is always distinguishable from "no attempt was made."
-    pipeline_confidence = {
-        "verify": effective_verify_result.confidence,
-        "classify": classification.pipeline_confidence if classification is not None else None,
+    # Pipeline-transparency instrumentation (ARCHITECTURE.md D84, D85, D86)
+    # — one row per step submission. Every score is a calibrated estimate of
+    # P(stage output correct) with its raw signal, method, sample size and
+    # 95% interval alongside (D86), never LLM self-reported. Logged to the
+    # DB as the durable research artifact AND surfaced in `turn_complete`
+    # for this build's dev/tester UI (D85). `None` for a stage means it
+    # didn't run this turn, not "ran and produced zero confidence" — a real
+    # 0.0 (e.g. no textbook corpus, exhausted gates) stays distinguishable.
+    stage_detail: dict[str, StageConfidence | None] = {
+        "verify": score_verify(effective_verify_result),
+        "classify": classification.stage_confidence if classification is not None else None,
         "textbook_lookup": dialogue_result.textbook_lookup_confidence,
         "decide": dialogue_result.decide_confidence,
         "generate": dialogue_result.generate_confidence,
+    }
+    pipeline_confidence = {
+        stage: (value.score if value is not None else None) for stage, value in stage_detail.items()
+    }
+    pipeline_confidence_detail = {
+        stage: (value.to_payload() if value is not None else None)
+        for stage, value in stage_detail.items()
     }
     await log_event(
         db,
@@ -308,7 +322,13 @@ async def _pipeline_events(
         session_id=session_uuid,
         problem_id=problem.problem_id,
         step_id=effective_verify_result.matched_step_id,
-        payload=pipeline_confidence,
+        payload={
+            "schema": "stage_confidence.v2",
+            "calibration_version": artifact_version(),
+            "scores": pipeline_confidence,
+            "detail": pipeline_confidence_detail,
+            "textbook_passage_id": dialogue_result.textbook_passage_id,
+        },
     )
 
     yield (
@@ -319,6 +339,7 @@ async def _pipeline_events(
             "expects_retry": dialogue_result.expects_retry,
             "message": dialogue_result.message,
             "pipeline_confidence": pipeline_confidence,
+            "pipeline_confidence_detail": pipeline_confidence_detail,
             "diagram_hint": dialogue_result.diagram_hint,
             "diagram_hint_reveal_answer": dialogue_result.diagram_hint_reveal_answer,
         },

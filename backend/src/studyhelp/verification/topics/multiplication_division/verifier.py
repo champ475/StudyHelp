@@ -158,7 +158,13 @@ class MultiplicationDivisionVerifier:
         return VerifyResult(
             is_valid=False,
             matched_step_id=None,
-            confidence=round(1.0 - agreement, 4),
+            # Verdict confidence, not closeness (D86): the text already
+            # parsed cleanly into this step's exact grammar, so a value
+            # mismatch is an unambiguous reject (D40) — same 1.0 the
+            # light-check topics report. The closeness signal the old
+            # `1 - agreement` value conflated with it is kept separately.
+            confidence=1.0,
+            field_agreement=agreement,
             error_signal=ErrorSignal(
                 kind="field_mismatch",
                 discrepant_fields=discrepancies,

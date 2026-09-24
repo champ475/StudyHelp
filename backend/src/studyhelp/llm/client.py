@@ -41,6 +41,11 @@ class ClassifyRequest(BaseModel):
     correct_step: dict[str, Any]
     student_step: dict[str, Any]
     candidates: list[ClassifyCandidate]
+    sampling_temperature: float = 0.0
+    """0.0 for the answer the pipeline actually uses. Raised only for the
+    extra self-consistency samples that measure agreement
+    (`calibration/consistency.py`, ARCHITECTURE.md D86) — never for the
+    answer itself."""
 
 
 class ClassifyResponse(BaseModel):
@@ -85,6 +90,8 @@ class DecideRequest(BaseModel):
     area_perimeter's `given.measure`, lcm_hcf's `given.op`) — `correct_step`
     alone doesn't always carry which operation a step belongs to (CLAUDE.md
     live-testing Bug D)."""
+    sampling_temperature: float = 0.0
+    """Same contract as `ClassifyRequest.sampling_temperature` (D86)."""
 
 
 class DecideResponse(BaseModel):

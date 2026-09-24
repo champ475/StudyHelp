@@ -5,7 +5,16 @@
 // which would misrepresent "no attempt was made" as "ran and failed".
 // Must be revisited before any real student-facing pilot (see D85).
 
-import type { PipelineConfidence } from "../types";
+// D86: a calibrated score is an estimate of P(stage output correct) from a
+// labeled evaluation set; the tooltip shows its method, sample size and 95%
+// interval. An uncalibrated (raw-signal) score is marked with "~" so it is
+// never mistaken for a measured probability.
+
+import type {
+  PipelineConfidence,
+  PipelineConfidenceDetail,
+  StageConfidenceDetail,
+} from "../types";
 
 const STAGE_LABELS: Record<keyof PipelineConfidence, string> = {
   verify: "Verify",
@@ -25,9 +34,24 @@ function scoreBand(score: number): "high" | "medium" | "low" {
 
 interface ConfidenceStripProps {
   confidence: PipelineConfidence;
+  detail?: PipelineConfidenceDetail;
 }
 
-export function ConfidenceStrip({ confidence }: ConfidenceStripProps) {
+function describe(label: string, score: number, d: StageConfidenceDetail | null | undefined): string {
+  if (!d) return `${label} stage confidence: ${score}/100`;
+  if (!d.calibrated) {
+    return `${label}: ${score}/100 — raw signal (${d.signal}), not yet calibrated [${d.method}]`;
+  }
+  const ci =
+    d.ci_low !== null && d.ci_high !== null
+      ? `, 95% CI ${Math.round(d.ci_low * 100)}–${Math.round(d.ci_high * 100)}`
+      : "";
+  const n = d.n !== null ? `, n=${d.n}` : "";
+  const pooled = d.fallback ? ", pooled estimate" : "";
+  return `${label}: P(correct) ≈ ${score}/100${ci}${n}${pooled} — ${d.method} on ${d.signal}`;
+}
+
+export function ConfidenceStrip({ confidence, detail }: ConfidenceStripProps) {
   const stages = STAGE_ORDER.filter((key) => confidence[key] !== null);
   if (stages.length === 0) return null;
 
@@ -39,14 +63,19 @@ export function ConfidenceStrip({ confidence }: ConfidenceStripProps) {
           const raw = confidence[key];
           if (raw === null) return null;
           const score = Math.round(raw * 100);
+          const stageDetail = detail?.[key];
+          const uncalibrated = stageDetail ? !stageDetail.calibrated : false;
           return (
             <span
               key={key}
               className={`confidence-chip confidence-${scoreBand(score)}`}
-              title={`${STAGE_LABELS[key]} stage confidence: ${score}/100`}
+              title={describe(STAGE_LABELS[key], score, stageDetail)}
             >
               <span className="confidence-chip-label">{STAGE_LABELS[key]}</span>
-              <span className="confidence-chip-score">{score}/100</span>
+              <span className="confidence-chip-score">
+                {uncalibrated ? "~" : ""}
+                {score}/100
+              </span>
             </span>
           );
         })}
