@@ -65,12 +65,15 @@ def score_verify(result: VerifyResult, *, student_class: int = 5) -> StageConfid
     return calibrate_binned("verify", key=f"tier={tier}", raw=result.confidence)
 
 
-def score_classify_rule(bug_code: str) -> StageConfidence:
+def score_classify_rule(bug_code: str, *, student_class: int = 5) -> StageConfidence:
     """Label: the matched buggy rule is the rule that generated the wrong
     step, on the bug-injection evaluation set (which also contains random
     single-field slips no rule generated, so a signature that fires on
     those is penalised). Key: the rule's bug code; unseen codes fall back
     to the pooled estimate across all rules."""
+    if student_class != 5:
+        # Class 6–12 malrules (D92) aren't in the Class 5 bug-injection set.
+        return uncalibrated(1.0, f"rule={bug_code}")
     return calibrate_binned("classify_rule", key=f"rule={bug_code}", raw=1.0)
 
 

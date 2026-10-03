@@ -196,7 +196,7 @@ class EngineVerifier:
     ) -> Equivalence | None:
         if not any(n.check is not None and n.check.accepts_intermediate() for n in frontier_nodes):
             return None
-        base = _base_line(problem, problem_state)
+        base = base_line(problem, problem_state)
         if base is None:
             return None
         return is_valid_transform(value, base)
@@ -213,7 +213,7 @@ class EngineVerifier:
         )
 
 
-def _base_line(problem: Problem, problem_state: ProblemState) -> MathValue | None:
+def base_line(problem: Problem, problem_state: ProblemState) -> MathValue | None:
     """The line the student's next line must be a valid transform of: their
     last accepted line, else the problem's `given["start"]`."""
     profile = profile_for_class(problem.ncert_ref.ncert_class)

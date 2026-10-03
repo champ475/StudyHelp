@@ -738,3 +738,49 @@ Alternatives rejected:
 - Tests: `tests/unit/verification/engine/` (58 tests, including the round-trip test).
 
 **Supersedes:** D11's literal-DAG matching, for engine nodes only. Its milestones are now equivalence classes with forms, and the DAG shape (reachability, skip-ahead, non-adjacent tiering) is kept. D11 stands unchanged for Class 5.
+
+### D92 — Malrule engine as classification layer 1 for Classes 6–12; Class 5 buggy-rule dispatch scoped by topic (2026-10-04)
+**Decision:**
+
+**(1) The malrule engine.** New `classification/malrules/` holds the deterministic first layer of classification for engine problems.
+- A malrule is a named *wrong rewrite* (`transforms.py`, reviewable Python registered by name), applied to the line the student was transforming. The student's line matches it when the two are mathematically equivalent (solution sets, for relations).
+- Because matching is by equivalence, a student who made the malrule's mistake and *then kept simplifying* still matches. For example, `3(x+2) = 12` → `3x = 10` is still "distributed to the first term only".
+- A candidate equivalent to the correct milestone is never evidence.
+- Fixtures (`seed/fixtures/malrules/*.json`) name a transform, its topics (`"*"` means every engine topic), the check kinds it applies to, an optional bank `misconception_id`, a `typical_mindset` and a citation. They never contain code (D24). `load_malrules()` rejects unknown transforms and duplicate ids.
+- Topic-specific specs are tried before shared ones.
+- The initial shared set has 11 literature-grounded cross-grade malrules:
+  - transpose without sign change;
+  - divide only the variable term;
+  - inequality not flipped when dividing by a negative;
+  - distribute to the first term only;
+  - minus sign reaching the first term only;
+  - (a+b)² → a²+b²;
+  - √(a+b) → √a+√b;
+  - fractions added across;
+  - exponents multiplied instead of added;
+  - divided the wrong way;
+  - answer sign flip.
+
+**(2) Wiring into classification.**
+- `classify_error(..., engine_context=)` runs the malrule matcher after the buggy-rule matcher and before the LLM. A match short-circuits exactly like a rule match: `source="rule"`, the malrule's `typical_mindset` as rationale, and confidence reported uncalibrated for Class ≠ 5.
+- `classification/malrules/context.py` builds the context from the verifier's own render of the student's MathJSON, the student's base line and the milestone.
+- The sessions route passes it.
+
+**(3) Topic-scoped Class 5 dispatch.** `match_buggy_rule(..., topic=)` now only fires a topic's own rules. Each matcher's topic is derived from its id prefix, and a test cross-checks every matcher against the fixture topics. This closes the shared-step-type-name collision D78 flagged (e.g. `write_final_answer` across 6 topics) structurally, not by per-matcher field gating. The offline evaluation harness still calls without `topic`, which keeps the old unscoped behaviour.
+
+**Why:** This addresses plan flaws 8 and 9. Hand-written per-step field predicates (D24) can't see the previous line, which is exactly what algebra and calculus errors are about (D47's documented interface limit). One malrule covers every problem in every chapter where its rewrite applies, which is how this scales to 110 chapters. It also matches the established malrule tradition (Matz 1982; Sleeman 1984; Payne & Squibb 1990), the higher-grade continuation of D4's DEBUGGY/repair-theory grounding. The same transforms will double as the synthetic bug generator for per-grade golden suites and calibration sets (D81 #7, MalruleLib).
+
+Rejected alternatives:
+- an LLM-only diagnosis for 6–12: D3 and D4 still hold, and they matter more with Groq-hosted models;
+- a formula DSL evaluated at runtime: D24.
+
+**Overlap found in testing:** `-(x+2)` is also `-1·(x+2)`. The general distribution malrule was claiming the more specific minus-sign error, so the general rule now excludes a bare −1 multiplier.
+
+**Citations to verify:** The shared fixtures' citations come from established algebra-error literature (Matz 1982; Sleeman 1984; Payne & Squibb 1990; Booth 1984; Kieran 1992; Tsamir & Bazzini 2004; Vlassis 2004). They were written from domain knowledge in this pass and have **not yet been re-verified and added to `docs/literature_survey.md`**. That is a tracked task for the S1 literature pass, consistent with this project's verified-citation standard.
+
+**Affects:**
+- New: `classification/malrules/{__init__,transforms,library,context}.py`, `seed/fixtures/malrules/_shared.json`.
+- Changed: `classification/rule_matcher.py` (topic scoping), `classification/classifier.py`, `calibration/scoring.py` (`score_classify_rule(..., student_class=)`), `api/routes/sessions.py`, `verification/engine/verifier.py` (`base_line` made public).
+- Tests: `tests/unit/classification/test_malrules.py` — 37 tests covering each malrule on its own error (including after further simplification), never on a correct line, never on an unrelated slip, kind and topic scoping, fixture validation, classifier short-circuit, and Class 5 topic scoping.
+
+**Extends:** D4, D24 and D47. **Closes:** D78's flagged risk.

@@ -43,6 +43,7 @@ from studyhelp.calibration.artifact import artifact_version
 from studyhelp.calibration.scoring import score_verify
 from studyhelp.calibration.stage import StageConfidence
 from studyhelp.classification.classifier import classify_error
+from studyhelp.classification.malrules.context import build_engine_context
 from studyhelp.db.base import get_session
 from studyhelp.db.models import ExperimentCondition, SessionModel, User, UserRole
 from studyhelp.db.redis import get_redis
@@ -214,6 +215,9 @@ async def _pipeline_events(
                     discrepant_fields=discrepant,
                     event_id=verdict_event.id,
                     student_class=student_class,
+                    engine_context=build_engine_context(
+                        state, target_node, structured_student_fields
+                    ),
                 )
                 yield "classification", dataclasses.asdict(classification)
 

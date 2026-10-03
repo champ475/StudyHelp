@@ -618,3 +618,16 @@ Founder asked to (a) show the D84 confidence scores in the frontend, out of 100 
 - `content/builders.py` and `content/samples.py` (authoring builders).
 
 **Tests:** 58 new. The full unit+golden suite passes (1045 tests), and mypy strict is clean. Class 5 golden suites are unchanged.
+
+## 2026-10-04 — Phase S0 unit 5: malrule engine; topic-scoped buggy-rule dispatch
+
+- **New `classification/malrules/`** (ARCHITECTURE.md D92):
+  - It is a library of named wrong-rewrite transforms. Fixture specs (`seed/fixtures/malrules/_shared.json`, 11 cross-grade algebra malrules) say where each transform applies.
+  - The matcher checks the student's line against each transform's prediction by equivalence. Solution sets count, so a malrule still matches after the student keeps simplifying.
+  - It runs in `classify_error` after the buggy-rule library and before the LLM.
+- **Wiring:** the sessions route builds the engine error context (base line, milestone, and the student line as the verifier rendered it).
+- **Class 5:** `match_buggy_rule(..., topic=)` now fires only that topic's own rules. Every matcher's derived topic is cross-checked against the fixtures, which closes the D78 collision risk.
+- **Calibration:** classify-rule confidence for Classes 6–12 is reported uncalibrated until those bands are fitted.
+- **Bug fixed during testing:** the general distribution malrule was shadowing the specific minus-sign malrule.
+- **Tracked, not yet done:** citations in the shared malrule fixtures still need verifying and adding to `docs/literature_survey.md` (S1 literature pass).
+- **Tests:** 37 new. Full unit+golden suite: 1082 passed. mypy strict clean.

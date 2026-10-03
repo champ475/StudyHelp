@@ -439,12 +439,22 @@ def _dec2_decimal_point_shifted(correct: _Fields, student: _Fields) -> bool:
     return bool(student_result == correct_result * 10)
 
 
+# Buggy-rule ids are `<prefix>.<name>`; the prefix is the topic except
+# where the topic string differs from the fixture filename it grew from.
+_TOPIC_BY_RULE_PREFIX = {"subtraction_borrowing": "subtraction_with_borrowing"}
+
+
 @dataclass(frozen=True)
 class _MatcherSpec:
     buggy_rule_id: str
     bug_code: str
     applies_to: str
     matcher: _Matcher
+
+    @property
+    def topic(self) -> str:
+        prefix = self.buggy_rule_id.split(".", 1)[0]
+        return _TOPIC_BY_RULE_PREFIX.get(prefix, prefix)
 
 
 _MATCHERS: list[_MatcherSpec] = [
@@ -626,13 +636,25 @@ class RuleMatch:
 
 
 def match_buggy_rule(
-    step_type: str, correct_fields: _Fields, student_fields: _Fields
+    step_type: str,
+    correct_fields: _Fields,
+    student_fields: _Fields,
+    *,
+    topic: str | None = None,
 ) -> RuleMatch | None:
     """First match wins, deterministically. Returns `None` if no known
     buggy-rule signature matches — the caller falls back to the closed-set
-    LLM classifier."""
+    LLM classifier.
+
+    `topic` scopes matching to that topic's own rules (ARCHITECTURE.md D92,
+    closing the shared-step-type-name collision D78 flagged: across 110+
+    chapters, names like `write_final_answer` recur in many topics with
+    different field shapes). `None` keeps the original unscoped behavior
+    for the offline evaluation harness, which calls with step type only."""
     for spec in _MATCHERS:
         if spec.applies_to != step_type:
+            continue
+        if topic is not None and spec.topic != topic:
             continue
         if spec.matcher(correct_fields, student_fields):
             return RuleMatch(buggy_rule_id=spec.buggy_rule_id, bug_code=spec.bug_code)

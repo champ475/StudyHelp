@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from studyhelp.calibration.consistency import sample_with_consistency
 from studyhelp.calibration.scoring import score_classify_llm, score_classify_rule
 from studyhelp.calibration.stage import StageConfidence
+from studyhelp.classification.malrules import EngineErrorContext, match_malrule
 from studyhelp.classification.rule_matcher import match_buggy_rule
 from studyhelp.config import get_settings
 from studyhelp.curriculum.profiles import DEFAULT_CLASS
@@ -61,16 +62,40 @@ async def classify_error(
     discrepant_fields: list[str],
     event_id: int | None = None,
     student_class: int = DEFAULT_CLASS,
+    engine_context: EngineErrorContext | None = None,
 ) -> ClassificationResult:
-    rule_match = match_buggy_rule(step_type, correct_fields, student_fields)
+    rule_match = match_buggy_rule(step_type, correct_fields, student_fields, topic=topic)
     if rule_match is not None:
         return ClassificationResult(
             source="rule",
             misconception_id=rule_match.buggy_rule_id,
             bug_code=rule_match.bug_code,
             confidence="high",
-            stage_confidence=score_classify_rule(rule_match.bug_code),
+            stage_confidence=score_classify_rule(rule_match.bug_code, student_class=student_class),
         )
+
+    # Classes 6–12 (ARCHITECTURE.md D92): the malrule engine is the same
+    # deterministic first layer as the buggy-rule library above — a match
+    # is an exact, explainable signature, so it short-circuits the LLM.
+    if engine_context is not None:
+        malrule = match_malrule(
+            topic=topic,
+            kind=engine_context.kind,
+            base=engine_context.base,
+            correct=engine_context.correct,
+            student=engine_context.student,
+        )
+        if malrule is not None:
+            return ClassificationResult(
+                source="rule",
+                misconception_id=malrule.spec.misconception_id or malrule.spec.id,
+                bug_code=malrule.spec.bug_code,
+                confidence="high",
+                rationale=malrule.spec.typical_mindset,
+                stage_confidence=score_classify_rule(
+                    malrule.spec.bug_code, student_class=student_class
+                ),
+            )
 
     candidates = await get_candidates(session, topic=topic, step_type=step_type)
     candidate_ids = {c.misconception_id for c in candidates}

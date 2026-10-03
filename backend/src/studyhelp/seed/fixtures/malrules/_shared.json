@@ -1,0 +1,101 @@
+[
+  {
+    "id": "shared.transpose_without_sign_change",
+    "bug_code": "ALG1-transpose-no-sign-change",
+    "transform": "transpose_without_sign_change",
+    "topics": ["*"],
+    "applies_to_kinds": ["equation"],
+    "typical_mindset": "Moving a term to the other side is seen as just 'carrying it across', not as doing the same inverse operation to both sides, so the term keeps its sign.",
+    "citation": "Kieran (1992), The learning and teaching of school algebra; Booth (1984), Algebra: Children's Strategies and Errors."
+  },
+  {
+    "id": "shared.divide_one_term_only",
+    "bug_code": "ALG2-divide-one-term-only",
+    "transform": "divide_one_side_only_term",
+    "topics": ["*"],
+    "applies_to_kinds": ["equation"],
+    "typical_mindset": "Dividing to isolate the variable is applied to the variable's own term only, as if the coefficient 'belongs' to that term rather than the operation applying to the whole side.",
+    "citation": "Sleeman (1984), An attempt to understand students' understanding of basic algebra, Cognitive Science 8(4)."
+  },
+  {
+    "id": "shared.inequality_no_flip",
+    "bug_code": "ALG3-inequality-no-flip",
+    "transform": "inequality_no_flip",
+    "topics": ["*"],
+    "applies_to_kinds": ["inequality"],
+    "typical_mindset": "Inequalities are solved exactly like equations, so dividing by a negative number leaves the inequality sign as it was.",
+    "citation": "Tsamir & Bazzini (2004), Consistencies and inconsistencies in students' solutions to algebraic 'single-value' inequalities, IJMEST 35(6)."
+  },
+  {
+    "id": "shared.distribute_first_term_only",
+    "bug_code": "ALG4-distribute-first-term-only",
+    "transform": "distribute_first_term_only",
+    "topics": ["*"],
+    "applies_to_kinds": ["expression", "equation", "inequality"],
+    "typical_mindset": "The number outside the bracket is multiplied into the first term only; the bracket is treated as a grouping mark rather than as 'the whole sum is multiplied'.",
+    "citation": "Booth (1984), Algebra: Children's Strategies and Errors; Matz (1982), Towards a process model for high school algebra errors."
+  },
+  {
+    "id": "shared.distribute_sign_first_term_only",
+    "bug_code": "ALG5-minus-reaches-first-term-only",
+    "transform": "distribute_sign_first_term_only",
+    "topics": ["*"],
+    "applies_to_kinds": ["expression", "equation", "inequality"],
+    "typical_mindset": "A minus sign in front of a bracket is applied to the first term inside it only.",
+    "citation": "Booth (1984), Algebra: Children's Strategies and Errors."
+  },
+  {
+    "id": "shared.square_of_sum",
+    "bug_code": "ALG6-square-of-sum",
+    "transform": "square_of_sum_as_sum_of_squares",
+    "topics": ["*"],
+    "applies_to_kinds": ["expression", "equation"],
+    "typical_mindset": "Squaring is treated as if it distributes over addition the way multiplication does, so (a + b)^2 becomes a^2 + b^2 with the middle term missing.",
+    "citation": "Matz (1982), Towards a process model for high school algebra errors (linearity malrule)."
+  },
+  {
+    "id": "shared.sqrt_of_sum",
+    "bug_code": "ALG7-sqrt-of-sum",
+    "transform": "sqrt_of_sum_as_sum_of_sqrts",
+    "topics": ["*"],
+    "applies_to_kinds": ["expression", "equation"],
+    "typical_mindset": "Taking a square root is treated as distributing over addition, so the root of a sum becomes the sum of roots.",
+    "citation": "Matz (1982), Towards a process model for high school algebra errors (linearity malrule)."
+  },
+  {
+    "id": "shared.add_fractions_across",
+    "bug_code": "ALG8-add-fractions-across",
+    "transform": "add_fractions_across",
+    "topics": ["*"],
+    "applies_to_kinds": ["expression", "numeric_value"],
+    "typical_mindset": "Fractions are added by adding the tops and adding the bottoms, treating a fraction as two separate whole numbers rather than one quantity.",
+    "citation": "Payne & Squibb (1990), Algebra mal-rules and cognitive accounts of error, Cognitive Science 14(3); continues Class 5 F2 (ARCHITECTURE.md D45)."
+  },
+  {
+    "id": "shared.exponents_multiplied",
+    "bug_code": "ALG9-exponents-multiplied",
+    "transform": "exponents_multiplied_not_added",
+    "topics": ["*"],
+    "applies_to_kinds": ["expression"],
+    "typical_mindset": "When multiplying powers of the same base, the exponents are multiplied instead of added, confusing the product rule with the power-of-a-power rule.",
+    "citation": "Payne & Squibb (1990), Algebra mal-rules and cognitive accounts of error, Cognitive Science 14(3)."
+  },
+  {
+    "id": "shared.answer_reciprocal",
+    "bug_code": "ALG10-divided-wrong-way",
+    "transform": "answer_reciprocal",
+    "topics": ["*"],
+    "applies_to_kinds": ["equation"],
+    "typical_mindset": "To undo multiplication the student divides, but puts the coefficient on top: from 2x = 7 they write x = 2/7.",
+    "citation": "Booth (1984), Algebra: Children's Strategies and Errors."
+  },
+  {
+    "id": "shared.answer_sign_flip",
+    "bug_code": "ALG11-answer-sign-flip",
+    "transform": "answer_sign_flip",
+    "topics": ["*"],
+    "applies_to_kinds": ["equation", "numeric_value"],
+    "typical_mindset": "The size of the answer is right but its sign is lost, usually from a sign slip while moving or dividing by a negative term.",
+    "citation": "Booth (1984), Algebra: Children's Strategies and Errors; Vlassis (2004), Making sense of the minus sign or becoming flexible in negativity, Learning and Instruction 14(5)."
+  }
+]
