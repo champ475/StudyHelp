@@ -652,3 +652,25 @@ Deferred until the founder answers the Groq question (plan Part C #1), with noth
 - Tests: `tests/unit/curriculum/test_profiles.py`, `tests/unit/llm/test_prompts_by_grade.py`, `tests/unit/dialogue/test_readability_gate_v2.py`, `tests/unit/dialogue/test_orchestrator_grade_profile.py`.
 
 **Supersedes:** D9's single hardcoded Class-5 ceiling, which is now per grade. D9 itself (a measurable gate, not a prompt instruction) stands unchanged.
+
+### D90 — Leakage filter v2: math-aware detection by equivalence, alongside (never replacing) v1 (2026-10-04)
+**Decision:** New `dialogue/math_leakage.py`, wired into `leakage_filter.contains_leakage(..., protected_math=, visible_numbers=)` and threaded through `_run_gated_generate`, the concept-check path and `handle_step_submission(protected_math=, visible_numbers=)`. A `ProtectedMath` is a `MathValue` plus the milestone's form constraints. Detection rules:
+- **Numbers, in any notation, count as one value.** `7/2`, `3.5`, `3 1/2`, `\frac{7}{2}` and spelled-out "seven halves" / "three and a half" are all compared as one exact rational.
+- **Numeric answers are matched only as literal numbers.** Computed spans are never evaluated, so restating the problem's arithmetic (`5 - 3`) is not "stating the answer".
+- **A number the student can already see is exempt from bare-number matching** (problem text, given values, their own lines), but still leaks inside a solved line. In `2x + 3 = 7` the answer `x = 2` equals the visible coefficient: "look at the 2 in front of x" must remain sayable, while "so x = 2" must not.
+- **Expressions leak on equivalence plus form.** An expression leaks if some span is equivalent to it *and* satisfies its form constraints. Restating the unsimplified problem is equivalent to the answer but not in the target form.
+- **Relations leak in two ways:** if a span matches side for side, or if a span is a solved line with the same solution set (stating the solution leaks regardless of which intermediate line is protected).
+- **Tuples and sets leak on equivalence**; sets compare unordered.
+- **LaTeX spans are converted first.** This covers fractions, roots, powers, `\cdot`, `\le`, etc.
+- **The model is told what is protected.** `protected_math_display()` adds human-readable strings (including the solved value) to `GenerateRequest.protected_values`, keeping D66's "tell the model what's protected" guarantee.
+
+**Why:** Plan Part A flaw 11. v1 compares integers by regex `-?\d+` and words by boundary, so for Classes 6–12 (fractions, decimals, expressions, LaTeX) the non-negotiable D8 gate had close to zero coverage. Every v2 rule is deterministic, and each over-protects only where the answer is actually revealed. The visible-number exemption and the form rule exist because D76 showed what over-rejection costs: safe messages discarded and replaced by canned fallbacks.
+
+**Not changed:** v1 runs first and unchanged. Every Class 5 step passes an empty `protected_math`, so its behaviour is byte-identical. The sessions route doesn't supply `protected_math` yet; the engine verifier (D91) does, from each milestone node.
+
+**Affects:**
+- New: `dialogue/math_leakage.py`.
+- Changed: `dialogue/leakage_filter.py`, `dialogue/orchestrator.py`.
+- Tests: `tests/unit/dialogue/test_math_leakage.py` — 14 leaky drafts that must be caught, 7 safe drafts that must pass, plus extraction tests. These are tracked as filter precision and recall from here on (CLAUDE.md).
+
+**Extends:** D8, D46, D57, D74 and D76, all of which are unchanged.

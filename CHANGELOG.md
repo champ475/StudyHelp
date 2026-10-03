@@ -572,3 +572,16 @@ Founder asked to (a) show the D84 confidence scores in the frontend, out of 100 
   - The local `.env` line is commented out.
   - The test conftest neutralises the variable.
 - **Tests:** 30 new. Full unit+golden suite: 961 passed. mypy strict clean.
+
+## 2026-10-04 — Phase S0 unit 3: leakage filter v2 (math-aware)
+
+- **New `dialogue/math_leakage.py`** (ARCHITECTURE.md D90). It catches a revealed answer when the answer is:
+  - a number in any notation: fraction, decimal, mixed number, LaTeX `\frac`, or spelled out ("three halves");
+  - an expression that is equivalent to the protected one and in the protected form;
+  - an equation, matched side for side or as a solved line with the same solution set;
+  - a tuple or set.
+
+  Numbers the student can already see (for example a visible coefficient that happens to equal the answer) are exempt unless they appear inside a solved line.
+- **Wiring:** added to `contains_leakage()` as `protected_math`/`visible_numbers` and threaded through the orchestrator's gated-generate loop, the concept check, and `handle_step_submission`. v1 is unchanged and still runs first, and Class 5 behaviour is identical. Protected maths is also shown to the model in `protected_values` (keeps D66).
+- **Bug caught while testing:** tuple spans like `(3, -4)` were being split at the comma. Span extraction is now bracket-aware.
+- **Tests:** a 26-case regression set (leaky drafts that must be caught, safe drafts that must pass). Full unit+golden suite: 987 passed. mypy strict clean.

@@ -131,7 +131,7 @@ async def _pipeline_events(
 
     # The class whose persona/readability/prompt band applies this turn
     # (ARCHITECTURE.md D89): the problem's own class for now; the
-    # student's enrolled grade once the curriculum registry lands (D90).
+    # student's enrolled grade once the curriculum registry stores it.
     student_class = problem.ncert_ref.ncert_class
     state = ProblemState(problem=problem, accepted_step_ids=request.accepted_step_ids)
     verify_result = verifier.verify_step(state, request.student_step)

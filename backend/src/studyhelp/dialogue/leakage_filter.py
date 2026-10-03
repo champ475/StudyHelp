@@ -31,18 +31,34 @@ like "no"/"a" doing so.
 """
 
 import re
+from collections.abc import Sequence
+from fractions import Fraction
+
+from studyhelp.dialogue.math_leakage import ProtectedMath, contains_math_leakage
 
 _NUMBER_RE = re.compile(r"-?\d+")
 _ANSWER_PHRASES = re.compile(r"\b(the answer is|the result is|equals|is equal to)\b", re.IGNORECASE)
 
 
-def contains_leakage(message: str, protected_values: list[int | str]) -> bool:
+def contains_leakage(
+    message: str,
+    protected_values: list[int | str],
+    *,
+    protected_math: Sequence[ProtectedMath] = (),
+    visible_numbers: frozenset[Fraction] = frozenset(),
+) -> bool:
     """True if the message either (a) uses an explicit answer-revealing
     phrase at all, regardless of the specific number that follows, (b)
     mentions one of `protected_values` as a bare number or, for a purely-
-    alphabetic string value, as a whole word, or (c) contains one of
+    alphabetic string value, as a whole word, (c) contains one of
     `protected_values`' non-alphabetic string values verbatim (e.g. a
-    comparison symbol)."""
+    comparison symbol), or (d) — Classes 6–12, v2 — reveals one of
+    `protected_math` in any notation (`dialogue/math_leakage.py`, D90).
+    With `protected_math` empty (every Class 5 step) this is exactly v1."""
+    if protected_math and contains_math_leakage(
+        message, protected_math, visible_numbers=visible_numbers
+    ):
+        return True
     if _ANSWER_PHRASES.search(message):
         return True
     mentioned_numbers = {int(match) for match in _NUMBER_RE.findall(message)}

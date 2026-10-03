@@ -13,7 +13,8 @@ this module never re-judges correctness itself.
 """
 
 import dataclasses
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
+from fractions import Fraction
 from typing import Any, Literal
 
 from studyhelp.calibration.consistency import sample_with_consistency
@@ -24,6 +25,7 @@ from studyhelp.config import get_settings
 from studyhelp.curriculum.profiles import DEFAULT_CLASS, GradeProfile, profile_for_class
 from studyhelp.dialogue.diagram_hint import should_attach_diagram_hint, should_reveal_symmetry_lines
 from studyhelp.dialogue.leakage_filter import contains_leakage
+from studyhelp.dialogue.math_leakage import ProtectedMath, protected_math_display
 from studyhelp.dialogue.readability_gate import flesch_kincaid_grade, passes_readability
 from studyhelp.dialogue.state import (
     ConversationTurn,
@@ -244,6 +246,8 @@ async def _run_gated_generate(
     profile: GradeProfile,
     session_id: str,
     problem_id: str,
+    protected_math: Sequence[ProtectedMath] = (),
+    visible_numbers: frozenset[Fraction] = frozenset(),
 ) -> _GatedGenerateResult:
     """Shared leakage/readability regeneration loop (D8/D9) behind both the
     normal explaining-turn generate() call and the post-resolution concept
@@ -253,7 +257,12 @@ async def _run_gated_generate(
     regeneration_feedback: str | None = None
     for attempt in range(MAX_GATE_REGENERATION_ATTEMPTS + 1):
         generated = await llm_client.generate(build_request(regeneration_feedback))
-        if contains_leakage(generated.message, protected_values):
+        if contains_leakage(
+            generated.message,
+            protected_values,
+            protected_math=protected_math,
+            visible_numbers=visible_numbers,
+        ):
             # Logging the rejected draft itself (truncated) and the exact
             # protected values it was checked against is what actually
             # makes a gate rejection debuggable after the fact — a bare
@@ -324,6 +333,8 @@ async def _generate_concept_check_message(
     profile: GradeProfile,
     session_id: str,
     problem_id: str,
+    protected_math: Sequence[ProtectedMath] = (),
+    visible_numbers: frozenset[Fraction] = frozenset(),
 ) -> tuple[str, StageConfidence]:
     """Returns `(message, generate_confidence)`. One follow-up message after a student's retry resolves an error
     dialogue (open-ended review finding #3): a short, warm, REFLECTIVE
@@ -355,7 +366,7 @@ async def _generate_concept_check_message(
             "concept rather than just the arithmetic."
         ),
     )
-    protected_values = _protected_values(correct_fields)
+    protected_values = _protected_values(correct_fields) + protected_math_display(protected_math)
     gated = await _run_gated_generate(
         llm_client=llm_client,
         build_request=lambda feedback: GenerateRequest(
@@ -376,6 +387,8 @@ async def _generate_concept_check_message(
         profile=profile,
         session_id=session_id,
         problem_id=problem_id,
+        protected_math=protected_math,
+        visible_numbers=visible_numbers,
     )
     confidence = score_generate(
         attempts_used=gated.attempts_used,
@@ -413,6 +426,8 @@ async def handle_step_submission(
     readability_max_grade: float | None = None,
     turn_budget: int | None = None,
     student_class: int = DEFAULT_CLASS,
+    protected_math: Sequence[ProtectedMath] = (),
+    visible_numbers: frozenset[Fraction] = frozenset(),
 ) -> DialogueTurnResult:
     settings = get_settings()
     profile = profile_for_class(student_class)
@@ -462,6 +477,8 @@ async def handle_step_submission(
                 profile=profile,
                 session_id=session_id,
                 problem_id=problem_id,
+                protected_math=protected_math,
+                visible_numbers=visible_numbers,
             )
             return DialogueTurnResult(
                 event="resolved",
@@ -590,7 +607,7 @@ async def handle_step_submission(
         correct_fields=correct_fields,
     )
 
-    protected_values = _protected_values(correct_fields)
+    protected_values = _protected_values(correct_fields) + protected_math_display(protected_math)
     gated = await _run_gated_generate(
         llm_client=llm_client,
         build_request=lambda feedback: GenerateRequest(
@@ -613,6 +630,8 @@ async def handle_step_submission(
         profile=profile,
         session_id=session_id,
         problem_id=problem_id,
+        protected_math=protected_math,
+        visible_numbers=visible_numbers,
     )
     turn_generate_confidence = score_generate(
         attempts_used=gated.attempts_used,
