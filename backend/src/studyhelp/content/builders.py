@@ -1,0 +1,81 @@
+"""Authoring builders for engine problems (ARCHITECTURE.md D91, D94):
+compact constructors for `StepNode`/`Problem` dicts with check specs, and
+student-line fields as the MathLive editor would submit them (via
+`to_mathjson`, the exact inverse of the converter the API uses). Used by
+the content generators and by tests."""
+
+from typing import Any
+
+from studyhelp.mathexpr import parse_text
+from studyhelp.mathexpr.to_mathjson import to_mathjson
+from studyhelp.schemas.step_schema import Problem
+from studyhelp.schemas.verify import ProblemState, StudentStep
+
+
+def line(text: str) -> StudentStep:
+    return StudentStep(step_type="math_line", fields={"mathjson": to_mathjson(parse_text(text))})
+
+
+def fields(text: str) -> dict[str, Any]:
+    return {"mathjson": to_mathjson(parse_text(text))}
+
+
+def node(
+    step_id: str,
+    kind: str,
+    expected: str,
+    nxt: list[str],
+    forms: list[str] | None = None,
+    **check: Any,
+) -> dict[str, Any]:
+    key = "answer" if kind in ("short_answer", "choice") else "expr"
+    return {
+        "step_id": step_id,
+        "type": f"{kind}_line",
+        "expected_state": {key: expected},
+        "next": nxt,
+        "check": {"kind": kind, "forms": forms or [], **check},
+    }
+
+
+def problem(
+    problem_id: str,
+    nodes: list[dict[str, Any]],
+    final: dict[str, Any],
+    *,
+    start: str | None = None,
+    student_class: int = 7,
+    topic: str = "c07.test",
+    chapter: int | None = 1,
+    chapter_title: str | None = "Test",
+    display_label: str | None = None,
+    given: dict[str, Any] | None = None,
+) -> Problem:
+    full_given: dict[str, Any] = dict(given or {})
+    if start is not None:
+        full_given["start"] = start
+    return Problem.model_validate(
+        {
+            "problem_id": problem_id,
+            "ncert_ref": {
+                "class": student_class,
+                "chapter": chapter,
+                "chapter_title": chapter_title,
+                "topic": topic,
+            },
+            "display_label": display_label or start or problem_id,
+            "given": full_given,
+            "final_answer": final,
+            "step_graph": nodes,
+        }
+    )
+
+
+def state(
+    p: Problem, accepted: list[str] | None = None, previous: str | None = None
+) -> ProblemState:
+    return ProblemState(
+        problem=p,
+        accepted_step_ids=accepted or [],
+        previous_line=fields(previous) if previous is not None else None,
+    )

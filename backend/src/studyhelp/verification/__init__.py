@@ -3,6 +3,7 @@ topic means adding one import + one `registry.register(...)` line here —
 the pipeline that calls `interface.registry.get(topic).verify_step()` never
 changes (ARCHITECTURE.md D1, D21)."""
 
+from studyhelp.verification.engine.verifier import EngineVerifier
 from studyhelp.verification.interface import registry
 from studyhelp.verification.topics._light_check.base import LightCheckVerifier
 from studyhelp.verification.topics.area_perimeter.verifier import AreaPerimeterVerifier
@@ -39,5 +40,9 @@ for _light_check_topic in (
     "smart_charts",
 ):
     registry.register(LightCheckVerifier(topic=_light_check_topic))
+
+# Classes 6–12: every other topic is served by the generic engine
+# verifier (ARCHITECTURE.md D91) — adding a topic is fixtures only.
+registry.set_default_factory(EngineVerifier)
 
 __all__ = ["registry"]

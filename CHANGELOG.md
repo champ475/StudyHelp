@@ -585,3 +585,36 @@ Founder asked to (a) show the D84 confidence scores in the frontend, out of 100 
 - **Wiring:** added to `contains_leakage()` as `protected_math`/`visible_numbers` and threaded through the orchestrator's gated-generate loop, the concept check, and `handle_step_submission`. v1 is unchanged and still runs first, and Class 5 behaviour is identical. Protected maths is also shown to the model in `protected_values` (keeps D66).
 - **Bug caught while testing:** tuple spans like `(3, -4)` were being split at the comma. Span extraction is now bracket-aware.
 - **Tests:** a 26-case regression set (leaky drafts that must be caught, safe drafts that must pass). Full unit+golden suite: 987 passed. mypy strict clean.
+
+## 2026-10-04 — Phase S0 unit 4: generic engine verifier for Classes 6–12
+
+**New `verification/engine/`** (ARCHITECTURE.md D91). One `EngineVerifier` now serves every topic that has no registered verifier. Adding a Class 6–12 topic needs fixtures only, with no new Python module.
+- **What the verifier accepts:**
+  - a milestone, matched by equivalence plus form (relations must match side for side). Skipping ahead to a later milestone is allowed.
+  - an unauthored line that is a valid transform of the student's previous accepted line (same value, or same solution set). This is accepted without advancing the problem.
+  - an UNDECIDED comparison, which passes through and is never rejected.
+- **What it rejects:** a wrong line, which is diagnosed against the frontier node. A line that is equivalent but in the wrong form gets the note `form:<name>`.
+- **Input:** math lines must arrive as MathJSON, checked against the band whitelist. Free text is never parsed for a math node.
+
+**Schema:**
+- Optional `StepNode.check` (`StepCheckSpec`: kind, forms, allow_intermediate, tolerance, choices).
+- `ProblemState.previous_line`.
+- `StepSubmissionRequest.previous_line`.
+
+**Seed-time validation:** `validate_engine_problem()` CAS-checks every engine fixture. It checks parseability, self-consistent forms, terminal ≡ final_answer, every milestone being a valid transform of `given.start`, and that an expression milestone equivalent to the start declares a form. `seed/loader.py` routes engine problems to it.
+
+**Leakage wiring:** the sessions route now supplies `protected_math` (taken from the milestone node) and the student-visible numbers to the orchestrator. This completes D90.
+
+**Public API:**
+- `PublicStepNode` gains `input_mode`, `check_kind` and `choices`.
+- `_public_given` also redacts `given` strings identical to a milestone line.
+
+**Calibration:**
+- Verify scores for Classes 6–12 are reported uncalibrated until their own band is fitted.
+- New tier `valid_intermediate`.
+
+**Other new files:**
+- `mathexpr/to_mathjson.py` (inverse converter).
+- `content/builders.py` and `content/samples.py` (authoring builders).
+
+**Tests:** 58 new. The full unit+golden suite passes (1045 tests), and mypy strict is clean. Class 5 golden suites are unchanged.

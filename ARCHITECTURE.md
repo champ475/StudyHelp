@@ -674,3 +674,67 @@ Deferred until the founder answers the Groq question (plan Part C #1), with noth
 - Tests: `tests/unit/dialogue/test_math_leakage.py` — 14 leaky drafts that must be caught, 7 safe drafts that must pass, plus extraction tests. These are tracked as filter precision and recall from here on (CLAUDE.md).
 
 **Extends:** D8, D46, D57, D74 and D76, all of which are unchanged.
+
+### D91 — One generic engine verifier for Classes 6–12: milestones by equivalence + form, unauthored valid lines accepted, three-valued verdicts; the literal DAG becomes a milestone graph (2026-10-04)
+**Decision:** New `verification/engine/`, holding one `EngineVerifier`. `VerifierRegistry.set_default_factory()` builds it for every topic that has no registered verifier, so adding a Class 6–12 topic means adding fixtures only, with no new module and no registry line. The 14 Class 5 topics keep their registered per-topic verifiers, untouched.
+
+**Problem shape.** `StepNode` gains an optional `check: StepCheckSpec`:
+- `kind` ∈ {numeric_value, expression, equation, inequality, tuple, set, short_answer, choice}
+- `forms`, which uses D88's constraints
+- `allow_intermediate`, which defaults on for the transform kinds expression, equation and inequality
+- `tolerance` and `choices`
+
+`expected_state` is `{"expr": "<grammar text>"}`, or `{"answer": ...}` for word answers. `given["start"]` optionally holds the visible starting line.
+
+**Verdict logic, for each reachable node:**
+1. **Milestone match.** The line matches a node if it is equivalent to it and satisfies the node's forms; relations must match side for side. When several nodes match, the most specific one wins (most forms), then a terminal node, then a frontier node. A frontier match scores 1.0. A match further along scores `NON_ADJACENT_MATCH_CONFIDENCE`, which gives D59's skip-ahead for free.
+2. **Valid intermediate line.** Otherwise, if a frontier node allows intermediates and the line is a valid transform of the student's previous accepted line (or of `given.start`), the line is accepted with `note="valid_intermediate_line"` and no node is advanced. Valid transform means same value for expressions, or same solution set for relations. This is what lets a student write lines nobody authored. Examples:
+   - `4x + 6 = 14` on the way to `x = 2`;
+   - `x = 14/4` before reducing.
+
+   The literal DAG (D11) could never do this at algebra scale.
+3. **Undecided.** If any comparison is UNDECIDED, the line passes through with `low_confidence_passthrough` at `UNDECIDED_PASSTHROUGH_CONFIDENCE` (0.5). This is D2 applied to genuine undecidability, and it keeps D52's "an exact malrule match can still interrupt" path open.
+4. **Reject.** Otherwise reject at 1.0, diagnosed against the frontier node. A form failure sets the note `form:<names>`, so "simplify it" is the feedback rather than "wrong".
+
+A pure numeric-probe equivalence is reported at `NUMERIC_EQUIVALENCE_CONFIDENCE` (0.95), separately calibratable from a symbolic 1.0.
+
+**Input.** Math nodes accept only `{"mathjson": ...}`, checked against the problem's band whitelist. `text` is accepted only where the reachable nodes include a word-answer kind. Anything else is `malformed`.
+
+**Supporting changes:**
+- `ProblemState.previous_line` and `StepSubmissionRequest.previous_line` carry the base line, and the sessions route threads it.
+- `protection.py` derives the leakage filter's `protected_math` from the milestone node itself, plus the student-visible numbers. The sessions route now passes both to the orchestrator, completing D90.
+- `validation.py` is the seed-time gate for engine problems, generalising D39's dict. It checks that:
+  - every expected value parses and satisfies its own forms;
+  - terminals are equivalent to `final_answer`;
+  - every transform milestone is a valid transform of `given.start`;
+  - an expression milestone equivalent to the visible start declares a form (otherwise neither the verifier nor D90 can tell restating the problem from answering it);
+  - `next` pointers resolve;
+  - choice answers are among the choices.
+- `seed/loader.py` routes any problem with a check spec to it.
+- `PublicStepNode` gains `input_mode` (`math`/`text`), `check_kind` and `choices`. `_public_given` also redacts any `given` string identical to a milestone line (the D75 leak class, for expression answers).
+- `score_verify(..., student_class=)` reports Class 6–12 verdicts as raw and `calibrated=false`, never through the Class-5-fitted calibrator (D86). A new `valid_intermediate` tier was added.
+- New `mathexpr/to_mathjson.py`, the exact inverse of the converter (round-trip tested). It is used to generate what a MathLive student would submit.
+- New `content/builders.py` and `content/samples.py` hold authoring builders and sample engine problems, shared by generators and tests.
+
+**Why:** Plan Part A flaws 1–3 and 5–6.
+- One module per topic doesn't scale to roughly 110 chapters, and D59 already showed the copy-paste drift.
+- Literal-state matching can't accept equivalent forms.
+- Algebra steps are transforms, not states.
+- D2's false-negative bias needs a real third outcome once equivalence can be undecidable.
+
+Alternatives rejected:
+- Enumerating every acceptable line as DAG nodes: unbounded.
+- Accepting any equivalent line as the milestone: then `2x = 7` would "be" `x = 7/2`, and `3x + 6 - x` would "be" its own simplification. That is why relations need side-for-side matching and expressions need forms.
+- Trusting the client's frontier: the server still recomputes everything (D1, D15).
+
+**Known limits, deferred to the grade phases that need them:**
+- Domain-restricted steps, such as squaring both sides (extraneous roots) or cancelling a factor that could be zero, are rejected or passed through rather than modelled. Class 10 quadratics and radicals get an explicit `allow_superset`/domain spec in S5.
+- Systems of equations (multivariate, non-proportional) are UNDECIDED and pass through. That is safe but uninformative, and is handled when Class 8–9 need it.
+- `previous_line` is client-supplied, the same trust posture as `accepted_step_ids` (D31). A student can only mislead their own session. Deriving it from the event log server-side is a pre-pilot hardening item.
+
+**Affects:**
+- New: `verification/engine/{__init__,matching,student_input,verifier,protection,validation}.py`, `verification/frontier.py`, `mathexpr/to_mathjson.py`, `content/{__init__,builders,samples}.py`.
+- Changed: `schemas/step_schema.py`, `schemas/verify.py`, `verification/{__init__,interface,confidence}.py`, `api/routes/{sessions,problems}.py`, `calibration/scoring.py`, `seed/loader.py`.
+- Tests: `tests/unit/verification/engine/` (58 tests, including the round-trip test).
+
+**Supersedes:** D11's literal-DAG matching, for engine nodes only. Its milestones are now equivalence classes with forms, and the DAG shape (reachability, skip-ahead, non-adjacent tiering) is kept. D11 stands unchanged for Class 5.

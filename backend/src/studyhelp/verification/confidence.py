@@ -15,3 +15,16 @@ NON_ADJACENT_MATCH_CONFIDENCE: float = 0.85
 non-adjacent node (step-graph DAG, ARCHITECTURE.md D11). Accepted, but below
 ACCEPT_THRESHOLD so it's surfaced (`non_adjacent_valid_match`) for review
 rather than treated identically to a clean frontier hit."""
+
+NUMERIC_EQUIVALENCE_CONFIDENCE: float = 0.95
+"""Engine verifier (ARCHITECTURE.md D91): an accept whose equivalence was
+established by numeric probing alone (every probe point agreed, but the
+bounded symbolic steps couldn't confirm a zero difference — `mathexpr/
+equivalence.py`). Above ACCEPT_THRESHOLD — probing at 40 digits over
+several random rational points is strong evidence — but kept distinct
+from a symbolic 1.0 so the two are separately calibratable."""
+
+UNDECIDED_PASSTHROUGH_CONFIDENCE: float = 0.5
+"""Engine verifier: the maths couldn't be settled either way (solver gave
+up, too few usable probe points). Passed through, never rejected — D2's
+bias toward false negatives applied to genuine undecidability."""

@@ -4,7 +4,7 @@ involvement anywhere in the path. Not a real student-facing endpoint yet;
 that's the dialogue-orchestrator-backed API built in Phase 3.
 """
 
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -74,6 +74,14 @@ class PublicStepNode(BaseModel):
     type: str
     next: list[str]
     hint: str
+    input_mode: Literal["text", "math"] = "text"
+    """`math` → the frontend renders the MathLive editor and submits
+    `{"mathjson", "latex"}` (Classes 6–12 engine nodes, ARCHITECTURE.md
+    D87/D91); `text` → the existing free-text box (Class 5, and word
+    answers)."""
+    check_kind: str | None = None
+    choices: list[str] | None = None
+    """Options for a `choice` node — visible to the student by design."""
 
 
 class PublicProblem(BaseModel):
@@ -117,10 +125,18 @@ def _public_given(problem: Problem) -> dict[str, Any]:
                 and value in PROTECTED_STR_VALUES_BY_KEY[key]
             ):
                 protected_pairs.add((key, value))
+    # Engine milestones (D91) are expression strings, not int fields: never
+    # ship a `given` value that is literally some node's expected line.
+    milestone_texts = {
+        str(node.expected_state.get("expr", node.expected_state.get("answer"))).strip()
+        for node in problem.step_graph
+        if node.check is not None
+    }
     return {
         key: value
         for key, value in problem.given.items()
         if (key, value) not in protected_pairs
+        and not (isinstance(value, str) and value.strip() in milestone_texts)
     }
 
 
@@ -152,6 +168,13 @@ async def get_problem_public(
                 type=node.type,
                 next=node.next,
                 hint=hints.get(node.type, ""),
+                input_mode=(
+                    "math"
+                    if node.check is not None and node.check.kind not in ("short_answer", "choice")
+                    else "text"
+                ),
+                check_kind=node.check.kind if node.check is not None else None,
+                choices=node.check.choices if node.check is not None else None,
             )
             for node in problem.step_graph
         ],

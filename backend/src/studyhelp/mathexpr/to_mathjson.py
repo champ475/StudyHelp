@@ -1,0 +1,122 @@
+"""`MathValue` → non-canonical MathJSON, the exact inverse of
+`mathjson.from_mathjson` on everything the restricted grammar can build.
+
+Used to generate engine golden cases and malrule-injected wrong lines
+(what a student would have submitted from the MathLive editor), and by
+tests. Never on the request path."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import sympy
+
+from studyhelp.mathexpr.values import (
+    ExprValue,
+    MathValue,
+    RelationValue,
+    SequenceValue,
+    TextValue,
+)
+
+_RELATION_HEADS = {
+    "=": "Equal",
+    "!=": "NotEqual",
+    "<": "Less",
+    "<=": "LessEqual",
+    ">": "Greater",
+    ">=": "GreaterEqual",
+}
+_FUNCTIONS = (
+    (sympy.sin, "Sin"),
+    (sympy.cos, "Cos"),
+    (sympy.tan, "Tan"),
+    (sympy.cot, "Cot"),
+    (sympy.sec, "Sec"),
+    (sympy.csc, "Csc"),
+    (sympy.log, "Ln"),
+    (sympy.exp, "Exp"),
+    (sympy.Abs, "Abs"),
+    (sympy.factorial, "Factorial"),
+)
+
+
+def _number(expr: Any) -> Any:
+    if isinstance(expr, sympy.Integer):
+        value = int(expr)
+        return value if value >= 0 else ["Negate", -value]
+    if isinstance(expr, sympy.Float):
+        text = str(expr)
+        if "." in text:
+            text = text.rstrip("0").rstrip(".")
+        if text.startswith("-"):
+            return ["Negate", {"num": text[1:]}]
+        return {"num": text}
+    if isinstance(expr, sympy.Rational):
+        node = ["Divide", abs(int(expr.p)), int(expr.q)]
+        return node if expr > 0 else ["Negate", node]
+    raise ValueError(f"unsupported number {expr!r}")
+
+
+def _expr(expr: Any) -> Any:
+    if isinstance(expr, sympy.Number):
+        return _number(expr)
+    if isinstance(expr, sympy.Symbol):
+        return expr.name
+    if expr is sympy.pi:
+        return "Pi"
+    if expr is sympy.E:
+        return "ExponentialE"
+    if expr is sympy.I:
+        return "ImaginaryUnit"
+    if isinstance(expr, sympy.Add):
+        return ["Add", *(_expr(a) for a in expr.args)]
+    if isinstance(expr, sympy.Mul):
+        args = list(expr.args)
+        if args[0] == -1 and len(args) >= 2:
+            rest = args[1] if len(args) == 2 else sympy.Mul(*args[1:], evaluate=False)
+            return ["Negate", _expr(rest)]
+        numerator = [a for a in args if not (isinstance(a, sympy.Pow) and a.exp == -1)]
+        denominator = [a.base for a in args if isinstance(a, sympy.Pow) and a.exp == -1]
+        num = _product(numerator) if numerator else 1
+        if not denominator:
+            return num
+        return ["Divide", num, _product(denominator)]
+    if isinstance(expr, sympy.Pow):
+        base, exponent = expr.args
+        if exponent == sympy.Rational(1, 2):
+            return ["Sqrt", _expr(base)]
+        if exponent == -1:
+            return ["Divide", 1, _expr(base)]
+        if isinstance(exponent, sympy.Pow) and exponent.exp == -1:
+            return ["Root", _expr(base), _expr(exponent.base)]
+        return ["Power", _expr(base), _expr(exponent)]
+    for func, head in _FUNCTIONS:
+        if isinstance(expr, func):
+            return [head, *(_expr(a) for a in expr.args)]
+    raise ValueError(f"no MathJSON form for {expr!r}")
+
+
+def _product(factors: list[Any]) -> Any:
+    if len(factors) == 1:
+        return _expr(factors[0])
+    return ["Multiply", *(_expr(f) for f in factors)]
+
+
+def to_mathjson(value: MathValue) -> Any:
+    if isinstance(value, ExprValue):
+        return _expr(value.expr)
+    if isinstance(value, RelationValue):
+        return [_RELATION_HEADS[value.op], _expr(value.lhs), _expr(value.rhs)]
+    if isinstance(value, SequenceValue):
+        items = [to_mathjson(item) for item in value.items]
+        if value.bracket == "brace":
+            return ["Set", *items]
+        if value.bracket == "paren":
+            return ["Delimiter", ["Sequence", *items]]
+        if value.bracket == "bracket":
+            return ["List", *items]
+        return ["Sequence", *items]
+    if isinstance(value, TextValue):
+        return f"'{value.text}'"
+    raise TypeError(f"not a MathValue: {value!r}")

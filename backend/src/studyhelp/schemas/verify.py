@@ -30,6 +30,12 @@ class StudentStep(BaseModel):
 class ProblemState(BaseModel):
     problem: Problem
     accepted_step_ids: list[str] = Field(default_factory=list)
+    previous_line: dict[str, Any] | None = None
+    """Engine problems only (ARCHITECTURE.md D91): the `StudentStep.fields`
+    of the student's last *accepted* line, so an unauthored line can be
+    checked as a valid transform of it. `None` on the first line (the
+    problem's `given["start"]` is the base then) and for Class 5 topics,
+    which never read it."""
 
 
 class FieldDiscrepancy(BaseModel):

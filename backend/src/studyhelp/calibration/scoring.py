@@ -16,7 +16,7 @@ from studyhelp.calibration.artifact import (
     calibrate_isotonic,
     calibrate_platt,
 )
-from studyhelp.calibration.stage import StageConfidence
+from studyhelp.calibration.stage import StageConfidence, uncalibrated
 from studyhelp.schemas.verify import VerifyResult
 
 VerifyTier = Literal[
@@ -26,6 +26,7 @@ VerifyTier = Literal[
     "passthrough_low_agreement",
     "reject_malformed",
     "reject_other",
+    "valid_intermediate",
 ]
 
 
@@ -38,6 +39,8 @@ def verify_tier(result: VerifyResult) -> VerifyTier:
             return "passthrough_low_agreement"
         if signal is not None and signal.note == "non_adjacent_valid_match":
             return "exact_non_adjacent"
+        if signal is not None and signal.note == "valid_intermediate_line":
+            return "valid_intermediate"
         return "exact_frontier"
     if signal is not None and signal.kind == "field_mismatch":
         return "reject_field_mismatch"
@@ -46,11 +49,20 @@ def verify_tier(result: VerifyResult) -> VerifyTier:
     return "reject_other"
 
 
-def score_verify(result: VerifyResult) -> StageConfidence:
+def score_verify(result: VerifyResult, *, student_class: int = 5) -> StageConfidence:
     """Label: the verdict (`is_valid`) equals the ground truth "this
     submission is a correct step at some reachable node" on the labeled
-    verify evaluation set. Key: the verdict tier."""
-    return calibrate_binned("verify", key=f"tier={verify_tier(result)}", raw=result.confidence)
+    verify evaluation set. Key: the verdict tier.
+
+    The committed calibrator was fitted on Class 5's verifiers only. A
+    Class 6–12 verdict comes from a different verifier (the engine, D91)
+    and is reported as its raw signal with `calibrated=false` until that
+    band's own evaluation set is fitted — never scored with a calibrator
+    fitted on a different population."""
+    tier = verify_tier(result)
+    if student_class != 5:
+        return uncalibrated(result.confidence, f"tier={tier}")
+    return calibrate_binned("verify", key=f"tier={tier}", raw=result.confidence)
 
 
 def score_classify_rule(bug_code: str) -> StageConfidence:

@@ -13,7 +13,7 @@ know what a given step type actually means.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -42,11 +42,56 @@ class NcertRef(BaseModel):
     topic: str
 
 
+CheckKind = Literal[
+    "numeric_value",
+    "expression",
+    "equation",
+    "inequality",
+    "tuple",
+    "set",
+    "short_answer",
+    "choice",
+]
+
+TRANSFORM_KINDS: frozenset[str] = frozenset({"expression", "equation", "inequality"})
+"""Kinds where a line the author never wrote is still accepted when it's a
+valid transform of the student's previous line (ARCHITECTURE.md D91)."""
+
+
+class StepCheckSpec(BaseModel):
+    """How the generic engine verifier (`verification/engine/`, D91) checks
+    a node. Present only on Class 6–12 engine problems; every Class 5 node
+    leaves `StepNode.check` as `None` and keeps its per-topic verifier.
+
+    The node's `expected_state` is `{"expr": "<restricted-grammar text>"}`
+    for math kinds and `{"answer": "<text>"}` for `short_answer`/`choice`."""
+
+    kind: CheckKind
+    forms: list[str] = Field(default_factory=list)
+    """Form constraints the line must satisfy *in addition to* being
+    equivalent (`mathexpr/forms.py`, D88) — e.g. `["solved_for:x",
+    "reduced_fraction"]` on a final `x = 7/2`."""
+    allow_intermediate: bool | None = None
+    """Accept an unauthored line that's a valid transform of the previous
+    accepted line. Defaults to True for `TRANSFORM_KINDS`, False otherwise."""
+    tolerance: float | None = None
+    """`numeric_value` only: absolute tolerance for rounded answers
+    (e.g. 0.005 for "correct to 2 decimal places"). `None` = exact."""
+    choices: list[str] | None = None
+    """`choice` only: the options shown to the student (visible, not secret)."""
+
+    def accepts_intermediate(self) -> bool:
+        if self.allow_intermediate is not None:
+            return self.allow_intermediate
+        return self.kind in TRANSFORM_KINDS
+
+
 class StepNode(BaseModel):
     step_id: str
     type: str
     expected_state: dict[str, Any]
     next: list[str] = Field(default_factory=list)
+    check: StepCheckSpec | None = None
 
 
 class AltPath(BaseModel):

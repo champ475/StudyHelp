@@ -1,0 +1,158 @@
+"""Comparing one student line against one milestone node, by the node's
+`StepCheckSpec.kind` (ARCHITECTURE.md D91).
+
+A comparison has four possible outcomes:
+
+- `exact` — equivalent *and* in every required form: this line IS the
+  milestone (for relations: side-for-side, not merely the same solutions).
+- `wrong_form` — equivalent, but fails a form constraint (`14/4` where a
+  reduced fraction is required, `3x - x + 6` where collected terms are).
+- `solution_equivalent` — relations only: same solution set, different
+  sides (`2x = 7` against milestone `x = 7/2`). Never a milestone match;
+  it can still be a valid *intermediate* line (verifier decides).
+- `mismatch` / `undecided` — decisively different / can't tell.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Literal
+
+from studyhelp.mathexpr.equivalence import (
+    Equivalence,
+    Verdict,
+    exprs_equivalent,
+    relation_sides_match,
+    relations_equivalent,
+    values_equivalent,
+)
+from studyhelp.mathexpr.forms import failed_forms
+from studyhelp.mathexpr.text_parser import parse_text
+from studyhelp.mathexpr.values import (
+    ExprValue,
+    MathValue,
+    RelationValue,
+    SequenceValue,
+    TextValue,
+)
+from studyhelp.schemas.step_schema import StepCheckSpec, StepNode
+
+MatchLevel = Literal["exact", "wrong_form", "solution_equivalent", "mismatch", "undecided"]
+
+
+@dataclass(frozen=True)
+class NodeMatch:
+    node: StepNode
+    level: MatchLevel
+    method: str
+    failed_forms: tuple[str, ...] = field(default=())
+
+
+def _normalize_text(text: str) -> str:
+    return " ".join(text.strip().lower().split())
+
+
+def expected_value(node: StepNode) -> MathValue:
+    """Parse a node's authored expected value. Authoring errors surface at
+    seed time (`validation.py`), so a failure here is a programming bug."""
+    spec = node.check
+    assert spec is not None
+    if spec.kind in ("short_answer", "choice"):
+        return TextValue(str(node.expected_state["answer"]))
+    value = parse_text(str(node.expected_state["expr"]))
+    if spec.kind == "set" and isinstance(value, SequenceValue):
+        return SequenceValue(items=value.items, bracket="brace")
+    return value
+
+
+def _from_equivalence(
+    node: StepNode, value: MathValue, result: Equivalence, spec: StepCheckSpec
+) -> NodeMatch:
+    if result.verdict is Verdict.UNDECIDED:
+        return NodeMatch(node, "undecided", result.method)
+    if result.verdict is Verdict.NOT_EQUIVALENT:
+        return NodeMatch(node, "mismatch", result.method)
+    failed = tuple(failed_forms(value, spec.forms))
+    if failed:
+        return NodeMatch(node, "wrong_form", result.method, failed)
+    return NodeMatch(node, "exact", result.method)
+
+
+def compare(value: MathValue, node: StepNode) -> NodeMatch:
+    spec = node.check
+    assert spec is not None
+    expected = expected_value(node)
+
+    if spec.kind in ("short_answer", "choice"):
+        if not isinstance(value, TextValue):
+            return NodeMatch(node, "mismatch", "shape_mismatch")
+        same = _normalize_text(value.text) == _normalize_text(str(expected_text(expected)))
+        return NodeMatch(node, "exact" if same else "mismatch", "text")
+
+    if spec.kind == "numeric_value":
+        if not isinstance(value, ExprValue) or value.expr.free_symbols:
+            return NodeMatch(node, "mismatch", "shape_mismatch")
+        assert isinstance(expected, ExprValue)
+        if spec.tolerance is not None:
+            return _within_tolerance(node, value, expected, spec)
+        return _from_equivalence(node, value, exprs_equivalent(value.expr, expected.expr), spec)
+
+    if spec.kind == "expression":
+        if not isinstance(value, ExprValue):
+            return NodeMatch(node, "mismatch", "shape_mismatch")
+        assert isinstance(expected, ExprValue)
+        return _from_equivalence(node, value, exprs_equivalent(value.expr, expected.expr), spec)
+
+    if spec.kind in ("equation", "inequality"):
+        if not isinstance(value, RelationValue):
+            return NodeMatch(node, "mismatch", "shape_mismatch")
+        assert isinstance(expected, RelationValue)
+        if relation_sides_match(value, expected):
+            failed = tuple(failed_forms(value, spec.forms))
+            if failed:
+                return NodeMatch(node, "wrong_form", "sides_match", failed)
+            return NodeMatch(node, "exact", "sides_match")
+        result = relations_equivalent(value, expected)
+        if result.verdict is Verdict.EQUIVALENT:
+            return NodeMatch(node, "solution_equivalent", result.method)
+        if result.verdict is Verdict.UNDECIDED:
+            return NodeMatch(node, "undecided", result.method)
+        return NodeMatch(node, "mismatch", result.method)
+
+    # tuple / set
+    if not isinstance(value, SequenceValue):
+        return NodeMatch(node, "mismatch", "shape_mismatch")
+    ordered = spec.kind == "tuple"
+    return _from_equivalence(node, value, values_equivalent(value, expected, ordered=ordered), spec)
+
+
+def expected_text(value: MathValue) -> str:
+    return value.text if isinstance(value, TextValue) else ""
+
+
+def _within_tolerance(
+    node: StepNode, value: ExprValue, expected: ExprValue, spec: StepCheckSpec
+) -> NodeMatch:
+    from studyhelp.mathexpr.equivalence import exactify
+
+    try:
+        diff = abs(float(exactify(value.expr)) - float(exactify(expected.expr)))
+    except (TypeError, ValueError, ArithmeticError):
+        return NodeMatch(node, "undecided", "undecided:evaluation_failed")
+    assert spec.tolerance is not None
+    if diff > spec.tolerance + 1e-12:
+        return NodeMatch(node, "mismatch", "tolerance")
+    failed = tuple(failed_forms(value, spec.forms))
+    if failed:
+        return NodeMatch(node, "wrong_form", "tolerance", failed)
+    return NodeMatch(node, "exact", "tolerance")
+
+
+def is_valid_transform(value: MathValue, base: MathValue) -> Equivalence:
+    """Is `value` a correct next line after `base`? For expressions: equal
+    as functions. For equations/inequalities: same solution set."""
+    if isinstance(value, ExprValue) and isinstance(base, ExprValue):
+        return exprs_equivalent(value.expr, base.expr)
+    if isinstance(value, RelationValue) and isinstance(base, RelationValue):
+        return relations_equivalent(value, base)
+    return Equivalence(Verdict.NOT_EQUIVALENT, "shape_mismatch")

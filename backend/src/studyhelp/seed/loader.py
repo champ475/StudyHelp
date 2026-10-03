@@ -23,6 +23,7 @@ from studyhelp.db.models import StepType as StepTypeRow
 from studyhelp.schemas.buggy_rule import BuggyRuleEntry
 from studyhelp.schemas.misconception import MisconceptionEntry
 from studyhelp.schemas.step_schema import Problem, StepTypeEntry
+from studyhelp.verification.engine.validation import is_engine_problem, validate_engine_problem
 from studyhelp.verification.topics._light_check.base import validate_light_check_problem
 from studyhelp.verification.topics.area_perimeter.sympy_utils import (
     validate_problem_arithmetic as validate_area_perimeter_arithmetic,
@@ -87,9 +88,14 @@ def load_problems() -> list[Problem]:
     problems: list[Problem] = []
     for path in sorted((FIXTURES_ROOT / "problems").rglob("*.json")):
         problem = Problem.model_validate(_load_json(path))
-        validator = _ARITHMETIC_VALIDATORS.get(problem.ncert_ref.topic)
-        if validator is not None:
-            validator(problem)
+        if is_engine_problem(problem):
+            # Classes 6–12: one CAS-backed validator for every engine topic
+            # (ARCHITECTURE.md D91), the generalisation of this dict.
+            validate_engine_problem(problem)
+        else:
+            validator = _ARITHMETIC_VALIDATORS.get(problem.ncert_ref.topic)
+            if validator is not None:
+                validator(problem)
         problems.append(problem)
     return problems
 
@@ -133,7 +139,9 @@ async def upsert_problems(session: AsyncSession, problems: list[Problem]) -> Non
             ncert_class=problem.ncert_ref.ncert_class,
             ncert_chapter=problem.ncert_ref.chapter,
             ncert_chapter_title=problem.ncert_ref.chapter_title,
-            ncert_chapter_legacy=problem.ncert_ref_legacy.chapter if problem.ncert_ref_legacy else None,
+            ncert_chapter_legacy=problem.ncert_ref_legacy.chapter
+            if problem.ncert_ref_legacy
+            else None,
             ncert_chapter_title_legacy=problem.ncert_ref_legacy.chapter_title
             if problem.ncert_ref_legacy
             else None,

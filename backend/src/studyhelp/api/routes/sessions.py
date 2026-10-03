@@ -54,6 +54,7 @@ from studyhelp.dialogue.timing_policy import InterventionPolicy
 from studyhelp.llm.client import build_llm_client
 from studyhelp.logging import get_logger
 from studyhelp.schemas.verify import ProblemState, StudentStep
+from studyhelp.verification.engine import protected_math_for_node, visible_numbers_for
 from studyhelp.verification.interface import registry
 
 router = APIRouter(prefix="/sessions", tags=["sessions"])
@@ -100,6 +101,10 @@ class StepSubmissionRequest(BaseModel):
     accepted_step_ids: list[str] = Field(default_factory=list)
     student_step: StudentStep
     timing_policy: InterventionPolicy = InterventionPolicy.IMMEDIATE
+    previous_line: dict[str, Any] | None = None
+    """Engine problems (Classes 6–12, ARCHITECTURE.md D91): the fields of
+    the student's last accepted line, so an unauthored line can be checked
+    as a valid transform of it. Ignored by Class 5 verifiers."""
 
 
 def _chunk_message(message: str, *, words_per_chunk: int = 3) -> list[str]:
@@ -133,7 +138,11 @@ async def _pipeline_events(
     # (ARCHITECTURE.md D89): the problem's own class for now; the
     # student's enrolled grade once the curriculum registry stores it.
     student_class = problem.ncert_ref.ncert_class
-    state = ProblemState(problem=problem, accepted_step_ids=request.accepted_step_ids)
+    state = ProblemState(
+        problem=problem,
+        accepted_step_ids=request.accepted_step_ids,
+        previous_line=request.previous_line,
+    )
     verify_result = verifier.verify_step(state, request.student_step)
 
     session_uuid = uuid.UUID(session_id)
@@ -229,6 +238,18 @@ async def _pipeline_events(
         )
         step_type = target_node.type if target_node is not None else request.student_step.step_type
 
+        # Engine problems (D90/D91): what the math-aware leakage filter must
+        # protect comes from the milestone node itself; numbers the student
+        # can already see are exempt outside a solved line. Both are empty
+        # for every Class 5 node (no check spec), leaving v1 untouched.
+        protected_math = protected_math_for_node(target_node)
+        own_line = structured_student_fields.get("expr")
+        visible_numbers = (
+            visible_numbers_for(problem, *([own_line] if isinstance(own_line, str) else []))
+            if protected_math
+            else frozenset()
+        )
+
         state_store = DialogueStateStore(get_redis())
         dialogue_result = await handle_step_submission(
             state_store=state_store,
@@ -245,6 +266,8 @@ async def _pipeline_events(
             problem_is_complete=problem_is_complete,
             given=problem.given,
             student_class=student_class,
+            protected_math=protected_math,
+            visible_numbers=visible_numbers,
         )
     except Exception:
         # The verifier's verdict already streamed and is durable regardless
@@ -272,14 +295,14 @@ async def _pipeline_events(
                 # run, not "ran and scored 0" (same None-vs-0.0 distinction
                 # as everywhere else, D84).
                 "pipeline_confidence": {
-                    "verify": score_verify(verify_result).score,
+                    "verify": score_verify(verify_result, student_class=student_class).score,
                     "classify": None,
                     "textbook_lookup": None,
                     "decide": None,
                     "generate": None,
                 },
                 "pipeline_confidence_detail": {
-                    "verify": score_verify(verify_result).to_payload(),
+                    "verify": score_verify(verify_result, student_class=student_class).to_payload(),
                     "classify": None,
                     "textbook_lookup": None,
                     "decide": None,
@@ -305,7 +328,7 @@ async def _pipeline_events(
     # didn't run this turn, not "ran and produced zero confidence" — a real
     # 0.0 (e.g. no textbook corpus, exhausted gates) stays distinguishable.
     stage_detail: dict[str, StageConfidence | None] = {
-        "verify": score_verify(effective_verify_result),
+        "verify": score_verify(effective_verify_result, student_class=student_class),
         "classify": classification.stage_confidence if classification is not None else None,
         "textbook_lookup": dialogue_result.textbook_lookup_confidence,
         "decide": dialogue_result.decide_confidence,
