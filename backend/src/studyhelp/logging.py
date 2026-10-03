@@ -14,6 +14,21 @@ import structlog
 
 from studyhelp.config import get_settings
 
+# Force UTF-8 on stdout/stderr at import time, not gated behind
+# configure_logging() (only the ASGI app calls that — scripts that just
+# import get_logger() never would). structlog's logger writes messages
+# straight to sys.stdout via print(); on native Windows that stream's
+# encoding follows the console's codepage (e.g. cp1252) unless
+# reconfigured, and generated tutor content routinely contains characters
+# (x, en-dashes, narrow no-break spaces) that codepage can't encode,
+# crashing the logging call itself with UnicodeEncodeError - including
+# inside a live request's dialogue turn, not just eval scripts. Linux
+# containers (the actual deploy target) default to UTF-8 already, so this
+# is a no-op there.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
 
 def configure_logging() -> None:
     settings = get_settings()
