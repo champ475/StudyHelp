@@ -550,3 +550,67 @@ Not an architectural decision in the D-numbered sense above (no schema/pipeline/
 **Affects:** new `calibration/` (metrics, calibrators, artifact, stage, scoring, consistency) and `evaluation/` (render, bug_injection, deterministic, llm_infra, judge, llm_stages, rag_eval) packages. `classification/classifier.py` (`stage_confidence` replaces the `pipeline_confidence` float, kept as a read-only property). `dialogue/orchestrator.py` (decide via self-consistency; `StageConfidence` fields; `textbook_passage_id`). `dialogue/confidence.py` removed. `rag/retrieval.py` (artifact threshold, `has_corpus`, `top_passage_id`). All 7 heavy-topic verifiers + `schemas/verify.py`. `api/routes/sessions.py`. `config.py`/`.env.example`. `pyproject.toml` (`[eval]` extra: ragas 0.4.3, langchain-community<0.4, openai). New scripts `run_calibration.py`, `report_calibration.py`, `score_human_agreement.py`. Frontend `ConfidenceStrip` (method/n/CI tooltip, `~` for uncalibrated). Tests: `tests/unit/calibration/*`, `tests/unit/evaluation/test_harness.py`, updated orchestrator/classifier/sessions/retrieval tests.
 
 **Status of the LLM/RAG calibrators at commit time:** the deterministic stages (verify, classify_rule) are fitted and committed. The full LLM+RAG run was started, then stopped by the environment (low system memory) before finishing, and has not been restarted. Until `scripts/run_calibration.py --stages llm,rag` completes, classify_llm/decide/generate/textbook_lookup report raw signals with `calibrated=false`, and the RAG threshold uses the fallback. Calibrators fitted only on the 2-case smoke test were deliberately stripped from the artifact rather than shipped.
+
+---
+
+## Classes 5–12 scale-up (approved plan, 2026-10-04)
+
+### D87 — Scale the full pipeline to NCERT/CBSE Classes 5–12: engine-first, then one grade at a time; MathJSON structured input restores D12 for Classes 6–12 (2026-10-04)
+**Decision:** Arnav asked for the whole pipeline (verify → classify → decide/generate → gates → RAG → logging/calibration → UI) to work for maths in every class from 5 to 12. An audit of the current pipeline found 29 concrete flaws that block or degrade this; the full list is Part A of the approved plan (`~/.claude/plans/i-want-to-scale-whimsical-fox.md`). The headline blockers:
+- one hand-written 5-file module per topic;
+- exact-field `expected_state` matching that can't accept equivalent forms (`2(x+1)` vs `2x+2`);
+- no notion of a step as a *transform* of the previous line;
+- regex grammars that can't express powers, roots, trig or matrices;
+- a leakage filter that only sees integers;
+- "Class 5 / 10-year-old" hardcoded in the persona, the readability ceiling and the regeneration feedback;
+- plain-text input with no math rendering.
+
+Founder choices, asked up front:
+1. **MathLive structured input**, emitting MathJSON, for Classes 6–12.
+2. **One grade at a time** (6 → 7 → … → 12), after a shared engine refactor (Phase S0).
+3. **Structured two-column proofs** (statement + reason from a closed per-chapter list) for theorem chapters; constructions are answer-check only.
+4. **Data:** official NCERT/CBSE PDFs (Arnav supplies the textbooks) **plus** scraped solution sites, under D83's gitignored posture.
+
+**Why:**
+- MathJSON from a visual editor is exactly what D12 originally asked for ("an unambiguous structured value — small JSON AST"). D12's rationale (notation-ambiguity bugs) is far stronger above Class 5: implicit multiplication, nested fractions, exponents and function application are where free-text parsing fails worst.
+- D41's founder override (universal free text) was made for Class 5 arithmetic. It still stands *for Class 5*, and that class's existing text grammars and golden suites are untouched. It is not extended to 6–12.
+- Engine-first avoids repeating D59's lesson (copy-pasted per-topic modules silently drifting) at 110-chapter scale.
+- Alternatives offered and not chosen: keeping plain free text (rejected by the founder); building all grades in parallel or an engine-first tiered rollout (the founder chose strictly one grade at a time); answer-check-only proofs.
+
+**Affects:** Everything below, from D88 onward.
+**Supersedes:** D41's universal-free-text clause, for Classes 6–12 only (D12 is restored there). D19's "ship one topic slice" sequencing is replaced by "ship one *grade* at a time on a shared engine".
+**Still open, needs Arnav (plan Part C):**
+- Groq limits and budget, and whether a larger model is allowed for Classes 11–12;
+- Marker/Nougat (local) vs Mathpix (API key) for math-aware PDF extraction;
+- subject-expert reviewers for each grade band;
+- Hindi medium and Applied Mathematics scope;
+- DPDP counsel status;
+- copyright sign-off on solution-site scraping.
+
+### D88 — Grade-agnostic math core: unevaluated sympy trees, three-valued equivalence, form constraints, hard size limits, no `eval` anywhere (2026-10-04)
+**Decision:** New `backend/src/studyhelp/mathexpr/` package, the foundation every Class 6–12 stage builds on:
+- `values.py` — four typed values: `ExprValue`, `RelationValue`, `SequenceValue`, `TextValue`. All symbols are real-valued and interned, so a student's `x` and an authored `x` are the same sympy Symbol.
+- `builders.py` — unevaluated (`evaluate=False`) constructors:
+  - `4/6` stays `Mul(4, Pow(6, -1))`, never an auto-reduced `Rational`;
+  - decimals are 40-digit `Float`s, exactified back to `Rational`s from their own digits before any symbolic work.
+- `mathjson.py` — converts non-canonical MathJSON to a value through a closed head whitelist with band-scoped subsets (`ARITHMETIC_HEADS` ⊂ `ALGEBRA_HEADS` ⊂ `SECONDARY_HEADS` ⊂ `SENIOR_HEADS`). The frontend must send `ce.parse(latex, {canonical: false})`, because canonical form reduces `4/6` and reorders terms. `["Error", …]` nodes and unknown heads fail closed.
+- `text_parser.py` — a hand-written recursive-descent grammar for *authored* milestones, *LLM-draft* math spans (leakage v2) and tests. Never used for student input on Classes 6–12.
+- `equivalence.py` — returns `EQUIVALENT` / `NOT_EQUIVALENT` / `UNDECIDED`:
+  - Expressions: seeded random-rational probing at 40 digits first; a single disagreement is a decisive counterexample. Then bounded symbolic confirmation (`expand`/`cancel`/`trigsimp`, never an open-ended `simplify()`).
+  - Relations: solution-set equality over ℝ, with a proportional fast path (`d₁ = k·d₂`, k≠0; k>0 for inequalities). Falls back to `solveset`, and returns UNDECIDED on a `ConditionSet`, on multivariate non-proportional cases, or on solver failure.
+  - `relation_sides_match()` separates "is this the authored milestone" (`x = 3.5` vs `x = 7/2`) from "is this merely solution-equivalent" (`2x = 7`).
+- `forms.py` — form constraints (`integer`, `reduced_fraction`, `decimal`, `solved_for:<var>`, `expanded`, `collected`, `simplified`, `factored`), read off the literal tree.
+- `limits.py` — caps enforced on everything a parser builds: 400 nodes, integers up to 10³⁰, |exponent| ≤ 200, no power towers, factorial argument ≤ 200.
+- `render.py` — text and LaTeX rendering that preserves literal form.
+
+**Why:**
+- Exact-field matching (D11/D23-era) can't accept the infinitely many correct forms of an algebra step. Equivalence has to be decided mathematically, and must be allowed to say "I can't tell". UNDECIDED maps to D2's false-negative passthrough rather than a guessed verdict.
+- Numeric-first gives speed and decisive counterexamples. Keeping the symbolic steps bounded keeps a hostile input from hanging a request.
+- Equivalence alone isn't enough: `14/4` is equivalent to `7/2` but isn't "simplified". Form constraints are therefore a separate, explicit layer, and they need literal trees, which is why `evaluate=False` is used throughout.
+- Rejected alternatives:
+  - `sympy.parse_expr`/`sympify` on strings: both `eval` generated code, the same reason D24 rejected formula-string interpretation.
+  - Server-side LaTeX parsing: notation ambiguity, the D12 failure mode.
+  - Canonical MathJSON: destroys literal form.
+  - Open-ended `simplify()`: unbounded runtime on adversarial input.
+
+**Affects:** The new package, plus 130 unit tests in `tests/unit/mathexpr/` (including fail-closed and size-limit cases). Nothing existing changed; Class 5's per-topic grammars are untouched.

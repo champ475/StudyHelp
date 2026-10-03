@@ -533,3 +533,24 @@ Founder asked to (a) show the D84 confidence scores in the frontend, out of 100 
 - **Structural changes:** 10 top-level sections collapsed to 5 (Research Gap folded into the Introduction's problem statement and the Literature Review's synthesis; System Overview + Methodology/System Design + Comparative Positioning merged into one Architecture section; Implementation + Proposed Evaluation + Discussion merged into one Methodology section, with Discussion's limitations/generalizability/threats-to-validity content becoming Methodology §4.5). Figure count cut from 13 to 6 — the four literature-synthesis bar/forest-plot charts (former Figures 5–9) were dropped since their numbers are already stated inline in Literature Review prose; kept only the architecture/pipeline diagrams and the two novel data visualizations (positioning quadrant, syllabus coverage map) that aren't otherwise stated in text.
 - **What did not change:** every citation, cited finding, statistic, research question/hypothesis, table row, and limitation from v1.0 is present in v2.0 — the cut targeted repeated cross-section restatement of the same finding (e.g., DPDP consent requirements were stated once instead of five times; Hazra et al.'s leakage-escalation finding explained in full once instead of three times) and structural overhead (front-matter boilerplate, per-subsection figure caption blocks), not scientific content.
 - **Not done:** no `.docx` generated for v2.0 — the existing paper's docx build (`docs/paper/scratch/build_paper.js`) is a hand-transcribed JS script, not a markdown-driven converter, so producing a matching docx would mean re-transcribing the restructured content into that script; left for the founder to request explicitly if needed. Figures remain placeholders in both versions pending external image generation.
+
+## 2026-10-04 — Classes 5–12 scale-up: plan approved; Phase S0 unit 1 (math core)
+
+- **Plan approved by Arnav:** the full pipeline for NCERT/CBSE maths, Classes 5–12.
+  - Build order: engine first, then one grade at a time (S0 engine refactor, then S1 Class 6 through S7 Class 12).
+  - Inputs: MathLive structured input, two-column structured proofs, textbooks supplied by Arnav, plus scraped solution sites.
+  - A 29-item audit of flaws in the current pipeline is recorded with the plan.
+  - See ARCHITECTURE.md D87.
+- **New `backend/src/studyhelp/mathexpr/`** (ARCHITECTURE.md D88):
+  - typed math values;
+  - unevaluated sympy builders that preserve literal form;
+  - a whitelisted, non-canonical MathJSON converter with band-scoped head sets;
+  - a restricted recursive-descent text grammar, used only for authored milestones and LLM-draft spans (never for student input in Classes 6–12);
+  - three-valued equivalence: numeric probing, bounded symbolic confirmation, and solution-set equality for relations;
+  - form constraints;
+  - text and LaTeX rendering;
+  - hard size limits on untrusted input.
+
+  No `eval`, `parse_expr` or `sympify` is called on untrusted text anywhere.
+- **Tests:** 130 new unit tests in `tests/unit/mathexpr/`, all passing. ruff and strict mypy are clean on the package. The existing suite is unchanged (801 unit+golden tests passed on the baseline taken before this work).
+- **Branch:** `scale-up/s0-engine`. The UTF-8 logging fix from the 2026-09-25 entry above was already in the working tree uncommitted; it was committed first, as its own commit.

@@ -1,0 +1,321 @@
+"""MathJSON (MathLive / Cortex Compute Engine, *non-canonical* form) →
+`MathValue`, through a closed whitelist of heads.
+
+This is the Class 6–12 student input path (ARCHITECTURE.md D87, restoring
+D12): the MathLive editor turns what the child builds visually into a
+structured AST, and this module maps that AST onto unevaluated sympy
+nodes. There's no string parsing of any kind here — a raw string in the
+tree is only ever a symbol name or a quoted string literal — and an
+unknown head, an `Error` node, or a value over `limits.py`'s caps fails
+closed with `ValueError`. The verifier reports that as a malformed step.
+
+The frontend must send the **non-canonical** form
+(`ce.parse(latex, {canonical: false}).json`): canonicalisation reduces
+`4/6` to `2/3` and reorders terms, destroying the literal form that form
+constraints (`forms.py`) check.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Any
+
+import sympy
+
+from studyhelp.mathexpr import builders
+from studyhelp.mathexpr.limits import MAX_NODES, check_limits
+from studyhelp.mathexpr.values import (
+    ExprValue,
+    MathValue,
+    RelationOp,
+    RelationValue,
+    SequenceBracket,
+    SequenceValue,
+    TextValue,
+    symbol,
+)
+
+_SYMBOL_CONSTANTS: dict[str, Any] = {
+    "Pi": sympy.pi,
+    "ExponentialE": sympy.E,
+    "ImaginaryUnit": sympy.I,
+}
+_RELATIONS: dict[str, RelationOp] = {
+    "Equal": "=",
+    "NotEqual": "!=",
+    "Less": "<",
+    "LessEqual": "<=",
+    "Greater": ">",
+    "GreaterEqual": ">=",
+}
+_UNARY_FUNCTIONS = {
+    "Sin": "sin",
+    "Cos": "cos",
+    "Tan": "tan",
+    "Cot": "cot",
+    "Sec": "sec",
+    "Csc": "csc",
+    "Ln": "ln",
+    "Exp": "exp",
+    "Abs": "abs",
+    "Sqrt": "sqrt",
+    "Factorial": "factorial",
+}
+_SEQUENCE_HEADS: dict[str, SequenceBracket] = {
+    "Sequence": "none",
+    "List": "bracket",
+    "Tuple": "paren",
+    "Set": "brace",
+    "Pair": "paren",
+    "Triple": "paren",
+}
+
+ARITHMETIC_HEADS = frozenset(
+    {
+        "Add",
+        "Subtract",
+        "Negate",
+        "Multiply",
+        "Divide",
+        "Rational",
+        "InvisibleOperator",
+        "Delimiter",
+        "Sequence",
+        "List",
+        "Tuple",
+        "Set",
+        "Pair",
+        "Triple",
+        *_RELATIONS,
+    }
+)
+ALGEBRA_HEADS = ARITHMETIC_HEADS | {"Power", "Square", "Sqrt", "Root", "Abs"}
+SECONDARY_HEADS = ALGEBRA_HEADS | {"Sin", "Cos", "Tan", "Cot", "Sec", "Csc"}
+SENIOR_HEADS = SECONDARY_HEADS | {"Ln", "Log", "Exp", "Factorial"}
+ALL_HEADS = SENIOR_HEADS
+
+
+class _Converter:
+    def __init__(self, allowed_heads: frozenset[str]) -> None:
+        self.allowed = allowed_heads
+        self.visited = 0
+
+    def tick(self) -> None:
+        self.visited += 1
+        if self.visited > MAX_NODES:
+            raise ValueError("math input too large")
+
+    # --- entry ------------------------------------------------------------
+    def value(self, node: Any) -> MathValue:
+        node = self._unwrap_object(node)
+        if isinstance(node, list) and node:
+            head = node[0]
+            if head in _RELATIONS:
+                self._require(head)
+                if len(node) != 3:
+                    raise ValueError("chained relations are not supported")
+                return RelationValue(
+                    lhs=self.expr(node[1]), op=_RELATIONS[head], rhs=self.expr(node[2])
+                )
+            if head in _SEQUENCE_HEADS:
+                self._require(head)
+                items = self._sequence_items(node[1:])
+                if head == "Sequence" and len(items) == 1:
+                    return items[0]
+                return SequenceValue(items=tuple(items), bracket=_SEQUENCE_HEADS[head])
+            if head == "Delimiter":
+                self._require(head)
+                inner = node[1] if len(node) > 1 else ["Sequence"]
+                inner = self._unwrap_object(inner)
+                if isinstance(inner, list) and inner and inner[0] == "Sequence":
+                    items = self._sequence_items(inner[1:])
+                    if len(items) == 1:
+                        return items[0]
+                    return SequenceValue(items=tuple(items), bracket="paren")
+        if isinstance(node, str) and node.startswith("'") and node.endswith("'") and len(node) > 1:
+            return TextValue(node[1:-1])
+        return ExprValue(self.expr(node))
+
+    def _sequence_items(self, raw_items: list[Any]) -> list[MathValue]:
+        return [self.value(item) for item in raw_items]
+
+    # --- expressions --------------------------------------------------------
+    def expr(self, node: Any) -> Any:
+        self.tick()
+        node = self._unwrap_object(node)
+        if isinstance(node, bool):
+            raise ValueError("boolean is not a number")
+        if isinstance(node, int | float):
+            return builders.number(node)
+        if isinstance(node, dict):
+            if "num" in node:
+                return builders.number(str(node["num"]).rstrip("."))
+            raise ValueError("unsupported MathJSON object")
+        if isinstance(node, str):
+            return self._symbol(node)
+        if not isinstance(node, list) or not node or not isinstance(node[0], str):
+            raise ValueError("malformed MathJSON")
+        head, args = node[0], node[1:]
+        if head == "Error":
+            raise ValueError("the editor reported a syntax error")
+        self._require(head)
+        handler = self._HANDLERS.get(head)
+        if handler is not None:
+            return handler(self, args)
+        if head in _UNARY_FUNCTIONS:
+            if len(args) != 1:
+                raise ValueError(f"{head} takes one argument")
+            return builders.function(_UNARY_FUNCTIONS[head], self.expr(args[0]))
+        raise ValueError(f"unsupported MathJSON head '{head}'")
+
+    def _require(self, head: str) -> None:
+        if head not in self.allowed:
+            raise ValueError(f"'{head}' is not allowed at this level")
+
+    @staticmethod
+    def _unwrap_object(node: Any) -> Any:
+        if isinstance(node, dict):
+            if "fn" in node:
+                return node["fn"]
+            if "sym" in node:
+                return node["sym"]
+            if "str" in node:
+                return f"'{node['str']}'"
+        return node
+
+    def _symbol(self, name: str) -> Any:
+        if name in _SYMBOL_CONSTANTS:
+            return _SYMBOL_CONSTANTS[name]
+        if name.startswith("'"):
+            raise ValueError("text can't appear inside an expression")
+        if not name.isidentifier() or len(name) > 12:
+            raise ValueError(f"unsupported symbol '{name}'")
+        return symbol(name)
+
+    def _flatten(self, head: str, args: list[Any]) -> list[Any]:
+        flat: list[Any] = []
+        for arg in args:
+            unwrapped = self._unwrap_object(arg)
+            if isinstance(unwrapped, list) and unwrapped and unwrapped[0] == head:
+                flat.extend(self._flatten(head, unwrapped[1:]))
+            else:
+                flat.append(arg)
+        return flat
+
+    def _add(self, args: list[Any]) -> Any:
+        terms = [self.expr(a) for a in self._flatten("Add", args)]
+        if not terms:
+            raise ValueError("empty sum")
+        return terms[0] if len(terms) == 1 else builders.add(*terms)
+
+    def _subtract(self, args: list[Any]) -> Any:
+        if not args:
+            raise ValueError("empty subtraction")
+        if len(args) == 1:
+            return builders.neg(self.expr(args[0]))
+        first = self.expr(args[0])
+        rest = [builders.neg(self.expr(a)) for a in args[1:]]
+        return builders.add(first, *rest)
+
+    def _negate(self, args: list[Any]) -> Any:
+        if len(args) != 1:
+            raise ValueError("Negate takes one argument")
+        return builders.neg(self.expr(args[0]))
+
+    def _multiply(self, args: list[Any]) -> Any:
+        factors = [self.expr(a) for a in self._flatten("Multiply", args)]
+        if not factors:
+            raise ValueError("empty product")
+        return factors[0] if len(factors) == 1 else builders.mul(*factors)
+
+    def _invisible(self, args: list[Any]) -> Any:
+        unwrapped = [self._unwrap_object(a) for a in args]
+        # `3\frac{1}{2}` — a whole number juxtaposed with a simple fraction
+        # is a mixed number in school notation, not 3 × 1/2.
+        if (
+            len(unwrapped) == 2
+            and isinstance(unwrapped[0], int)
+            and not isinstance(unwrapped[0], bool)
+            and isinstance(unwrapped[1], list)
+            and len(unwrapped[1]) == 3
+            and unwrapped[1][0] in ("Divide", "Rational")
+            and all(isinstance(x, int) and not isinstance(x, bool) for x in unwrapped[1][1:])
+        ):
+            self.tick()
+            return builders.mixed(unwrapped[0], unwrapped[1][1], unwrapped[1][2])
+        return self._multiply(args)
+
+    def _divide(self, args: list[Any]) -> Any:
+        if len(args) != 2:
+            raise ValueError("Divide takes two arguments")
+        return builders.div(self.expr(args[0]), self.expr(args[1]))
+
+    def _power(self, args: list[Any]) -> Any:
+        if len(args) != 2:
+            raise ValueError("Power takes two arguments")
+        return builders.power(self.expr(args[0]), self.expr(args[1]))
+
+    def _square(self, args: list[Any]) -> Any:
+        if len(args) != 1:
+            raise ValueError("Square takes one argument")
+        return builders.power(self.expr(args[0]), sympy.Integer(2))
+
+    def _root(self, args: list[Any]) -> Any:
+        if len(args) != 2:
+            raise ValueError("Root takes two arguments")
+        return builders.root(self.expr(args[0]), self.expr(args[1]))
+
+    def _log(self, args: list[Any]) -> Any:
+        if len(args) == 1:
+            # School convention: log without a base is base 10.
+            return builders.function("log", self.expr(args[0]), sympy.Integer(10))
+        if len(args) == 2:
+            return builders.function("log", self.expr(args[0]), self.expr(args[1]))
+        raise ValueError("Log takes one or two arguments")
+
+    def _delimiter(self, args: list[Any]) -> Any:
+        if not args:
+            raise ValueError("empty brackets")
+        inner = self._unwrap_object(args[0])
+        if isinstance(inner, list) and inner and inner[0] == "Sequence":
+            if len(inner) != 2:
+                raise ValueError("a list can't appear inside an expression")
+            return self.expr(inner[1])
+        return self.expr(inner)
+
+    _HANDLERS: dict[str, Callable[[_Converter, list[Any]], Any]] = {
+        "Add": _add,
+        "Subtract": _subtract,
+        "Negate": _negate,
+        "Multiply": _multiply,
+        "InvisibleOperator": _invisible,
+        "Divide": _divide,
+        "Rational": _divide,
+        "Power": _power,
+        "Square": _square,
+        "Root": _root,
+        "Log": _log,
+        "Delimiter": _delimiter,
+    }
+
+
+def _check(value: MathValue) -> MathValue:
+    if isinstance(value, ExprValue):
+        check_limits(value.expr)
+    elif isinstance(value, RelationValue):
+        check_limits(value.lhs)
+        check_limits(value.rhs)
+    elif isinstance(value, SequenceValue):
+        for item in value.items:
+            _check(item)
+    return value
+
+
+def from_mathjson(node: Any, *, allowed_heads: frozenset[str] = ALL_HEADS) -> MathValue:
+    """Convert a non-canonical MathJSON tree. Raises `ValueError` on
+    anything outside the whitelist, on editor `Error` nodes, and over the
+    size limits."""
+    try:
+        return _check(_Converter(allowed_heads).value(node))
+    except RecursionError as exc:
+        raise ValueError("math input nested too deeply") from exc

@@ -1,0 +1,131 @@
+"""Unevaluated sympy constructors shared by both parsers (`text_parser.py`
+for authored/LLM text, `mathjson.py` for student MathJSON), so the same
+written form produces the same tree whichever way it arrived.
+
+Literal-form conventions (what `forms.py` relies on):
+
+- integer literal → `sympy.Integer` (a negated literal is `Integer(-n)`)
+- decimal literal → `sympy.Float` at `DECIMAL_DPS` precision; exactified
+  back to a `Rational` from its own digits before any symbolic solve
+- `a / b` → `Mul(a, Pow(b, -1))`, unevaluated, never an auto-reduced
+  `Rational` — `4/6` must stay distinguishable from `2/3`
+- `a - b` → `Add(a, neg(b))`
+- mixed number `3 1/2` → `Add(3, 1/2)` with the fraction kept literal
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from decimal import Decimal, InvalidOperation
+from typing import Any
+
+import sympy
+
+DECIMAL_DPS = 40
+
+
+def number(raw: str | int | float) -> Any:
+    if isinstance(raw, bool):
+        raise ValueError("boolean is not a number")
+    if isinstance(raw, int):
+        return sympy.Integer(raw)
+    text = repr(raw) if isinstance(raw, float) else raw.strip()
+    try:
+        parsed = Decimal(text)
+    except InvalidOperation as exc:
+        raise ValueError(f"'{raw}' is not a number") from exc
+    if not parsed.is_finite():
+        raise ValueError(f"'{raw}' is not a finite number")
+    if "." not in text and "e" not in text.lower():
+        return sympy.Integer(int(parsed))
+    return sympy.Float(text, DECIMAL_DPS)
+
+
+def neg(a: Any) -> Any:
+    if isinstance(a, sympy.Integer | sympy.Float):
+        return -a
+    return sympy.Mul(sympy.Integer(-1), a, evaluate=False)
+
+
+def add(*terms: Any) -> Any:
+    """Never flattens: the parsers collect a whole `a + b - c` chain into
+    one call, so a nested `Add` here is always a parenthesised group the
+    student actually wrote (`2(x + 1)` stays a product of a sum)."""
+    return sympy.Add(*terms, evaluate=False)
+
+
+def sub(a: Any, b: Any) -> Any:
+    return add(a, neg(b))
+
+
+def mul(*factors: Any) -> Any:
+    return sympy.Mul(*factors, evaluate=False)
+
+
+def div(a: Any, b: Any) -> Any:
+    if b == 0:
+        raise ValueError("division by zero")
+    return sympy.Mul(a, sympy.Pow(b, sympy.Integer(-1), evaluate=False), evaluate=False)
+
+
+def power(base: Any, exponent: Any) -> Any:
+    return sympy.Pow(base, exponent, evaluate=False)
+
+
+def sqrt(arg: Any) -> Any:
+    return sympy.Pow(arg, sympy.Rational(1, 2), evaluate=False)
+
+
+def root(arg: Any, degree: Any) -> Any:
+    return sympy.Pow(arg, sympy.Pow(degree, sympy.Integer(-1), evaluate=False), evaluate=False)
+
+
+def mixed(whole: int, numerator: int, denominator: int) -> Any:
+    if denominator == 0:
+        raise ValueError("division by zero")
+    return sympy.Add(
+        sympy.Integer(whole),
+        div(sympy.Integer(numerator), sympy.Integer(denominator)),
+        evaluate=False,
+    )
+
+
+_FUNCTIONS: dict[str, Callable[..., Any]] = {
+    "sin": lambda x: sympy.sin(x, evaluate=False),
+    "cos": lambda x: sympy.cos(x, evaluate=False),
+    "tan": lambda x: sympy.tan(x, evaluate=False),
+    "cot": lambda x: sympy.cot(x, evaluate=False),
+    "sec": lambda x: sympy.sec(x, evaluate=False),
+    "csc": lambda x: sympy.csc(x, evaluate=False),
+    "ln": lambda x: sympy.log(x, evaluate=False),
+    "log": lambda x, base=None: (
+        sympy.log(x, evaluate=False)
+        if base is None
+        else div(sympy.log(x, evaluate=False), sympy.log(base, evaluate=False))
+    ),
+    "exp": lambda x: sympy.exp(x, evaluate=False),
+    "abs": lambda x: sympy.Abs(x, evaluate=False),
+    "sqrt": sqrt,
+    "factorial": lambda x: sympy.factorial(x, evaluate=False),
+}
+
+FUNCTION_NAMES = frozenset(_FUNCTIONS)
+
+
+def function(name: str, *args: Any) -> Any:
+    try:
+        builder = _FUNCTIONS[name]
+    except KeyError:
+        raise ValueError(f"unsupported function '{name}'") from None
+    try:
+        return builder(*args)
+    except TypeError as exc:
+        raise ValueError(f"wrong number of arguments to '{name}'") from exc
+
+
+CONSTANTS: dict[str, Any] = {
+    "pi": sympy.pi,
+    "π": sympy.pi,
+    "e": sympy.E,
+    "i": sympy.I,
+}
