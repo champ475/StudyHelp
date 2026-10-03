@@ -129,6 +129,10 @@ async def _pipeline_events(
         yield "error", {"detail": str(exc)}
         return
 
+    # The class whose persona/readability/prompt band applies this turn
+    # (ARCHITECTURE.md D89): the problem's own class for now; the
+    # student's enrolled grade once the curriculum registry lands (D90).
+    student_class = problem.ncert_ref.ncert_class
     state = ProblemState(problem=problem, accepted_step_ids=request.accepted_step_ids)
     verify_result = verifier.verify_step(state, request.student_step)
 
@@ -200,6 +204,7 @@ async def _pipeline_events(
                     student_fields=structured_student_fields,
                     discrepant_fields=discrepant,
                     event_id=verdict_event.id,
+                    student_class=student_class,
                 )
                 yield "classification", dataclasses.asdict(classification)
 
@@ -220,13 +225,9 @@ async def _pipeline_events(
             effective_verify_result = verify_result.model_copy(update={"is_valid": False})
 
         problem_is_complete = bool(
-            target_node is not None
-            and not target_node.next
-            and effective_verify_result.is_valid
+            target_node is not None and not target_node.next and effective_verify_result.is_valid
         )
-        step_type = (
-            target_node.type if target_node is not None else request.student_step.step_type
-        )
+        step_type = target_node.type if target_node is not None else request.student_step.step_type
 
         state_store = DialogueStateStore(get_redis())
         dialogue_result = await handle_step_submission(
@@ -243,6 +244,7 @@ async def _pipeline_events(
             timing_policy=request.timing_policy,
             problem_is_complete=problem_is_complete,
             given=problem.given,
+            student_class=student_class,
         )
     except Exception:
         # The verifier's verdict already streamed and is durable regardless

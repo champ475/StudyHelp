@@ -21,6 +21,7 @@ from studyhelp.calibration.scoring import score_decide, score_generate, score_te
 from studyhelp.calibration.stage import StageConfidence
 from studyhelp.classification.classifier import ClassificationResult
 from studyhelp.config import get_settings
+from studyhelp.curriculum.profiles import DEFAULT_CLASS, GradeProfile, profile_for_class
 from studyhelp.dialogue.diagram_hint import should_attach_diagram_hint, should_reveal_symmetry_lines
 from studyhelp.dialogue.leakage_filter import contains_leakage
 from studyhelp.dialogue.readability_gate import flesch_kincaid_grade, passes_readability
@@ -240,6 +241,7 @@ async def _run_gated_generate(
     build_request: Callable[[str | None], GenerateRequest],
     protected_values: list[int | str],
     resolved_max_grade: float,
+    profile: GradeProfile,
     session_id: str,
     problem_id: str,
 ) -> _GatedGenerateResult:
@@ -281,18 +283,20 @@ async def _run_gated_generate(
                 "different numbers than every one of those."
             )
             continue
-        if not passes_readability(generated.message, resolved_max_grade):
+        vocabulary = profile.technical_vocabulary
+        if not passes_readability(generated.message, resolved_max_grade, vocabulary=vocabulary):
             logger.warning(
                 "dialogue_readability_gate_rejected",
                 session_id=session_id,
                 problem_id=problem_id,
                 attempt=attempt,
                 max_grade=resolved_max_grade,
-                actual_grade=flesch_kincaid_grade(generated.message),
+                actual_grade=flesch_kincaid_grade(generated.message, vocabulary=vocabulary),
                 rejected_message=generated.message[:300],
             )
             regeneration_feedback = (
-                "Your previous draft was too complex for a 10-year-old to read comfortably. "
+                f"Your previous draft was too complex for {profile.reader_phrase} to read "
+                "comfortably. "
                 "Rewrite it using shorter sentences and simpler, more common words."
             )
             continue
@@ -300,7 +304,7 @@ async def _run_gated_generate(
             message=generated.message,
             attempts_used=attempt,
             exhausted=False,
-            readability_grade=flesch_kincaid_grade(generated.message),
+            readability_grade=flesch_kincaid_grade(generated.message, vocabulary=vocabulary),
         )
     return _GatedGenerateResult(
         message=None, attempts_used=MAX_GATE_REGENERATION_ATTEMPTS + 1, exhausted=True
@@ -317,6 +321,7 @@ async def _generate_concept_check_message(
     student_fields: dict[str, Any],
     conversation: list[ConversationTurn],
     resolved_max_grade: float,
+    profile: GradeProfile,
     session_id: str,
     problem_id: str,
 ) -> tuple[str, StageConfidence]:
@@ -364,9 +369,11 @@ async def _generate_concept_check_message(
             protected_values=protected_values,
             is_concept_check=True,
             regeneration_feedback=feedback,
+            student_class=profile.student_class,
         ),
         protected_values=protected_values,
         resolved_max_grade=resolved_max_grade,
+        profile=profile,
         session_id=session_id,
         problem_id=problem_id,
     )
@@ -405,12 +412,20 @@ async def handle_step_submission(
     given: dict[str, Any] | None = None,
     readability_max_grade: float | None = None,
     turn_budget: int | None = None,
+    student_class: int = DEFAULT_CLASS,
 ) -> DialogueTurnResult:
     settings = get_settings()
+    profile = profile_for_class(student_class)
+    # Precedence: an explicit per-call override, then an operator-wide env
+    # override (READABILITY_MAX_GRADE), then the student's grade-band
+    # profile — which for Class 5 is the same 5.0 that used to be the
+    # hardcoded default (ARCHITECTURE.md D89).
     resolved_max_grade = (
         readability_max_grade
         if readability_max_grade is not None
         else settings.readability_max_grade
+        if settings.readability_max_grade is not None
+        else profile.readability_ceiling
     )
     resolved_turn_budget = turn_budget if turn_budget is not None else settings.dialogue_turn_budget
     resolved_given = given if given is not None else {}
@@ -444,6 +459,7 @@ async def handle_step_submission(
                 student_fields=student_fields,
                 conversation=existing.conversation,
                 resolved_max_grade=resolved_max_grade,
+                profile=profile,
                 session_id=session_id,
                 problem_id=problem_id,
             )
@@ -553,6 +569,7 @@ async def handle_step_submission(
         repeat_count=consecutive,
         analogy_hint=analogy_hint,
         given=resolved_given,
+        student_class=profile.student_class,
     )
     decide_consistency = await sample_with_consistency(
         llm_client.decide,
@@ -589,9 +606,11 @@ async def handle_step_submission(
             analogy_hint=analogy_hint,
             textbook_context=textbook_retrieval.text,
             regeneration_feedback=feedback,
+            student_class=profile.student_class,
         ),
         protected_values=protected_values,
         resolved_max_grade=resolved_max_grade,
+        profile=profile,
         session_id=session_id,
         problem_id=problem_id,
     )

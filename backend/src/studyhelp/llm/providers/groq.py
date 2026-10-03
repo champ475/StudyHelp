@@ -16,6 +16,7 @@ import json
 
 from groq import AsyncGroq
 
+from studyhelp.curriculum.profiles import profile_for_class
 from studyhelp.llm.client import (
     ClassifyRequest,
     ClassifyResponse,
@@ -24,19 +25,11 @@ from studyhelp.llm.client import (
     GenerateRequest,
     GenerateResponse,
 )
-from studyhelp.llm.prompts import DECIDE_SYSTEM_PROMPT, GENERATE_SYSTEM_PROMPT
-
-_CLASSIFY_SYSTEM_PROMPT = """You are a diagnostic assistant for a Class 5 (age ~10) math tutor. \
-You are NOT solving this problem — the correct answer is given to you. Your only job is to \
-explain the specific reasoning path that would produce the STUDENT's incorrect answer, given \
-their apparent approach. Do not re-derive the correct answer and simply note a discrepancy — \
-reason about why *this* answer follows from a plausible (if flawed) student process.
-
-You must pick the closest matching misconception from the CANDIDATES list provided, or say none \
-of them fit. Never invent a misconception outside the candidates given.
-
-Respond with a JSON object: {"misconception_id": <one of the candidate ids, or null if none fit>, \
-"rationale": <short explanation of the student's apparent reasoning path>}."""
+from studyhelp.llm.prompts import (
+    classify_system_prompt,
+    decide_system_prompt,
+    generate_system_prompt,
+)
 
 
 class GroqLLMProvider:
@@ -55,7 +48,9 @@ class GroqLLMProvider:
             }
         )
         raw = await self._chat_json(
-            _CLASSIFY_SYSTEM_PROMPT, user_content, temperature=request.sampling_temperature
+            classify_system_prompt(profile_for_class(request.student_class)),
+            user_content,
+            temperature=request.sampling_temperature,
         )
         return ClassifyResponse.model_validate(raw)
 
@@ -76,7 +71,9 @@ class GroqLLMProvider:
             }
         )
         raw = await self._chat_json(
-            DECIDE_SYSTEM_PROMPT, user_content, temperature=request.sampling_temperature
+            decide_system_prompt(profile_for_class(request.student_class)),
+            user_content,
+            temperature=request.sampling_temperature,
         )
         return DecideResponse.model_validate(raw)
 
@@ -106,7 +103,11 @@ class GroqLLMProvider:
         # changed the prompt too; bumping temperature here is a second,
         # independent nudge toward a genuinely different draft.
         temperature = 0.0 if request.regeneration_feedback is None else 0.6
-        raw = await self._chat_json(GENERATE_SYSTEM_PROMPT, user_content, temperature=temperature)
+        raw = await self._chat_json(
+            generate_system_prompt(profile_for_class(request.student_class)),
+            user_content,
+            temperature=temperature,
+        )
         return GenerateResponse.model_validate(raw)
 
     async def _chat_json(

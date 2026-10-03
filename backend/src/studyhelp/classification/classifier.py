@@ -19,6 +19,7 @@ from studyhelp.calibration.scoring import score_classify_llm, score_classify_rul
 from studyhelp.calibration.stage import StageConfidence
 from studyhelp.classification.rule_matcher import match_buggy_rule
 from studyhelp.config import get_settings
+from studyhelp.curriculum.profiles import DEFAULT_CLASS
 from studyhelp.db.repositories.misconception_repository import get_candidates
 from studyhelp.db.repositories.novel_error_repository import log_novel_error
 from studyhelp.llm.client import ClassifyRequest, LLMClient
@@ -59,6 +60,7 @@ async def classify_error(
     student_fields: dict[str, Any],
     discrepant_fields: list[str],
     event_id: int | None = None,
+    student_class: int = DEFAULT_CLASS,
 ) -> ClassificationResult:
     rule_match = match_buggy_rule(step_type, correct_fields, student_fields)
     if rule_match is not None:
@@ -78,6 +80,7 @@ async def classify_error(
         correct_step=correct_fields,
         student_step=student_fields,
         candidates=candidates,
+        student_class=student_class,
     )
     settings = get_settings()
     consistency = await sample_with_consistency(

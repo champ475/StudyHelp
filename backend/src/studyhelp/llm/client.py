@@ -46,6 +46,10 @@ class ClassifyRequest(BaseModel):
     extra self-consistency samples that measure agreement
     (`calibration/consistency.py`, ARCHITECTURE.md D86) — never for the
     answer itself."""
+    student_class: int = 5
+    """The student's class (5-12) — selects the grade-band system prompt
+    (`llm/prompts.py`, ARCHITECTURE.md D89). Defaults to 5 so every
+    pre-scale-up caller keeps the unchanged Class 5 prompt."""
 
 
 class ClassifyResponse(BaseModel):
@@ -92,6 +96,10 @@ class DecideRequest(BaseModel):
     live-testing Bug D)."""
     sampling_temperature: float = 0.0
     """Same contract as `ClassifyRequest.sampling_temperature` (D86)."""
+    student_class: int = 5
+    """The student's class (5-12) — selects the grade-band system prompt
+    (`llm/prompts.py`, ARCHITECTURE.md D89). Defaults to 5 so every
+    pre-scale-up caller keeps the unchanged Class 5 prompt."""
 
 
 class DecideResponse(BaseModel):
@@ -183,6 +191,10 @@ class GenerateRequest(BaseModel):
     same rejected text on every attempt, burning the whole retry budget on
     one guaranteed-identical draft before falling back to the generic
     canned message."""
+    student_class: int = 5
+    """The student's class (5-12) — selects the grade-band system prompt
+    (`llm/prompts.py`, ARCHITECTURE.md D89). Defaults to 5 so every
+    pre-scale-up caller keeps the unchanged Class 5 prompt."""
 
 
 class GenerateResponse(BaseModel):

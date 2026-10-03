@@ -7,6 +7,7 @@ documented in `.env.example` (ARCHITECTURE.md — no real secrets committed).
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,7 +25,16 @@ class Settings(BaseSettings):
     groq_model: str | None = None
 
     dialogue_turn_budget: int = 4
-    readability_max_grade: float = 5.0
+    readability_max_grade: float | None = None
+    """Operator-wide override of the Flesch-Kincaid ceiling. Unset (the
+    default), each message is gated at its student's grade-band ceiling
+    (`curriculum/profiles.py` — 5.0 for Class 5, as before; ARCHITECTURE.md
+    D89)."""
+
+    @field_validator("readability_max_grade", mode="before")
+    @classmethod
+    def _blank_means_unset(cls, value: object) -> object:
+        return None if isinstance(value, str) and not value.strip() else value
 
     rag_corpus_dir: str = "src/studyhelp/seed/fixtures/rag_corpus"
     rag_index_dir: str = "src/studyhelp/seed/fixtures/rag_index"

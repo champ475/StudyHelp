@@ -554,3 +554,21 @@ Founder asked to (a) show the D84 confidence scores in the frontend, out of 100 
   No `eval`, `parse_expr` or `sympify` is called on untrusted text anywhere.
 - **Tests:** 130 new unit tests in `tests/unit/mathexpr/`, all passing. ruff and strict mypy are clean on the package. The existing suite is unchanged (801 unit+golden tests passed on the baseline taken before this work).
 - **Branch:** `scale-up/s0-engine`. The UTF-8 logging fix from the 2026-09-25 entry above was already in the working tree uncommitted; it was committed first, as its own commit.
+
+## 2026-10-04 — Phase S0 unit 2: grade-band profiles; Class 5 hardcoding removed; readability gate v2
+
+- **New `curriculum/profiles.py`** (ARCHITECTURE.md D89): four bands (5 / 6–8 / 9–10 / 11–12). Each profile carries:
+  - audience and reader phrases;
+  - an FK ceiling equal to the class number, capped at 10;
+  - band technical vocabulary;
+  - the MathJSON head whitelist;
+  - whether LaTeX is used.
+- **Prompts are now per-grade functions:** persona, decide, generate and classify. The classify prompt moved out of `groq.py`. Class 5 renderings are byte-identical to what shipped, and a test pins this. Classes 6–12 get an age-appropriate register and a LaTeX notation rule.
+- **`student_class` is threaded end to end:** request models, the Groq provider, `classify_error`, `handle_step_submission`, and the sessions route (which uses the problem's class for now).
+- **Readability gate v2:** LaTeX spans and band vocabulary are excluded from FK scoring. Class 5 scores are unchanged.
+- **Fix:** `READABILITY_MAX_GRADE=5.0` in `.env.example` and `.env` would have pinned every grade to the Class 5 ceiling once ceilings became per-grade. A new test caught this: a Class 10 message scoring FK 7.2 was rejected against a 5.0 cap.
+  - The override is now optional (`None` by default; a blank value counts as unset).
+  - It is documented as opt-in.
+  - The local `.env` line is commented out.
+  - The test conftest neutralises the variable.
+- **Tests:** 30 new. Full unit+golden suite: 961 passed. mypy strict clean.

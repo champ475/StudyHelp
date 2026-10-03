@@ -62,6 +62,7 @@ from studyhelp.calibration.metrics import (
 )
 from studyhelp.calibration.scoring import GENERATE_FEATURES, generate_raw
 from studyhelp.config import get_settings
+from studyhelp.curriculum.profiles import profile_for_class
 from studyhelp.dialogue.orchestrator import MAX_GATE_REGENERATION_ATTEMPTS
 from studyhelp.evaluation.bug_injection import InjectedCase, inject_all
 from studyhelp.evaluation.deterministic import (
@@ -482,7 +483,9 @@ def fit_llm_stages(results: list[LLMCaseResult], seed: int) -> dict[str, Any]:
 
     # generate
     ge = [r for r in ok if r.generate_correct is not None and r.readability_grade is not None]
-    max_grade = get_settings().readability_max_grade
+    # This evaluation set is Class 5 only; per-band refits come with each
+    # grade's phase (ARCHITECTURE.md D89).
+    max_grade = get_settings().readability_max_grade or profile_for_class(5).readability_ceiling
     feats = [
         [
             float(r.attempts_used),

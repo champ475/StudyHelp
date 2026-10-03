@@ -25,6 +25,9 @@ def _force_mock_llm_provider(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LLM_PROVIDER", "mock")
     monkeypatch.setenv("GROQ_API_KEY", "")
     monkeypatch.setenv("GROQ_MODEL", "")
+    # Same reasoning: an operator override in a local .env must not leak
+    # into tests of per-grade readability ceilings (ARCHITECTURE.md D89).
+    monkeypatch.setenv("READABILITY_MAX_GRADE", "")
     config.get_settings.cache_clear()
     yield
     config.get_settings.cache_clear()

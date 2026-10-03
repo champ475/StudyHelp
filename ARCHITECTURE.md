@@ -614,3 +614,41 @@ Founder choices, asked up front:
   - Open-ended `simplify()`: unbounded runtime on adversarial input.
 
 **Affects:** The new package, plus 130 unit tests in `tests/unit/mathexpr/` (including fail-closed and size-limit cases). Nothing existing changed; Class 5's per-topic grammars are untouched.
+
+### D89 — Grade-band profiles replace every hardcoded "Class 5 / 10-year-old"; Class 5 prompts stay byte-identical; readability gate v2 scores prose only (2026-10-04)
+**Decision:** New `backend/src/studyhelp/curriculum/profiles.py` defines four bands: `primary` (Class 5), `middle` (6–8), `secondary` (9–10) and `senior` (11–12). A `GradeProfile` carries:
+- an audience phrase and a reader phrase, with the correct article ("an 11-year-old");
+- a readability ceiling equal to the student's class, capped at 10;
+- a band technical-vocabulary list;
+- the MathJSON head whitelist for that band (D88);
+- `uses_latex`.
+
+Everything that hardcoded Class 5 now reads from the profile:
+- **Prompts.** `llm/prompts.py`'s persona, decide, generate and classify prompts are now functions of the profile. The classify prompt moved here from `providers/groq.py`. For Class 5 each function renders **byte-for-byte** the text that shipped; this is pinned by a test against the old constants, which are kept as the Class 5 renderings. Classes 6–12 get:
+  - a band-appropriate register (still the "attentive parent" persona, made age-appropriate: never patronising to a teenager);
+  - "mathematical" rather than "arithmetic" operation wording;
+  - a `Grade N` reading-level line;
+  - rule 12: write maths as inline `$...$` LaTeX for KaTeX.
+- **Requests.** `ClassifyRequest`, `DecideRequest` and `GenerateRequest` gain `student_class` (default 5), and the Groq provider picks prompts from it.
+- **Orchestrator.** `handle_step_submission(student_class=...)` resolves the profile. The readability ceiling follows this precedence: explicit argument, then an operator env override, then the profile. The gate's regeneration feedback uses the profile's reader phrase. `classify_error(student_class=...)` takes the class too.
+- **Sessions route.** `api/routes/sessions.py` passes the problem's `ncert_class`. The student's enrolled grade replaces it once the curriculum registry exists (D90).
+- **Readability gate v2.** Before Flesch-Kincaid scoring, LaTeX spans become "this" and band-vocabulary words become "term". FK scoring `\frac{dy}{dx}` is noise, and "polynomial" shouldn't fail a Class 9 message on syllable count. Class 5 has an empty vocabulary list and no LaTeX, so its scores are unchanged (pinned by test).
+
+**A real latent bug found while testing this:** `.env.example` (and therefore every developer's `.env` copied from it) set `READABILITY_MAX_GRADE=5.0`. Once the ceiling became per-grade, that line would have silently pinned **every** class to the Class 5 ceiling. A Class 10 message correctly scored FK 7.2 was rejected at a 5.0 cap in the new test. Fixes:
+- `readability_max_grade` is now `float | None = None`, and a blank env value means unset;
+- `.env.example` documents the override as opt-in and leaves it commented out;
+- the local `backend/.env` line was commented out;
+- `tests/conftest.py` neutralises the variable, the same way it already neutralises the LLM provider.
+
+**Why:** Plan Part A flaws 13/14. A Class 12 student addressed as a 10-year-old, and correct terminology rejected by a Class-5 FK ceiling, would make the product unusable above primary. Keeping Class 5 byte-identical matters because the D86 calibration (`generate`'s Platt features include the readability margin) and every Class 5 golden suite were fitted on exactly that text and ceiling.
+
+Deviation from the plan: the profiles live in `curriculum/` rather than `dialogue/grade_profiles.py`, because both `llm/prompts.py` and `dialogue/` need them and placing them in `dialogue/` would create an import cycle.
+
+Deferred until the founder answers the Groq question (plan Part C #1), with nothing to route to yet: per-band model routing (e.g. a larger model for 11–12), and per-band judge prompts for evaluation (`evaluation/judge.py` is still Class 5 wording; it is refitted per band with each grade's calibration).
+
+**Affects:**
+- New: `curriculum/{__init__,profiles}.py`.
+- Changed: `llm/prompts.py`, `llm/client.py`, `llm/providers/groq.py`, `dialogue/orchestrator.py`, `dialogue/readability_gate.py`, `classification/classifier.py`, `api/routes/sessions.py`, `config.py`, `scripts/run_calibration.py`, `.env.example`, `tests/conftest.py`.
+- Tests: `tests/unit/curriculum/test_profiles.py`, `tests/unit/llm/test_prompts_by_grade.py`, `tests/unit/dialogue/test_readability_gate_v2.py`, `tests/unit/dialogue/test_orchestrator_grade_profile.py`.
+
+**Supersedes:** D9's single hardcoded Class-5 ceiling, which is now per grade. D9 itself (a measurable gate, not a prompt instruction) stands unchanged.
