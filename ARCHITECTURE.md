@@ -858,3 +858,29 @@ The trigger to revisit is retrieval latency over 50 ms at p95, or any single top
 - New: `rag/build.py`, `curriculum/ids.py` (grade-scoped id helpers, now also used by `skill_id_for`), `seed/fixtures/rag_manifests/class05.json`.
 - Changed: `scripts/build_rag_corpus.py` (rewritten), `rag/corpus.py`, `rag/retrieval.py`, `evaluation/rag_eval.py`, `db/repositories/curriculum_repository.py`.
 - Tests: `tests/unit/rag/test_build.py`, `tests/unit/curriculum/test_ids.py`.
+
+### D95 — Content scales through seeded parametric generators that emit committed, CAS-validated fixtures; generation is an authoring step, never a runtime one (2026-10-04)
+**Decision:** `content/generators.py` adds a registry of named, reviewable Python generators. Each one takes a seeded RNG and template parameters and returns a `Draft`: label, start, milestone nodes and final answer. The `Draft` is built with `content/builders.py`.
+
+Templates live in `seed/fixtures/content_templates/class<NN>/*.json` and specify the template id, generator, count, seed, `ncert_ref` and params.
+
+`scripts/generate_problems.py` expands every template into ordinary problem fixture files, which are committed and reviewed exactly like hand-written ones. The rules:
+- **Validation:** every generated problem must pass `validate_engine_problem()` (CAS-checked, D91) before anything is written.
+- **No duplicates:** problems are distinct by label within a template.
+- **Determinism:** the same template and seed produce byte-identical files.
+- **CI staleness check:** CI runs `generate_problems.py --check` in the golden job, so a committed fixture can never drift from its template.
+
+Two shared generators are included for Classes 6–8: `linear_equation_two_step` (optionally with reduced-fraction answers) and `simplify_linear_expression` (with an expanded milestone and a collected milestone). They ship as framework only. **No template is committed in S0**, because each grade's templates come after that grade's chapter audit is confirmed with Arnav (CLAUDE.md Phase-0 rule).
+
+**Why:** Plan flaw 20. The 140 hand-authored Class 5 problems took the whole first build, and roughly 110 more chapters can't be authored that way.
+
+Alternatives rejected:
+- Runtime generation (problems invented per session). Content would stop being reviewable and the research log would stop being reproducible. Every problem a child sees must be a reviewed, committed artefact.
+- LLM-authored problems. The model is not the arbiter of correctness (D1). An LLM may help *draft* misconceptions and proof reason lists later, always `review_status=pending` (D5), but the arithmetic of a problem comes from code plus CAS validation.
+
+**End-to-end evidence:** tests run every generated equation through the engine verifier (both milestones accepted) and inject the classic "transpose without changing sign" error, which the verifier rejects and the malrule engine classifies as `ALG1`. Generated simplifications accept both milestones.
+
+**Affects:**
+- New: `content/generators.py`, `scripts/generate_problems.py`, `seed/fixtures/content_templates/README.md`.
+- Changed: `.github/workflows/ci.yml` (staleness check).
+- Tests: `tests/unit/content/test_generators.py`.

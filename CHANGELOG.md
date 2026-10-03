@@ -657,3 +657,11 @@ Founder asked to (a) show the D84 confidence scores in the frontend, out of 100 
 - **Class 5 verification:** the rebuilt Class 5 corpus matches the previous build passage for passage, and the highest garble ratio on the real PDFs is 0.07%.
 - **pgvector:** deferred, with an explicit trigger for revisiting it (see D94).
 - **Tests:** 12 new. Unit+golden: 1090 passed. mypy strict clean.
+
+## 2026-10-04 — Phase S0 unit 8: parametric content generators
+
+- **Generator registry** (`content/generators.py`, ARCHITECTURE.md D95). Problems come from seeded, deterministic generators driven by JSON templates. Two shared generators are included for Classes 6–8: two-step linear equations and linear-expression simplification.
+- **`scripts/generate_problems.py`** turns templates into committed fixture files. Every generated problem is CAS-validated first.
+- **CI** fails if a committed generated fixture no longer matches its template (`--check`).
+- **No templates are committed yet.** Each grade's templates follow that grade's chapter audit.
+- **Tests:** 7 new, including generated problems run end to end through the engine verifier and the malrule engine. Unit+golden: 1097 passed.
