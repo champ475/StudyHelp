@@ -811,3 +811,83 @@ h3 {
 .diagram-question-icon {
   font-size: 1.1rem;
 }
+
+/* --- Classes 6-12 (ARCHITECTURE.md D87/D96) ------------------------------ */
+
+.verdict-banner.intermediate {
+  background: var(--success-50);
+  color: var(--success-700);
+  border: 1px solid var(--success-200);
+}
+
+.math-step-input {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1.5px solid var(--brand-400);
+  border-radius: var(--radius-sm);
+  font-size: 1.15rem;
+  background: var(--surface);
+  color: var(--ink-900);
+}
+
+.math-step-input:focus-within {
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 3px var(--brand-100);
+}
+
+.free-text-input.locked.math {
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+}
+
+.math-inline .katex {
+  font-size: 1.05em;
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.choice-button {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-900);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.choice-button.selected {
+  border-color: var(--brand-600);
+  background: var(--brand-50);
+  color: var(--brand-700);
+  font-weight: 600;
+}
+
+.grade-picker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.diagram-point {
+  fill: var(--brand-600);
+}
+
+.diagram-bar {
+  fill: var(--brand-400);
+}
+
+.diagram-curve {
+  stroke: var(--brand-600);
+  stroke-width: 2;
+}

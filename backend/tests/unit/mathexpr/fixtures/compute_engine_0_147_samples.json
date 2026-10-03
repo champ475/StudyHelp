@@ -1,0 +1,536 @@
+{
+ "compute_engine": "0.147.0",
+ "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine.",
+ "samples": [
+  {
+   "latex": "2x+3=7",
+   "mathjson": [
+    "Equal",
+    [
+     "Add",
+     [
+      "InvisibleOperator",
+      2,
+      "x"
+     ],
+     3
+    ],
+    7
+   ]
+  },
+  {
+   "latex": "x=\\frac{7}{2}",
+   "mathjson": [
+    "Equal",
+    "x",
+    [
+     "Divide",
+     7,
+     2
+    ]
+   ]
+  },
+  {
+   "latex": "\\frac{4}{6}",
+   "mathjson": [
+    "Divide",
+    4,
+    6
+   ]
+  },
+  {
+   "latex": "3\\frac{1}{2}",
+   "mathjson": [
+    "InvisibleOperator",
+    3,
+    [
+     "Divide",
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "latex": "-x^2+3x-5",
+   "mathjson": [
+    "Add",
+    [
+     "Negate",
+     [
+      "Power",
+      "x",
+      2
+     ]
+    ],
+    [
+     "Subtract",
+     [
+      "InvisibleOperator",
+      3,
+      "x"
+     ],
+     5
+    ]
+   ]
+  },
+  {
+   "latex": "2(x+1)",
+   "mathjson": [
+    "InvisibleOperator",
+    2,
+    [
+     "Delimiter",
+     [
+      "Add",
+      "x",
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "latex": "\\sqrt{8}",
+   "mathjson": [
+    "Sqrt",
+    8
+   ]
+  },
+  {
+   "latex": "\\sqrt[3]{27}",
+   "mathjson": [
+    "Root",
+    27,
+    3
+   ]
+  },
+  {
+   "latex": "(1,-2)",
+   "mathjson": [
+    "Delimiter",
+    [
+     "Sequence",
+     1,
+     [
+      "Negate",
+      2
+     ]
+    ],
+    "'(,)'"
+   ]
+  },
+  {
+   "latex": "\\{1,2,3\\}",
+   "mathjson": [
+    "Set",
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "latex": "2, 3, 5",
+   "mathjson": [
+    "Delimiter",
+    [
+     "Sequence",
+     2,
+     3,
+     5
+    ],
+    "','"
+   ]
+  },
+  {
+   "latex": "3.5",
+   "mathjson": 3.5
+  },
+  {
+   "latex": "x\\le4",
+   "mathjson": [
+    "LessEqual",
+    "x",
+    4
+   ]
+  },
+  {
+   "latex": "x\\ge -3",
+   "mathjson": [
+    "GreaterEqual",
+    "x",
+    [
+     "Negate",
+     3
+    ]
+   ]
+  },
+  {
+   "latex": "x\\ne 2",
+   "mathjson": [
+    "NotEqual",
+    "x",
+    2
+   ]
+  },
+  {
+   "latex": "\\sin^2x+\\cos^2x",
+   "mathjson": [
+    "Add",
+    [
+     "Power",
+     [
+      "Sin",
+      "x"
+     ],
+     2
+    ],
+    [
+     "Power",
+     [
+      "Cos",
+      "x"
+     ],
+     2
+    ]
+   ]
+  },
+  {
+   "latex": "\\sin(x)",
+   "mathjson": [
+    "Sin",
+    "x"
+   ]
+  },
+  {
+   "latex": "5!",
+   "mathjson": [
+    "Factorial",
+    5
+   ]
+  },
+  {
+   "latex": "2\\pi r",
+   "mathjson": [
+    "InvisibleOperator",
+    2,
+    "Pi",
+    "r"
+   ]
+  },
+  {
+   "latex": "|x-3|",
+   "mathjson": [
+    "Abs",
+    [
+     "Subtract",
+     "x",
+     3
+    ]
+   ]
+  },
+  {
+   "latex": "3x-x",
+   "mathjson": [
+    "Subtract",
+    [
+     "InvisibleOperator",
+     3,
+     "x"
+    ],
+    "x"
+   ]
+  },
+  {
+   "latex": "2\\times3",
+   "mathjson": [
+    "Multiply",
+    2,
+    3
+   ]
+  },
+  {
+   "latex": "6\\div2",
+   "mathjson": [
+    "Divide",
+    6,
+    2
+   ]
+  },
+  {
+   "latex": "2\\cdot x",
+   "mathjson": [
+    "Multiply",
+    2,
+    "x"
+   ]
+  },
+  {
+   "latex": "x^{-1}",
+   "mathjson": [
+    "Power",
+    "x",
+    [
+     "Negate",
+     1
+    ]
+   ]
+  },
+  {
+   "latex": "\\ln x",
+   "mathjson": [
+    "Ln",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\log_2 8",
+   "mathjson": [
+    "Lb",
+    8
+   ]
+  },
+  {
+   "latex": "\\log 100",
+   "mathjson": [
+    "Log",
+    100
+   ]
+  },
+  {
+   "latex": "e^x",
+   "mathjson": [
+    "Power",
+    "e",
+    "x"
+   ]
+  },
+  {
+   "latex": "0.25",
+   "mathjson": 0.25
+  },
+  {
+   "latex": "-3",
+   "mathjson": [
+    "Negate",
+    3
+   ]
+  },
+  {
+   "latex": "x-(2-x)",
+   "mathjson": [
+    "Subtract",
+    "x",
+    [
+     "Delimiter",
+     [
+      "Subtract",
+      2,
+      "x"
+     ]
+    ]
+   ]
+  },
+  {
+   "latex": "\\frac{x+1}{x-1}",
+   "mathjson": [
+    "Divide",
+    [
+     "Add",
+     "x",
+     1
+    ],
+    [
+     "Subtract",
+     "x",
+     1
+    ]
+   ]
+  },
+  {
+   "latex": "1.5\\times10^3",
+   "mathjson": {
+    "num": "1500.0"
+   }
+  },
+  {
+   "latex": "\\frac{3}{4}+\\frac{1}{8}",
+   "mathjson": [
+    "Add",
+    [
+     "Divide",
+     3,
+     4
+    ],
+    [
+     "Divide",
+     1,
+     8
+    ]
+   ]
+  },
+  {
+   "latex": "y=mx+c",
+   "mathjson": [
+    "Equal",
+    "y",
+    [
+     "Add",
+     [
+      "InvisibleOperator",
+      "m",
+      "x"
+     ],
+     "c"
+    ]
+   ]
+  },
+  {
+   "latex": "a^2+b^2=c^2",
+   "mathjson": [
+    "Equal",
+    [
+     "Add",
+     [
+      "Power",
+      "a",
+      2
+     ],
+     [
+      "Power",
+      "b",
+      2
+     ]
+    ],
+    [
+     "Power",
+     "c",
+     2
+    ]
+   ]
+  },
+  {
+   "latex": "\\tan\\theta",
+   "mathjson": [
+    "Tan",
+    "theta"
+   ]
+  },
+  {
+   "latex": "x<5",
+   "mathjson": [
+    "Less",
+    "x",
+    5
+   ]
+  },
+  {
+   "latex": "2x>-4",
+   "mathjson": [
+    "Greater",
+    [
+     "InvisibleOperator",
+     2,
+     "x"
+    ],
+    [
+     "Negate",
+     4
+    ]
+   ]
+  },
+  {
+   "latex": "\\frac{1}{2}x",
+   "mathjson": [
+    "InvisibleOperator",
+    [
+     "Divide",
+     1,
+     2
+    ],
+    "x"
+   ]
+  },
+  {
+   "latex": "-\\frac{3}{4}",
+   "mathjson": [
+    "Negate",
+    [
+     "Divide",
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "latex": "12.50",
+   "mathjson": 12.5
+  },
+  {
+   "latex": "x=-\\frac{7}{2}",
+   "mathjson": [
+    "Equal",
+    "x",
+    [
+     "Negate",
+     [
+      "Divide",
+      7,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "latex": "(x+1)(x-2)",
+   "mathjson": [
+    "InvisibleOperator",
+    [
+     "Delimiter",
+     [
+      "Add",
+      "x",
+      1
+     ]
+    ],
+    [
+     "Delimiter",
+     [
+      "Subtract",
+      "x",
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "latex": "x^2",
+   "mathjson": [
+    "Power",
+    "x",
+    2
+   ]
+  },
+  {
+   "latex": "2^{10}",
+   "mathjson": [
+    "Power",
+    2,
+    10
+   ]
+  },
+  {
+   "latex": "\\left(x+1\\right)^2",
+   "mathjson": [
+    "Power",
+    [
+     "Delimiter",
+     [
+      "Add",
+      "x",
+      1
+     ]
+    ],
+    2
+   ]
+  }
+ ]
+}

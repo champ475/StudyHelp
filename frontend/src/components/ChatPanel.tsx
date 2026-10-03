@@ -1,6 +1,7 @@
 import { getDiagramRenderer } from "../diagrams";
 import type { PipelineConfidence, PipelineConfidenceDetail, PublicProblem } from "../types";
 import { ConfidenceStrip } from "./ConfidenceStrip";
+import { MathText } from "./MathText";
 
 export interface ChatMessage {
   id: string;
@@ -56,7 +57,7 @@ interface ChatPanelProps {
 // (see api/client.ts, backend api/routes/sessions.py). Nothing rendered
 // here is a speculative, unvetted draft.
 export function ChatPanel({ messages, isThinking, problem }: ChatPanelProps) {
-  const DiagramRenderer = getDiagramRenderer(problem.ncert_ref.topic);
+  const DiagramRenderer = getDiagramRenderer(problem.ncert_ref.topic, problem.given);
   return (
     <div className="chat-panel" aria-live="polite" aria-label="Tutor messages">
       {messages.map((message) => {
@@ -73,7 +74,9 @@ export function ChatPanel({ messages, isThinking, problem }: ChatPanelProps) {
               {message.isReflection ? "💭" : "T"}
             </span>
             <div className="chat-bubble">
-              <p className="chat-bubble-text">{message.text}</p>
+              <p className="chat-bubble-text">
+                <MathText text={message.text} />
+              </p>
               {hintDiagram && <div className="diagram-panel diagram-hint">{hintDiagram}</div>}
               {message.confidence && <ConfidenceStrip confidence={message.confidence} detail={message.confidenceDetail} />}
             </div>

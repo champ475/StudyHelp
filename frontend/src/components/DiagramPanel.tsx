@@ -12,7 +12,7 @@ interface DiagramPanelProps {
 // it expects, or the light-check fallback has no `question` text) — in
 // that case this panel renders nothing rather than an empty box.
 export function DiagramPanel({ problem }: DiagramPanelProps): JSX.Element | null {
-  const Renderer = getDiagramRenderer(problem.ncert_ref.topic);
+  const Renderer = getDiagramRenderer(problem.ncert_ref.topic, problem.given);
   if (!Renderer) return null;
   const diagram = Renderer({ given: problem.given });
   if (!diagram) return null;

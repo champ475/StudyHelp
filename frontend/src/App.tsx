@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { createSession, fetchProblems } from "./api/client";
 import { IdentityPicker } from "./components/IdentityPicker";
 import { ProblemSolver } from "./components/ProblemSolver";
@@ -49,31 +49,57 @@ export default function App() {
 
   const [problems, setProblems] = useState<ProblemSummary[] | null>(null);
   const [catalogError, setCatalogError] = useState<string | null>(null);
+  const [selectedClass, setSelectedClass] = useState<number | null>(null);
   const [selectedChapter, setSelectedChapter] = useState<number | null>(null);
   const [problemId, setProblemId] = useState<string | null>(null);
+  const [studentGrade, setStudentGrade] = useState<number | null>(null);
 
   useEffect(() => {
     fetchProblems()
-      .then((loaded) => {
-        setProblems(loaded);
-        const first = loaded[0];
-        if (first) {
-          setSelectedChapter(resolvedChapter(first).chapter);
-          setProblemId(first.problem_id);
-        }
-      })
+      .then(setProblems)
       .catch((error: unknown) =>
         setCatalogError(error instanceof Error ? error.message : String(error)),
       );
   }, []);
 
-  const chapters = useMemo(() => groupByChapter(problems ?? []), [problems]);
+  // Class -> chapter -> problem (ARCHITECTURE.md D93). The catalog opens on
+  // the student's own class when it has content, else the first class.
+  const classes = useMemo(
+    () => Array.from(new Set((problems ?? []).map((p) => p.ncert_ref.class))).sort((a, b) => a - b),
+    [problems],
+  );
+  const chapters = useMemo(
+    () => groupByChapter((problems ?? []).filter((p) => p.ncert_ref.class === selectedClass)),
+    [problems, selectedClass],
+  );
   const currentChapter = chapters.find((c) => c.chapter === selectedChapter);
 
-  const handleCreateSession = (displayName: string) => {
+  const selectClass = useCallback(
+    (ncertClass: number) => {
+      setSelectedClass(ncertClass);
+      const firstChapter = groupByChapter(
+        (problems ?? []).filter((p) => p.ncert_ref.class === ncertClass),
+      )[0];
+      setSelectedChapter(firstChapter?.chapter ?? null);
+      setProblemId(firstChapter?.problems[0]?.problem_id ?? null);
+    },
+    [problems],
+  );
+
+  // Wait for the session: the catalog loads while the identity screen is
+  // still up, and choosing a class before the student has said theirs
+  // would always land on Class 5 (found in a live browser run, D96).
+  useEffect(() => {
+    if (!problems || !sessionId || selectedClass !== null || classes.length === 0) return;
+    const preferred = studentGrade !== null && classes.includes(studentGrade) ? studentGrade : classes[0];
+    if (preferred !== undefined) selectClass(preferred);
+  }, [problems, sessionId, classes, studentGrade, selectedClass, selectClass]);
+
+  const handleCreateSession = (displayName: string, grade?: number) => {
     setIsCreatingSession(true);
     setSessionError(null);
-    createSession(displayName)
+    if (grade !== undefined) setStudentGrade(grade);
+    createSession(displayName, grade)
       .then((response) => setSessionId(response.session_id))
       .catch((error: unknown) => setSessionError(error instanceof Error ? error.message : String(error)))
       .finally(() => setIsCreatingSession(false));
@@ -107,6 +133,19 @@ export default function App() {
         ) : (
           <>
             <div className="catalog-picker">
+              <label>
+                Class:
+                <select
+                  value={selectedClass ?? ""}
+                  onChange={(event) => selectClass(Number(event.target.value))}
+                >
+                  {classes.map((ncertClass) => (
+                    <option key={ncertClass} value={ncertClass}>
+                      Class {ncertClass}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <label>
                 Chapter:
                 <select

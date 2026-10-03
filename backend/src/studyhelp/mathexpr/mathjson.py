@@ -38,6 +38,10 @@ from studyhelp.mathexpr.values import (
 _SYMBOL_CONSTANTS: dict[str, Any] = {
     "Pi": sympy.pi,
     "ExponentialE": sympy.E,
+    # Non-canonical MathLive output writes `e^x` with the bare symbol "e"
+    # (verified against Compute Engine 0.147, D96) — same convention as
+    # the text grammar: `e` is Euler's number.
+    "e": sympy.E,
     "ImaginaryUnit": sympy.I,
 }
 _RELATIONS: dict[str, RelationOp] = {
@@ -91,8 +95,20 @@ ARITHMETIC_HEADS = frozenset(
 )
 ALGEBRA_HEADS = ARITHMETIC_HEADS | {"Power", "Square", "Sqrt", "Root", "Abs"}
 SECONDARY_HEADS = ALGEBRA_HEADS | {"Sin", "Cos", "Tan", "Cot", "Sec", "Csc"}
-SENIOR_HEADS = SECONDARY_HEADS | {"Ln", "Log", "Exp", "Factorial"}
+SENIOR_HEADS = SECONDARY_HEADS | {"Ln", "Log", "Lb", "Exp", "Factorial"}
 ALL_HEADS = SENIOR_HEADS
+
+
+def _delimiter_bracket(node: list[Any]) -> SequenceBracket:
+    """Compute Engine records the delimiters as a third argument:
+    `"'(,)'"` for a parenthesised tuple, `"'[,]'"` for brackets, and
+    `"','"` for a bare comma list with no brackets (verified, D96)."""
+    style = node[2] if len(node) > 2 and isinstance(node[2], str) else "'(,)'"
+    if style.startswith("'[") or style.startswith("["):
+        return "bracket"
+    if style in ("','", ","):
+        return "none"
+    return "paren"
 
 
 class _Converter:
@@ -131,7 +147,7 @@ class _Converter:
                     items = self._sequence_items(inner[1:])
                     if len(items) == 1:
                         return items[0]
-                    return SequenceValue(items=tuple(items), bracket="paren")
+                    return SequenceValue(items=tuple(items), bracket=_delimiter_bracket(node))
         if isinstance(node, str) and node.startswith("'") and node.endswith("'") and len(node) > 1:
             return TextValue(node[1:-1])
         return ExprValue(self.expr(node))
@@ -202,20 +218,32 @@ class _Converter:
                 flat.append(arg)
         return flat
 
+    def _sum_terms(self, node: Any) -> list[Any]:
+        """Flatten one written sum into its terms. Compute Engine nests
+        `a + b - c` as `Add(a, Subtract(b, c))` (verified, D96); an
+        un-delimited nested Add/Subtract is the same written sum, while a
+        `Delimiter` is a real bracket and stays one term."""
+        unwrapped = self._unwrap_object(node)
+        if isinstance(unwrapped, list) and unwrapped and unwrapped[0] in ("Add", "Subtract"):
+            head, args = unwrapped[0], unwrapped[1:]
+            self._require(head)
+            self.tick()
+            if not args:
+                raise ValueError(f"empty {head}")
+            if head == "Add":
+                return [t for a in args for t in self._sum_terms(a)]
+            if len(args) == 1:
+                return [builders.neg(self.expr(args[0]))]
+            return self._sum_terms(args[0]) + [builders.neg(self.expr(a)) for a in args[1:]]
+        return [self.expr(node)]
+
     def _add(self, args: list[Any]) -> Any:
-        terms = [self.expr(a) for a in self._flatten("Add", args)]
-        if not terms:
-            raise ValueError("empty sum")
+        terms = self._sum_terms(["Add", *args])
         return terms[0] if len(terms) == 1 else builders.add(*terms)
 
     def _subtract(self, args: list[Any]) -> Any:
-        if not args:
-            raise ValueError("empty subtraction")
-        if len(args) == 1:
-            return builders.neg(self.expr(args[0]))
-        first = self.expr(args[0])
-        rest = [builders.neg(self.expr(a)) for a in args[1:]]
-        return builders.add(first, *rest)
+        terms = self._sum_terms(["Subtract", *args])
+        return terms[0] if len(terms) == 1 else builders.add(*terms)
 
     def _negate(self, args: list[Any]) -> Any:
         if len(args) != 1:
@@ -265,6 +293,11 @@ class _Converter:
             raise ValueError("Root takes two arguments")
         return builders.root(self.expr(args[0]), self.expr(args[1]))
 
+    def _lb(self, args: list[Any]) -> Any:
+        if len(args) != 1:
+            raise ValueError("Lb takes one argument")
+        return builders.function("log", self.expr(args[0]), sympy.Integer(2))
+
     def _log(self, args: list[Any]) -> Any:
         if len(args) == 1:
             # School convention: log without a base is base 10.
@@ -295,6 +328,7 @@ class _Converter:
         "Square": _square,
         "Root": _root,
         "Log": _log,
+        "Lb": _lb,
         "Delimiter": _delimiter,
     }
 

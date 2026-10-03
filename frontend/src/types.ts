@@ -19,6 +19,12 @@ export interface PublicStepNode {
   type: string;
   next: string[];
   hint: string;
+  // Classes 6-12 engine nodes (ARCHITECTURE.md D87/D91): "math" renders the
+  // MathLive editor and submits MathJSON; "text" is the Class 5 free-text
+  // box (D41) and word answers. Optional so an older backend still works.
+  input_mode?: "text" | "math";
+  check_kind?: string | null;
+  choices?: string[] | null;
 }
 
 // `chapter`/`chapter_title` are `null` for the 3 topics with no chapter in
@@ -60,10 +66,21 @@ export interface ProblemSummary {
 // text (see any `verification/topics/<topic>/verifier.py`). `step_type`
 // here is therefore always the fixed placeholder below; only `fields.text`
 // carries real information.
-export interface StudentStep {
+export interface FreeTextStep {
   step_type: "free_text_step";
   fields: { text: string };
 }
+
+// Classes 6-12 (ARCHITECTURE.md D87): the MathLive editor's line as
+// NON-canonical MathJSON (canonical form would reduce 4/6 and reorder
+// terms, destroying the literal form the backend's form checks read).
+// `latex` is display/logging only; the backend never parses it (D12).
+export interface MathLineStep {
+  step_type: "math_line";
+  fields: { mathjson: unknown; latex: string };
+}
+
+export type StudentStep = FreeTextStep | MathLineStep;
 
 // --- verifier / pipeline response shapes -----------------------------------
 
@@ -85,6 +102,12 @@ export interface VerifyResult {
   matched_step_id: string | null;
   confidence: number;
   error_signal: ErrorSignal | null;
+}
+
+// An engine line accepted without reaching a milestone (a correct step the
+// author never wrote, D91): locked as done, but the problem doesn't advance.
+export function isValidIntermediate(verdict: VerifyResult): boolean {
+  return verdict.is_valid && verdict.error_signal?.note === "valid_intermediate_line";
 }
 
 export type DialogueEvent = "no_action" | "resolved" | "explaining" | "escalated";

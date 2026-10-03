@@ -60,4 +60,29 @@ describe("App", () => {
       expect(screen.getByRole("heading", { name: "52 − 25 (single borrow)" })).toBeInTheDocument(),
     );
   });
+
+  it("opens the catalog on the student's own class (ARCHITECTURE.md D93)", async () => {
+    const withClass7: ProblemSummary[] = [
+      ...PROBLEMS,
+      {
+        problem_id: "c07-lin-1",
+        ncert_ref: { class: 7, chapter: 4, chapter_title: "Simple Equations", topic: "c07.simple_equations" },
+        ncert_ref_legacy: null,
+        display_label: "Solve 2x + 3 = 7",
+      },
+    ];
+    vi.spyOn(client, "fetchProblems").mockResolvedValue(withClass7);
+    const create = vi.spyOn(client, "createSession").mockResolvedValue({ session_id: "s1", user_id: "u1" });
+    vi.spyOn(client, "fetchProblem").mockResolvedValue({ ...PUBLIC_PROBLEM, problem_id: "c07-lin-1" });
+
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(screen.getByLabelText("Your name"), "Ravi");
+    await user.selectOptions(screen.getByLabelText("Your class"), "7");
+    await user.click(screen.getByRole("button", { name: "Start" }));
+
+    expect(create).toHaveBeenCalledWith("Ravi", 7);
+    await waitFor(() => expect((screen.getByLabelText("Class:") as HTMLSelectElement).value).toBe("7"));
+    expect(within(screen.getByLabelText("Problem:")).getByRole("option", { name: "Solve 2x + 3 = 7" })).toBeInTheDocument();
+  });
 });

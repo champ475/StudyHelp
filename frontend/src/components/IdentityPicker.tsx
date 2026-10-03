@@ -1,9 +1,11 @@
 import { useState } from "react";
 
 interface IdentityPickerProps {
-  onCreate: (displayName: string) => void;
+  onCreate: (displayName: string, grade: number) => void;
   isCreating: boolean;
 }
+
+const GRADES = [5, 6, 7, 8, 9, 10, 11, 12];
 
 // Dev-mode only (ARCHITECTURE.md D18) — a local name picker for testing
 // the pipeline, not a real account/consent flow. Real student data
@@ -11,6 +13,9 @@ interface IdentityPickerProps {
 // actual children.
 export function IdentityPicker({ onCreate, isCreating }: IdentityPickerProps) {
   const [name, setName] = useState("");
+  // The student's class (ARCHITECTURE.md D93) — sets the tutor's tone and
+  // reading level (D89) and which class's chapters the catalog opens on.
+  const [grade, setGrade] = useState(5);
 
   return (
     <div className="identity-picker">
@@ -25,7 +30,7 @@ export function IdentityPicker({ onCreate, isCreating }: IdentityPickerProps) {
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          if (name.trim()) onCreate(name.trim());
+          if (name.trim()) onCreate(name.trim(), grade);
         }}
       >
         <input
@@ -35,6 +40,20 @@ export function IdentityPicker({ onCreate, isCreating }: IdentityPickerProps) {
           placeholder="Type a name"
           aria-label="Your name"
         />
+        <label className="grade-picker">
+          Class
+          <select
+            value={grade}
+            onChange={(event) => setGrade(Number(event.target.value))}
+            aria-label="Your class"
+          >
+            {GRADES.map((g) => (
+              <option key={g} value={g}>
+                {g}
+              </option>
+            ))}
+          </select>
+        </label>
         <button type="submit" disabled={!name.trim() || isCreating}>
           {isCreating ? "Starting…" : "Start"}
         </button>

@@ -18,6 +18,7 @@ import { MeasurementDiagram } from "./MeasurementDiagram";
 import { MultiplicationDivisionDiagram } from "./MultiplicationDivisionDiagram";
 import { QuestionCardDiagram } from "./QuestionCardDiagram";
 import { ShapesAnglesDiagram } from "./ShapesAnglesDiagram";
+import { SpecRenderer } from "./SpecRenderer";
 import { SubtractionDiagram } from "./SubtractionDiagram";
 import { SymmetryDiagram } from "./SymmetryDiagram";
 import type { DiagramRenderer } from "./types";
@@ -39,6 +40,15 @@ export const DIAGRAM_REGISTRY: Record<string, DiagramRenderer> = {
   smart_charts: QuestionCardDiagram,
 };
 
-export function getDiagramRenderer(topic: string): DiagramRenderer | undefined {
+// Classes 6-12 (ARCHITECTURE.md D96): a problem whose `given` carries a
+// declarative `diagram_spec` is drawn by the one generic `SpecRenderer`;
+// otherwise the Class 5 per-topic registry applies.
+export function getDiagramRenderer(
+  topic: string,
+  given?: Record<string, unknown>,
+): DiagramRenderer | undefined {
+  if (given && typeof given.diagram_spec === "object" && given.diagram_spec !== null) {
+    return SpecRenderer;
+  }
   return DIAGRAM_REGISTRY[topic];
 }

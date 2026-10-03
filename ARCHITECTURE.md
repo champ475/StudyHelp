@@ -884,3 +884,44 @@ Alternatives rejected:
 - New: `content/generators.py`, `scripts/generate_problems.py`, `seed/fixtures/content_templates/README.md`.
 - Changed: `.github/workflows/ci.yml` (staleness check).
 - Tests: `tests/unit/content/test_generators.py`.
+
+### D96 — Frontend for Classes 6–12: the MathLive editor, a contract test pinned to real Compute Engine output, KaTeX rendering, a class-level catalog, and a declarative diagram renderer (2026-10-04)
+**Decision:**
+- **Math input.** `MathStepInput` renders MathLive's `<math-field>` for any frontier node with `input_mode: "math"`. On commit, `math/mathjson.ts` converts the editor's LaTeX into **non-canonical** MathJSON with `@cortex-js/compute-engine`, pinned to exactly `0.147.0`. The client sends `{mathjson, latex}`; the backend reads only `mathjson` (D12/D87).
+- **Lazy loading.** MathLive (about 818 kB) and Compute Engine (about 3.9 MB, 1.1 MB gzipped) are lazy chunks. A Class 5 session never downloads them; a Class 6–12 session downloads them on the first math line. MathLive's fonts are copied into `public/mathlive/fonts` by a `predev`/`prebuild` script, so they are served from this app's own origin (no CDN fetch from a child's device). Keypress sounds are off.
+- **Word answers.** `choice` nodes render tap-only buttons (D13).
+- **Problem solver.**
+  - It locks a valid unauthored line (`valid_intermediate_line`) without advancing, and shows "That line is correct — keep going".
+  - It sends `previous_line`.
+  - Messages are now keyed by locked-line count rather than accepted-step count. This is equivalent for Class 5.
+- **KaTeX rendering.** `MathText` renders tutor messages' `$...$` with KaTeX (`trust: false`, `throwOnError: false`); locked math lines use the same renderer.
+- **Catalog and grade.** The catalog is now Class → Chapter → Problem and opens on the student's own class. `IdentityPicker` asks for the class (5–12), which is sent as `grade` (D93).
+- **Diagrams.** `diagrams/SpecRenderer.tsx` draws a declarative `given.diagram_spec`: number line, coordinate plane (curves are precomputed points, so no maths runs in the browser), polygon, circle, and bar chart. `getDiagramRenderer(topic, given)` prefers it whenever a spec is present. Class 5's per-topic renderers are unchanged.
+
+**The contract is pinned to real output, not assumptions.** `backend/tests/unit/mathexpr/fixtures/compute_engine_0_147_samples.json` holds 48 LaTeX → MathJSON pairs captured from the actual library.
+- On the backend, `test_compute_engine_contract.py` converts every pair, checks the literal-form render, and checks that the render round-trips to an equivalent value.
+- On the frontend, `math/mathjson.test.ts` checks that its own CE produces exactly those payloads.
+
+A CE upgrade that changes output therefore fails CI on the frontend before it can mis-verify a student. Capturing real output found **five** wrong assumptions in the D88 converter, each fixed and pinned:
+1. CE nests `a + b − c` as `Add(a, Subtract(b, c))`. Unflattened, this would have failed the `collected` form check on a correctly simplified answer.
+2. A bare comma list arrives as `Delimiter(Sequence, "','")`, not a tuple.
+3. `e^x` uses the plain symbol `e`.
+4. `\log_2` is an `Lb` head.
+5. `\sqrt[3]{27}` was rejected by the power-tower size guard.
+
+**Found only by driving a real browser** (Playwright against uvicorn, real Postgres, real Groq; three bugs, all fixed):
+1. **MathLive swallows Enter inside its shadow DOM**, so a bubbling `keydown` listener never fired and no line was ever submitted. Fixed with a capture-phase listener.
+2. **React renders `<math-field>` before the lazily imported element is upgraded.** A pre-upgrade `field.value = ""` created an own property that permanently shadowed MathLive's `value` accessor: every read returned `""` while the editor displayed the typed maths. Fixed by reading and writing only through `getValue()`/`setValue()` and never writing before upgrade.
+3. **The catalog loaded before the student chose a class** and always defaulted to Class 5. Fixed by waiting for the session.
+
+Also fixed: a latent stale-closure bug in `ProblemSolver`. On turn-budget escalation it read `lastVerdict` from component state, which inside that callback was still the *previous* attempt's verdict. It now reads the attempt's own verdict.
+
+**Live evidence (Class 7, real Groq).** A transposition error (`6x = 14 + 8`) was rejected. The malrule engine classified it as `shared.transpose_without_sign_change`, and Groq's explanation rendered with KaTeX. An unauthored line (`12x + 16 = 28`) was accepted as an intermediate line without advancing. The concept-check reflection fired. Both milestones were reached and the problem showed "Solved". The Class 5 fractions flow behaved exactly as before.
+
+**Operational finding for Arnav (plan Part C #1).** The Groq key is on the `on_demand` tier, limited to **8,000 tokens per minute**. One explaining turn (self-consistency k=3 on decide, plus generate, plus regenerations) uses most of that. Live turns hit HTTP 429: the Groq SDK's backoff kept them working but slow (30–60 s), and once D53's graceful fallback message fired. A classroom pilot can't run on this tier. Options are to upgrade the tier, lower `SELF_CONSISTENCY_SAMPLES`, or route classify/decide to a smaller model. That is Arnav's call; nothing was changed.
+
+**Affects:**
+- New frontend files: `math/{mathjson,latex,math-field.d}.ts`, `components/{MathStepInput,MathText}.tsx`, `diagrams/SpecRenderer.tsx`, `scripts/copy-mathlive-assets.mjs`.
+- Changed frontend files: `types.ts`, `api/client.ts`, `components/{ProblemSolver,FreeTextStepper,ChatPanel,DiagramPanel,IdentityPicker}.tsx`, `diagrams/index.ts`, `App.tsx`, `index.css`, `package.json`, `tsconfig.json` (`resolveJsonModule`), `.gitignore`.
+- New backend files: `mathexpr/mathjson.py` fixes, the CE fixtures, and the contract test.
+- Tests: frontend 98, up from 40; backend unit+golden 1147; integration 27.

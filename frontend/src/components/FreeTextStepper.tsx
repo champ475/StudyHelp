@@ -21,7 +21,11 @@
 // component never hardcodes a topic's shape.
 
 import { ChatPanel, type ChatMessage } from "./ChatPanel";
+import { MathLine } from "./MathText";
+import { MathStepInput } from "./MathStepInput";
 import type { PublicProblem } from "../types";
+
+export type LineMode = "text" | "math";
 
 interface FreeTextStepperProps {
   lockedTexts: string[];
@@ -37,6 +41,14 @@ interface FreeTextStepperProps {
   // re-render the problem's own diagram — never used for anything else
   // here (this component stays topic-agnostic otherwise).
   problem: PublicProblem;
+  // Classes 6-12 (ARCHITECTURE.md D87): the active line is a MathLive
+  // editor when the frontier step is a math node; locked math lines render
+  // with KaTeX. Both default to the Class 5 free-text behavior.
+  inputMode?: LineMode;
+  lockedModes?: LineMode[];
+  // A `choice` node's options (visible by design): tapping one fills the
+  // answer, "Next step" commits it — no typing (D13).
+  choices?: string[] | null;
 }
 
 export function FreeTextStepper({
@@ -50,6 +62,9 @@ export function FreeTextStepper({
   messagesByStepIndex = [],
   isThinking = false,
   problem,
+  inputMode = "text",
+  lockedModes = [],
+  choices = null,
 }: FreeTextStepperProps) {
   return (
     <div className="free-text-stepper">
@@ -57,7 +72,13 @@ export function FreeTextStepper({
         <div key={index} className="free-text-step-block">
           <div className="free-text-step locked">
             <span className="step-number">Step {index + 1}</span>
-            <input value={text} readOnly disabled className="free-text-input locked" />
+            {lockedModes[index] === "math" ? (
+              <div className="free-text-input locked math" aria-label={`Step ${index + 1}`}>
+                <MathLine latex={text} />
+              </div>
+            ) : (
+              <input value={text} readOnly disabled className="free-text-input locked" />
+            )}
             <span className="step-check" aria-label="Correct">
               ✓
             </span>
@@ -73,21 +94,47 @@ export function FreeTextStepper({
             {hint && <p className="step-hint">{hint}</p>}
             <div className="free-text-step-row">
               <span className="step-number">Step {lockedTexts.length + 1}</span>
-              <input
-                value={activeText}
-                onChange={(event) => onActiveTextChange(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault();
-                    onCommit();
-                  }
-                }}
-                disabled={disabled}
-                placeholder={hint || "Type this step"}
-                className="free-text-input"
-                aria-label={`Step ${lockedTexts.length + 1} input`}
-                autoFocus
-              />
+              {inputMode === "math" ? (
+                <MathStepInput
+                  value={activeText}
+                  onChange={onActiveTextChange}
+                  onCommit={onCommit}
+                  disabled={disabled}
+                  ariaLabel={`Step ${lockedTexts.length + 1} input`}
+                />
+              ) : choices && choices.length > 0 ? (
+                <div className="choice-row" role="radiogroup" aria-label={`Step ${lockedTexts.length + 1} input`}>
+                  {choices.map((choice) => (
+                    <button
+                      key={choice}
+                      type="button"
+                      role="radio"
+                      aria-checked={activeText === choice}
+                      className={`choice-button${activeText === choice ? " selected" : ""}`}
+                      onClick={() => onActiveTextChange(choice)}
+                      disabled={disabled}
+                    >
+                      {choice}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <input
+                  value={activeText}
+                  onChange={(event) => onActiveTextChange(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      onCommit();
+                    }
+                  }}
+                  disabled={disabled}
+                  placeholder={hint || "Type this step"}
+                  className="free-text-input"
+                  aria-label={`Step ${lockedTexts.length + 1} input`}
+                  autoFocus
+                />
+              )}
               <button
                 type="button"
                 className="submit-button"

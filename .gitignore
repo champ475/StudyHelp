@@ -31,6 +31,8 @@ backend/src/studyhelp/seed/fixtures/rag_index/
 node_modules/
 frontend/dist/
 frontend/.vite/
+# MathLive fonts copied from node_modules at dev/build time
+frontend/public/mathlive/
 
 # OS
 .DS_Store

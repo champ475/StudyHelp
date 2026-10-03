@@ -77,6 +77,8 @@ def sqrt(arg: Any) -> Any:
 
 
 def root(arg: Any, degree: Any) -> Any:
+    if isinstance(degree, sympy.Integer) and degree != 0:
+        return sympy.Pow(arg, sympy.Rational(1, int(degree)), evaluate=False)
     return sympy.Pow(arg, sympy.Pow(degree, sympy.Integer(-1), evaluate=False), evaluate=False)
 
 

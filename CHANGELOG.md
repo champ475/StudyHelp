@@ -665,3 +665,42 @@ Founder asked to (a) show the D84 confidence scores in the frontend, out of 100 
 - **CI** fails if a committed generated fixture no longer matches its template (`--check`).
 - **No templates are committed yet.** Each grade's templates follow that grade's chapter audit.
 - **Tests:** 7 new, including generated problems run end to end through the engine verifier and the malrule engine. Unit+golden: 1097 passed.
+
+## 2026-10-04 — Phase S0 unit 9: frontend for Classes 6–12 (MathLive, KaTeX, class catalog, diagram specs)
+
+See ARCHITECTURE.md D96 for the design rationale.
+
+**What changed:**
+- **Math input:** a MathLive editor for math steps, which sends non-canonical MathJSON. The editor and its parser load lazily. Fonts are served locally and pinned to `@cortex-js/compute-engine@0.147.0`.
+- **Locked lines:**
+  - Locked math lines render with KaTeX, and so does maths inside tutor messages.
+  - A valid line the author never wrote is locked as correct without advancing the problem.
+  - The previous line is sent with each submission.
+- **Word answers:** answered by tapping choice buttons, so no typing is needed.
+- **Choosing a class:**
+  - The student picks their class (5–12) when starting.
+  - The catalog is now Class → Chapter → Problem and opens on the student's own class.
+- **Diagrams:** a generic `diagram_spec` renderer for number lines, coordinate planes, polygons, circles and bar charts.
+
+**Frontend↔backend contract tests:** 48 real Compute Engine payloads are pinned in both test suites. Pinning them uncovered 5 bugs in the converter's assumptions, all fixed.
+
+**Bugs found and fixed by driving a real browser** (Playwright, real Postgres, real Groq):
+- MathLive was swallowing the Enter key.
+- A property-shadowing issue meant the editor's value was always read as empty.
+- The catalog ignored the student's class.
+
+**Also fixed:** a stale-closure bug in turn-budget escalation, which read the previous attempt's verdict instead of the current one.
+
+**Live check:** the Class 7 flow worked end to end — a malrule-classified error, an intermediate line, milestones, and solved. The Class 5 flow is unchanged.
+
+**Flagged for Arnav:** the Groq account's free tier allows 8,000 tokens per minute. That is not enough for live tutoring turns: requests hit 429 errors and take 30–60 s.
+
+**Tests:**
+
+| Suite | Result |
+|---|---|
+| Frontend | 98 passed |
+| Backend unit+golden | 1147 passed |
+| Integration | 27 passed |
+| tsc, eslint, ruff, mypy | clean |
+| Production build | succeeds |

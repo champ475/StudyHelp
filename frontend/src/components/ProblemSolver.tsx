@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { fetchProblem, submitStep } from "../api/client";
 import { computeFrontier } from "../frontier";
-import type { PublicProblem, StudentStep, VerifyResult } from "../types";
+import { latexToMathJson } from "../math/mathjson";
+import { isValidIntermediate, type PublicProblem, type StudentStep, type VerifyResult } from "../types";
 import type { ChatMessage } from "./ChatPanel";
 import { DiagramPanel } from "./DiagramPanel";
-import { FreeTextStepper } from "./FreeTextStepper";
+import { FreeTextStepper, type LineMode } from "./FreeTextStepper";
 
 interface ProblemSolverProps {
   sessionId: string;
@@ -26,7 +27,12 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
   const [lastVerdict, setLastVerdict] = useState<VerifyResult | null>(null);
   const [solved, setSolved] = useState(false);
   const [lockedTexts, setLockedTexts] = useState<string[]>([]);
+  const [lockedModes, setLockedModes] = useState<LineMode[]>([]);
   const [activeText, setActiveText] = useState("");
+  // Engine problems (Classes 6-12, ARCHITECTURE.md D91): the fields of the
+  // student's last locked math line, sent so the backend can accept an
+  // unauthored line that's a valid transform of it.
+  const [previousLine, setPreviousLine] = useState<Record<string, unknown> | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,29 +48,48 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
     };
   }, [problemId]);
 
+  const lockLine = useCallback((text: string, mode: LineMode, fields: Record<string, unknown>) => {
+    setLockedTexts((prev) => [...prev, text]);
+    setLockedModes((prev) => [...prev, mode]);
+    setActiveText("");
+    if (mode === "math") setPreviousLine(fields);
+  }, []);
+
   const handleSubmit = useCallback(
-    async (step: StudentStep) => {
+    async (step: StudentStep, text: string, mode: LineMode) => {
       setIsSubmitting(true);
       setLastVerdict(null);
       let streamingMessageId: string | null = null;
       let accumulatedText = "";
-      // A submission that turns out wrong never advances `acceptedStepIds`,
-      // so this is stable for every message this attempt produces — it's
-      // what lets a tutor message render directly under the step attempt
-      // it responds to (CLAUDE.md Bug4) instead of in one block at the end.
-      const stepIndexForThisAttempt = acceptedStepIds.length;
+      // This attempt's own verdict — never the `lastVerdict` state, which
+      // inside this callback is still the PREVIOUS attempt's (a stale
+      // closure the escalation branch below used to read).
+      let verdictForThisAttempt: VerifyResult | null = null;
+      let locked = false;
+      // Messages render directly under the line attempt they respond to
+      // (CLAUDE.md Bug4). Keyed by locked-line count rather than accepted-
+      // step count: on engine problems an unauthored-but-valid line locks
+      // without advancing the problem.
+      const stepIndexForThisAttempt = lockedTexts.length;
 
       try {
         for await (const event of submitStep(sessionId, {
           problem_id: problemId,
           accepted_step_ids: acceptedStepIds,
           student_step: step,
+          previous_line: mode === "math" ? previousLine : null,
         })) {
           if (event.event === "verdict") {
+            verdictForThisAttempt = event.data;
             setLastVerdict(event.data);
             if (event.data.is_valid && event.data.matched_step_id) {
               const matchedId = event.data.matched_step_id;
               setAcceptedStepIds((prev) => (prev.includes(matchedId) ? prev : [...prev, matchedId]));
+              lockLine(text, mode, step.fields as Record<string, unknown>);
+              locked = true;
+            } else if (isValidIntermediate(event.data)) {
+              lockLine(text, mode, step.fields as Record<string, unknown>);
+              locked = true;
             }
           } else if (event.event === "message_chunk") {
             accumulatedText = accumulatedText ? `${accumulatedText} ${event.data.text}` : event.data.text;
@@ -77,31 +102,26 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
               ]);
             } else {
               const id = streamingMessageId;
-              const text = accumulatedText;
-              setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, text } : m)));
+              const textSoFar = accumulatedText;
+              setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, text: textSoFar } : m)));
             }
           } else if (event.event === "turn_complete") {
-            if (event.data.dialogue_event === "resolved" || event.data.dialogue_event === "escalated") {
-              const nearest = lastVerdict?.error_signal?.nearest_matched_step_id;
-              if (event.data.dialogue_event === "escalated" && nearest) {
-                setAcceptedStepIds((prev) => (prev.includes(nearest) ? prev : [...prev, nearest]));
-              }
+            const nearest = verdictForThisAttempt?.error_signal?.nearest_matched_step_id;
+            if (event.data.dialogue_event === "escalated" && nearest) {
+              // Turn budget spent: the worked example is shown and the
+              // student moves on (D14) — the step counts as done.
+              setAcceptedStepIds((prev) => (prev.includes(nearest) ? prev : [...prev, nearest]));
+              if (!locked) lockLine(text, mode, step.fields as Record<string, unknown>);
             }
             // A "resolved" message is the one-off post-correct reflection
-            // (backend's `_generate_concept_check_message`) — mark it so
-            // ChatPanel renders it visibly differently from a normal
-            // explanation bubble, never as a question awaiting a reply
-            // there's no input path for (open-ended-review Issue C).
+            // (backend's `_generate_concept_check_message`) — rendered
+            // visibly differently, never as a question needing a reply
+            // (open-ended-review Issue C).
             if (event.data.dialogue_event === "resolved" && streamingMessageId !== null) {
               const id = streamingMessageId;
               setMessages((prev) => prev.map((m) => (m.id === id ? { ...m, isReflection: true } : m)));
             }
-            // Dev/tester confidence display (ARCHITECTURE.md D85) — attach
-            // this turn's per-stage scores to the message bubble it
-            // produced. No bubble exists for a "no_action" turn (nothing
-            // was wrong, nothing was generated), so there's nothing to
-            // attach to there — matches the "confidence per output shown"
-            // framing this was requested under.
+            // Dev/tester confidence display (ARCHITECTURE.md D85).
             if (streamingMessageId !== null) {
               const id = streamingMessageId;
               const confidence = event.data.pipeline_confidence;
@@ -110,15 +130,12 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
                 prev.map((m) => (m.id === id ? { ...m, confidence, confidenceDetail } : m)),
               );
             }
-            // Deterministic per the backend (`dialogue/diagram_hint.py`) —
-            // re-shows the problem's own diagram under this specific
-            // explanation when the classified misconception is one this
-            // topic's diagram visually clarifies.
+            // Deterministic per the backend (`dialogue/diagram_hint.py`).
             if (event.data.diagram_hint && streamingMessageId !== null) {
               const id = streamingMessageId;
               const revealAnswer = event.data.diagram_hint_reveal_answer;
               setMessages((prev) =>
-                prev.map((m) => (m.id === id ? { ...m, showDiagram: true, revealAnswer } : m))
+                prev.map((m) => (m.id === id ? { ...m, showDiagram: true, revealAnswer } : m)),
               );
             }
           } else if (event.event === "error") {
@@ -129,20 +146,13 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
         setIsSubmitting(false);
       }
     },
-    [sessionId, problemId, acceptedStepIds, lastVerdict],
+    [sessionId, problemId, acceptedStepIds, lockedTexts.length, previousLine, lockLine],
   );
 
   useEffect(() => {
     if (!problem) return;
-    // Terminal means "no further DAG steps" (`next.length === 0`) — not a
-    // hardcoded type name. `write_final_answer` is only what the 7 heavy
-    // DAG topics call their terminal step; light-check topics use their
-    // own topic-specific type name (e.g. `patterns_next_term`), so keying
-    // off that string left every light-check problem's step box open
-    // forever after the student actually finished (found via this
-    // project's e2e sweep). Mirrors the backend's own `problem_is_complete`
-    // check (api/routes/sessions.py), which already uses `not
-    // target_node.next`, never a type-name check.
+    // Terminal means "no further DAG steps" (`next.length === 0`) — mirrors
+    // the backend's `problem_is_complete` check, never a type-name check.
     const terminalReached = acceptedStepIds.some((id) => {
       const node = problem.step_graph.find((n) => n.step_id === id);
       return node && node.next.length === 0;
@@ -150,25 +160,29 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
     setSolved(terminalReached);
   }, [problem, acceptedStepIds]);
 
-  // A step just got accepted: freeze what the student typed into a locked
-  // box and clear the active one for the next step. Keyed on the accepted
-  // count (not the verdict object) so a resubmission that fails doesn't
-  // touch this at all — only an actual advance does.
-  useEffect(() => {
-    if (acceptedStepIds.length > lockedTexts.length) {
-      setLockedTexts((prev) => [...prev, activeText]);
-      setActiveText("");
-    }
-  }, [acceptedStepIds, lockedTexts.length, activeText]);
+  const frontier = useMemo(
+    () => (problem ? computeFrontier(problem, acceptedStepIds) : []),
+    [problem, acceptedStepIds],
+  );
+  // Which input to offer is UI convenience only — the backend verifies
+  // against every reachable node regardless (D1, D91).
+  const activeMode: LineMode = frontier.some((node) => node.input_mode === "math") ? "math" : "text";
+  const activeChoices = frontier.find((node) => node.choices && node.choices.length > 0)?.choices ?? null;
 
-  const handleFreeTextCommit = useCallback(() => {
+  const handleCommit = useCallback(() => {
     if (!activeText.trim()) return;
-    void handleSubmit({ step_type: "free_text_step", fields: { text: activeText } });
-  }, [activeText, handleSubmit]);
+    const text = activeText;
+    if (activeMode === "math") {
+      void latexToMathJson(text).then((mathjson) =>
+        handleSubmit({ step_type: "math_line", fields: { mathjson, latex: text } }, text, "math"),
+      );
+    } else {
+      void handleSubmit({ step_type: "free_text_step", fields: { text } }, text, "text");
+    }
+  }, [activeText, activeMode, handleSubmit]);
 
   // Every hook must run on every render regardless of the early returns
-  // below (Rules of Hooks) — this one stays above them even though its
-  // result is only used once `problem` has loaded.
+  // below (Rules of Hooks).
   const messagesByStepIndex = useMemo(() => {
     const grouped: ChatMessage[][] = [];
     for (const message of messages) {
@@ -184,18 +198,9 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
     return <p>Loading problem…</p>;
   }
 
-  // The current step's hint (placeholder + helper text) comes from
-  // whichever type is first in the DAG frontier. Multiple types can be
-  // simultaneously reachable (alt paths, D11) — the frontend doesn't need
-  // to disambiguate which one the student means, since the backend tries
-  // every reachable type's grammar against the typed text (D41); this is
-  // just UI copy, not a correctness decision.
-  const frontierHint = computeFrontier(problem, acceptedStepIds)[0]?.hint;
+  const frontierHint = frontier[0]?.hint;
   const totalSteps = problem.step_graph.length || 1;
-  const progressPercent = Math.min(
-    100,
-    Math.round((acceptedStepIds.length / totalSteps) * 100),
-  );
+  const progressPercent = Math.min(100, Math.round((acceptedStepIds.length / totalSteps) * 100));
 
   return (
     <div className="problem-solver">
@@ -220,18 +225,26 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
           Not quite — let&apos;s look at it together.
         </p>
       )}
+      {lastVerdict && isValidIntermediate(lastVerdict) && (
+        <p className="verdict-banner intermediate" role="status">
+          That line is correct — keep going.
+        </p>
+      )}
 
       <FreeTextStepper
         lockedTexts={lockedTexts}
+        lockedModes={lockedModes}
         activeText={activeText}
         onActiveTextChange={setActiveText}
-        onCommit={handleFreeTextCommit}
+        onCommit={handleCommit}
         disabled={isSubmitting}
         solved={solved}
         hint={frontierHint}
         messagesByStepIndex={messagesByStepIndex}
         isThinking={isSubmitting}
         problem={problem}
+        inputMode={activeMode}
+        choices={activeChoices}
       />
 
       {solved && <p className="solved-banner">Solved! Great work.</p>}

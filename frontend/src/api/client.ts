@@ -9,11 +9,16 @@ import type {
 
 const API_BASE = "/api";
 
-export async function createSession(displayName: string): Promise<CreateSessionResponse> {
+export async function createSession(
+  displayName: string,
+  grade?: number,
+): Promise<CreateSessionResponse> {
   const response = await fetch(`${API_BASE}/sessions`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ display_name: displayName }),
+    body: JSON.stringify(
+      grade === undefined ? { display_name: displayName } : { display_name: displayName, grade },
+    ),
   });
   if (!response.ok) {
     throw new Error(`Failed to create session: ${response.status}`);
@@ -42,6 +47,9 @@ export interface SubmitStepRequest {
   accepted_step_ids: string[];
   student_step: StudentStep;
   timing_policy?: "immediate" | "after_nth_repeat" | "wait_for_completion";
+  // Engine problems: the student's last accepted line, so the backend can
+  // check an unauthored line as a valid transform of it (D91).
+  previous_line?: Record<string, unknown> | null;
 }
 
 export async function* submitStep(
