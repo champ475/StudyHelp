@@ -17,10 +17,18 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from studyhelp.db.models import BuggyRuleEntry as BuggyRuleRow
+from studyhelp.db.models import (
+    Chapter,
+    CurriculumEdition,
+    ProblemModel,
+    Skill,
+    SkillChapter,
+    SkillPrerequisite,
+)
 from studyhelp.db.models import MisconceptionBankEntry as MisconceptionRow
-from studyhelp.db.models import ProblemModel
 from studyhelp.db.models import StepType as StepTypeRow
 from studyhelp.schemas.buggy_rule import BuggyRuleEntry
+from studyhelp.schemas.curriculum import EditionEntry
 from studyhelp.schemas.misconception import MisconceptionEntry
 from studyhelp.schemas.step_schema import Problem, StepTypeEntry
 from studyhelp.verification.engine.validation import is_engine_problem, validate_engine_problem
@@ -225,10 +233,92 @@ async def upsert_buggy_rules(session: AsyncSession, entries: list[BuggyRuleEntry
         await session.execute(stmt)
 
 
+def load_curriculum() -> list[EditionEntry]:
+    editions = [
+        EditionEntry.model_validate(_load_json(path))
+        for path in sorted((FIXTURES_ROOT / "curriculum").glob("*.json"))
+    ]
+    skill_ids = {skill.id for e in editions for skill in e.skills}
+    for edition in editions:
+        for skill in edition.skills:
+            unknown = [p for p in skill.prerequisites if p not in skill_ids]
+            if unknown:
+                raise ValueError(f"{skill.id}: unknown prerequisites {unknown}")
+    return editions
+
+
+async def _upsert(session: AsyncSession, model: Any, row: dict[str, Any]) -> None:
+    stmt = pg_insert(model).values(**row)
+    await session.execute(
+        stmt.on_conflict_do_update(
+            index_elements=["id"], set_={key: stmt.excluded[key] for key in row if key != "id"}
+        )
+    )
+
+
+async def upsert_curriculum(session: AsyncSession, editions: list[EditionEntry]) -> None:
+    """Editions, chapters and skills upsert by id; skill-chapter and
+    prerequisite edges are insert-if-absent (ARCHITECTURE.md D93)."""
+    for edition in editions:
+        await _upsert(
+            session,
+            CurriculumEdition,
+            {
+                "id": edition.id,
+                "board": edition.board,
+                "ncert_class": edition.ncert_class,
+                "title": edition.title,
+                "book_codes": ",".join(edition.book_codes),
+                "first_session": edition.first_session,
+                "is_current": edition.is_current,
+            },
+        )
+        for chapter in edition.chapters:
+            await _upsert(
+                session,
+                Chapter,
+                {
+                    "id": edition.chapter_id(chapter.number),
+                    "edition_id": edition.id,
+                    "number": chapter.number,
+                    "title": chapter.title,
+                    "treatment": chapter.treatment,
+                    "notes": chapter.notes,
+                },
+            )
+        for skill in edition.skills:
+            await _upsert(
+                session,
+                Skill,
+                {
+                    "id": skill.id,
+                    "ncert_class": edition.ncert_class,
+                    "topic": skill.topic,
+                    "title": skill.title,
+                },
+            )
+            for number in skill.chapters:
+                await session.execute(
+                    pg_insert(SkillChapter)
+                    .values(skill_id=skill.id, chapter_id=edition.chapter_id(number))
+                    .on_conflict_do_nothing()
+                )
+    # Prerequisite edges last: they can point across editions/classes.
+    for edition in editions:
+        for skill in edition.skills:
+            for prerequisite in skill.prerequisites:
+                await session.execute(
+                    pg_insert(SkillPrerequisite)
+                    .values(skill_id=skill.id, prerequisite_id=prerequisite)
+                    .on_conflict_do_nothing()
+                )
+
+
 async def seed_all(session: AsyncSession) -> None:
     """Dependency order matters: step_types before misconception_bank/
     buggy_rule_library (composite FK), misconception_bank before
     buggy_rule_library (FK on misconception_id)."""
+    await upsert_curriculum(session, load_curriculum())
     await upsert_step_types(session, load_step_types())
     await upsert_problems(session, load_problems())
     await upsert_misconceptions(session, load_misconceptions())

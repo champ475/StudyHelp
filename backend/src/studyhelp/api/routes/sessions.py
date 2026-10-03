@@ -44,9 +44,16 @@ from studyhelp.calibration.scoring import score_verify
 from studyhelp.calibration.stage import StageConfidence
 from studyhelp.classification.classifier import classify_error
 from studyhelp.classification.malrules.context import build_engine_context
+from studyhelp.config import get_settings
 from studyhelp.db.base import get_session
 from studyhelp.db.models import ExperimentCondition, SessionModel, User, UserRole
 from studyhelp.db.redis import get_redis
+from studyhelp.db.repositories.curriculum_repository import (
+    get_session_grade,
+    get_session_user_id,
+    record_skill_attempt,
+    skill_id_for,
+)
 from studyhelp.db.repositories.event_repository import log_event
 from studyhelp.db.repositories.problem_repository import get_problem
 from studyhelp.dialogue.orchestrator import handle_step_submission
@@ -69,6 +76,9 @@ _LLM_UNAVAILABLE_MESSAGE = (
 class CreateSessionRequest(BaseModel):
     display_name: str
     experiment_condition: ExperimentCondition | None = None
+    grade: int | None = Field(default=None, ge=5, le=12)
+    """The student's class (ARCHITECTURE.md D93): drives persona,
+    readability and prompt band (D89)."""
 
 
 class CreateSessionResponse(BaseModel):
@@ -81,7 +91,12 @@ async def create_session(
     request: CreateSessionRequest,
     session: Annotated[AsyncSession, Depends(get_session)],
 ) -> CreateSessionResponse:
-    user = User(id=uuid.uuid4(), role=UserRole.STUDENT, display_name=request.display_name)
+    user = User(
+        id=uuid.uuid4(),
+        role=UserRole.STUDENT,
+        display_name=request.display_name,
+        grade=request.grade,
+    )
     session.add(user)
     await session.flush()
 
@@ -136,9 +151,12 @@ async def _pipeline_events(
         return
 
     # The class whose persona/readability/prompt band applies this turn
-    # (ARCHITECTURE.md D89): the problem's own class for now; the
-    # student's enrolled grade once the curriculum registry stores it.
-    student_class = problem.ncert_ref.ncert_class
+    # (ARCHITECTURE.md D89/D93): the student's enrolled grade when known
+    # (a Class 9 student revising a Class 7 problem is still 14), else the
+    # problem's own class. The MathJSON whitelist always follows the
+    # problem's class (engine verifier, D91).
+    enrolled_grade = await get_session_grade(db, uuid.UUID(session_id))
+    student_class = enrolled_grade or problem.ncert_ref.ncert_class
     state = ProblemState(
         problem=problem,
         accepted_step_ids=request.accepted_step_ids,
@@ -166,6 +184,25 @@ async def _pipeline_events(
         payload=verify_result.model_dump(mode="json"),
     )
     yield "verdict", verify_result.model_dump(mode="json")
+
+    # Student model (D16/D93): one attempt per decisive verdict - a clean
+    # accept at a milestone, or a reject. Passthroughs and unauthored
+    # intermediate lines say nothing about mastery. Gated OFF by default:
+    # DPDP Rule 10 / D18 (see `Settings.student_model_enabled`).
+    if get_settings().student_model_enabled:
+        decisive = (verify_result.is_valid and verify_result.matched_step_id is not None) or (
+            not verify_result.is_valid
+            and verify_result.error_signal is not None
+            and verify_result.error_signal.kind == "field_mismatch"
+        )
+        user_id = await get_session_user_id(db, session_uuid) if decisive else None
+        if user_id is not None:
+            await record_skill_attempt(
+                db,
+                user_id=user_id,
+                skill_id=skill_id_for(problem.ncert_ref.topic, problem.ncert_ref.ncert_class),
+                correct=verify_result.is_valid,
+            )
 
     # Structured-widget topics already send structured `fields`; free-text
     # topics (fractions) send `{"text": ...}` and the verifier separately

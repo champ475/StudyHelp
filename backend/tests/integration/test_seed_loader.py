@@ -18,7 +18,11 @@ async def test_seed_all_is_idempotent(db_session: AsyncSession) -> None:
             await db_session.execute(select(func.count()).select_from(StepType))
         ).scalar_one()
         problems = (
-            await db_session.execute(select(func.count()).select_from(ProblemModel))
+            await db_session.execute(
+                select(func.count())
+                .select_from(ProblemModel)
+                .where(ProblemModel.is_active.is_(True))  # retired test rows excluded
+            )
         ).scalar_one()
         misconceptions = (
             await db_session.execute(select(func.count()).select_from(MisconceptionBankEntry))

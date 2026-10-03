@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, String, func
+from sqlalchemy import CheckConstraint, DateTime, Integer, String, func
 from sqlalchemy import Enum as SqlEnum
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
@@ -24,6 +24,11 @@ class User(Base):
     dev-mode identity picker, not real students."""
 
     __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint(
+            "grade IS NULL OR (grade >= 5 AND grade <= 12)", name="ck_users_grade_range"
+        ),
+    )
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     email: Mapped[str | None] = mapped_column(String(256), nullable=True)
@@ -33,4 +38,8 @@ class User(Base):
         )
     )
     display_name: Mapped[str] = mapped_column(String(128))
+    grade: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    """The student's enrolled class (5-12, ARCHITECTURE.md D93): drives the
+    tutor's persona, readability ceiling and prompt band (D89). `None`
+    falls back to the class of the problem being solved."""
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

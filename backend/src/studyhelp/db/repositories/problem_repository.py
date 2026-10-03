@@ -43,7 +43,13 @@ async def list_problems(session: AsyncSession) -> list[ProblemSummary]:
         ProblemModel.ncert_chapter_title_legacy,
         ProblemModel.topic,
         ProblemModel.display_label,
-    ).order_by(ProblemModel.ncert_chapter, ProblemModel.id)
+    )
+    # Retired problems (`is_active=False`) leave the catalog but keep their
+    # rows, because the event log (the research dataset) references them.
+    # Ordered by class first now that the catalog spans Classes 5-12 (D93).
+    stmt = stmt.where(ProblemModel.is_active.is_(True)).order_by(
+        ProblemModel.ncert_class, ProblemModel.ncert_chapter, ProblemModel.id
+    )
     rows = (await session.execute(stmt)).all()
     return [
         ProblemSummary(

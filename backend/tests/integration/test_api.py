@@ -81,7 +81,17 @@ async def test_public_problem_endpoint_never_exposes_answers(client: AsyncClient
     assert body["given"] == {"minuend": 52, "subtrahend": 25}
 
     for node in body["step_graph"]:
-        assert set(node.keys()) == {"step_id", "type", "next", "hint"}
+        assert set(node.keys()) == {
+            "step_id",
+            "type",
+            "next",
+            "hint",
+            "input_mode",
+            "check_kind",
+            "choices",
+        }
+        # Class 5 nodes keep the free-text box (D41); MathLive is 6-12 only (D87).
+        assert node["input_mode"] == "text" and node["check_kind"] is None
         assert "expected_state" not in node
         assert node["hint"]  # every step type has a seed-authored description
 

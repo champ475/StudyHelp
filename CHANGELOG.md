@@ -631,3 +631,17 @@ Founder asked to (a) show the D84 confidence scores in the frontend, out of 100 
 - **Bug fixed during testing:** the general distribution malrule was shadowing the specific minus-sign malrule.
 - **Tracked, not yet done:** citations in the shared malrule fixtures still need verifying and adding to `docs/literature_survey.md` (S1 literature pass).
 - **Tests:** 37 new. Full unit+golden suite: 1082 passed. mypy strict clean.
+
+## 2026-10-04 — Phase S0 unit 6: curriculum registry, student grade, DPDP-gated student model
+
+- **Migration `0005`** (ARCHITECTURE.md D93) adds:
+  - `curriculum_editions`, `chapters` (with a treatment tier per chapter), `skills`, `skill_chapters` and `skill_prerequisites`;
+  - a `users.grade` column, range-checked to 5–12;
+  - `student_skill_mastery`.
+
+  Verified: upgrade → downgrade → upgrade on real Postgres.
+- **Curriculum fixtures:** one file per class, validated by schema. Class 5 is seeded with Maths Mela's 15 chapters and 14 skills, following the D82 mapping.
+- **Grade in the pipeline:** `POST /sessions` accepts `grade`. The step pipeline uses the student's grade for persona, readability and prompt band, falling back to the problem's class.
+- **Mastery recording:** one record per decisive verdict, only when `STUDENT_MODEL_ENABLED` is set. It defaults to off and must stay off for real students until D18 consent exists (DPDP Rule 10).
+- **Catalog:** now honours `is_active`, so a problem can be retired without deleting the event-log rows that reference it. Sorted by class, then chapter.
+- **Tests:** 8 new integration tests, including the engine path end to end over SSE. Two existing integration tests were updated. 27 integration tests pass against real Postgres (pgserver) and Redis-protocol (fakeredis TCP), on two consecutive runs. Unit+golden: 1082 passed.

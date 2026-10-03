@@ -68,6 +68,12 @@ class Settings(BaseSettings):
     """Committed, reviewed calibration artifact (ARCHITECTURE.md D86),
     written only by `scripts/run_calibration.py`. Relative to backend/."""
 
+    student_model_enabled: bool = False
+    """Write per-student skill mastery (`student_skill_mastery`, D93). This
+    is behavioural tracking of children's data (DPDP Rule 10), so it is
+    OFF by default and must stay off for any real student until the
+    verifiable-parental-consent gate (ARCHITECTURE.md D18) exists."""
+
     self_consistency_samples: int = 3
     """k for self-consistency confidence on the LLM stages (classify's LLM
     fallback and decide; ARCHITECTURE.md D86). Sample 0 is the usual

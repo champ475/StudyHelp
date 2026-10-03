@@ -784,3 +784,55 @@ Rejected alternatives:
 - Tests: `tests/unit/classification/test_malrules.py` — 37 tests covering each malrule on its own error (including after further simplification), never on a correct line, never on an unrelated slip, kind and topic scoping, fixture validation, classifier short-circuit, and Class 5 topic scoping.
 
 **Extends:** D4, D24 and D47. **Closes:** D78's flagged risk.
+
+### D93 — Edition-versioned curriculum registry in Postgres; student grade; a DPDP-gated student model (2026-10-04)
+**Decision:** Migration `0005` adds the following tables:
+- `curriculum_editions`: one row per NCERT book edition and class.
+- `chapters`: each chapter has a `treatment` enum (`full_step`/`answer_check`/`structured_proof`/`not_covered`), which records the per-grade Phase-0 audit.
+- `skills`: grade-scoped ids such as `c07.simple_equations`, each carrying the `topic` string its problems use.
+- `skill_chapters`: a skill can span chapters (Class 5 measurement spans three, per D82).
+- `skill_prerequisites`: cross-grade edges, with a no-self-loop constraint.
+- `users.grade` (5–12, check-constrained).
+- `student_skill_mastery`: D16's explainable v1, a decaying success rate (EWMA, decay 0.7).
+
+The fixtures are one file per class under `seed/fixtures/curriculum/`. They are validated by `schemas/curriculum.py`:
+- unique chapter numbers;
+- skill ids grade-scoped to their class;
+- skill-chapter references resolve;
+- prerequisites resolve across all files.
+
+They are upserted first by `seed_all`. Class 5 is seeded from D82's verified Maths Mela mapping: 15 chapters with treatments, and 14 skills for the existing topic slugs. Chapters 1 and 4 are `not_covered`, as D82 found.
+
+**Pipeline:**
+- **Session creation.** `POST /sessions` accepts `grade`.
+- **Prompt band.** The step pipeline uses the student's enrolled grade for persona, readability and prompt band, falling back to the problem's class. A Class 9 student revising a Class 7 problem is still 14. The MathJSON whitelist always follows the problem's class.
+- **Mastery.** The pipeline records one mastery attempt per *decisive* verdict: a milestone accept or a reject, never a passthrough or an unauthored intermediate line.
+  - That write is behind `STUDENT_MODEL_ENABLED`, which defaults to **off**.
+  - Per-student mastery is exactly the behavioural tracking of children that DPDP Rule 10 restricts. It must stay off for any real student until D18's verifiable-parental-consent gate exists.
+- **Catalog.** The catalog now honours `problems.is_active`, which previously existed but was never read. A problem can be retired without deleting the rows the event log (the research dataset) references. Sort order is class, then chapter.
+
+**Why:** This addresses plan flaws 7, 10, 24 and 27:
+- the topic namespace had no grade dimension;
+- there was no cross-grade prerequisite structure;
+- there was no student grade or mastery model;
+- there was no edition versioning.
+
+D82's in-place remap showed what an unversioned edition change costs; Class 10's book is likely to be replaced in 2027-28. A new edition is now a new row with its own chapters.
+
+Alternatives rejected:
+- topic strings alone, with no registry: there would be nowhere to record treatment tiers, prerequisites or editions;
+- a graph database for prerequisites: CLAUDE.md says Postgres is enough at this scale.
+
+**Found while testing against real Postgres** (`pgserver` + fakeredis TCP, D34 pattern):
+- The new engine integration test initially deleted its test problem on teardown and hit the events foreign key. The research log must never be deleted, so the problem is retired via `is_active` instead.
+- The existing seed-idempotency test now counts active problems.
+
+Migration `0005` was verified upgrade → downgrade → upgrade, and the seed was run twice (idempotent).
+
+**Affects:**
+- New: `db/models/curriculum.py`, `alembic/versions/0005_curriculum_registry.py`, `schemas/curriculum.py`, `db/repositories/curriculum_repository.py`, `seed/fixtures/curriculum/class05.json`.
+- Changed: `db/models/{user,__init__}.py`, `seed/loader.py`, `config.py` (`student_model_enabled`), `api/routes/sessions.py`, `db/repositories/problem_repository.py`.
+- Tests: `tests/integration/test_engine_pipeline.py`, 8 tests. They cover the engine's MathJSON → verdict → malrule → gated dialogue path end to end, skip-ahead and intermediate lines, free text rejected for math nodes, the seeded registry, the grade range check, the student model off by default and recording when enabled, and retired problems leaving the catalog.
+- Existing integration tests updated: `test_api.py` (new public node keys; Class 5 nodes stay `text`) and `test_seed_loader.py`.
+
+The integration suite (27 tests) passes against real Postgres and real Redis-protocol.

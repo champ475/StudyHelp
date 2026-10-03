@@ -1,0 +1,42 @@
+{
+  "id": "ncert.c05.maths_mela.2025",
+  "board": "cbse",
+  "ncert_class": 5,
+  "title": "Maths Mela (Class 5)",
+  "book_codes": ["0533"],
+  "first_session": "2025-26",
+  "is_current": true,
+  "chapters": [
+    {"number": 1, "title": "We the Travellers — I", "treatment": "not_covered", "notes": "Large-number reading/comparison; no existing topic slice (D82)."},
+    {"number": 2, "title": "Fractions", "treatment": "full_step"},
+    {"number": 3, "title": "Angles as Turns", "treatment": "answer_check"},
+    {"number": 4, "title": "We the Travellers — II", "treatment": "not_covered", "notes": "No existing topic slice (D82)."},
+    {"number": 5, "title": "Far and Near", "treatment": "full_step"},
+    {"number": 6, "title": "The Dairy Farm", "treatment": "full_step"},
+    {"number": 7, "title": "Shapes and Patterns", "treatment": "answer_check"},
+    {"number": 8, "title": "Weight and Capacity", "treatment": "full_step"},
+    {"number": 9, "title": "Coconut Farm", "treatment": "full_step"},
+    {"number": 10, "title": "Symmetrical Designs", "treatment": "answer_check"},
+    {"number": 11, "title": "Grandmother's Quilt", "treatment": "full_step"},
+    {"number": 12, "title": "Racing Seconds", "treatment": "full_step"},
+    {"number": 13, "title": "Animal Jumps", "treatment": "full_step", "notes": "Factors/multiples; LCM/HCF not named in this edition (D82)."},
+    {"number": 14, "title": "Maps and Locations", "treatment": "answer_check"},
+    {"number": 15, "title": "Data Through Pictures", "treatment": "answer_check"}
+  ],
+  "skills": [
+    {"id": "c05.fractions_addition", "topic": "fractions_addition", "title": "Adding, subtracting and comparing fractions", "chapters": [2]},
+    {"id": "c05.shapes_angles", "topic": "shapes_angles", "title": "Angles and turns", "chapters": [3]},
+    {"id": "c05.measurement", "topic": "measurement", "title": "Converting units of length, weight, capacity and time", "chapters": [5, 8, 12]},
+    {"id": "c05.multiplication_division", "topic": "multiplication_division", "title": "Multiplying and dividing", "chapters": [6, 9]},
+    {"id": "c05.patterns", "topic": "patterns", "title": "Number patterns", "chapters": [7]},
+    {"id": "c05.symmetry", "topic": "symmetry", "title": "Lines of symmetry", "chapters": [10]},
+    {"id": "c05.area_perimeter", "topic": "area_perimeter", "title": "Area and perimeter", "chapters": [11]},
+    {"id": "c05.how_many_squares", "topic": "how_many_squares", "title": "Counting squares", "chapters": [11]},
+    {"id": "c05.lcm_hcf", "topic": "lcm_hcf", "title": "Common factors and multiples", "chapters": [13]},
+    {"id": "c05.mapping", "topic": "mapping", "title": "Maps, directions and scale", "chapters": [14]},
+    {"id": "c05.smart_charts", "topic": "smart_charts", "title": "Pictographs and bar graphs", "chapters": [15]},
+    {"id": "c05.subtraction_with_borrowing", "topic": "subtraction_with_borrowing", "title": "Subtraction with borrowing", "chapters": []},
+    {"id": "c05.decimals", "topic": "decimals", "title": "Tenths and hundredths", "chapters": []},
+    {"id": "c05.boxes_sketches", "topic": "boxes_sketches", "title": "Faces, edges and vertices", "chapters": []}
+  ]
+}
