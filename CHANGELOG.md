@@ -645,3 +645,15 @@ Founder asked to (a) show the D84 confidence scores in the frontend, out of 100 
 - **Mastery recording:** one record per decisive verdict, only when `STUDENT_MODEL_ENABLED` is set. It defaults to off and must stay off for real students until D18 consent exists (DPDP Rule 10).
 - **Catalog:** now honours `is_active`, so a problem can be retired without deleting the event-log rows that reference it. Sorted by class, then chapter.
 - **Tests:** 8 new integration tests, including the engine path end to end over SSE. Two existing integration tests were updated. 27 integration tests pass against real Postgres (pgserver) and Redis-protocol (fakeredis TCP), on two consecutive runs. Unit+golden: 1082 passed.
+
+## 2026-10-04 — Phase S0 unit 7: RAG v2 (multi-class builder, math-garble gate)
+
+- **Corpus building, per class** (ARCHITECTURE.md D94):
+  - Building is now driven by committed per-class manifests (`seed/fixtures/rag_manifests/`). The logic moved into a testable `rag/build.py`.
+  - Text extraction is pluggable.
+  - Chapters whose extracted text looks math-garbled are skipped and listed in `eval_output/rag_build_report.json`. They are never embedded.
+  - Passages now carry `ncert_class` and `edition_id`.
+- **Retrieval:** grade-scoped topics build their query from the topic's own words. Class 5 queries are unchanged.
+- **Class 5 verification:** the rebuilt Class 5 corpus matches the previous build passage for passage, and the highest garble ratio on the real PDFs is 0.07%.
+- **pgvector:** deferred, with an explicit trigger for revisiting it (see D94).
+- **Tests:** 12 new. Unit+golden: 1090 passed. mypy strict clean.

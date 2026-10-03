@@ -22,6 +22,11 @@ class Passage(BaseModel):
     source: PassageSource
     chapter: int | None = None
     chapter_title: str | None = None
+    ncert_class: int | None = None
+    """Class whose book this passage came from (D94); `None` on corpus
+    files built before the multi-class builder."""
+    edition_id: str | None = None
+    """`curriculum_editions.id` of the source book (D93/D94)."""
     citation: str
     """Human-readable provenance for logs, e.g. "NCERT Maths Mela Ch.2
     Fractions" or "learncbse.in, Ch.2 Q3 solution"."""

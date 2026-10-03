@@ -836,3 +836,25 @@ Migration `0005` was verified upgrade → downgrade → upgrade, and the seed wa
 - Existing integration tests updated: `test_api.py` (new public node keys; Class 5 nodes stay `text`) and `test_seed_loader.py`.
 
 The integration suite (27 tests) passes against real Postgres and real Redis-protocol.
+
+### D94 — RAG v2: manifest-driven multi-class corpus builder, a math-garble gate, class and edition metadata; pgvector deliberately deferred (2026-10-04)
+**Decision:**
+- **Builder and manifests.** The corpus builder logic moved from the script into `rag/build.py` so it can be tested. It is driven by committed per-class manifests (`seed/fixtures/rag_manifests/class<NN>.json`). A manifest holds the class, edition id, citation prefix, textbook subdirectory, chapter titles and files, and the topic → chapters map. It never holds text, which keeps D83's copyright posture. `scripts/build_rag_corpus.py` is now a thin CLI with `--class` and `--extractor` options, and it writes a per-chapter report (ok/missing/garbled) to the gitignored `eval_output/`.
+- **Pluggable extraction.** PDF extraction goes through `EXTRACTORS`. Only `pypdf` exists so far.
+- **Math-garble gate.** Every chapter's extracted text is scored for private-use glyphs, U+FFFD, control characters and lone combining marks. A chapter above `GARBLE_THRESHOLD` (2%) is **skipped and reported, never embedded**.
+- **Passage metadata.** `Passage` gains `ncert_class` and `edition_id`.
+- **Retrieval queries.** For grade-scoped topics, the query is the topic slug's words plus the step words. Engine `given` strings are maths, which the embedding model reads as noise, and engine step types are generic. Class 5 keeps the exact query its D86 threshold was calibrated on.
+- **Class 5 is unchanged, and this was verified.** The old hardcoded chapter map was converted into `class05.json` mechanically. The rebuilt corpus is **identical passage-for-passage** to the previous build, ignoring the new metadata fields; no index rebuild was needed. The maximum garble on the real Class 5 PDFs is 0.07%.
+
+**Why:** Plan flaws 21–23. `pypdf` mangles the math typesetting of upper-grade books. Silently embedding that output would ground generated messages in broken text, an upstream version of exactly what the leakage and readability gates exist to stop. A gate that refuses is the safe default until a math-aware extractor is chosen: Marker/Nougat locally, or Mathpix by API key. That choice is Arnav's (plan Part C #2), so this registers a slot for it rather than picking one.
+
+The hardcoded chapter map could not extend past Class 5. Grade-scoped topic ids (D93) already mean each topic's corpus holds one class's book, so a Class 6 student can't be grounded in Class 11 text. Cross-grade retrieval for prerequisite remediation will be an explicit, deliberate extension rather than something that happens by accident.
+
+**Deliberately not done: pgvector.** The plan proposed moving to pgvector. At the projected scale it isn't needed yet. Roughly 20 books plus exemplars plus solution banks, chunked at about 700 characters, is in the low tens of thousands of 384-dimensional vectors, split per topic. A flat dot product per topic is milliseconds. pgvector would cost a Postgres image change in docker-compose and CI, plus extension availability in deployment (plan Part C #7, unanswered).
+
+The trigger to revisit is retrieval latency over 50 ms at p95, or any single topic corpus over 50k passages. This supersedes the plan's B6 pgvector line; D83's flat-index decision stands, with this threshold attached.
+
+**Affects:**
+- New: `rag/build.py`, `curriculum/ids.py` (grade-scoped id helpers, now also used by `skill_id_for`), `seed/fixtures/rag_manifests/class05.json`.
+- Changed: `scripts/build_rag_corpus.py` (rewritten), `rag/corpus.py`, `rag/retrieval.py`, `evaluation/rag_eval.py`, `db/repositories/curriculum_repository.py`.
+- Tests: `tests/unit/rag/test_build.py`, `tests/unit/curriculum/test_ids.py`.

@@ -1,0 +1,106 @@
+{
+  "ncert_class": 5,
+  "edition_id": "ncert.c05.maths_mela.2025",
+  "citation_prefix": "NCERT Maths Mela Class 5",
+  "textbook_subdir": "",
+  "chapters": {
+    "1": {
+      "title": "We the Travellers—I",
+      "file": "ch01_we_the_travellers_1.pdf"
+    },
+    "2": {
+      "title": "Fractions",
+      "file": "ch02_fractions.pdf"
+    },
+    "3": {
+      "title": "Angles as Turns",
+      "file": "ch03_angles_as_turns.pdf"
+    },
+    "4": {
+      "title": "We the Travellers—II",
+      "file": "ch04_we_the_travellers_2.pdf"
+    },
+    "5": {
+      "title": "Far and Near",
+      "file": "ch05_far_and_near.pdf"
+    },
+    "6": {
+      "title": "The Dairy Farm",
+      "file": "ch06_the_dairy_farm.pdf"
+    },
+    "7": {
+      "title": "Shapes and Patterns",
+      "file": "ch07_shapes_and_patterns.pdf"
+    },
+    "8": {
+      "title": "Weight and Capacity",
+      "file": "ch08_weight_and_capacity.pdf"
+    },
+    "9": {
+      "title": "Coconut Farm",
+      "file": "ch09_coconut_farm.pdf"
+    },
+    "10": {
+      "title": "Symmetrical Designs",
+      "file": "ch10_symmetrical_designs.pdf"
+    },
+    "11": {
+      "title": "Grandmother's Quilt",
+      "file": "ch11_grandmothers_quilt.pdf"
+    },
+    "12": {
+      "title": "Racing Seconds",
+      "file": "ch12_racing_seconds.pdf"
+    },
+    "13": {
+      "title": "Animal Jumps",
+      "file": "ch13_animal_jumps.pdf"
+    },
+    "14": {
+      "title": "Maps and Locations",
+      "file": "ch14_maps_and_locations.pdf"
+    },
+    "15": {
+      "title": "Data Through Pictures",
+      "file": "ch15_data_through_pictures.pdf"
+    }
+  },
+  "topics": {
+    "fractions_addition": [
+      2
+    ],
+    "shapes_angles": [
+      3
+    ],
+    "symmetry": [
+      10
+    ],
+    "patterns": [
+      7
+    ],
+    "mapping": [
+      14
+    ],
+    "area_perimeter": [
+      11
+    ],
+    "how_many_squares": [
+      11
+    ],
+    "smart_charts": [
+      15
+    ],
+    "lcm_hcf": [
+      13
+    ],
+    "measurement": [
+      5,
+      8,
+      12
+    ],
+    "multiplication_division": [
+      6,
+      9
+    ]
+  }
+}

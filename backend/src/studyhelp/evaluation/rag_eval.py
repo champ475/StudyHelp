@@ -74,7 +74,9 @@ def build_queries(problems: list[Problem]) -> list[RetrievalQuery]:
         if corpus is None or len(corpus.index) == 0:
             continue
         for node in problem.step_graph:
-            query = _query_text(node.type, problem.given, node.expected_state)
+            query = _query_text(
+                node.type, problem.given, node.expected_state, topic=problem.ncert_ref.topic
+            )
             if (topic, query) in seen:
                 continue
             seen.add((topic, query))

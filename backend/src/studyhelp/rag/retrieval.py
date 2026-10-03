@@ -18,6 +18,7 @@ from typing import Any
 
 from studyhelp.calibration.artifact import rag_threshold
 from studyhelp.config import get_settings
+from studyhelp.curriculum.ids import is_grade_scoped, topic_slug
 from studyhelp.logging import get_logger
 from studyhelp.rag.corpus import Passage, PassageFile
 from studyhelp.rag.embeddings import embed_one
@@ -69,7 +70,13 @@ def _load_topic_corpus(topic: str) -> _TopicCorpus | None:
     )
 
 
-def _query_text(step_type: str, given: dict[str, Any], correct_fields: dict[str, Any]) -> str:
+def _query_text(
+    step_type: str,
+    given: dict[str, Any],
+    correct_fields: dict[str, Any],
+    *,
+    topic: str | None = None,
+) -> str:
     """Deliberately excludes numeric values (`given`'s numbers,
     `correct_fields` entirely) — measured directly against this corpus
     (sentence-transformers/all-MiniLM-L6-v2) during development: a query
@@ -84,6 +91,13 @@ def _query_text(step_type: str, given: dict[str, Any], correct_fields: dict[str,
     exists to resolve), those short category labels are exactly the kind of
     topical word this model handles well."""
     step_words = step_type.replace("_", " ")
+    if topic is not None and is_grade_scoped(topic):
+        # Classes 6–12 (D94): `given` strings are maths (`"2x + 3 = 7"`),
+        # which this embedding model reads as noise, and engine step types
+        # are generic (`equation_line`). The grade-scoped topic slug is the
+        # topical phrase ("simple equations"). Class 5 keeps the exact query
+        # its D86 retrieval threshold was calibrated on.
+        return f"{topic_slug(topic).replace('_', ' ')} {step_words}".strip()
     given_labels = " ".join(str(v) for v in given.values() if isinstance(v, str))
     return f"{step_words} {given_labels}".strip()
 
@@ -99,7 +113,7 @@ def retrieve_textbook_context(
     if corpus is None or len(corpus.index) == 0:
         return RetrievalResult(text=None, confidence=0.0, has_corpus=False)
 
-    query_vector = embed_one(_query_text(step_type, given, correct_fields))
+    query_vector = embed_one(_query_text(step_type, given, correct_fields, topic=topic))
     matches = corpus.index.query(query_vector, top_k=1)
     if not matches:
         return RetrievalResult(text=None, confidence=0.0)

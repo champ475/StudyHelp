@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from studyhelp.curriculum.ids import is_grade_scoped, qualified_topic
 from studyhelp.db.models import SessionModel, Skill, StudentSkillMastery, User
 
 MASTERY_DECAY = 0.7
@@ -17,9 +18,7 @@ recent evidence dominates without one slip erasing a history."""
 def skill_id_for(topic: str, ncert_class: int) -> str:
     """Grade-scoped topics (`c07.simple_equations`) are their own skill id;
     legacy Class 5 slugs map to `c05.<slug>` (`seed/fixtures/curriculum`)."""
-    return (
-        topic if topic.startswith("c") and topic[1:3].isdigit() else f"c{ncert_class:02d}.{topic}"
-    )
+    return topic if is_grade_scoped(topic) else qualified_topic(ncert_class, topic)
 
 
 async def get_session_grade(session: AsyncSession, session_id: uuid.UUID) -> int | None:
