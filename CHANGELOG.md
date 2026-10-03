@@ -704,3 +704,44 @@ See ARCHITECTURE.md D96 for the design rationale.
 | Integration | 27 passed |
 | tsc, eslint, ruff, mypy | clean |
 | Production build | succeeds |
+
+## 2026-10-04 — Phase S0 complete (engine refactor): exit gate, stopping for review
+
+**Exit gate (approved plan, Part D):**
+
+| Check | Result |
+|---|---|
+| Existing tests | Still pass: backend 801 → 1147 unit+golden (all old ones included); 30-case golden suite unchanged; frontend 40 → 98 |
+| Integration | 27 tests pass against real Postgres + Redis-protocol |
+| Static checks | ruff, mypy strict, tsc, eslint clean; production build succeeds |
+| Class 5 live (Playwright, real Groq) | Unchanged: fractions wrong → explanation → correct |
+| Class 7 live, generated problem, real Groq | Works end to end |
+
+**Units:**
+
+| Unit | Commit | ARCHITECTURE.md entry |
+|---|---|---|
+| Math core | b87254a | D88 |
+| Grade profiles | a3938ab | D89 |
+| Leakage v2 | 90618fb | D90 |
+| Engine verifier | 9c58f8b | D91 |
+| Malrules | d3bc3dd | D92 |
+| Curriculum registry | 61e3c11 | D93 |
+| RAG v2 | 92f9d35 | D94 |
+| Content generators | 757231e | D95 |
+| Frontend | c3d48c0 | D96 |
+
+**Deviations from the plan, each recorded in its D-entry:**
+- pgvector deferred, with an explicit trigger for revisiting (D94).
+- Grade profiles live in `curriculum/`, not `dialogue/`, to avoid an import cycle (D89).
+- Per-band LLM model routing deferred until the Groq tier question is answered (D89/D96).
+
+**Blocking S1 (Class 6), needs Arnav:**
+1. Class 6 Ganita Prakash PDFs in `backend/data/ncert_raw/textbook/class06/`.
+2. Confirmation of the Class 6 chapter treatment tiers. The audit runs first, per CLAUDE.md.
+3. Groq: the current key is on the `on_demand` tier (8k TPM), which is too low for live turns (D96).
+4. Math-aware PDF extractor choice for Classes 8+ (D94). Class 6–7 prose may pass the garble gate with pypdf.
+
+**Still open:**
+- DPDP counsel before any pilot (D18; `STUDENT_MODEL_ENABLED` stays off).
+- Verifying the malrule citations against the literature survey (D92).
