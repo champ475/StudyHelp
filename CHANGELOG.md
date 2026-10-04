@@ -745,3 +745,30 @@ See ARCHITECTURE.md D96 for the design rationale.
 **Still open:**
 - DPDP counsel before any pilot (D18; `STUDENT_MODEL_ENABLED` stays off).
 - Verifying the malrule citations against the literature survey (D92).
+
+## 2026-10-04 — Textbooks for Classes 6–12 in place; Greek letters, trig and degrees end to end; open-items TODO
+
+- **Textbooks** (ARCHITECTURE.md D98):
+  - Arnav's 11 archives were extracted into the gitignored `backend/data/ncert_raw/textbook/class06…class12/`, keeping NCERT's file codes.
+  - Four entries were corrupt inside the archives (`jemh114`, `jemh1a1`, `kemh1a2`, `kemh1an`). They were re-downloaded from ncert.nic.in and validated.
+  - Total: 112 PDFs, 2,954 pages, all open.
+  - Garble scan: 6 chapters flagged. `pypdf` flattens formulas even in chapters that pass the scan, so Marker or Nougat will run locally when a math-heavy grade needs grounding.
+- **Symbols** (D97):
+  - A single symbol table covers every Greek letter (glyph, name, LaTeX, MathJSON, and Compute Engine's EulerGamma/GoldenRatio/Zeta quirks).
+  - Also covered: degrees (`30°`, exact), sin–cot plus NCERT's cosec and sin⁻¹, binomial coefficients, infinity, and named angles (`∠ABC`, where `∠CBA` is the same angle).
+  - The leakage filter now catches angle answers ("45 degrees", `45^{\circ}`).
+  - The MathLive keyboard gains a school trig/symbol layer and Greek, plus `cosec`/`deg`/`angle` shortcuts.
+- **Fix:** a `numeric_value` step no longer accepts the question typed back in as its answer (new implied `number` form). This was found by live typing.
+- **Contract:** the real Compute Engine fixture grew from 48 to 110 payloads, pinned on both sides.
+- **`TODO.md`** (new) tracks the open items, including Arnav's LLM-provider search, which blocks "finished".
+- **Tests:**
+
+  | Suite | Result |
+  |---|---|
+  | Backend unit+golden | 1313 passed |
+  | Integration | 27 passed |
+  | Frontend | 160 passed |
+  | Build | passes |
+
+  One integration test was hardened for dev-DB isolation.
+- **Live check:** keystrokes `3alpha=90deg` became `3α = 90°`, accepted. The trig flow was solved, and the retyped question was rejected.

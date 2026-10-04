@@ -1,6 +1,6 @@
 {
  "compute_engine": "0.147.0",
- "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine.",
+ "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97).",
  "samples": [
   {
    "latex": "2x+3=7",
@@ -530,6 +530,417 @@
      ]
     ],
     2
+   ]
+  },
+  {
+   "latex": "\\alpha",
+   "mathjson": "alpha"
+  },
+  {
+   "latex": "\\beta",
+   "mathjson": "beta"
+  },
+  {
+   "latex": "\\gamma",
+   "mathjson": "EulerGamma"
+  },
+  {
+   "latex": "\\delta",
+   "mathjson": "delta"
+  },
+  {
+   "latex": "\\epsilon",
+   "mathjson": "epsilon"
+  },
+  {
+   "latex": "\\varepsilon",
+   "mathjson": "epsilonSymbol"
+  },
+  {
+   "latex": "\\zeta",
+   "mathjson": "Zeta"
+  },
+  {
+   "latex": "\\eta",
+   "mathjson": "eta"
+  },
+  {
+   "latex": "\\theta",
+   "mathjson": "theta"
+  },
+  {
+   "latex": "\\vartheta",
+   "mathjson": "thetaSymbol"
+  },
+  {
+   "latex": "\\iota",
+   "mathjson": "iota"
+  },
+  {
+   "latex": "\\kappa",
+   "mathjson": "kappa"
+  },
+  {
+   "latex": "\\lambda",
+   "mathjson": "lambda"
+  },
+  {
+   "latex": "\\mu",
+   "mathjson": "mu"
+  },
+  {
+   "latex": "\\nu",
+   "mathjson": "nu"
+  },
+  {
+   "latex": "\\xi",
+   "mathjson": "xi"
+  },
+  {
+   "latex": "\\pi",
+   "mathjson": "Pi"
+  },
+  {
+   "latex": "\\rho",
+   "mathjson": "rho"
+  },
+  {
+   "latex": "\\sigma",
+   "mathjson": "sigma"
+  },
+  {
+   "latex": "\\tau",
+   "mathjson": "tau"
+  },
+  {
+   "latex": "\\upsilon",
+   "mathjson": "upsilon"
+  },
+  {
+   "latex": "\\phi",
+   "mathjson": "phi"
+  },
+  {
+   "latex": "\\varphi",
+   "mathjson": "GoldenRatio"
+  },
+  {
+   "latex": "\\chi",
+   "mathjson": "chi"
+  },
+  {
+   "latex": "\\psi",
+   "mathjson": "psi"
+  },
+  {
+   "latex": "\\omega",
+   "mathjson": "omega"
+  },
+  {
+   "latex": "\\Gamma",
+   "mathjson": "Gamma"
+  },
+  {
+   "latex": "\\Delta",
+   "mathjson": "Delta"
+  },
+  {
+   "latex": "\\Theta",
+   "mathjson": "Theta"
+  },
+  {
+   "latex": "\\Lambda",
+   "mathjson": "Lambda"
+  },
+  {
+   "latex": "\\Xi",
+   "mathjson": "Xi"
+  },
+  {
+   "latex": "\\Pi",
+   "mathjson": "CapitalPi"
+  },
+  {
+   "latex": "\\Sigma",
+   "mathjson": "Sigma"
+  },
+  {
+   "latex": "\\Phi",
+   "mathjson": "Phi"
+  },
+  {
+   "latex": "\\Psi",
+   "mathjson": "Psi"
+  },
+  {
+   "latex": "\\Omega",
+   "mathjson": "Omega"
+  },
+  {
+   "latex": "2\\theta",
+   "mathjson": [
+    "InvisibleOperator",
+    2,
+    "theta"
+   ]
+  },
+  {
+   "latex": "\\sin\\theta",
+   "mathjson": [
+    "Sin",
+    "theta"
+   ]
+  },
+  {
+   "latex": "\\sin 30^\\circ",
+   "mathjson": [
+    "Sin",
+    [
+     "Degrees",
+     30
+    ]
+   ]
+  },
+  {
+   "latex": "\\sin 30\\degree",
+   "mathjson": [
+    "Sin",
+    [
+     "Degrees",
+     30
+    ]
+   ]
+  },
+  {
+   "latex": "\\cos^2\\theta+\\sin^2\\theta=1",
+   "mathjson": [
+    "Equal",
+    [
+     "Add",
+     [
+      "Power",
+      [
+       "Cos",
+       "theta"
+      ],
+      2
+     ],
+     [
+      "Power",
+      [
+       "Sin",
+       "theta"
+      ],
+      2
+     ]
+    ],
+    1
+   ]
+  },
+  {
+   "latex": "\\tan(\\alpha+\\beta)",
+   "mathjson": [
+    "Tan",
+    [
+     "Add",
+     "alpha",
+     "beta"
+    ]
+   ]
+  },
+  {
+   "latex": "\\cot x",
+   "mathjson": [
+    "Cot",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\sec x",
+   "mathjson": [
+    "Sec",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\csc x",
+   "mathjson": [
+    "Csc",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\operatorname{cosec} x",
+   "mathjson": [
+    "Cosec",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\sin^{-1}x",
+   "mathjson": [
+    "Apply",
+    [
+     "InverseFunction",
+     "Sin"
+    ],
+    "x"
+   ]
+  },
+  {
+   "latex": "\\arcsin x",
+   "mathjson": [
+    "Arcsin",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\arccos x",
+   "mathjson": [
+    "Arccos",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\arctan x",
+   "mathjson": [
+    "Arctan",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\omega t",
+   "mathjson": [
+    "InvisibleOperator",
+    "omega",
+    "t"
+   ]
+  },
+  {
+   "latex": "\\Delta x",
+   "mathjson": [
+    "InvisibleOperator",
+    "Delta",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\pi r^2",
+   "mathjson": [
+    "InvisibleOperator",
+    "Pi",
+    [
+     "Power",
+     "r",
+     2
+    ]
+   ]
+  },
+  {
+   "latex": "\\sqrt[3]{x}",
+   "mathjson": [
+    "Root",
+    "x",
+    3
+   ]
+  },
+  {
+   "latex": "\\binom{5}{2}",
+   "mathjson": [
+    "Binomial",
+    5,
+    2
+   ]
+  },
+  {
+   "latex": "\\theta=\\frac{\\pi}{4}",
+   "mathjson": [
+    "Equal",
+    "theta",
+    [
+     "Divide",
+     "Pi",
+     4
+    ]
+   ]
+  },
+  {
+   "latex": "\\lambda x",
+   "mathjson": [
+    "InvisibleOperator",
+    "lambda",
+    "x"
+   ]
+  },
+  {
+   "latex": "\\mu=\\frac{\\Sigma x}{n}",
+   "mathjson": [
+    "Equal",
+    "mu",
+    [
+     "Divide",
+     [
+      "InvisibleOperator",
+      "Sigma",
+      "x"
+     ],
+     "n"
+    ]
+   ]
+  },
+  {
+   "latex": "\\cos(\\omega t+\\phi)",
+   "mathjson": [
+    "Cos",
+    [
+     "Add",
+     [
+      "InvisibleOperator",
+      "omega",
+      "t"
+     ],
+     "phi"
+    ]
+   ]
+  },
+  {
+   "latex": "\\alpha+\\beta=90^\\circ",
+   "mathjson": [
+    "Equal",
+    [
+     "Add",
+     "alpha",
+     "beta"
+    ],
+    [
+     "Degrees",
+     90
+    ]
+   ]
+  },
+  {
+   "latex": "\\angle A=60^\\circ",
+   "mathjson": [
+    "Equal",
+    [
+     "Angle",
+     "A"
+    ],
+    [
+     "Degrees",
+     60
+    ]
+   ]
+  },
+  {
+   "latex": "\\tan^{-1}(1)",
+   "mathjson": [
+    "Apply",
+    [
+     "InverseFunction",
+     "Tan"
+    ],
+    1
    ]
   }
  ]

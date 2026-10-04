@@ -24,6 +24,7 @@ import sympy
 
 from studyhelp.mathexpr import builders
 from studyhelp.mathexpr.limits import MAX_NODES, check_limits
+from studyhelp.mathexpr.symbols import angle_symbol_name, canonical_greek
 from studyhelp.mathexpr.values import (
     ExprValue,
     MathValue,
@@ -59,6 +60,13 @@ _UNARY_FUNCTIONS = {
     "Cot": "cot",
     "Sec": "sec",
     "Csc": "csc",
+    "Cosec": "cosec",
+    "Arcsin": "arcsin",
+    "Arccos": "arccos",
+    "Arctan": "arctan",
+    "Arccot": "arccot",
+    "Arcsec": "arcsec",
+    "Arccsc": "arccsc",
     "Ln": "ln",
     "Exp": "exp",
     "Abs": "abs",
@@ -93,9 +101,23 @@ ARITHMETIC_HEADS = frozenset(
         *_RELATIONS,
     }
 )
-ALGEBRA_HEADS = ARITHMETIC_HEADS | {"Power", "Square", "Sqrt", "Root", "Abs"}
-SECONDARY_HEADS = ALGEBRA_HEADS | {"Sin", "Cos", "Tan", "Cot", "Sec", "Csc"}
-SENIOR_HEADS = SECONDARY_HEADS | {"Ln", "Log", "Lb", "Exp", "Factorial"}
+ALGEBRA_HEADS = ARITHMETIC_HEADS | {"Power", "Square", "Sqrt", "Root", "Abs", "Degrees", "Angle"}
+SECONDARY_HEADS = ALGEBRA_HEADS | {"Sin", "Cos", "Tan", "Cot", "Sec", "Csc", "Cosec"}
+SENIOR_HEADS = SECONDARY_HEADS | {
+    "Ln",
+    "Log",
+    "Lb",
+    "Exp",
+    "Factorial",
+    "Binomial",
+    "Arcsin",
+    "Arccos",
+    "Arctan",
+    "Arccot",
+    "Arcsec",
+    "Arccsc",
+    "Apply",
+}
 ALL_HEADS = SENIOR_HEADS
 
 
@@ -202,6 +224,13 @@ class _Converter:
     def _symbol(self, name: str) -> Any:
         if name in _SYMBOL_CONSTANTS:
             return _SYMBOL_CONSTANTS[name]
+        greek = canonical_greek(name)
+        if greek is not None:
+            # CE emits EulerGamma / GoldenRatio / Zeta / epsilonSymbol for
+            # plain γ / φ / ζ / ε — always a variable in school maths (D97).
+            return symbol(greek)
+        if name in ("PositiveInfinity", "NegativeInfinity"):
+            return sympy.oo if name == "PositiveInfinity" else -sympy.oo
         if name.startswith("'"):
             raise ValueError("text can't appear inside an expression")
         if not name.isidentifier() or len(name) > 12:
@@ -298,6 +327,40 @@ class _Converter:
             raise ValueError("Lb takes one argument")
         return builders.function("log", self.expr(args[0]), sympy.Integer(2))
 
+    def _degrees(self, args: list[Any]) -> Any:
+        if len(args) != 1:
+            raise ValueError("Degrees takes one argument")
+        return builders.degrees(self.expr(args[0]))
+
+    def _angle(self, args: list[Any]) -> Any:
+        """`∠ABC` → `Angle("A", "B", "C")` → the symbol `angle_ABC`."""
+        points = [self._unwrap_object(a) for a in args]
+        if not points or not all(isinstance(p, str) and len(p) == 1 for p in points):
+            raise ValueError("an angle is named by 1 to 3 capital letters")
+        return symbol(angle_symbol_name("".join(points)))
+
+    def _binomial(self, args: list[Any]) -> Any:
+        if len(args) != 2:
+            raise ValueError("Binomial takes two arguments")
+        return builders.function("binomial", self.expr(args[0]), self.expr(args[1]))
+
+    def _apply(self, args: list[Any]) -> Any:
+        """`sin^{-1} x` arrives as `Apply(InverseFunction(Sin), x)`."""
+        if len(args) != 2:
+            raise ValueError("unsupported function application")
+        fn = self._unwrap_object(args[0])
+        if (
+            isinstance(fn, list)
+            and len(fn) == 2
+            and fn[0] == "InverseFunction"
+            and isinstance(fn[1], str)
+            and fn[1] in _UNARY_FUNCTIONS
+            and _UNARY_FUNCTIONS[fn[1]] in builders.INVERSE_TRIG
+        ):
+            inverse = builders.INVERSE_TRIG[_UNARY_FUNCTIONS[fn[1]]]
+            return builders.function(inverse, self.expr(args[1]))
+        raise ValueError("unsupported function application")
+
     def _log(self, args: list[Any]) -> Any:
         if len(args) == 1:
             # School convention: log without a base is base 10.
@@ -329,6 +392,10 @@ class _Converter:
         "Root": _root,
         "Log": _log,
         "Lb": _lb,
+        "Degrees": _degrees,
+        "Angle": _angle,
+        "Binomial": _binomial,
+        "Apply": _apply,
         "Delimiter": _delimiter,
     }
 

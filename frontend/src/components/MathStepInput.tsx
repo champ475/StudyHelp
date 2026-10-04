@@ -16,6 +16,7 @@
 // maths, D96). Reads and writes go through `getValue()`/`setValue()`.
 
 import { useEffect, useRef } from "react";
+import { EXTRA_SHORTCUTS, KEYBOARD_LAYOUTS } from "../math/keyboard";
 
 interface MathFieldElementLike extends HTMLElement {
   value: string;
@@ -43,7 +44,18 @@ async function loadMathLive(): Promise<void> {
     // sounds are off.
     mathlive.MathfieldElement.fontsDirectory = "/mathlive/fonts";
     mathlive.MathfieldElement.soundsDirectory = null;
+    // Trig, degrees, angles, Greek: what a Class 6-12 student can type (D97).
+    const keyboard = (window as unknown as { mathVirtualKeyboard?: { layouts: unknown } })
+      .mathVirtualKeyboard;
+    if (keyboard) keyboard.layouts = KEYBOARD_LAYOUTS;
     configured = true;
+  }
+}
+
+function addShortcuts(field: MathFieldElementLike): void {
+  const withShortcuts = field as MathFieldElementLike & { inlineShortcuts?: Record<string, unknown> };
+  if (withShortcuts.inlineShortcuts) {
+    withShortcuts.inlineShortcuts = { ...withShortcuts.inlineShortcuts, ...EXTRA_SHORTCUTS };
   }
 }
 
@@ -69,7 +81,12 @@ export function MathStepInput({ value, onChange, onCommit, disabled, ariaLabel }
   onCommitRef.current = onCommit;
 
   useEffect(() => {
-    void loadMathLive().catch(() => undefined);
+    void loadMathLive()
+      .then(() => customElements.whenDefined("math-field"))
+      .then(() => {
+        if (ref.current) addShortcuts(ref.current);
+      })
+      .catch(() => undefined);
   }, []);
 
   useEffect(() => {

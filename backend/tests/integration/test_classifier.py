@@ -142,6 +142,9 @@ async def test_cluster_pending_novel_errors_groups_by_structural_signature(
 ) -> None:
     await seed_all(db_session)
     await db_session.flush()
+    # Drain any backlog already in this DB (a dev DB that has seen real
+    # sessions has unclustered rows) so the count below is this test's own.
+    await cluster_pending_novel_errors(db_session)
 
     # Three novel errors: two share the same (topic, step_type, discrepant
     # fields) signature, one differs — should end up in two clusters.

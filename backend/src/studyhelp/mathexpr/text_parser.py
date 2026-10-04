@@ -38,6 +38,12 @@ import sympy
 
 from studyhelp.mathexpr import builders
 from studyhelp.mathexpr.limits import MAX_SOURCE_CHARS, check_limits
+from studyhelp.mathexpr.symbols import (
+    GREEK_NAMES,
+    UNICODE_TO_NAME,
+    angle_symbol_name,
+    canonical_greek,
+)
 from studyhelp.mathexpr.values import (
     ExprValue,
     MathValue,
@@ -48,8 +54,6 @@ from studyhelp.mathexpr.values import (
     symbol,
 )
 
-_GREEK_SYMBOLS = frozenset({"alpha", "beta", "gamma", "theta", "phi", "lambda", "mu"})
-_UNICODE_GREEK = {"α": "alpha", "β": "beta", "γ": "gamma", "θ": "theta", "φ": "phi"}
 _RELOPS: dict[str, RelationOp] = {
     "=": "=",
     "!=": "!=",
@@ -69,11 +73,12 @@ _NORMALIZE = {
     "÷": "/",
     "**": "^",
 }
+_ANGLE_RE = re.compile(r"∠\s*([A-Z]{1,3})(?![A-Za-z])")
 _MIXED_RE = re.compile(r"(\d+)\s+(\d+)\s*/\s*(\d+)(?![\d.])")
 _NUMBER_RE = re.compile(r"\d+(?:\.\d+)?|\.\d+")
 _WORD_RE = re.compile(r"[A-Za-z]+")
 _TWO_CHAR_OPS = ("<=", ">=", "!=")
-_ONE_CHAR_OPS = set("+-*/^(){}[],=<>!√|≤≥≠π")
+_ONE_CHAR_OPS = set("+-*/^(){}[],=<>!√|≤≥≠π°")
 
 
 @dataclass(frozen=True)
@@ -87,14 +92,20 @@ def _tokenize(source: str) -> list[_Token]:
     text = source
     for raw, replacement in _NORMALIZE.items():
         text = text.replace(raw, replacement)
-    for greek, name in _UNICODE_GREEK.items():
+    for greek, name in UNICODE_TO_NAME.items():
         text = text.replace(greek, f" {name} ")
+    text = text.replace("⁻¹", "^-1").replace("²", "^2").replace("³", "^3")
     tokens: list[_Token] = []
     i = 0
     while i < len(text):
         ch = text[i]
         if ch.isspace():
             i += 1
+            continue
+        angle = _ANGLE_RE.match(text, i)
+        if angle:
+            tokens.append(_Token("SYM", angle_symbol_name(angle.group(1))))
+            i = angle.end()
             continue
         mixed = _MIXED_RE.match(text, i)
         if mixed:
@@ -129,12 +140,16 @@ def _tokenize(source: str) -> list[_Token]:
 
 
 def _word_tokens(word: str) -> list[_Token]:
+    # Greek is case-sensitive (delta vs Delta); function names are not.
+    greek = canonical_greek(word)
+    if greek is not None and (word in GREEK_NAMES or greek != word):
+        return [_Token("SYM", greek)]
     lowered = word.lower()
     if lowered in builders.FUNCTION_NAMES:
         return [_Token("FUNC", lowered)]
     if lowered == "pi":
         return [_Token("CONST", "pi")]
-    if lowered in _GREEK_SYMBOLS:
+    if lowered in GREEK_NAMES:
         return [_Token("SYM", lowered)]
     # A run of letters that isn't a known name is implicit multiplication
     # of single-letter symbols: "xy" -> x*y. "e" and "i" are constants.
@@ -254,9 +269,13 @@ class _Parser:
 
     def parse_postfix(self) -> Any:
         atom = self.parse_atom()
-        while self.accept_op("!"):
-            atom = builders.function("factorial", _expr(atom))
-        return atom
+        while True:
+            if self.accept_op("!"):
+                atom = builders.function("factorial", _expr(atom))
+            elif self.accept_op("°"):
+                atom = builders.degrees(_expr(atom))
+            else:
+                return atom
 
     def parse_atom(self) -> Any:
         token = self.take()
@@ -293,6 +312,12 @@ class _Parser:
         raise ValueError(f"unexpected token '{token.text}'")
 
     def _parse_function_call(self, name: str) -> Any:
+        # `sin^-1 x` is inverse sine (NCERT notation); `sin^2 x` is (sin x)^2.
+        if self.accept_op("^"):
+            exponent = _expr(self.parse_unary())
+            if exponent == -1 and name in builders.INVERSE_TRIG:
+                return self._parse_function_call(builders.INVERSE_TRIG[name])
+            return builders.power(self._parse_function_call(name), exponent)
         if not self.accept_op("("):
             # `sin x`, `sqrt 9`: the function applies to the next power.
             return builders.function(name, _expr(self.parse_power()))

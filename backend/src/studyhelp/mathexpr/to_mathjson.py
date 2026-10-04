@@ -11,6 +11,8 @@ from typing import Any
 
 import sympy
 
+from studyhelp.mathexpr.builders import is_degrees
+from studyhelp.mathexpr.symbols import angle_points
 from studyhelp.mathexpr.values import (
     ExprValue,
     MathValue,
@@ -28,6 +30,13 @@ _RELATION_HEADS = {
     ">=": "GreaterEqual",
 }
 _FUNCTIONS = (
+    (sympy.asin, "Arcsin"),
+    (sympy.acos, "Arccos"),
+    (sympy.atan, "Arctan"),
+    (sympy.acot, "Arccot"),
+    (sympy.asec, "Arcsec"),
+    (sympy.acsc, "Arccsc"),
+    (sympy.binomial, "Binomial"),
     (sympy.sin, "Sin"),
     (sympy.cos, "Cos"),
     (sympy.tan, "Tan"),
@@ -59,10 +68,15 @@ def _number(expr: Any) -> Any:
 
 
 def _expr(expr: Any) -> Any:
+    if expr is sympy.oo:
+        return "PositiveInfinity"
+    if expr is -sympy.oo:
+        return "NegativeInfinity"
     if isinstance(expr, sympy.Number):
         return _number(expr)
     if isinstance(expr, sympy.Symbol):
-        return expr.name
+        points = angle_points(expr.name)
+        return ["Angle", *points] if points is not None else expr.name
     if expr is sympy.pi:
         return "Pi"
     if expr is sympy.E:
@@ -72,6 +86,9 @@ def _expr(expr: Any) -> Any:
     if isinstance(expr, sympy.Add):
         return ["Add", *(_expr(a) for a in expr.args)]
     if isinstance(expr, sympy.Mul):
+        degrees = is_degrees(expr)
+        if degrees is not None:
+            return ["Degrees", _expr(degrees)]
         args = list(expr.args)
         if args[0] == -1 and len(args) >= 2:
             rest = args[1] if len(args) == 2 else sympy.Mul(*args[1:], evaluate=False)

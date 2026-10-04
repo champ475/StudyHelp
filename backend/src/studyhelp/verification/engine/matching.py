@@ -26,7 +26,7 @@ from studyhelp.mathexpr.equivalence import (
     relations_equivalent,
     values_equivalent,
 )
-from studyhelp.mathexpr.forms import failed_forms
+from studyhelp.mathexpr.forms import failed_forms, is_number_literal
 from studyhelp.mathexpr.text_parser import parse_text
 from studyhelp.mathexpr.values import (
     ExprValue,
@@ -95,7 +95,13 @@ def compare(value: MathValue, node: StepNode) -> NodeMatch:
         assert isinstance(expected, ExprValue)
         if spec.tolerance is not None:
             return _within_tolerance(node, value, expected, spec)
-        return _from_equivalence(node, value, exprs_equivalent(value.expr, expected.expr), spec)
+        match = _from_equivalence(node, value, exprs_equivalent(value.expr, expected.expr), spec)
+        # A numeric answer is a number the student states, never the
+        # question's own calculation re-typed (`sin 30° + cos 60°`) — the
+        # `number` form is implied for this kind (D97).
+        if match.level == "exact" and not is_number_literal(value.expr):
+            return NodeMatch(node, "wrong_form", match.method, ("number",))
+        return match
 
     if spec.kind == "expression":
         if not isinstance(value, ExprValue):

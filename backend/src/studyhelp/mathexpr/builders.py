@@ -99,6 +99,16 @@ _FUNCTIONS: dict[str, Callable[..., Any]] = {
     "cot": lambda x: sympy.cot(x, evaluate=False),
     "sec": lambda x: sympy.sec(x, evaluate=False),
     "csc": lambda x: sympy.csc(x, evaluate=False),
+    # NCERT writes cosec, not csc.
+    "cosec": lambda x: sympy.csc(x, evaluate=False),
+    "arcsin": lambda x: sympy.asin(x, evaluate=False),
+    "arccos": lambda x: sympy.acos(x, evaluate=False),
+    "arctan": lambda x: sympy.atan(x, evaluate=False),
+    "arccot": lambda x: sympy.acot(x, evaluate=False),
+    "arcsec": lambda x: sympy.asec(x, evaluate=False),
+    "arccosec": lambda x: sympy.acsc(x, evaluate=False),
+    "arccsc": lambda x: sympy.acsc(x, evaluate=False),
+    "binomial": lambda n, k: sympy.binomial(n, k, evaluate=False),
     "ln": lambda x: sympy.log(x, evaluate=False),
     "log": lambda x, base=None: (
         sympy.log(x, evaluate=False)
@@ -112,6 +122,39 @@ _FUNCTIONS: dict[str, Callable[..., Any]] = {
 }
 
 FUNCTION_NAMES = frozenset(_FUNCTIONS)
+
+INVERSE_TRIG = {
+    "sin": "arcsin",
+    "cos": "arccos",
+    "tan": "arctan",
+    "cot": "arccot",
+    "sec": "arcsec",
+    "csc": "arccsc",
+    "cosec": "arccosec",
+}
+"""`sin^-1` → `arcsin`: NCERT's notation for inverse trig (Class 12 Ch 2)."""
+
+
+def degrees(value: Any) -> Any:
+    """`30°` → `30·(π/180)`, kept unevaluated so it still renders as 30°
+    while evaluating exactly (sin 30° = 1/2)."""
+    return sympy.Mul(value, div(sympy.pi, sympy.Integer(180)), evaluate=False)
+
+
+def is_degrees(expr: Any) -> Any | None:
+    """The degree count if `expr` is literally `degrees(k)`, else `None`."""
+    if isinstance(expr, sympy.Mul) and len(expr.args) == 2:
+        value, unit = expr.args
+        if (
+            isinstance(unit, sympy.Mul)
+            and len(unit.args) == 2
+            and unit.args[0] is sympy.pi
+            and isinstance(unit.args[1], sympy.Pow)
+            and unit.args[1].base == 180
+            and unit.args[1].exp == -1
+        ):
+            return value
+    return None
 
 
 def function(name: str, *args: Any) -> Any:

@@ -13,6 +13,8 @@ from typing import Any
 
 import sympy
 
+from studyhelp.mathexpr.builders import is_degrees
+from studyhelp.mathexpr.symbols import GREEK_NAMES, LATEX_COMMAND, angle_points
 from studyhelp.mathexpr.values import (
     ExprValue,
     MathValue,
@@ -28,15 +30,34 @@ _PREC_POW = 4
 _PREC_ATOM = 5
 
 _FUNCTION_NAMES = (
+    (sympy.asin, "arcsin"),
+    (sympy.acos, "arccos"),
+    (sympy.atan, "arctan"),
+    (sympy.acot, "arccot"),
+    (sympy.asec, "arcsec"),
+    (sympy.acsc, "arccosec"),
     (sympy.sin, "sin"),
     (sympy.cos, "cos"),
     (sympy.tan, "tan"),
     (sympy.cot, "cot"),
     (sympy.sec, "sec"),
-    (sympy.csc, "csc"),
+    (sympy.csc, "cosec"),
     (sympy.log, "ln"),
     (sympy.exp, "exp"),
 )
+"""Text names round-trip through the grammar; `csc` prints as NCERT's
+`cosec`."""
+
+_LATEX_FUNCTION = {
+    "arcsin": r"\sin^{-1}",
+    "arccos": r"\cos^{-1}",
+    "arctan": r"\tan^{-1}",
+    "arccot": r"\cot^{-1}",
+    "arcsec": r"\sec^{-1}",
+    "arccosec": r"\operatorname{cosec}^{-1}",
+    "cosec": r"\operatorname{cosec}",
+}
+"""NCERT writes inverse trig as sin⁻¹ (Class 12 Ch 2) and cosec, not csc."""
 
 
 def _is_negative_term(expr: Any) -> bool:
@@ -86,8 +107,11 @@ class _Printer:
             return text, (_PREC_UNARY if _is_negative_term(expr) else _PREC_ATOM)
         if isinstance(expr, sympy.Symbol):
             name = expr.name
-            if self.latex and name in ("alpha", "beta", "gamma", "theta", "phi", "lambda", "mu"):
-                name = "\\" + name
+            if self.latex and name in GREEK_NAMES:
+                return LATEX_COMMAND[name], _PREC_ATOM
+            points = angle_points(name)
+            if points is not None:
+                return (rf"\angle {points}" if self.latex else f"∠{points}"), _PREC_ATOM
             return name, _PREC_ATOM
         if expr is sympy.pi:
             return (r"\pi" if self.latex else "pi"), _PREC_ATOM
@@ -104,6 +128,9 @@ class _Printer:
         if isinstance(expr, sympy.factorial):
             body, prec = self.expr(expr.args[0])
             return self.wrap(body, prec, _PREC_ATOM) + "!", _PREC_POW
+        if isinstance(expr, sympy.binomial):
+            n, k = (self.expr(a)[0] for a in expr.args)
+            return (rf"\binom{{{n}}}{{{k}}}" if self.latex else f"binomial({n}, {k})"), _PREC_ATOM
         if isinstance(expr, sympy.Abs):
             body = self.expr(expr.args[0])[0]
             return (rf"\left|{body}\right|" if self.latex else f"abs({body})"), _PREC_ATOM
@@ -111,7 +138,8 @@ class _Printer:
             if isinstance(expr, func):
                 args = ", ".join(self.expr(a)[0] for a in expr.args)
                 if self.latex:
-                    return rf"\{name}\left({args}\right)", _PREC_ATOM
+                    command = _LATEX_FUNCTION.get(name, "\\" + name)
+                    return rf"{command}\left({args}\right)", _PREC_ATOM
                 return f"{name}({args})", _PREC_ATOM
         return str(expr), _PREC_ATOM
 
@@ -130,6 +158,11 @@ class _Printer:
         return "".join(parts), _PREC_ADD
 
     def mul(self, expr: Any) -> tuple[str, int]:
+        degrees = is_degrees(expr)
+        if degrees is not None:
+            body, prec = self.expr(degrees)
+            mark = r"^{\circ}" if self.latex else "°"
+            return self.wrap(body, prec, _PREC_ATOM) + mark, _PREC_POW
         args = list(expr.args)
         if args and args[0] == -1 and len(args) >= 2:
             rest = args[1] if len(args) == 2 else sympy.Mul(*args[1:], evaluate=False)

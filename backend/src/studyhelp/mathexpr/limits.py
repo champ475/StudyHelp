@@ -47,6 +47,10 @@ def check_limits(expr: Any) -> None:
             # the exponent outright.
             if isinstance(exponent, sympy.Pow) and exponent.is_number:
                 raise MathInputTooLargeError("nested power in exponent")
+        if isinstance(node, sympy.binomial):
+            top = node.args[0]
+            if top.is_number and abs(float(top)) > MAX_FACTORIAL_ARG:
+                raise MathInputTooLargeError("binomial argument too large")
         if isinstance(node, sympy.factorial):
             arg = node.args[0]
             if arg.is_number and abs(float(arg)) > MAX_FACTORIAL_ARG:

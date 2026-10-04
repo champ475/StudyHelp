@@ -925,3 +925,71 @@ Also fixed: a latent stale-closure bug in `ProblemSolver`. On turn-budget escala
 - Changed frontend files: `types.ts`, `api/client.ts`, `components/{ProblemSolver,FreeTextStepper,ChatPanel,DiagramPanel,IdentityPicker}.tsx`, `diagrams/index.ts`, `App.tsx`, `index.css`, `package.json`, `tsconfig.json` (`resolveJsonModule`), `.gitignore`.
 - New backend files: `mathexpr/mathjson.py` fixes, the CE fixtures, and the contract test.
 - Tests: frontend 98, up from 40; backend unit+golden 1147; integration 27.
+
+### D97 — Greek letters, trig, inverse trig, degrees and named angles: one symbol table shared by every path; a numeric answer must be a stated number (2026-10-04)
+**Decision:** Arnav asked that every symbol and keyword (θ, cos, sin, ω, Greek letters and so on) be both readable and typeable. New `mathexpr/symbols.py` is the single table used by both parsers, the renderers and the leakage filter.
+
+**Symbol coverage:**
+- **Greek letters.** All lowercase Greek letters used as variables, plus the uppercase forms that differ from Latin capitals. π stays the constant. Capital Π is the symbol `CapitalPi`.
+- **Matching across sources.** Each letter is matched whether it arrives as a Unicode glyph, a typed name, LaTeX, or MathLive's MathJSON.
+- **Compute Engine fix-ups.** Verified against real output, Compute Engine turns plain school letters into named constants: `\gamma`→`EulerGamma`, `\varphi`→`GoldenRatio`, `\zeta`→`Zeta`, `\varepsilon`→`epsilonSymbol`, `\vartheta`→`thetaSymbol`. These are mapped back to the letter, because in school maths each is an angle or a constant of proportionality. Unhandled, a correct line in φ or γ would have been judged against a different number.
+
+**Notation:**
+- **Degrees.** `30°` is an unevaluated `30·(π/180)`. It renders back as `30°` / `30^{\circ}` and evaluates exactly (sin 30° ≡ 1/2). The editor sends it as `Degrees(30)`.
+- **Trig.** sin, cos, tan, cot, sec, cosec are supported; `csc` prints as NCERT's `cosec`.
+- **Inverse trig.** Inverse trig uses NCERT's `sin⁻¹` notation. The editor sends `Apply(InverseFunction(Sin), x)`; text forms `sin^-1 x`, `sin⁻¹x` and `arcsin` are also accepted. `sin²x` means (sin x)².
+- **Binomial coefficients.** Supported.
+- **Infinity.** Supported.
+- **Named angles.** `∠ABC` is a symbol `angle_ABC`, and `∠CBA` is the same angle. This was added after the probe showed `∠A = 60°`, the way Class 6+ students write angle answers, was rejected.
+- **Band gating.** The heads are gated by grade band: degrees and angles from Class 6, trig from Class 9, inverse trig and binomials from Class 11.
+
+**Leakage (extends D90):**
+- the span tokenizer accepts Greek glyphs, `°` and `∠`;
+- LaTeX `^{\circ}`, `\degree` and `\operatorname{cosec}` are normalised before conversion;
+- an angle answer such as `θ = 45°` evaluates to π/4, which is not rational, so the degree count itself is also protected. "The angle is 45 degrees" is caught.
+
+**Readability (extends D89):** Greek letter names and trig vocabulary are band vocabulary from Class 9 up.
+
+**Typing:**
+- MathLive's virtual keyboard is set to numeric, a school layer (sin…cot, sin⁻¹/cos⁻¹/tan⁻¹, °, π, θ, ∠, roots, fractions, powers, |x|, ≤ ≥ ≠, α β γ), Greek, and alphabetic.
+- Typed shortcuts are added for NCERT words MathLive doesn't know: `cosec`, `deg`, `angle`. Greek names typed as words, such as `theta`, are MathLive built-ins.
+
+**Verifier fix found live:** typing the Class 10 question itself (`sin 30° + cos 60°`) "solved" the problem, because `numeric_value` accepted any expression equivalent to the answer. A numeric answer is now a *stated number*:
+- a new `number` form (integer, decimal, fraction, mixed number, degree count) is implied for `numeric_value`;
+- a re-typed calculation gets `form:number`;
+- the seed validator enforces the same rule on authored answers.
+
+**Contract and evidence:**
+- **Contract fixture.** The real-Compute-Engine contract fixture grew from 48 to 110 payloads. It covers every Greek letter, both trig notations, degrees, inverse trig, cosec, binomials and named angles, and is pinned on both backend and frontend.
+- **Live typing check.** In the real browser with real keystrokes, `3alpha=90deg` became `3α = 90°` and was accepted as the milestone. `α = 30°` solved the problem. The re-typed trig question was rejected, and `1` solved it. There were no console errors.
+
+**Affects:**
+- New: `mathexpr/symbols.py`, `frontend/src/math/keyboard.ts`.
+- Changed: `mathexpr/{builders,text_parser,mathjson,render,to_mathjson,forms,limits}.py`, `dialogue/math_leakage.py`, `curriculum/profiles.py`, `verification/engine/{matching,validation}.py`, `frontend/src/components/MathStepInput.tsx`.
+- Tests: `tests/unit/mathexpr/test_symbols.py`, the extended contract fixtures, and an engine regression test.
+- One integration test hardened for isolation: `test_cluster_pending_novel_errors…` now drains the existing backlog first. It failed on a dev database that had seen real sessions.
+
+**Not yet supported (TODO.md #4):** ± ∥ ⊥ △ ∈ ∪ d/dx ∫ lim Σ, matrices and vectors. All of these can already be typed and are rendered. The backend rejects them cleanly ("not allowed at this level") until their step kinds land in S3–S7.
+
+### D98 — Classes 6–12 textbooks in place; four corrupt archive entries replaced from NCERT; pypdf loses formula structure, so Marker/Nougat runs locally when needed (2026-10-04)
+**Decision:** Arnav supplied 11 archives. They were extracted, flattened, into gitignored `backend/data/ncert_raw/textbook/class06/` … `class12/`, keeping NCERT's own file codes (`fegp1xx` for Class 6, `gegp1xx/2xx`, `hegp1xx/2xx`, `iemh1xx/2xx`, `jemh1xx`, `kemh1xx`, `lemh1xx/2xx`). Per-class RAG manifests will map chapter numbers to these files (D94).
+
+**Corrupt entries.** Four entries were corrupt inside the archives themselves:
+- `class 10.zip`: `jemh114` (Ch 14 Probability) and `jemh1a1`;
+- `class 11.zip`: `kemh1a2` and `kemh1an`.
+
+All four were re-downloaded from `ncert.nic.in/textbook/pdf/` and validated (they open, and page counts are sane).
+
+**Result:** 112 PDFs, 2,954 pages, all open.
+
+**Extraction finding.**
+- The D94 garble gate flags 6 chapters: `gegp201`, `jemh102`, `jemh108`, `lemh102`, `lemh103`, `lemh104`.
+- More importantly, a low garble score does **not** mean the maths survived. On "passing" chapters, `pypdf` keeps prose but flattens structure:
+  - Class 11 trigonometry `cot x = cos x / sin x` comes out as `cot x = cos sin x x`;
+  - Class 12 integrals scramble `d/dx`.
+
+So formula-bearing grounding for roughly Class 8–9 onward needs a math-aware extractor. Arnav's decision is to run **Marker or Nougat locally, when required**; it registers into `rag/build.py`'s `EXTRACTORS`.
+
+The garble gate stays as the minimum. A structural-loss heuristic should be added when the first math-heavy grade is built.
+
+**Affects:** local data only (gitignored, never committed, per D83). Recorded in `TODO.md` #3.

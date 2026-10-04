@@ -169,3 +169,21 @@ def test_finished_problem_has_no_reachable_step() -> None:
 def test_unregistered_topic_gets_the_engine_verifier() -> None:
     assert isinstance(registry.get("c08.algebra_play"), EngineVerifier)
     assert not isinstance(registry.get("fractions_addition"), EngineVerifier)
+
+
+def test_numeric_answer_must_be_a_number_not_the_question_retyped() -> None:
+    """D97, found live: `sin 30° + cos 60°` (the question itself) is
+    equivalent to the answer 1 but isn't an answer."""
+    from studyhelp.content.builders import node, problem
+
+    trig = problem(
+        "trig-1",
+        [node("s1", "numeric_value", "1", [])],
+        {"expr": "1"},
+        student_class=10,
+    )
+    retyped = V.verify_step(state(trig), line("sin(30°) + cos(60°)"))
+    assert not retyped.is_valid
+    assert _note(retyped) == "form:number"
+    assert V.verify_step(state(trig), line("1")).matched_step_id == "s1"
+    assert V.verify_step(state(trig), line("2/2")).matched_step_id == "s1"

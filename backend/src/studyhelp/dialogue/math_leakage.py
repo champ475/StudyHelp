@@ -44,6 +44,7 @@ from typing import Any
 
 import sympy
 
+from studyhelp.mathexpr.builders import is_degrees
 from studyhelp.mathexpr.equivalence import (
     exactify,
     exprs_equivalent,
@@ -52,6 +53,7 @@ from studyhelp.mathexpr.equivalence import (
     values_equivalent,
 )
 from studyhelp.mathexpr.forms import failed_forms
+from studyhelp.mathexpr.symbols import GREEK_NAMES, UNICODE_TO_NAME
 from studyhelp.mathexpr.text_parser import parse_text
 from studyhelp.mathexpr.values import (
     ExprValue,
@@ -97,11 +99,24 @@ _LATEX_WORDS = {
 }
 
 
+_LATEX_PRE = {
+    r"^{\circ}": "°",
+    r"^\circ": "°",
+    r"\degree": "°",
+    r"\operatorname{cosec}": r"\cosec ",
+    r"\mathrm{cosec}": r"\cosec ",
+}
+
+
 def latex_to_text(latex: str) -> str:
     """Best-effort conversion of the small LaTeX subset an LLM tutor writes
     (fractions, roots, powers, a few operators) into the restricted text
     grammar. Only ever applied to LLM output, never to student input."""
     text = latex
+    # Degrees and NCERT's cosec before the generic rewrites below would
+    # turn `^{\circ}` into a power of the letters c·i·r·c (D97).
+    for raw, replacement in _LATEX_PRE.items():
+        text = text.replace(raw, replacement)
     for _ in range(4):  # nested \frac{\frac{..}{..}}{..}
         updated = _FRAC.sub(r"((\1)/(\2))", text)
         updated = _SQRT.sub(r"sqrt(\1)", updated)
@@ -263,8 +278,17 @@ def extract_numbers(message: str) -> list[Fraction]:
 
 # --- math spans ------------------------------------------------------------------
 
-_MATH_TOKEN = re.compile(r"^[0-9A-Za-z.+\-*/^()=<>!,{}\[\]|√π×÷−·]+$")
-_FUNCTION_WORDS = frozenset({"sin", "cos", "tan", "cot", "sec", "csc", "log", "ln", "sqrt", "pi"})
+_MATH_TOKEN = re.compile(
+    r"^[0-9A-Za-z.+\-*/^()=<>!,{}\[\]|√π×÷−·°⁻¹²³∠" + "".join(UNICODE_TO_NAME) + r"]+$"
+)
+_FUNCTION_WORDS = (
+    frozenset({"sin", "cos", "tan", "cot", "sec", "csc", "cosec", "log", "ln", "sqrt", "pi"})
+    | frozenset({"arcsin", "arccos", "arctan", "arccot", "arcsec", "arccosec", "arccsc"})
+    | frozenset(name.lower() for name in GREEK_NAMES)
+)
+"""Letter runs that are maths, not English, inside an LLM draft — function
+names and Greek letters, so `2 theta` or a LaTeX sine of theta is checked
+(D97)."""
 _OPERATOR = re.compile(r"[+\-*/^=<>√×÷−·]|\d[A-Za-z]|[A-Za-z]\d")
 
 
@@ -357,6 +381,11 @@ def protected_numbers(protected: Sequence[ProtectedMath]) -> set[Fraction]:
         elif isinstance(value, RelationValue):
             expr = _solved_value(value)
         if expr is not None and not expr.free_symbols:
+            # An angle answer like 45° evaluates to π/4 — not a rational, so
+            # protect the degree count itself ("45 degrees" leaks it) (D97).
+            degree_count = is_degrees(expr)
+            if degree_count is not None:
+                expr = degree_count
             fraction = _as_fraction(expr)
             if fraction is not None:
                 numbers.add(fraction)

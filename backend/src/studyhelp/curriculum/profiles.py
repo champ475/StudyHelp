@@ -114,7 +114,28 @@ _SECONDARY_VOCABULARY = _MIDDLE_VOCABULARY + (
     "factorise",
     "factorisation",
 )
-_SENIOR_VOCABULARY = _SECONDARY_VOCABULARY + (
+_GREEK_AND_TRIG_WORDS = (
+    "alpha",
+    "beta",
+    "gamma",
+    "delta",
+    "theta",
+    "lambda",
+    "sigma",
+    "omega",
+    "sine",
+    "cosine",
+    "tangent",
+    "cosec",
+    "cosecant",
+    "secant",
+    "cotangent",
+    "degrees",
+    "radians",
+)
+"""Greek letter names and trig vocabulary are maths terms at Classes 9–12,
+not reading difficulty (D97)."""
+_SENIOR_VOCABULARY = _SECONDARY_VOCABULARY + _GREEK_AND_TRIG_WORDS + (
     "derivative",
     "derivatives",
     "differentiate",
@@ -199,7 +220,7 @@ _HEADS_BY_BAND: dict[Band, frozenset[str]] = {
 _VOCABULARY_BY_BAND: dict[Band, tuple[str, ...]] = {
     "primary": (),
     "middle": _MIDDLE_VOCABULARY,
-    "secondary": _SECONDARY_VOCABULARY,
+    "secondary": _SECONDARY_VOCABULARY + _GREEK_AND_TRIG_WORDS,
     "senior": _SENIOR_VOCABULARY,
 }
 

@@ -20,6 +20,7 @@ from typing import Any
 
 import sympy
 
+from studyhelp.mathexpr.builders import is_degrees
 from studyhelp.mathexpr.equivalence import exactify
 from studyhelp.mathexpr.values import ExprValue, MathValue, RelationValue
 
@@ -192,7 +193,34 @@ def _is_factored(value: MathValue, _arg: str | None) -> bool:
     )
 
 
+def is_number_literal(expr: Any) -> bool:
+    """A number as a student would *state* it — an integer, decimal,
+    fraction or mixed number, optionally negative, or a degree count —
+    never an unevaluated calculation like `sin 30° + cos 60°` or `5 - 3`
+    (D97: restating the question must not count as answering it)."""
+    expr = _strip_negation(expr)
+    if isinstance(expr, sympy.Integer | sympy.Float):
+        return True
+    if literal_fraction(expr) is not None:
+        return True
+    if (
+        isinstance(expr, sympy.Add)
+        and len(expr.args) == 2
+        and isinstance(expr.args[0], sympy.Integer)
+        and literal_fraction(expr.args[1]) is not None
+    ):
+        return True  # mixed number
+    degrees = is_degrees(expr)
+    return degrees is not None and is_number_literal(degrees)
+
+
+def _is_number(value: MathValue, _arg: str | None) -> bool:
+    target = _target(value)
+    return target is not None and is_number_literal(target)
+
+
 FORM_CHECKS: dict[str, Callable[[MathValue, str | None], bool]] = {
+    "number": _is_number,
     "integer": _is_integer,
     "reduced_fraction": _is_reduced_fraction,
     "decimal": _is_decimal,

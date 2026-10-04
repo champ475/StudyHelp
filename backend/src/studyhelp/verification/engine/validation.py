@@ -74,7 +74,10 @@ def validate_engine_problem(problem: Problem) -> None:
             values[node.step_id] = expected_value(node)
         except ValueError as exc:
             raise EngineProblemError(f"{pid}/{node.step_id}: unparseable expected: {exc}") from exc
-        failed = failed_forms(values[node.step_id], node.check.forms)
+        forms = list(node.check.forms)
+        if node.check.kind == "numeric_value" and node.check.tolerance is None:
+            forms.append("number")  # implied for this kind (D97)
+        failed = failed_forms(values[node.step_id], forms)
         if failed:
             raise EngineProblemError(
                 f"{pid}/{node.step_id}: expected value fails its own forms {failed}"
