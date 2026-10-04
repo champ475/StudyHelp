@@ -910,3 +910,20 @@ See ARCHITECTURE.md D96 for the design rationale.
 - **Rebuilt:** the RAG corpora for Classes 6–12 and the index.
 - **Why no Marker/Nougat:** this machine has 7.7 GB of RAM and no GPU, and the fix needed no model.
 - **Tests:** new `tests/unit/rag/test_glyphs.py`.
+
+## 2026-10-04 — Typing integrals, derivatives, limits, sums and ± (D108)
+
+- **New keyboard layer "∫ lim ±":** templates with boxed limits, point and variable (integral-calculator style); Tab moves between boxes. Includes ±, the quadratic formula, ∞, eˣ, ln and logₐ.
+- **Backend:** these arrive as structured MathJSON and are kept unevaluated.
+- **Statements checked:** `∫ … = v`, `lim … = v` and `d/dx(…) = v` are accepted when true and marked wrong when false.
+- **± roots:** `x = (5 ± √13)/2` gives both roots.
+- **Time limit:** ∫/lim/Σ evaluation runs in a time-boxed worker; a timeout passes the line through rather than marking it wrong.
+- **Content:** new Class 10 quadratic-formula topic (5 problems); Class 11–12 hints point to the keys.
+- **Tests:**
+
+| Suite | Result |
+|---|---|
+| Unit + golden | 4197 passed |
+| Integration | 30 passed |
+| Frontend | 199 passed |
+| ruff / mypy / tsc / eslint | clean |

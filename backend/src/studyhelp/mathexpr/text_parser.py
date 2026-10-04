@@ -165,6 +165,8 @@ def _word_tokens(word: str) -> list[_Token]:
         return [_Token("FUNC", lowered)]
     if lowered == "pi":
         return [_Token("CONST", "pi")]
+    if lowered == "infinity":
+        return [_Token("CONST", "infinity")]
     if lowered in GREEK_NAMES:
         return [_Token("SYM", lowered)]
     # A run of letters that isn't a known name is implicit multiplication

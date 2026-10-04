@@ -19,11 +19,11 @@ Tracked here so nothing decided in conversation gets lost. Each item points at t
    - **Hardware constraint (found 2026-10-04):** this machine has no GPU and 7.7 GB RAM. Marker on CPU is likely to hit memory limits, as the D86 run already did. The options are another machine, a Mathpix key, or Nougat-small. **Arnav's call.**
    - **Class 9 note (D103):** passes the gate, but display formulas are still flattened.
 4. **Notation that needs its own step kind.** Typing it already works in the editor, and it renders via KaTeX. The backend currently rejects it cleanly ("not allowed at this level"):
-   - ± (quadratic formula) — S5
+   - ~~± (quadratic formula) — S5~~ — done in D108
    - trig equations with domain restrictions, extraneous roots — S5
    - ~~∥ ⊥ △ ≅ in structured proofs — S3/S4~~ — done in D102, commit `440bb18`.
    - ∈ ∪ ∩ intervals — S6
-   - d/dx, ∫, lim, Σ — S6/S7
+   - ~~d/dx, ∫, lim, Σ — S6/S7~~ — done in D108 (keyboard templates with boxed limits)
    - matrices, vectors — S7
 5. ~~**Systems of equations.**~~ — done in D104. Linear 2×2 systems are decided exactly, as consequences of the system. Non-linear systems still pass through.
 5a. **Proofs with alternative routes (D102/D104).** A proof node needs *all* its premises, so a valid alternative route is flagged `premise_missing`. Example: AA via the common angle instead of a second pair of corresponding angles. Fix: add "any k of" premise groups to `proof_step`.

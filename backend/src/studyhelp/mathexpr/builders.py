@@ -122,7 +122,29 @@ _FUNCTIONS: dict[str, Callable[..., Any]] = {
     "abs": lambda x: sympy.Abs(x, evaluate=False),
     "sqrt": sqrt,
     "factorial": lambda x: sympy.factorial(x, evaluate=False),
+    # Calculus in authoring text and renders (D108): integrate(f, x),
+    # integrate(f, x, a, b), diff(f, x), limit(f, x, a), sum(f, k, a, b).
+    "integrate": lambda f, x, a=None, b=None: _integral(f, x, a, b),
+    "diff": lambda f, x: sympy.Derivative(f, _bound_variable(x)),
+    "limit": lambda f, x, a: sympy.Limit(f, _bound_variable(x), a, dir="+-"),
+    "sum": lambda f, k, a, b: sympy.Sum(f, (_bound_variable(k), a, b)),
 }
+
+
+def _bound_variable(x: Any) -> Any:
+    if not isinstance(x, sympy.Symbol):
+        raise ValueError("the variable of integration/differentiation must be a letter")
+    return x
+
+
+def _integral(f: Any, x: Any, a: Any, b: Any) -> Any:
+    x = _bound_variable(x)
+    if a is None and b is None:
+        return sympy.Integral(f, x)
+    if a is None or b is None:
+        raise ValueError("a definite integral needs both limits")
+    return sympy.Integral(f, (x, a, b))
+
 
 FUNCTION_NAMES = frozenset(_FUNCTIONS)
 
@@ -176,4 +198,5 @@ CONSTANTS: dict[str, Any] = {
     "π": sympy.pi,
     "e": sympy.E,
     "i": sympy.I,
+    "infinity": sympy.oo,
 }

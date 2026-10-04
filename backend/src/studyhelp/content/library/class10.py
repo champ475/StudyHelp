@@ -481,3 +481,31 @@ def two_dice_probability(rng: random.Random, params: dict[str, Any]) -> Draft:
         nodes=nodes,
         final={"expr": fmt(p)},
     )
+
+
+@generator("quadratic_formula")
+def quadratic_formula(rng: random.Random, params: dict[str, Any]) -> Draft:
+    """Irrational roots via the quadratic formula; the student can write
+    them with ± in one line (D108)."""
+    while True:
+        a = rng.choice([1, 1, 2, 3])
+        b, c = rand(rng, [-9, 9], nonzero=True), rand(rng, [-9, 9], nonzero=True)
+        d = b * b - 4 * a * c
+        root = int(d**0.5) if d > 0 else 0
+        if d > 0 and root * root != d:
+            break
+    lead = "x^2" if a == 1 else f"{a}x^2"
+    equation = f"{lead}{signed_term(b, 'x')}{signed_term(c, '')} = 0"
+    roots = f"{{({-b} + sqrt({d}))/{2 * a}, ({-b} - sqrt({d}))/{2 * a}}}"
+    return Draft(
+        display_label=(
+            f"Solve {equation} using the quadratic formula. "
+            "(You can write both roots at once with ±.)"
+        ),
+        start=None,
+        nodes=[
+            node("s1", "numeric_value", str(d), ["s2"], step_type="working"),
+            node("s2", "set", roots, []),
+        ],
+        final={"expr": roots},
+    )

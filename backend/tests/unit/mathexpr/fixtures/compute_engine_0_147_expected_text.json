@@ -128,5 +128,17 @@
  "\\begin{bmatrix}1 & 2\\\\ 3 & 4\\end{bmatrix}": "[[1, 2], [3, 4]]",
  "\\hat{i}+\\hat{j}": "î + ĵ",
  "2\\hat{i}+3\\hat{j}-\\hat{k}": "2î + 3ĵ - k̂",
- "\\frac{x^3}{3}+C": "x^3/3 + C"
+ "\\frac{x^3}{3}+C": "x^3/3 + C",
+ "\\int x^2\\,\\mathrm{d}x": "integrate(x^2, x)",
+ "\\int_{0}^{1} x^2\\,\\mathrm{d}x": "integrate(x^2, x, 0, 1)",
+ "\\int_{0}^{\\pi} \\sin x\\,\\mathrm{d}x": "integrate(sin(x), x, 0, pi)",
+ "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^2\\sin x\\right)": "diff(x^2*sin(x), x)",
+ "\\lim_{x\\to 2} \\frac{x^2-4}{x-2}": "limit((x^2 - 4)/(x - 2), x, 2)",
+ "\\lim_{x\\to \\infty} \\frac{1}{x}": "limit(1/x, x, infinity)",
+ "\\sum_{k=1}^{10} k^2": "sum(k^2, k, 1, 10)",
+ "x=\\frac{-\\left(-5\\right)\\pm\\sqrt{\\left(-5\\right)^2-4\\cdot1\\cdot6}}{2\\cdot1}": "x = (-(-5) + sqrt((-5)^2 - 4*1*6))/(2*1), x = (-(-5) - sqrt((-5)^2 - 4*1*6))/(2*1)",
+ "x=\\frac{5\\pm\\sqrt{13}}{2}": "x = (5 + sqrt(13))/2, x = (5 - sqrt(13))/2",
+ "\\int x^2\\,\\mathrm{d}x=\\frac{x^3}{3}+C": "integrate(x^2, x) = x^3/3 + C",
+ "\\log_{3}9": "ln(9)/ln(3)",
+ "e^{2x}": "e^(2x)"
 }

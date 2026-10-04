@@ -153,7 +153,7 @@ SPEC = ClassSpec(
             slug="differentiability",
             title="Chain rule",
             chapter=5,
-            step_types={"answer": "Type the derivative."},
+            step_types={"answer": "Type the derivative (or d/dx(…) = … with the ∫ lim ± keys)."},
             templates=(Template("chain_rule", 8, 1641, {}),),
             misconceptions=(
                 Misconception(
@@ -192,7 +192,7 @@ SPEC = ClassSpec(
             chapter=7,
             step_types={
                 "working": "Write the antiderivative evaluated at the limits.",
-                "answer": "Type the integral (+ C for an indefinite integral).",
+                "answer": "Type the integral (+ C for an indefinite one); the ∫ lim ± keys let you write ∫ … dx = … with the limits in boxes.",
             },
             templates=(
                 Template("indefinite_integral", 10, 1661, {}, "indefinite"),

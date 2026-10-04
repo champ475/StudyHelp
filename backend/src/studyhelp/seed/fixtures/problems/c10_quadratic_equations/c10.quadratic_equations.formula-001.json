@@ -1,0 +1,43 @@
+{
+  "problem_id": "c10.quadratic_equations.formula-001",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 4,
+    "chapter_title": "Quadratic Equations",
+    "topic": "c10.quadratic_equations"
+  },
+  "display_label": "Solve x^2 - x - 1 = 0 using the quadratic formula. (You can write both roots at once with ±.)",
+  "given": {},
+  "final_answer": {
+    "expr": "{(1 + sqrt(5))/2, (1 - sqrt(5))/2}"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "5"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "{(1 + sqrt(5))/2, (1 - sqrt(5))/2}"
+      },
+      "next": [],
+      "check": {
+        "kind": "set",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

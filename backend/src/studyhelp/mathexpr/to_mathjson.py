@@ -90,6 +90,20 @@ def _expr(expr: Any) -> Any:
     points = geometry.triangle_points(expr)
     if points is not None:
         return ["Triangle", *points]
+    if isinstance(expr, sympy.Integral):
+        (limits,) = expr.limits
+        if len(limits) == 3:
+            bounds = ["Tuple", limits[0].name, _expr(limits[1]), _expr(limits[2])]
+            return ["Integrate", _expr(expr.function), bounds]
+        return ["Integrate", _expr(expr.function), limits[0].name]
+    if isinstance(expr, sympy.Derivative):
+        return ["D", _expr(expr.expr), expr.variables[0].name]
+    if isinstance(expr, sympy.Limit):
+        body, var, point = expr.args[0], expr.args[1], expr.args[2]
+        return ["Limit", ["Function", _expr(body), var.name], _expr(point)]
+    if isinstance(expr, sympy.Sum):
+        var, lo, hi = expr.limits[0]
+        return ["Sum", _expr(expr.function), ["Tuple", var.name, _expr(lo), _expr(hi)]]
     if isinstance(expr, sympy.Add):
         return ["Add", *(_expr(a) for a in expr.args)]
     if isinstance(expr, sympy.Mul):

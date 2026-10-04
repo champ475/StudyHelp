@@ -44,7 +44,7 @@
   {
     "topic": "c10.quadratic_equations",
     "step_type_key": "answer",
-    "description": "Write the roots (x = …, x = …) or choose the nature of the roots.",
+    "description": "Write the roots (x = …, x = …, or x = … ± … with the ± key) or choose the nature of the roots.",
     "structured_input_schema": {}
   },
   {

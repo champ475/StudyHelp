@@ -74,7 +74,14 @@ def exactify(expr: Any) -> Any:
     """Evaluate an unevaluated tree and replace decimal `Float`s with the
     exact `Rational` their digits denote, so symbolic solving never works
     on binary floating point."""
-    evaluated = expr.doit() if hasattr(expr, "doit") else sympy.sympify(expr)
+    if hasattr(expr, "doit"):
+        from studyhelp.mathexpr.calculus import evaluate
+
+        # ∫ / lim / Σ evaluate in a time-boxed worker (D108); a timeout is
+        # a ValueError, which every caller maps to "undecided".
+        evaluated = evaluate(expr)
+    else:
+        evaluated = sympy.sympify(expr)
     floats = evaluated.atoms(sympy.Float)
     if floats:
         evaluated = evaluated.xreplace({f: sympy.Rational(str(f)) for f in floats})

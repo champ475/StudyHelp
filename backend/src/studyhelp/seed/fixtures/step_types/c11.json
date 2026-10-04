@@ -128,7 +128,7 @@
   {
     "topic": "c11.limits_derivatives",
     "step_type_key": "answer",
-    "description": "Type the limit's value or the derivative.",
+    "description": "Type the limit's value or the derivative — or write lim … = … / d/dx(…) = … with the ∫ lim ± keys.",
     "structured_input_schema": {}
   },
   {

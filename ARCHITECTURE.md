@@ -1293,3 +1293,43 @@ It runs inside the `pypdf` extractor, before the garble gate.
 **Supersedes:** the extractor half of TODO #3. An OCR backend can still register in `EXTRACTORS` later if scanned books arrive.
 
 **Affects:** new `rag/glyphs.py`; `rag/build.py` (`extract_pages_pypdf`); rebuilt (gitignored) corpora and index.
+
+### D108 — Typing ∫, d/dx, lim, Σ and ± with templates whose limits are boxes (2026-10-04)
+**Request (Arnav):** make quadratics, integrals, limits and similar typeable. Use an on-screen keyboard with these symbols, with the limits as text boxes, like integral-calculator.com.
+
+**Decision — templates, not a parser.** A new "∫ lim ±" keyboard layer inserts templates. Each limit, point and variable is a MathLive placeholder box, and Tab moves between boxes:
+- ∫ dx;
+- ∫ₐᵇ dx (lower and upper limit boxes);
+- d/dx(…);
+- lim with "variable → point" boxes;
+- Σ with index, lower and upper boxes;
+- ±, and a quadratic-formula template;
+- ∞, eˣ, ln, logₐ.
+
+This gives the integral-calculator experience — fill in "from 0 to 1" — inside the same step editor. The editor still sends structured MathJSON, never text to parse (D12):
+- `Integrate(f, Tuple(x, a, b))`;
+- `D(f, x)`;
+- `Limit(Function(f, x), a)`;
+- `Sum(f, Tuple(k, a, b))`;
+- `Measurement(a, b)` for ±.
+
+These payloads are verified against Compute Engine 0.147 and pinned in the contract fixture. The quadratic-formula template uses explicit `·` and brackets so filled-in numbers never run together (4·1·6, not "416").
+
+**Backend.**
+- **Unevaluated objects.** The converter builds sympy `Integral` / `Derivative` / `Limit` / `Sum` and keeps them *unevaluated*, so `∫₀¹ x² dx` is "the integral", not the number. A restated question therefore never passes the `number` form.
+- **Claimed values.** A line `∫₀¹ x² dx = 1/3` (also `lim … = 4`, `d/dx(x³) = 3x²`, `∫ x² dx = x³/3 + C`) claims its right-hand side. It is accepted only if the statement is itself true, so `= 1/2` is wrong.
+- **± lines.** A line with one ± becomes its two lines: `x = (5 ± √13)/2` is the root list → the root set. ± is allowed from Class 10. More than one ± per line fails cleanly.
+- **Time-boxed evaluation (new `mathexpr/calculus.py`).** Evaluating ∫, lim and Σ can run unboundedly (Risch, Gruntz). It now runs in a killable worker process with a 2 s budget. A timeout, or sympy leaving the result unevaluated, raises `CalculusTimeoutError`, a `ValueError` that every equivalence path already treats as *undecided*: passed through, never called wrong (D2). Derivatives stay in-process.
+- **Authoring grammar** gains `integrate(f, x[, a, b])`, `diff(f, x)`, `limit(f, x, a)`, `sum(f, k, a, b)` and `infinity`. Renders round-trip through it (the D96 contract); the LaTeX render is the textbook notation.
+- **Content.** Class 10 gains "Solve by the quadratic formula" with irrational roots (5 problems). The Class 11–12 calculus hints point at the new keys.
+
+**Rejected alternatives:**
+- **A separate integral-calculator-style form** (function box + bounds boxes outside the editor): it splits one step into a form, and the placeholders already give boxed limits inline.
+- **Parsing a typed "int(...)":** it would violate D12.
+- **Evaluating ∫ and lim eagerly:** forms could then no longer tell "restated the question" from "answered it".
+
+**Not done:** intervals (`x ∈ (2, 5]`) and set-builder notation (TODO #4).
+
+**Affects:**
+- New: `mathexpr/calculus.py`, frontend `math/keyboard.test.ts`, `tests/unit/verification/engine/test_calculus_lines.py`.
+- Changed: `mathexpr/{mathjson,to_mathjson,render,builders,text_parser,equivalence}.py`, `verification/engine/matching.py`, frontend `math/keyboard.ts`, `content/library/class10.py`, `content/classes/c1{0,1,2}.py`.

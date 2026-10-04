@@ -277,11 +277,12 @@ SPEC = ClassSpec(
             chapter=4,
             step_types={
                 "working": "Write the next line, e.g. the factorised equation or the discriminant.",
-                "answer": "Write the roots (x = …, x = …) or choose the nature of the roots.",
+                "answer": "Write the roots (x = …, x = …, or x = … ± … with the ± key) or choose the nature of the roots.",
             },
             templates=(
                 Template("quadratic_by_factorisation", 8, 1231, {}, "factorise"),
                 Template("quadratic_discriminant", 6, 1232, {}, "discriminant"),
+                Template("quadratic_formula", 5, 1233, {}, "formula"),
             ),
             misconceptions=(
                 Misconception(

@@ -322,7 +322,9 @@ SPEC = ClassSpec(
             slug="limits_derivatives",
             title="Limits and derivatives",
             chapter=12,
-            step_types={"answer": "Type the limit's value or the derivative."},
+            step_types={
+                "answer": "Type the limit's value or the derivative — or write lim … = … / d/dx(…) = … with the ∫ lim ± keys."
+            },
             templates=(
                 Template("limit_value", 6, 1511, {}, "limit"),
                 Template("derivative", 8, 1512, {}, "derivative"),

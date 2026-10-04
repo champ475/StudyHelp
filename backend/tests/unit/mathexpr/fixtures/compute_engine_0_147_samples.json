@@ -1,6 +1,6 @@
 {
  "compute_engine": "0.147.0",
- "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97). Percentages arrive already divided by 100 (ARCHITECTURE.md D101). Geometry notation for structured proofs (ARCHITECTURE.md D102). The typed i is the imaginary unit (ARCHITECTURE.md D105). Matrices, unit vectors and + C (ARCHITECTURE.md D106).",
+ "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97). Percentages arrive already divided by 100 (ARCHITECTURE.md D101). Geometry notation for structured proofs (ARCHITECTURE.md D102). The typed i is the imaginary unit (ARCHITECTURE.md D105). Matrices, unit vectors and + C (ARCHITECTURE.md D106). Calculus templates and ± (ARCHITECTURE.md D108).",
  "samples": [
   {
    "latex": "2x+3=7",
@@ -1218,6 +1218,252 @@
      3
     ],
     "C"
+   ]
+  },
+  {
+   "latex": "\\int x^2\\,\\mathrm{d}x",
+   "mathjson": [
+    "Integrate",
+    [
+     "Power",
+     "x",
+     2
+    ],
+    "x"
+   ]
+  },
+  {
+   "latex": "\\int_{0}^{1} x^2\\,\\mathrm{d}x",
+   "mathjson": [
+    "Integrate",
+    [
+     "Power",
+     "x",
+     2
+    ],
+    [
+     "Tuple",
+     "x",
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "latex": "\\int_{0}^{\\pi} \\sin x\\,\\mathrm{d}x",
+   "mathjson": [
+    "Integrate",
+    [
+     "Sin",
+     "x"
+    ],
+    [
+     "Tuple",
+     "x",
+     0,
+     "Pi"
+    ]
+   ]
+  },
+  {
+   "latex": "\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(x^2\\sin x\\right)",
+   "mathjson": [
+    "D",
+    [
+     "Delimiter",
+     [
+      "InvisibleOperator",
+      [
+       "Power",
+       "x",
+       2
+      ],
+      [
+       "Sin",
+       "x"
+      ]
+     ]
+    ],
+    "x"
+   ]
+  },
+  {
+   "latex": "\\lim_{x\\to 2} \\frac{x^2-4}{x-2}",
+   "mathjson": [
+    "Limit",
+    [
+     "Function",
+     [
+      "Divide",
+      [
+       "Subtract",
+       [
+        "Power",
+        "x",
+        2
+       ],
+       4
+      ],
+      [
+       "Subtract",
+       "x",
+       2
+      ]
+     ],
+     "x"
+    ],
+    2
+   ]
+  },
+  {
+   "latex": "\\lim_{x\\to \\infty} \\frac{1}{x}",
+   "mathjson": [
+    "Limit",
+    [
+     "Function",
+     [
+      "Divide",
+      1,
+      "x"
+     ],
+     "x"
+    ],
+    "PositiveInfinity"
+   ]
+  },
+  {
+   "latex": "\\sum_{k=1}^{10} k^2",
+   "mathjson": [
+    "Sum",
+    [
+     "Power",
+     "k",
+     2
+    ],
+    [
+     "Tuple",
+     "k",
+     1,
+     10
+    ]
+   ]
+  },
+  {
+   "latex": "x=\\frac{-\\left(-5\\right)\\pm\\sqrt{\\left(-5\\right)^2-4\\cdot1\\cdot6}}{2\\cdot1}",
+   "mathjson": [
+    "Equal",
+    "x",
+    [
+     "Divide",
+     [
+      "Measurement",
+      [
+       "Negate",
+       [
+        "Delimiter",
+        [
+         "Negate",
+         5
+        ]
+       ]
+      ],
+      [
+       "Sqrt",
+       [
+        "Subtract",
+        [
+         "Power",
+         [
+          "Delimiter",
+          [
+           "Negate",
+           5
+          ]
+         ],
+         2
+        ],
+        [
+         "Multiply",
+         4,
+         1,
+         6
+        ]
+       ]
+      ]
+     ],
+     [
+      "Multiply",
+      2,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "latex": "x=\\frac{5\\pm\\sqrt{13}}{2}",
+   "mathjson": [
+    "Equal",
+    "x",
+    [
+     "Divide",
+     [
+      "Measurement",
+      5,
+      [
+       "Sqrt",
+       13
+      ]
+     ],
+     2
+    ]
+   ]
+  },
+  {
+   "latex": "\\int x^2\\,\\mathrm{d}x=\\frac{x^3}{3}+C",
+   "mathjson": [
+    "Equal",
+    [
+     "Integrate",
+     [
+      "Power",
+      "x",
+      2
+     ],
+     "x"
+    ],
+    [
+     "Add",
+     [
+      "Divide",
+      [
+       "Power",
+       "x",
+       3
+      ],
+      3
+     ],
+     "C"
+    ]
+   ]
+  },
+  {
+   "latex": "\\log_{3}9",
+   "mathjson": [
+    "Log",
+    9,
+    3
+   ]
+  },
+  {
+   "latex": "e^{2x}",
+   "mathjson": [
+    "Power",
+    "e",
+    [
+     "InvisibleOperator",
+     2,
+     "x"
+    ]
    ]
   }
  ]

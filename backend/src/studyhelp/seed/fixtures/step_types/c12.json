@@ -38,7 +38,7 @@
   {
     "topic": "c12.differentiability",
     "step_type_key": "answer",
-    "description": "Type the derivative.",
+    "description": "Type the derivative (or d/dx(…) = … with the ∫ lim ± keys).",
     "structured_input_schema": {}
   },
   {
@@ -62,7 +62,7 @@
   {
     "topic": "c12.integrals",
     "step_type_key": "answer",
-    "description": "Type the integral (+ C for an indefinite integral).",
+    "description": "Type the integral (+ C for an indefinite one); the ∫ lim ± keys let you write ∫ … dx = … with the limits in boxes.",
     "structured_input_schema": {}
   },
   {

@@ -111,7 +111,10 @@ GEOMETRY_HEADS = frozenset({*geometry.FACT_HEADS, "Triangle", "Conjugate"})
 (which the Compute Engine reads as `Conjugate` — accepted only around a
 segment; complex conjugates are a Class 11 concern)."""
 SECONDARY_HEADS = (
-    ALGEBRA_HEADS | {"Sin", "Cos", "Tan", "Cot", "Sec", "Csc", "Cosec"} | GEOMETRY_HEADS
+    ALGEBRA_HEADS
+    | {"Sin", "Cos", "Tan", "Cot", "Sec", "Csc", "Cosec"}
+    | GEOMETRY_HEADS
+    | {"Measurement"}  # ± — the quadratic formula, Class 10 (D108)
 )
 SENIOR_HEADS = SECONDARY_HEADS | {
     "Ln",
@@ -129,6 +132,13 @@ SENIOR_HEADS = SECONDARY_HEADS | {
     "Apply",
     "OverHat",
     "Matrix",
+    # Calculus and ± typed with the editor's templates (D108).
+    "Integrate",
+    "D",
+    "Limit",
+    "Function",
+    "Sum",
+    "Tuple",
 }
 ALL_HEADS = SENIOR_HEADS
 
@@ -158,6 +168,14 @@ class _Converter:
     # --- entry ------------------------------------------------------------
     def value(self, node: Any) -> MathValue:
         node = self._unwrap_object(node)
+        plus_minus = _plus_minus_count(node)
+        if plus_minus == 1:
+            # `x = (5 ± √13)/2` is two lines: the + root and the − root (D108).
+            self._require("Measurement")
+            plus, minus = (self.value(_resolve_plus_minus(node, sign)) for sign in (1, -1))
+            return SequenceValue(items=(plus, minus), bracket="none")
+        if plus_minus > 1:
+            raise ValueError("only one ± per line is supported")
         if isinstance(node, list) and node:
             head = node[0]
             if head in _RELATIONS:
@@ -390,6 +408,48 @@ class _Converter:
             raise ValueError("only î, ĵ and k̂ are supported")
         return symbol(name)
 
+    def _variable(self, node: Any) -> Any:
+        name = self._unwrap_object(node)
+        if not (isinstance(name, str) and name.isidentifier() and len(name) <= 3):
+            raise ValueError("expected a variable like x")
+        return symbol(name)
+
+    def _bounds(self, node: Any) -> tuple[Any, Any, Any]:
+        """`Tuple(x, a, b)` → (x, a, b) for ∫ₐᵇ and Σ."""
+        node = self._unwrap_object(node)
+        if not (isinstance(node, list) and len(node) == 4 and node[0] == "Tuple"):
+            raise ValueError("expected limits like (x, a, b)")
+        return self._variable(node[1]), self.expr(node[2]), self.expr(node[3])
+
+    def _integrate(self, args: list[Any]) -> Any:
+        if len(args) != 2:
+            raise ValueError("an integral needs an integrand and dx")
+        body = self.expr(args[0])
+        limits = self._unwrap_object(args[1])
+        if isinstance(limits, list):
+            return sympy.Integral(body, self._bounds(limits))
+        return sympy.Integral(body, self._variable(limits))
+
+    def _derivative(self, args: list[Any]) -> Any:
+        if len(args) != 2:
+            raise ValueError("d/dx needs an expression and a variable")
+        return sympy.Derivative(self.expr(args[0]), self._variable(args[1]))
+
+    def _limit(self, args: list[Any]) -> Any:
+        """`Limit(Function(body, x), a)` → lim_{x→a} body (two-sided)."""
+        if len(args) != 2:
+            raise ValueError("a limit needs an expression and a point")
+        fn = self._unwrap_object(args[0])
+        if not (isinstance(fn, list) and len(fn) == 3 and fn[0] == "Function"):
+            raise ValueError("a limit needs x → a")
+        var = self._variable(fn[2])
+        return sympy.Limit(self.expr(fn[1]), var, self.expr(args[1]), dir="+-")
+
+    def _sum(self, args: list[Any]) -> Any:
+        if len(args) != 2:
+            raise ValueError("Σ needs a term and limits")
+        return sympy.Sum(self.expr(args[0]), self._bounds(args[1]))
+
     def _triangle(self, args: list[Any]) -> Any:
         points = [self._unwrap_object(a) for a in args]
         if not all(isinstance(p, str) and len(p) == 1 for p in points):
@@ -466,7 +526,27 @@ class _Converter:
         "Binomial": _binomial,
         "Apply": _apply,
         "Delimiter": _delimiter,
+        "Integrate": _integrate,
+        "D": _derivative,
+        "Limit": _limit,
+        "Sum": _sum,
     }
+
+
+def _plus_minus_count(node: Any) -> int:
+    if isinstance(node, list):
+        here = 1 if node and node[0] == "Measurement" else 0
+        return here + sum(_plus_minus_count(child) for child in node[1:])
+    return 0
+
+
+def _resolve_plus_minus(node: Any, sign: int) -> Any:
+    """Replace the one `Measurement(a, b)` (a ± b) by a + b or a − b."""
+    if isinstance(node, list):
+        if node and node[0] == "Measurement" and len(node) == 3:
+            return ["Add", node[1], node[2]] if sign > 0 else ["Subtract", node[1], node[2]]
+        return [node[0], *(_resolve_plus_minus(child, sign) for child in node[1:])]
+    return node
 
 
 def _check(value: MathValue) -> MathValue:

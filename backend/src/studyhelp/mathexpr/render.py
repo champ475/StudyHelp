@@ -105,6 +105,10 @@ class _Printer:
         return "{" + text + "}" if self.latex else text
 
     def expr(self, expr: Any) -> tuple[str, int]:
+        if expr is sympy.oo:
+            return (r"\infty" if self.latex else "infinity"), _PREC_ATOM
+        if expr is -sympy.oo:
+            return (r"-\infty" if self.latex else "-infinity"), _PREC_UNARY
         if isinstance(expr, sympy.Rational) and not isinstance(expr, sympy.Integer):
             sign = "-" if expr < 0 else ""
             p, q = abs(int(expr.p)), int(expr.q)
@@ -134,6 +138,9 @@ class _Printer:
         points = geometry.triangle_points(expr)
         if points is not None:
             return (rf"\triangle {points}" if self.latex else f"△{points}"), _PREC_ATOM
+        calculus = self.calculus(expr)
+        if calculus is not None:
+            return calculus, _PREC_MUL
         if isinstance(expr, sympy.Add):
             return self.add(expr)
         if isinstance(expr, sympy.Mul):
@@ -157,6 +164,41 @@ class _Printer:
                     return rf"{command}\left({args}\right)", _PREC_ATOM
                 return f"{name}({args})", _PREC_ATOM
         return str(expr), _PREC_ATOM
+
+    def calculus(self, expr: Any) -> str | None:
+        """∫, d/dx, lim, Σ for logs, prompts and KaTeX (D108). The text form
+        is for reading; student lines are re-read from MathJSON, never
+        from this text."""
+        if isinstance(expr, sympy.Integral):
+            body = self.expr(expr.function)[0]
+            (limits,) = expr.limits
+            var = limits[0].name
+            if len(limits) == 3:
+                lo, hi = (self.expr(b)[0] for b in limits[1:])
+                if self.latex:
+                    return rf"\int_{{{lo}}}^{{{hi}}} {body}\,\mathrm{{d}}{var}"
+                return f"integrate({body}, {var}, {lo}, {hi})"
+            return rf"\int {body}\,\mathrm{{d}}{var}" if self.latex else f"integrate({body}, {var})"
+        if isinstance(expr, sympy.Derivative):
+            body = self.expr(expr.expr)[0]
+            var = expr.variables[0].name
+            if self.latex:
+                return rf"\frac{{\mathrm{{d}}}}{{\mathrm{{d}}{var}}}\left({body}\right)"
+            return f"diff({body}, {var})"
+        if isinstance(expr, sympy.Limit):
+            body, var, point = expr.args[0], expr.args[1], expr.args[2]
+            body_text, point_text = self.expr(body)[0], self.expr(point)[0]
+            if self.latex:
+                return rf"\lim_{{{var.name}\to {point_text}}} {body_text}"
+            return f"limit({body_text}, {var.name}, {point_text})"
+        if isinstance(expr, sympy.Sum):
+            body = self.expr(expr.function)[0]
+            var, lo, hi = expr.limits[0]
+            lo_text, hi_text = self.expr(lo)[0], self.expr(hi)[0]
+            if self.latex:
+                return rf"\sum_{{{var.name}={lo_text}}}^{{{hi_text}}} {body}"
+            return f"sum({body}, {var.name}, {lo_text}, {hi_text})"
+        return None
 
     def add(self, expr: Any) -> tuple[str, int]:
         parts: list[str] = []

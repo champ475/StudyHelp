@@ -20,6 +20,7 @@ from typing import Any, Literal
 
 import sympy
 
+from studyhelp.mathexpr.calculus import claimed_value
 from studyhelp.mathexpr.equivalence import (
     Equivalence,
     Verdict,
@@ -94,6 +95,22 @@ def compare(value: MathValue, node: StepNode) -> NodeMatch:
     spec = node.check
     assert spec is not None
     expected = expected_value(node)
+
+    # `∫₀¹ x² dx = 1/3`, `lim … = 4`, `d/dx(x³) = 3x²`: a calculus object
+    # stated equal to a value claims that value — accepted only if the
+    # statement is itself true (D108).
+    if (
+        spec.kind in ("numeric_value", "expression", "antiderivative")
+        and isinstance(value, RelationValue)
+        and value.op == "="
+    ):
+        claimed = claimed_value(value.lhs, value.rhs)
+        if claimed is not None:
+            if spec.kind != "antiderivative":
+                truth = exprs_equivalent(value.lhs, value.rhs)
+                if truth.verdict is Verdict.NOT_EQUIVALENT:
+                    return NodeMatch(node, "mismatch", "false_calculus_statement")
+            value = ExprValue(claimed)
 
     if spec.kind in ("short_answer", "choice"):
         if not isinstance(value, TextValue):

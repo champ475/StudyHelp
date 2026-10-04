@@ -1,0 +1,43 @@
+{
+  "problem_id": "c10.quadratic_equations.formula-004",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 4,
+    "chapter_title": "Quadratic Equations",
+    "topic": "c10.quadratic_equations"
+  },
+  "display_label": "Solve 3x^2 + 2x - 3 = 0 using the quadratic formula. (You can write both roots at once with ±.)",
+  "given": {},
+  "final_answer": {
+    "expr": "{(-2 + sqrt(40))/6, (-2 - sqrt(40))/6}"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "40"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "{(-2 + sqrt(40))/6, (-2 - sqrt(40))/6}"
+      },
+      "next": [],
+      "check": {
+        "kind": "set",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}
