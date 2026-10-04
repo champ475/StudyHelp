@@ -168,6 +168,11 @@ def _protected_values(correct_fields: dict[str, Any]) -> list[int | str]:
     answer = correct_fields.get("answer")
     if isinstance(answer, str) and answer:
         values.append(answer)
+    # A structured-proof step's reason (D102) — "SAS" given away is the
+    # step given away. "Given" is exempt: the given facts are on screen.
+    reason = correct_fields.get("reason")
+    if isinstance(reason, str) and reason and reason.strip().lower() != "given":
+        values.append(reason)
     digits = correct_fields.get("digits")
     if isinstance(digits, dict):
         values.extend(v for v in digits.values() if isinstance(v, int))
@@ -195,6 +200,10 @@ def _humanize_worked_example_field(key: str, value: Any) -> str:
         return f"After borrowing, this digit becomes {value}."
     if key in ("result_digit", "value", "answer"):
         return f"The result here is {value}."
+    if key == "expr":
+        return f"The next line is {value}."
+    if key == "reason":
+        return f"The reason is: {value}."
     if key == "op":
         return f"The sign used here is '{value}'."
     if isinstance(value, dict):

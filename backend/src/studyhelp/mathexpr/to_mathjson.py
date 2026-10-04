@@ -11,10 +11,12 @@ from typing import Any
 
 import sympy
 
+from studyhelp.mathexpr import geometry
 from studyhelp.mathexpr.builders import is_degrees
 from studyhelp.mathexpr.symbols import angle_points
 from studyhelp.mathexpr.values import (
     ExprValue,
+    FactValue,
     MathValue,
     RelationValue,
     SequenceValue,
@@ -83,6 +85,9 @@ def _expr(expr: Any) -> Any:
         return "ExponentialE"
     if expr is sympy.I:
         return "ImaginaryUnit"
+    points = geometry.triangle_points(expr)
+    if points is not None:
+        return ["Triangle", *points]
     if isinstance(expr, sympy.Add):
         return ["Add", *(_expr(a) for a in expr.args)]
     if isinstance(expr, sympy.Mul):
@@ -136,4 +141,6 @@ def to_mathjson(value: MathValue) -> Any:
         return ["Sequence", *items]
     if isinstance(value, TextValue):
         return f"'{value.text}'"
+    if isinstance(value, FactValue):
+        return [geometry.HEAD_OF_FACT[value.kind], _expr(value.lhs), _expr(value.rhs)]
     raise TypeError(f"not a MathValue: {value!r}")

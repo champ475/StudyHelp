@@ -1,0 +1,177 @@
+{
+  "problem_id": "c09.quadrilateral_proofs-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 12,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c09.quadrilateral_proofs"
+  },
+  "display_label": "ABCD is a rectangle. Prove that its diagonals are equal: AC = BD.",
+  "given": {
+    "facts": [
+      "∠ABC = 90°",
+      "∠BAD = 90°",
+      "AD = BC"
+    ],
+    "reasons": [
+      "Given",
+      "Alternate angles",
+      "Corresponding angles",
+      "Common side",
+      "Opposite sides of a parallelogram",
+      "Each is 90°",
+      "Vertically opposite angles",
+      "SSS",
+      "SAS",
+      "ASA",
+      "RHS",
+      "CPCT"
+    ],
+    "diagram_spec": {
+      "type": "figure",
+      "points": [
+        {
+          "label": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "label": "B",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "label": "C",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "label": "D",
+          "x": 0,
+          "y": 3
+        }
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "A"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ]
+      ]
+    }
+  },
+  "final_answer": {
+    "expr": "AC = BD"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "AB = BA",
+        "reason": "Common side"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Common side"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "∠ABC = ∠BAD",
+        "reason": "Each is 90°"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Each is 90°"
+        ]
+      }
+    },
+    {
+      "step_id": "s3",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "BC = AD",
+        "reason": "Given"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Given",
+          "Opposite sides of a parallelogram"
+        ]
+      }
+    },
+    {
+      "step_id": "s4",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "△ABC ≅ △BAD",
+        "reason": "SAS"
+      },
+      "next": [
+        "s5"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "SAS"
+        ]
+      }
+    },
+    {
+      "step_id": "s5",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "AC = BD",
+        "reason": "CPCT"
+      },
+      "next": [],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "CPCT"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

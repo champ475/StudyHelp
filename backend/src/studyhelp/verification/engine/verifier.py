@@ -44,6 +44,7 @@ from studyhelp.verification.confidence import (
     UNDECIDED_PASSTHROUGH_CONFIDENCE,
 )
 from studyhelp.verification.engine.matching import NodeMatch, compare, is_valid_transform
+from studyhelp.verification.engine.proof import is_proof_problem, verify_proof_step
 from studyhelp.verification.engine.student_input import parse_student_value, structured_fields
 from studyhelp.verification.frontier import frontier_ids
 
@@ -60,6 +61,11 @@ class EngineVerifier:
 
     def verify_step(self, problem_state: ProblemState, student_step: StudentStep) -> VerifyResult:
         problem = problem_state.problem
+        if is_proof_problem(problem):
+            profile = profile_for_class(problem.ncert_ref.ncert_class)
+            return verify_proof_step(
+                problem_state, student_step, allowed_heads=profile.allowed_math_heads
+            )
         frontier = frontier_ids(problem, problem_state.accepted_step_ids)
         reachable = problem.reachable_step_ids(frontier) if frontier else set()
         nodes = [

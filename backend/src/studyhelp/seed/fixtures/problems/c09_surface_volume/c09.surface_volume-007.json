@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.surface_volume-007",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 14,
+    "chapter_title": "Math of Space: Surface Area and Volume",
+    "topic": "c09.surface_volume"
+  },
+  "display_label": "Find the curved surface area of a hemisphere of radius 2 cm, in terms of π (sq cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "8pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "2*pi*2^2"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "8pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

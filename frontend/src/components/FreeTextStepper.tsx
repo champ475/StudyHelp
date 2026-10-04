@@ -25,7 +25,7 @@ import { MathLine } from "./MathText";
 import { MathStepInput } from "./MathStepInput";
 import type { PublicProblem } from "../types";
 
-export type LineMode = "text" | "math";
+export type LineMode = "text" | "math" | "proof";
 
 interface FreeTextStepperProps {
   lockedTexts: string[];
@@ -49,6 +49,12 @@ interface FreeTextStepperProps {
   // A `choice` node's options (visible by design): tapping one fills the
   // answer, "Next step" commits it — no typing (D13).
   choices?: string[] | null;
+  // Structured proofs (D102): the closed reason list, the reason picked for
+  // the active line, and each locked proof line's reason.
+  reasons?: string[] | null;
+  activeReason?: string;
+  onReasonChange?: (reason: string) => void;
+  lockedReasons?: (string | null)[];
 }
 
 export function FreeTextStepper({
@@ -65,16 +71,22 @@ export function FreeTextStepper({
   inputMode = "text",
   lockedModes = [],
   choices = null,
+  reasons = null,
+  activeReason = "",
+  onReasonChange,
+  lockedReasons = [],
 }: FreeTextStepperProps) {
+  const isProof = inputMode === "proof";
   return (
     <div className="free-text-stepper">
       {lockedTexts.map((text, index) => (
         <div key={index} className="free-text-step-block">
           <div className="free-text-step locked">
             <span className="step-number">Step {index + 1}</span>
-            {lockedModes[index] === "math" ? (
+            {lockedModes[index] === "math" || lockedModes[index] === "proof" ? (
               <div className="free-text-input locked math" aria-label={`Step ${index + 1}`}>
                 <MathLine latex={text} />
+                {lockedReasons[index] && <span className="proof-reason">({lockedReasons[index]})</span>}
               </div>
             ) : (
               <input value={text} readOnly disabled className="free-text-input locked" />
@@ -94,7 +106,7 @@ export function FreeTextStepper({
             {hint && <p className="step-hint">{hint}</p>}
             <div className="free-text-step-row">
               <span className="step-number">Step {lockedTexts.length + 1}</span>
-              {inputMode === "math" ? (
+              {inputMode === "math" || isProof ? (
                 <MathStepInput
                   value={activeText}
                   onChange={onActiveTextChange}
@@ -135,11 +147,27 @@ export function FreeTextStepper({
                   autoFocus
                 />
               )}
+              {isProof && (
+                <select
+                  className="proof-reason-select"
+                  value={activeReason}
+                  onChange={(event) => onReasonChange?.(event.target.value)}
+                  disabled={disabled}
+                  aria-label={`Step ${lockedTexts.length + 1} reason`}
+                >
+                  <option value="">Reason…</option>
+                  {(reasons ?? []).map((reason) => (
+                    <option key={reason} value={reason}>
+                      {reason}
+                    </option>
+                  ))}
+                </select>
+              )}
               <button
                 type="button"
                 className="submit-button"
                 onClick={onCommit}
-                disabled={disabled || !activeText.trim()}
+                disabled={disabled || !activeText.trim() || (isProof && !activeReason)}
               >
                 Next step →
               </button>

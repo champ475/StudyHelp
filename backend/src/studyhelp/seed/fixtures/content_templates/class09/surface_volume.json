@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.surface_volume",
+  "generator": "solid_measure",
+  "count": 10,
+  "seed": 1131,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 14,
+    "chapter_title": "Math of Space: Surface Area and Volume",
+    "topic": "c09.surface_volume"
+  },
+  "params": {}
+}

@@ -1,0 +1,65 @@
+{
+  "template_id": "c09.propositions",
+  "generator": "question_bank",
+  "count": 6,
+  "seed": 1081,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 9,
+    "chapter_title": "Propositions and their Converses",
+    "topic": "c09.propositions"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "Converse of 'If two sides of a triangle are equal, then the angles opposite them are equal.' Is the converse true?",
+        "a": "yes",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Converse of 'If a number is a multiple of 4, then it is even.' Is the converse true?",
+        "a": "no",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Converse of 'If a quadrilateral is a square, then its diagonals are equal.' Is the converse true?",
+        "a": "no",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Converse of 'If a triangle has a right angle, then a² + b² = c² for its sides.' Is the converse true?",
+        "a": "yes",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Converse of 'If two angles are vertically opposite, then they are equal.' Is the converse true?",
+        "a": "no",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Which is the converse of 'If P, then Q'?",
+        "a": "If Q, then P",
+        "choices": [
+          "If Q, then P",
+          "If not P, then not Q",
+          "If not Q, then not P"
+        ]
+      }
+    ]
+  }
+}

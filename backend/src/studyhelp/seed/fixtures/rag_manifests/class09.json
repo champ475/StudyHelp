@@ -1,0 +1,114 @@
+{
+  "ncert_class": 9,
+  "edition_id": "ncert.c09.ganita_manjari.2026",
+  "citation_prefix": "NCERT Ganita Manjari Class 9",
+  "textbook_subdir": "class09",
+  "chapters": {
+    "1": {
+      "title": "Orienting Yourself: The Use of Coordinates",
+      "file": "iemh101.pdf"
+    },
+    "2": {
+      "title": "Introduction to Linear Polynomials",
+      "file": "iemh102.pdf"
+    },
+    "3": {
+      "title": "The World of Numbers",
+      "file": "iemh103.pdf"
+    },
+    "4": {
+      "title": "Exploring Algebraic Identities",
+      "file": "iemh104.pdf"
+    },
+    "5": {
+      "title": "I'm Up and Down, and Round and Round",
+      "file": "iemh105.pdf"
+    },
+    "6": {
+      "title": "Measuring Space: Perimeter and Area",
+      "file": "iemh106.pdf"
+    },
+    "7": {
+      "title": "The Mathematics of Maybe: Introduction to Probability",
+      "file": "iemh107.pdf"
+    },
+    "8": {
+      "title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+      "file": "iemh108.pdf"
+    },
+    "9": {
+      "title": "Propositions and their Converses",
+      "file": "iemh201.pdf"
+    },
+    "10": {
+      "title": "How Quantities Combine: Understanding Data",
+      "file": "iemh202.pdf"
+    },
+    "11": {
+      "title": "The World of Algorithms",
+      "file": "iemh203.pdf"
+    },
+    "12": {
+      "title": "Quadrilaterals",
+      "file": "iemh204.pdf"
+    },
+    "13": {
+      "title": "Two Variables, One Line",
+      "file": "iemh205.pdf"
+    },
+    "14": {
+      "title": "Math of Space: Surface Area and Volume",
+      "file": "iemh206.pdf"
+    }
+  },
+  "topics": {
+    "c09.coordinates": [
+      1
+    ],
+    "c09.linear_polynomials": [
+      2
+    ],
+    "c09.real_numbers": [
+      3
+    ],
+    "c09.algebraic_identities": [
+      4
+    ],
+    "c09.circles": [
+      5
+    ],
+    "c09.circle_proofs": [
+      5
+    ],
+    "c09.perimeter_area": [
+      6
+    ],
+    "c09.probability": [
+      7
+    ],
+    "c09.sequences": [
+      8
+    ],
+    "c09.propositions": [
+      9
+    ],
+    "c09.combined_data": [
+      10
+    ],
+    "c09.algorithms": [
+      11
+    ],
+    "c09.quadrilaterals": [
+      12
+    ],
+    "c09.quadrilateral_proofs": [
+      12
+    ],
+    "c09.linear_two_variables": [
+      13
+    ],
+    "c09.surface_volume": [
+      14
+    ]
+  }
+}

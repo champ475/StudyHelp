@@ -1,0 +1,553 @@
+[
+  {
+    "id": "c09.coordinates.subtract_mixed_coordinates",
+    "topic": "c09.coordinates",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "An x-coordinate is subtracted from a y-coordinate (or the coordinates are added) in the distance formula.",
+    "explanation_strategy": "Draw the right triangle: one leg is the change in x, the other the change in y.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How far across do we go from A to B?"
+      },
+      {
+        "role": "student",
+        "text": "The difference of the x-coordinates."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.coordinates.forget_square_root",
+    "topic": "c09.coordinates",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The sum of the squares is given as the distance, without taking the square root.",
+    "explanation_strategy": "The sum of squares is the square of the distance (Pythagoras), so take its root.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If the distance squared is 25, what is the distance?"
+      },
+      {
+        "role": "student",
+        "text": "5."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.linear_polynomials.rule_uses_first_term",
+    "topic": "c09.linear_polynomials",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The nth-term rule is written as (first term) + (difference) × n, so every term comes out one step too big.",
+    "explanation_strategy": "Test the rule on n = 1: does it give the first term?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What does your rule give when n = 1?"
+      },
+      {
+        "role": "student",
+        "text": "The second term — so I subtract one difference."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.linear_polynomials.zero_sign_error",
+    "topic": "c09.linear_polynomials",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The zero of ax + b is taken as b/a instead of −b/a.",
+    "explanation_strategy": "Substitute the answer back: does p(x) become 0?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If x = b/a, what is ax + b?"
+      },
+      {
+        "role": "student",
+        "text": "2b, not 0."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.real_numbers.root_of_non_square_rational",
+    "topic": "c09.real_numbers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Every square root is taken to be irrational (or every decimal rational), without checking for a perfect square or a recurring pattern.",
+    "explanation_strategy": "Ask whether the number can be written as one integer over another.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Can √16 be written as a fraction?"
+      },
+      {
+        "role": "student",
+        "text": "Yes, 4/1."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.real_numbers.surd_wrong_split",
+    "topic": "c09.real_numbers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "A surd is split using a factor that isn't a perfect square, or the root of the square factor isn't taken.",
+    "explanation_strategy": "Look for the largest perfect-square factor and take its square root outside.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which perfect square divides 72?"
+      },
+      {
+        "role": "student",
+        "text": "36."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.algebraic_identities.factor_pair_sum_product_swapped",
+    "topic": "c09.algebraic_identities",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The two numbers are chosen to multiply to the x-coefficient and add to the constant (swapped).",
+    "explanation_strategy": "Expand the answer back to check both the middle term and the constant.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "For x² + 5x + 6, which two numbers multiply to 6 and add to 5?"
+      },
+      {
+        "role": "student",
+        "text": "2 and 3."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.algebraic_identities.cube_of_sum",
+    "topic": "c09.algebraic_identities",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "(a + b)³ is written as a³ + b³, dropping the middle terms.",
+    "explanation_strategy": "Write (a + b)³ as (a + b)(a + b)(a + b) and count the terms.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is (1 + 1)³ equal to 1³ + 1³?"
+      },
+      {
+        "role": "student",
+        "text": "No — 8, not 2."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.circles.centre_angle_equal",
+    "topic": "c09.circles",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The angle at the centre is taken to be equal to the angle at the circumference, not twice it.",
+    "explanation_strategy": "Compare the two angles on a drawing: which opens wider?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is the angle at the centre bigger or smaller than the one at the edge?"
+      },
+      {
+        "role": "student",
+        "text": "Bigger — twice as big."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.circles.cyclic_equal_not_supplementary",
+    "topic": "c09.circles",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Opposite angles of a cyclic quadrilateral are taken to be equal instead of adding up to 180°.",
+    "explanation_strategy": "Measure the opposite angles of a drawn cyclic quadrilateral and add them.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What do the opposite angles of a cyclic quadrilateral add up to?"
+      },
+      {
+        "role": "student",
+        "text": "180°."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.circle_proofs.wrong_reason",
+    "topic": "c09.circle_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The statement is right but the reason given for it isn't the one that justifies it — often a congruence criterion mixed up (SAS for SSA, ASA for AAS) or a fact used without naming where it comes from.",
+    "explanation_strategy": "Ask what is actually known about this pair of sides or angles, and which rule turns that into the statement.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Two sides and an angle are equal — but is the angle between those two sides?"
+      },
+      {
+        "role": "student",
+        "text": "The angle has to be between the two sides."
+      }
+    ],
+    "source": "Healy & Hoyles (2000), A study of proof conceptions in algebra, JRME 31(4); topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c09.circle_proofs.premise_missing",
+    "topic": "c09.circle_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The conclusion is stated before the facts it rests on have been established — the proof jumps to the answer.",
+    "explanation_strategy": "List what the conclusion needs (three equal parts for congruence) and check each is already written down.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Before we can say the triangles are congruent, which three facts must we already have?"
+      },
+      {
+        "role": "student",
+        "text": "Two angles and the side between them."
+      }
+    ],
+    "source": "Healy & Hoyles (2000), A study of proof conceptions in algebra, JRME 31(4); topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c09.circle_proofs.correspondence",
+    "topic": "c09.circle_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The right two triangles are named, but their vertices are matched in the wrong order, so the congruence pairs the wrong sides and angles.",
+    "explanation_strategy": "Match the vertices pair by pair from the equal parts: which vertex goes with which?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which vertex of the second triangle matches vertex A?"
+      },
+      {
+        "role": "student",
+        "text": "The one where the equal angle is."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c09.perimeter_area.heron_perimeter_not_half",
+    "topic": "c09.perimeter_area",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The full perimeter is used for s in Heron's formula instead of half of it.",
+    "explanation_strategy": "Remember s is the semi-perimeter: half of a + b + c.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What does 'semi' mean?"
+      },
+      {
+        "role": "student",
+        "text": "Half."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.perimeter_area.area_circumference_swapped",
+    "topic": "c09.perimeter_area",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The formulas πr² and 2πr are swapped.",
+    "explanation_strategy": "Area is measured in square units, so r appears squared.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which formula gives square units?"
+      },
+      {
+        "role": "student",
+        "text": "πr²."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.probability.unfavourable_over_total",
+    "topic": "c09.probability",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The outcomes that do not count are put over the total, or favourable over unfavourable.",
+    "explanation_strategy": "List every outcome and circle the ones that count.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many of the six faces show an even number?"
+      },
+      {
+        "role": "student",
+        "text": "Three."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.probability.equally_likely_assumed",
+    "topic": "c09.probability",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "Combined outcomes are counted as equally likely when they are not (one head with two coins taken as 1/3).",
+    "explanation_strategy": "List the outcomes of each coin separately: HH, HT, TH, TT.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In how many ways can we get exactly one head?"
+      },
+      {
+        "role": "student",
+        "text": "Two: HT and TH."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.sequences.n_instead_of_n_minus_1",
+    "topic": "c09.sequences",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The nth term is taken as a + nd instead of a + (n − 1)d.",
+    "explanation_strategy": "Check the formula on the first term: n = 1 should give a.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "With n = 1, what does a + nd give?"
+      },
+      {
+        "role": "student",
+        "text": "a + d — the second term."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.propositions.converse_always_true",
+    "topic": "c09.propositions",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The converse of a true statement is assumed to be true as well.",
+    "explanation_strategy": "Look for one example where Q is true but P is not.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is every even number a multiple of 4?"
+      },
+      {
+        "role": "student",
+        "text": "No — 6 isn't."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.combined_data.average_of_averages",
+    "topic": "c09.combined_data",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The two group averages are averaged directly, ignoring that the groups have different sizes.",
+    "explanation_strategy": "Find each group's total first, then share the grand total over everyone.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is the total mark of section A?"
+      },
+      {
+        "role": "student",
+        "text": "Its size times its average."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.algorithms.stop_too_early",
+    "topic": "c09.algorithms",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Euclid's algorithm is stopped at the first remainder instead of continuing until the remainder is 0.",
+    "explanation_strategy": "Keep dividing the previous divisor by the remainder until nothing is left over.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "When do we stop Euclid's algorithm?"
+      },
+      {
+        "role": "student",
+        "text": "When the remainder is 0."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.quadrilaterals.adjacent_equal",
+    "topic": "c09.quadrilaterals",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Adjacent angles of a parallelogram are taken to be equal instead of supplementary.",
+    "explanation_strategy": "Adjacent angles are co-interior angles between parallel sides.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What do co-interior angles add up to?"
+      },
+      {
+        "role": "student",
+        "text": "180°."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.quadrilateral_proofs.wrong_reason",
+    "topic": "c09.quadrilateral_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The statement is right but the reason given for it isn't the one that justifies it — often a congruence criterion mixed up (SAS for SSA, ASA for AAS) or a fact used without naming where it comes from.",
+    "explanation_strategy": "Ask what is actually known about this pair of sides or angles, and which rule turns that into the statement.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which pairs of angles do the parallel sides AB and DC give us along the diagonal?"
+      },
+      {
+        "role": "student",
+        "text": "The angle has to be between the two sides."
+      }
+    ],
+    "source": "Healy & Hoyles (2000), A study of proof conceptions in algebra, JRME 31(4); topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c09.quadrilateral_proofs.premise_missing",
+    "topic": "c09.quadrilateral_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The conclusion is stated before the facts it rests on have been established — the proof jumps to the answer.",
+    "explanation_strategy": "List what the conclusion needs (three equal parts for congruence) and check each is already written down.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Before we can say the triangles are congruent, which three facts must we already have?"
+      },
+      {
+        "role": "student",
+        "text": "Two angles and the side between them."
+      }
+    ],
+    "source": "Healy & Hoyles (2000), A study of proof conceptions in algebra, JRME 31(4); topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c09.quadrilateral_proofs.correspondence",
+    "topic": "c09.quadrilateral_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The right two triangles are named, but their vertices are matched in the wrong order, so the congruence pairs the wrong sides and angles.",
+    "explanation_strategy": "Match the vertices pair by pair from the equal parts: which vertex goes with which?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which vertex of the second triangle matches vertex A?"
+      },
+      {
+        "role": "student",
+        "text": "The one where the equal angle is."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c09.linear_two_variables.slope_run_over_rise",
+    "topic": "c09.linear_two_variables",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The slope is taken as change in x over change in y.",
+    "explanation_strategy": "Slope is how much you rise for each step across.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Does slope measure rise per run, or run per rise?"
+      },
+      {
+        "role": "student",
+        "text": "Rise per run."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.linear_two_variables.transpose_no_sign_change",
+    "topic": "c09.linear_two_variables",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "A term is moved to the other side without changing its sign.",
+    "explanation_strategy": "Do the same operation to both sides of the balance.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "To remove 2x from the left, what must we do on the right?"
+      },
+      {
+        "role": "student",
+        "text": "Subtract 2x there too."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.surface_volume.cone_forgot_third",
+    "topic": "c09.surface_volume",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "A cone's volume is taken as πr²h, forgetting the one-third.",
+    "explanation_strategy": "Three cones fill a cylinder of the same base and height.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many cones fill one cylinder?"
+      },
+      {
+        "role": "student",
+        "text": "Three."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c09.surface_volume.radius_diameter",
+    "topic": "c09.surface_volume",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The diameter is used in place of the radius.",
+    "explanation_strategy": "Check whether the number given is across the whole circle or from the centre.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is the radius half the diameter or twice it?"
+      },
+      {
+        "role": "student",
+        "text": "Half."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  }
+]

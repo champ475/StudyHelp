@@ -1,0 +1,64 @@
+{
+  "template_id": "c09.real_numbers.classify",
+  "generator": "question_bank",
+  "count": 6,
+  "seed": 1022,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 3,
+    "chapter_title": "The World of Numbers",
+    "topic": "c09.real_numbers"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "Is √2 rational or irrational?",
+        "a": "irrational",
+        "choices": [
+          "rational",
+          "irrational"
+        ]
+      },
+      {
+        "q": "Is 0.75 rational or irrational?",
+        "a": "rational",
+        "choices": [
+          "rational",
+          "irrational"
+        ]
+      },
+      {
+        "q": "Is √16 rational or irrational?",
+        "a": "rational",
+        "choices": [
+          "rational",
+          "irrational"
+        ]
+      },
+      {
+        "q": "Is π rational or irrational?",
+        "a": "irrational",
+        "choices": [
+          "rational",
+          "irrational"
+        ]
+      },
+      {
+        "q": "Is 0.333… (3 recurring) rational or irrational?",
+        "a": "rational",
+        "choices": [
+          "rational",
+          "irrational"
+        ]
+      },
+      {
+        "q": "Is √2 + 3 rational or irrational?",
+        "a": "irrational",
+        "choices": [
+          "rational",
+          "irrational"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "problem_id": "c09.algebraic_identities.cube-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 4,
+    "chapter_title": "Exploring Algebraic Identities",
+    "topic": "c09.algebraic_identities"
+  },
+  "display_label": "Expand (x - 3)^3",
+  "given": {
+    "start": "(x - 3)^3"
+  },
+  "final_answer": {
+    "expr": "x^3 - 9x^2 + 27x - 27"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x^3 - 9x^2 + 27x - 27"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.sequences.ap-008",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 8,
+    "chapter_title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+    "topic": "c09.sequences"
+  },
+  "display_label": "Find the 21th term of the AP -6, -8, -10, …",
+  "given": {},
+  "final_answer": {
+    "expr": "-46"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "-6 + (21 - 1)*(-2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-46"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

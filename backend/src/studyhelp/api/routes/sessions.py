@@ -253,7 +253,10 @@ async def _pipeline_events(
                     event_id=verdict_event.id,
                     student_class=student_class,
                     engine_context=build_engine_context(
-                        state, target_node, structured_student_fields
+                        state,
+                        target_node,
+                        structured_student_fields,
+                        error_signal.note if error_signal else None,
                     ),
                 )
                 yield "classification", dataclasses.asdict(classification)

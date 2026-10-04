@@ -1,0 +1,47 @@
+{
+  "problem_id": "c09.linear_two_variables.slope_intercept-003",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 13,
+    "chapter_title": "Two Variables, One Line",
+    "topic": "c09.linear_two_variables"
+  },
+  "display_label": "Write 3x + 6y = 18 in the form y = mx + c.",
+  "given": {
+    "start": "3x + 6y = 18"
+  },
+  "final_answer": {
+    "expr": "y = -1/2x + 3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "6y = 18 - 3x"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "y = -1/2x + 3"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:y"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

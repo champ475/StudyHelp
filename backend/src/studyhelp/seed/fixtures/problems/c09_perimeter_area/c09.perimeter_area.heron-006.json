@@ -1,0 +1,61 @@
+{
+  "problem_id": "c09.perimeter_area.heron-006",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 6,
+    "chapter_title": "Measuring Space: Perimeter and Area",
+    "topic": "c09.perimeter_area"
+  },
+  "display_label": "Find the area of a triangle with sides 10 cm, 24 cm and 26 cm using Heron's formula (in sq cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "120"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "30"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "working",
+      "expected_state": {
+        "expr": "sqrt(30*(30 - 10)*(30 - 24)*(30 - 26))"
+      },
+      "next": [
+        "s3"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s3",
+      "type": "answer",
+      "expected_state": {
+        "expr": "120"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

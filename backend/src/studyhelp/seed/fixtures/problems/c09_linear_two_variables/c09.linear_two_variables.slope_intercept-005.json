@@ -1,0 +1,47 @@
+{
+  "problem_id": "c09.linear_two_variables.slope_intercept-005",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 13,
+    "chapter_title": "Two Variables, One Line",
+    "topic": "c09.linear_two_variables"
+  },
+  "display_label": "Write 5x + 3y = -14 in the form y = mx + c.",
+  "given": {
+    "start": "5x + 3y = -14"
+  },
+  "final_answer": {
+    "expr": "y = -5/3x - 14/3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "3y = -14 - 5x"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "y = -5/3x - 14/3"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:y"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

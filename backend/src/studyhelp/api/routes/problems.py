@@ -17,7 +17,7 @@ from studyhelp.db.repositories.event_repository import log_event
 from studyhelp.db.repositories.problem_repository import get_problem, list_problems
 from studyhelp.logging import get_logger
 from studyhelp.protected_fields import PROTECTED_INT_KEYS, PROTECTED_STR_VALUES_BY_KEY
-from studyhelp.schemas.step_schema import AltPath, NcertRef, Problem
+from studyhelp.schemas.step_schema import AltPath, NcertRef, Problem, StepNode
 from studyhelp.schemas.verify import ProblemState, StudentStep, VerifyResult
 from studyhelp.verification.interface import registry
 
@@ -74,10 +74,12 @@ class PublicStepNode(BaseModel):
     type: str
     next: list[str]
     hint: str
-    input_mode: Literal["text", "math"] = "text"
+    input_mode: Literal["text", "math", "proof"] = "text"
     """`math` → the frontend renders the MathLive editor and submits
     `{"mathjson", "latex"}` (Classes 6–12 engine nodes, ARCHITECTURE.md
-    D87/D91); `text` → the existing free-text box (Class 5, and word
+    D87/D91); `proof` → the editor plus a reason picked from
+    `given["reasons"]`, submitted as `{"mathjson", "latex", "reason"}`
+    (D102); `text` → the existing free-text box (Class 5, and word
     answers)."""
     check_kind: str | None = None
     choices: list[str] | None = None
@@ -132,12 +134,24 @@ def _public_given(problem: Problem) -> dict[str, Any]:
         for node in problem.step_graph
         if node.check is not None
     }
+    # Lists and dicts (a proof's facts and reasons, a diagram spec — D102)
+    # can't be a protected scalar; checking them for membership would also
+    # raise (unhashable), so only scalars are compared.
     return {
         key: value
         for key, value in problem.given.items()
-        if (key, value) not in protected_pairs
-        and not (isinstance(value, str) and value.strip() in milestone_texts)
+        if isinstance(value, list | dict)
+        or (
+            (key, value) not in protected_pairs
+            and not (isinstance(value, str) and value.strip() in milestone_texts)
+        )
     }
+
+
+def _input_mode(node: StepNode) -> Literal["text", "math", "proof"]:
+    if node.check is None or node.check.kind in ("short_answer", "choice"):
+        return "text"
+    return "proof" if node.check.kind == "proof_step" else "math"
 
 
 async def _step_type_hints(session: AsyncSession, topic: str) -> dict[str, str]:
@@ -168,11 +182,7 @@ async def get_problem_public(
                 type=node.type,
                 next=node.next,
                 hint=hints.get(node.type, ""),
-                input_mode=(
-                    "math"
-                    if node.check is not None and node.check.kind not in ("short_answer", "choice")
-                    else "text"
-                ),
+                input_mode=_input_mode(node),
                 check_kind=node.check.kind if node.check is not None else None,
                 choices=node.check.choices if node.check is not None else None,
             )

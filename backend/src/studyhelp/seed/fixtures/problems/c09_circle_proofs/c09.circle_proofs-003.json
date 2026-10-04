@@ -1,0 +1,152 @@
+{
+  "problem_id": "c09.circle_proofs-003",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 5,
+    "chapter_title": "I'm Up and Down, and Round and Round",
+    "topic": "c09.circle_proofs"
+  },
+  "display_label": "M is the midpoint of chord AB of a circle with centre O. Prove that △OAM ≅ △OBM.",
+  "given": {
+    "facts": [
+      "AM = BM"
+    ],
+    "reasons": [
+      "Given",
+      "Radii of the same circle",
+      "Common side",
+      "Each is 90°",
+      "Vertically opposite angles",
+      "SSS",
+      "SAS",
+      "ASA",
+      "RHS",
+      "CPCT"
+    ],
+    "diagram_spec": {
+      "type": "figure",
+      "points": [
+        {
+          "label": "O",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "label": "A",
+          "x": -4,
+          "y": -3
+        },
+        {
+          "label": "B",
+          "x": 4,
+          "y": -3
+        },
+        {
+          "label": "M",
+          "x": 0,
+          "y": -3
+        }
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "O",
+          "A"
+        ],
+        [
+          "O",
+          "B"
+        ],
+        [
+          "O",
+          "M"
+        ]
+      ],
+      "circles": [
+        {
+          "center": "O",
+          "through": "A"
+        }
+      ]
+    }
+  },
+  "final_answer": {
+    "expr": "△OAM ≅ △OBM"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "OA = OB",
+        "reason": "Radii of the same circle"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Radii of the same circle"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "AM = BM",
+        "reason": "Given"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Given"
+        ]
+      }
+    },
+    {
+      "step_id": "s3",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "OM = OM",
+        "reason": "Common side"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Common side"
+        ]
+      }
+    },
+    {
+      "step_id": "s4",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "△OAM ≅ △OBM",
+        "reason": "SSS"
+      },
+      "next": [],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "SSS"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

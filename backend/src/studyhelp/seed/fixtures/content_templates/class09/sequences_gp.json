@@ -1,0 +1,17 @@
+{
+  "template_id": "c09.sequences.gp",
+  "generator": "progression_term",
+  "count": 4,
+  "seed": 1072,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 8,
+    "chapter_title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+    "topic": "c09.sequences"
+  },
+  "params": {
+    "kinds": [
+      "gp_term"
+    ]
+  }
+}

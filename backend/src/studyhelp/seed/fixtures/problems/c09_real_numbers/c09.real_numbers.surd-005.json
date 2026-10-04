@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.real_numbers.surd-005",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 3,
+    "chapter_title": "The World of Numbers",
+    "topic": "c09.real_numbers"
+  },
+  "display_label": "Write √320 in its simplest form.",
+  "given": {
+    "start": "sqrt(320)"
+  },
+  "final_answer": {
+    "expr": "8sqrt(5)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "8sqrt(5)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

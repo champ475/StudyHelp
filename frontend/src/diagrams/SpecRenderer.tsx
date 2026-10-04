@@ -44,7 +44,21 @@ interface BarChartSpec {
   bars: { label: string; value: number }[];
   y_label?: string;
 }
-export type DiagramSpec = NumberLineSpec | PlaneSpec | PolygonSpec | CircleSpec | BarChartSpec;
+// A proof figure (ARCHITECTURE.md D102): labelled points, the segments
+// between them (by label), and circles (by centre and a point on them).
+interface FigureSpec {
+  type: "figure";
+  points: { label: string; x: number; y: number }[];
+  segments?: [string, string][];
+  circles?: { center: string; through: string }[];
+}
+export type DiagramSpec =
+  | NumberLineSpec
+  | PlaneSpec
+  | PolygonSpec
+  | CircleSpec
+  | BarChartSpec
+  | FigureSpec;
 
 const W = 320;
 const H = 220;
@@ -182,6 +196,47 @@ function Circle({ spec }: { spec: CircleSpec }) {
   );
 }
 
+function Figure({ spec }: { spec: FigureSpec }) {
+  const byLabel = new Map(spec.points.map((p) => [p.label, p]));
+  const radii = (spec.circles ?? []).map((c) => {
+    const centre = byLabel.get(c.center);
+    const on = byLabel.get(c.through);
+    return centre && on ? { centre, r: Math.hypot(on.x - centre.x, on.y - centre.y) } : null;
+  });
+  const xs = spec.points.map((p) => p.x);
+  const ys = spec.points.map((p) => p.y);
+  for (const c of radii) {
+    if (!c) continue;
+    xs.push(c.centre.x - c.r, c.centre.x + c.r);
+    ys.push(c.centre.y - c.r, c.centre.y + c.r);
+  }
+  const [xmin, xmax, ymin, ymax] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const span = Math.max(xmax - xmin, ymax - ymin) || 1;
+  const k = (H - 2 * PAD) / span;
+  const x = (v: number) => PAD + (W - H) / 2 + (v - xmin) * k;
+  const y = (v: number) => H - PAD - (v - ymin) * k;
+  return (
+    <svg className="diagram-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Figure">
+      {radii.map((c, i) =>
+        c ? <circle key={`c${i}`} cx={x(c.centre.x)} cy={y(c.centre.y)} r={c.r * k} fill="none" stroke="currentColor" /> : null,
+      )}
+      {(spec.segments ?? []).map(([a, b], i) => {
+        const p = byLabel.get(a);
+        const q = byLabel.get(b);
+        return p && q ? <line key={`s${i}`} x1={x(p.x)} y1={y(p.y)} x2={x(q.x)} y2={y(q.y)} stroke="currentColor" /> : null;
+      })}
+      {spec.points.map((p) => (
+        <g key={p.label}>
+          <circle cx={x(p.x)} cy={y(p.y)} r={2.5} className="diagram-point" />
+          <text x={x(p.x) + 5} y={y(p.y) - 5} fontSize="12">
+            {p.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function BarChart({ spec }: { spec: BarChartSpec }) {
   const max = Math.max(1, ...spec.bars.map((b) => b.value));
   const slot = (W - 2 * PAD) / Math.max(1, spec.bars.length);
@@ -223,6 +278,8 @@ export function SpecRenderer({ given }: DiagramProps): JSX.Element | null {
       return <Circle spec={spec} />;
     case "bar_chart":
       return spec.bars.length > 0 ? <BarChart spec={spec} /> : null;
+    case "figure":
+      return spec.points.length > 0 ? <Figure spec={spec} /> : null;
     default:
       return null;
   }

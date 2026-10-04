@@ -1,0 +1,50 @@
+{
+  "problem_id": "c09.circles.chord-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 5,
+    "chapter_title": "I'm Up and Down, and Round and Round",
+    "topic": "c09.circles"
+  },
+  "display_label": "A circle has radius 17 cm. A chord AB is 15 cm from the centre O, and M is the foot of the perpendicular from O. Find x = AM (in cm).",
+  "given": {
+    "start": "x^2 + 15^2 = 17^2"
+  },
+  "final_answer": {
+    "expr": "x = 8"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "x^2 = 64"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 8"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "integer"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

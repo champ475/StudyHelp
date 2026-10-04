@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.linear_polynomials.pattern",
+  "generator": "linear_pattern_rule",
+  "count": 6,
+  "seed": 1011,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 2,
+    "chapter_title": "Introduction to Linear Polynomials",
+    "topic": "c09.linear_polynomials"
+  },
+  "params": {}
+}

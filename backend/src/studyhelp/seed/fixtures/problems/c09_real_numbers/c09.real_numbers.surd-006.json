@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.real_numbers.surd-006",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 3,
+    "chapter_title": "The World of Numbers",
+    "topic": "c09.real_numbers"
+  },
+  "display_label": "Write √18 in its simplest form.",
+  "given": {
+    "start": "sqrt(18)"
+  },
+  "final_answer": {
+    "expr": "3sqrt(2)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "3sqrt(2)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

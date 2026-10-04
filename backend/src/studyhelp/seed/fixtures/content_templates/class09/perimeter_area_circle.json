@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.perimeter_area.circle",
+  "generator": "circle_measure",
+  "count": 5,
+  "seed": 1052,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 6,
+    "chapter_title": "Measuring Space: Perimeter and Area",
+    "topic": "c09.perimeter_area"
+  },
+  "params": {}
+}

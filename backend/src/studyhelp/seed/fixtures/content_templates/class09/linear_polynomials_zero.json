@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.linear_polynomials.zero",
+  "generator": "zero_of_linear",
+  "count": 5,
+  "seed": 1013,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 2,
+    "chapter_title": "Introduction to Linear Polynomials",
+    "topic": "c09.linear_polynomials"
+  },
+  "params": {}
+}

@@ -1,6 +1,6 @@
 {
  "compute_engine": "0.147.0",
- "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97). Percentages arrive already divided by 100 (ARCHITECTURE.md D101).",
+ "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97). Percentages arrive already divided by 100 (ARCHITECTURE.md D101). Geometry notation for structured proofs (ARCHITECTURE.md D102).",
  "samples": [
   {
    "latex": "2x+3=7",
@@ -957,6 +957,130 @@
     "Equal",
     "x",
     0.4
+   ]
+  },
+  {
+   "latex": "AB\\parallel CD",
+   "mathjson": [
+    "Parallel",
+    [
+     "InvisibleOperator",
+     "A",
+     "B"
+    ],
+    [
+     "InvisibleOperator",
+     "C",
+     "D"
+    ]
+   ]
+  },
+  {
+   "latex": "AB\\perp CD",
+   "mathjson": [
+    "Perpendicular",
+    [
+     "InvisibleOperator",
+     "A",
+     "B"
+    ],
+    [
+     "InvisibleOperator",
+     "C",
+     "D"
+    ]
+   ]
+  },
+  {
+   "latex": "\\triangle ABC\\cong\\triangle DEF",
+   "mathjson": [
+    "TildeFullEqual",
+    [
+     "Triangle",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "Triangle",
+     "D",
+     "E",
+     "F"
+    ]
+   ]
+  },
+  {
+   "latex": "\\triangle ABC\\sim\\triangle DEF",
+   "mathjson": [
+    "Tilde",
+    [
+     "Triangle",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "Triangle",
+     "D",
+     "E",
+     "F"
+    ]
+   ]
+  },
+  {
+   "latex": "\\angle ABC=\\angle DEF",
+   "mathjson": [
+    "Equal",
+    [
+     "Angle",
+     "A",
+     "B",
+     "C"
+    ],
+    [
+     "Angle",
+     "D",
+     "E",
+     "F"
+    ]
+   ]
+  },
+  {
+   "latex": "AB=CD",
+   "mathjson": [
+    "Equal",
+    [
+     "InvisibleOperator",
+     "A",
+     "B"
+    ],
+    [
+     "InvisibleOperator",
+     "C",
+     "D"
+    ]
+   ]
+  },
+  {
+   "latex": "\\overline{AB}=\\overline{CD}",
+   "mathjson": [
+    "Equal",
+    [
+     "Conjugate",
+     [
+      "InvisibleOperator",
+      "A",
+      "B"
+     ]
+    ],
+    [
+     "Conjugate",
+     [
+      "InvisibleOperator",
+      "C",
+      "D"
+     ]
+    ]
    ]
   }
  ]

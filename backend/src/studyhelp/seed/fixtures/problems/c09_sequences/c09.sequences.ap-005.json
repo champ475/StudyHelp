@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.sequences.ap-005",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 8,
+    "chapter_title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+    "topic": "c09.sequences"
+  },
+  "display_label": "Find the 31th term of the AP -10, -6, -2, …",
+  "given": {},
+  "final_answer": {
+    "expr": "110"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "-10 + (31 - 1)*4"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "110"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

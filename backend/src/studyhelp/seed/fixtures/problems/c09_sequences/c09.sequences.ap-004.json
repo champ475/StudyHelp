@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.sequences.ap-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 8,
+    "chapter_title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+    "topic": "c09.sequences"
+  },
+  "display_label": "Find the sum of the first 25 terms of the AP 5, 7, 9, …",
+  "given": {},
+  "final_answer": {
+    "expr": "725"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "25/2*(2*5 + (25 - 1)*2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "725"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

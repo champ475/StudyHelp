@@ -1,0 +1,47 @@
+{
+  "problem_id": "c09.linear_two_variables.slope_intercept-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 13,
+    "chapter_title": "Two Variables, One Line",
+    "topic": "c09.linear_two_variables"
+  },
+  "display_label": "Write -4x + 3y = 8 in the form y = mx + c.",
+  "given": {
+    "start": "-4x + 3y = 8"
+  },
+  "final_answer": {
+    "expr": "y = 4/3x + 8/3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "3y = 8 + 4x"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "y = 4/3x + 8/3"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:y"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

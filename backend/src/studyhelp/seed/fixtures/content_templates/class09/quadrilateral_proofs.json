@@ -1,0 +1,427 @@
+{
+  "template_id": "c09.quadrilateral_proofs",
+  "generator": "proof_bank",
+  "count": 4,
+  "seed": 1112,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 12,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c09.quadrilateral_proofs"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "ABCD is a parallelogram and AC is a diagonal. Prove that △ABC ≅ △CDA.",
+        "facts": [
+          "AB ∥ DC",
+          "AD ∥ BC"
+        ],
+        "figure": {
+          "points": [
+            {
+              "label": "A",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "label": "B",
+              "x": 4,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 5,
+              "y": 3
+            },
+            {
+              "label": "D",
+              "x": 1,
+              "y": 3
+            }
+          ],
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "A"
+            ],
+            [
+              "A",
+              "C"
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "statement": "∠BAC = ∠DCA",
+            "reasons": [
+              "Alternate angles"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "∠BCA = ∠DAC",
+            "reasons": [
+              "Alternate angles"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "AC = CA",
+            "reasons": [
+              "Common side"
+            ]
+          },
+          {
+            "id": "s4",
+            "statement": "△ABC ≅ △CDA",
+            "reasons": [
+              "ASA"
+            ],
+            "after": [
+              "s1",
+              "s2",
+              "s3"
+            ]
+          }
+        ]
+      },
+      {
+        "q": "ABCD is a parallelogram and AC is a diagonal. Prove that its opposite sides AB and CD are equal.",
+        "facts": [
+          "AB ∥ DC",
+          "AD ∥ BC"
+        ],
+        "figure": {
+          "points": [
+            {
+              "label": "A",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "label": "B",
+              "x": 4,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 5,
+              "y": 3
+            },
+            {
+              "label": "D",
+              "x": 1,
+              "y": 3
+            }
+          ],
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "A"
+            ],
+            [
+              "A",
+              "C"
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "statement": "∠BAC = ∠DCA",
+            "reasons": [
+              "Alternate angles"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "∠BCA = ∠DAC",
+            "reasons": [
+              "Alternate angles"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "AC = CA",
+            "reasons": [
+              "Common side"
+            ]
+          },
+          {
+            "id": "s4",
+            "statement": "△ABC ≅ △CDA",
+            "reasons": [
+              "ASA"
+            ],
+            "after": [
+              "s1",
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "id": "s5",
+            "statement": "AB = CD",
+            "reasons": [
+              "CPCT"
+            ],
+            "after": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      {
+        "q": "The diagonals AC and BD of parallelogram ABCD meet at O. Prove that OA = OC.",
+        "facts": [
+          "AB ∥ DC",
+          "AD ∥ BC"
+        ],
+        "figure": {
+          "points": [
+            {
+              "label": "A",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "label": "B",
+              "x": 4,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 5,
+              "y": 3
+            },
+            {
+              "label": "D",
+              "x": 1,
+              "y": 3
+            },
+            {
+              "label": "O",
+              "x": 2.5,
+              "y": 1.5
+            }
+          ],
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "A"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "B",
+              "D"
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "statement": "∠OAB = ∠OCD",
+            "reasons": [
+              "Alternate angles"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "∠OBA = ∠ODC",
+            "reasons": [
+              "Alternate angles"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "AB = CD",
+            "reasons": [
+              "Opposite sides of a parallelogram"
+            ]
+          },
+          {
+            "id": "s4",
+            "statement": "△AOB ≅ △COD",
+            "reasons": [
+              "ASA"
+            ],
+            "after": [
+              "s1",
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "id": "s5",
+            "statement": "OA = OC",
+            "reasons": [
+              "CPCT"
+            ],
+            "after": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      {
+        "q": "ABCD is a rectangle. Prove that its diagonals are equal: AC = BD.",
+        "facts": [
+          "∠ABC = 90°",
+          "∠BAD = 90°",
+          "AD = BC"
+        ],
+        "figure": {
+          "points": [
+            {
+              "label": "A",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "label": "B",
+              "x": 5,
+              "y": 0
+            },
+            {
+              "label": "C",
+              "x": 5,
+              "y": 3
+            },
+            {
+              "label": "D",
+              "x": 0,
+              "y": 3
+            }
+          ],
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "D",
+              "A"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "B",
+              "D"
+            ]
+          ]
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "statement": "AB = BA",
+            "reasons": [
+              "Common side"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "∠ABC = ∠BAD",
+            "reasons": [
+              "Each is 90°"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "BC = AD",
+            "reasons": [
+              "Given",
+              "Opposite sides of a parallelogram"
+            ]
+          },
+          {
+            "id": "s4",
+            "statement": "△ABC ≅ △BAD",
+            "reasons": [
+              "SAS"
+            ],
+            "after": [
+              "s1",
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "id": "s5",
+            "statement": "AC = BD",
+            "reasons": [
+              "CPCT"
+            ],
+            "after": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    ],
+    "reasons": [
+      "Given",
+      "Alternate angles",
+      "Corresponding angles",
+      "Common side",
+      "Opposite sides of a parallelogram",
+      "Each is 90°",
+      "Vertically opposite angles",
+      "SSS",
+      "SAS",
+      "ASA",
+      "RHS",
+      "CPCT"
+    ]
+  }
+}

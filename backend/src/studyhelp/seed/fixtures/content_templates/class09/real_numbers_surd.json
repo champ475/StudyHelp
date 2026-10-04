@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.real_numbers.surd",
+  "generator": "simplify_surd",
+  "count": 6,
+  "seed": 1021,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 3,
+    "chapter_title": "The World of Numbers",
+    "topic": "c09.real_numbers"
+  },
+  "params": {}
+}

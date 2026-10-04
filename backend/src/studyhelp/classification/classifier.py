@@ -99,6 +99,23 @@ async def classify_error(
 
     candidates = await get_candidates(session, topic=topic, step_type=step_type)
     candidate_ids = {c.misconception_id for c in candidates}
+
+    # Structured proofs (D102): the verifier already diagnosed the error
+    # deterministically (wrong reason / conclusion before its premises /
+    # vertices matched wrongly); each topic's bank names that misconception
+    # `<topic>.<error>`, so no LLM is needed to pick it.
+    if engine_context is not None and engine_context.proof_error is not None:
+        proof_id = f"{topic}.{engine_context.proof_error}"
+        if proof_id in candidate_ids:
+            return ClassificationResult(
+                source="rule",
+                misconception_id=proof_id,
+                bug_code=f"PROOF-{engine_context.proof_error}",
+                confidence="high",
+                stage_confidence=score_classify_rule(
+                    f"PROOF-{engine_context.proof_error}", student_class=student_class
+                ),
+            )
     request = ClassifyRequest(
         topic=topic,
         step_type=step_type,

@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.real_numbers.surd-003",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 3,
+    "chapter_title": "The World of Numbers",
+    "topic": "c09.real_numbers"
+  },
+  "display_label": "Write √448 in its simplest form.",
+  "given": {
+    "start": "sqrt(448)"
+  },
+  "final_answer": {
+    "expr": "8sqrt(7)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "8sqrt(7)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,29 @@
+{
+  "problem_id": "c09.algorithms-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 11,
+    "chapter_title": "The World of Algorithms",
+    "topic": "c09.algorithms"
+  },
+  "display_label": "Use Euclid's algorithm to find the HCF of 868 and 784.",
+  "given": {},
+  "final_answer": {
+    "expr": "28"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "28"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -45,6 +45,22 @@ describe("SpecRenderer (ARCHITECTURE.md D96)", () => {
     expect(screen.getByText("Mon")).toBeInTheDocument();
   });
 
+  it("draws a proof figure: labelled points, segments, circles (D102)", () => {
+    draw({
+      type: "figure",
+      points: [
+        { label: "O", x: 0, y: 0 },
+        { label: "A", x: 3, y: 0 },
+        { label: "B", x: 0, y: 3 },
+      ],
+      segments: [["A", "B"], ["O", "A"]],
+      circles: [{ center: "O", through: "A" }],
+    });
+    expect(screen.getByRole("img", { name: "Figure" })).toBeInTheDocument();
+    expect(screen.getByText("B")).toBeInTheDocument();
+    expect(SpecRenderer({ given: { diagram_spec: { type: "figure", points: [] } } })).toBeNull();
+  });
+
   it("renders nothing for a missing or malformed spec", () => {
     expect(SpecRenderer({ given: {} })).toBeNull();
     expect(SpecRenderer({ given: { diagram_spec: { type: "polygon", vertices: [] } } })).toBeNull();

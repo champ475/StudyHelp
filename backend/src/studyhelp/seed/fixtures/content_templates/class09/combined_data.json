@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.combined_data",
+  "generator": "combined_mean",
+  "count": 6,
+  "seed": 1091,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 10,
+    "chapter_title": "How Quantities Combine: Understanding Data",
+    "topic": "c09.combined_data"
+  },
+  "params": {}
+}

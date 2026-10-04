@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.linear_two_variables.on_line-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 13,
+    "chapter_title": "Two Variables, One Line",
+    "topic": "c09.linear_two_variables"
+  },
+  "display_label": "Does the point (4, 0) lie on the line 4x + 4y = 15?",
+  "given": {},
+  "final_answer": {
+    "answer": "no"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "no"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

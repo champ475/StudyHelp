@@ -1,0 +1,47 @@
+{
+  "problem_id": "c09.linear_polynomials.zero-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 2,
+    "chapter_title": "Introduction to Linear Polynomials",
+    "topic": "c09.linear_polynomials"
+  },
+  "display_label": "Find the zero of p(x) = 9x + 9 (solve p(x) = 0).",
+  "given": {
+    "start": "9x + 9 = 0"
+  },
+  "final_answer": {
+    "expr": "x = -1"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "9x = -9"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = -1"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

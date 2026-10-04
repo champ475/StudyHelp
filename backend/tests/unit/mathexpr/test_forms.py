@@ -59,3 +59,24 @@ def test_failed_forms_lists_each_failure() -> None:
 def test_unknown_form_is_an_authoring_error() -> None:
     with pytest.raises(ValueError):
         parse_form("tidy")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("49pi", True),
+        ("49/2 pi", True),
+        ("6sqrt(2)", True),
+        ("-3sqrt(5)/2", True),
+        ("-1/2", True),
+        ("7*7*pi", False),
+        ("pi*7^2", False),
+        ("sqrt(72)", False),
+        ("2sqrt(18)", False),
+        ("98/4 pi", False),
+    ],
+)
+def test_simplest_exact(text: str, expected: bool) -> None:
+    """Exact answers in simplest form: a reduced number times one π or
+    one square-free root (D103)."""
+    assert satisfies(parse_text(text), "simplest_exact") is expected

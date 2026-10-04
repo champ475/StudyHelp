@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.perimeter_area.circle-002",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 6,
+    "chapter_title": "Measuring Space: Perimeter and Area",
+    "topic": "c09.perimeter_area"
+  },
+  "display_label": "Find the area of a circle of radius 3 cm, in terms of π (sq cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "9pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "pi*3^2"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "9pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

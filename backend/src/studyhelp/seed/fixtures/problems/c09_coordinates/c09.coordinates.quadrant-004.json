@@ -1,0 +1,35 @@
+{
+  "problem_id": "c09.coordinates.quadrant-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 1,
+    "chapter_title": "Orienting Yourself: The Use of Coordinates",
+    "topic": "c09.coordinates"
+  },
+  "display_label": "In which quadrant does the point (8, 5) lie?",
+  "given": {},
+  "final_answer": {
+    "answer": "I"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "I"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "I",
+          "II",
+          "III",
+          "IV"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

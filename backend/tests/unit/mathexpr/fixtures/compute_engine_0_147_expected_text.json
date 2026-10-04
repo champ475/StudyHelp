@@ -111,5 +111,12 @@
  "\\tan^{-1}(1)": "arctan(1)",
  "40\\%": "0.4",
  "12.5\\%": "0.125",
- "x=40\\%": "x = 0.4"
+ "x=40\\%": "x = 0.4",
+ "AB\\parallel CD": "AB ∥ CD",
+ "AB\\perp CD": "AB ⊥ CD",
+ "\\triangle ABC\\cong\\triangle DEF": "△ABC ≅ △DEF",
+ "\\triangle ABC\\sim\\triangle DEF": "△ABC ~ △DEF",
+ "\\angle ABC=\\angle DEF": "∠ABC = ∠DEF",
+ "AB=CD": "AB = CD",
+ "\\overline{AB}=\\overline{CD}": "AB = CD"
 }

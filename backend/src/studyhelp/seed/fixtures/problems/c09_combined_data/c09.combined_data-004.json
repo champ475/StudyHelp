@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.combined_data-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 10,
+    "chapter_title": "How Quantities Combine: Understanding Data",
+    "topic": "c09.combined_data"
+  },
+  "display_label": "Section A has 19 students with an average mark of 36; section B has 17 students averaging 72. Find the average mark of all 36 students.",
+  "given": {},
+  "final_answer": {
+    "expr": "53"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(19*36 + 17*72)/(19 + 17)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "53"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

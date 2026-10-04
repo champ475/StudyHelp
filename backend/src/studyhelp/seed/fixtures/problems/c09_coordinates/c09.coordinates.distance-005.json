@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.coordinates.distance-005",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 1,
+    "chapter_title": "Orienting Yourself: The Use of Coordinates",
+    "topic": "c09.coordinates"
+  },
+  "display_label": "Find the distance between A(2, 5) and B(-7, -7).",
+  "given": {},
+  "final_answer": {
+    "expr": "15"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "sqrt((-7 - 2)^2 + (-7 - 5)^2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "15"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

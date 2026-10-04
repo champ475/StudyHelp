@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.coordinates.distance-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 1,
+    "chapter_title": "Orienting Yourself: The Use of Coordinates",
+    "topic": "c09.coordinates"
+  },
+  "display_label": "Find the distance between A(6, -6) and B(0, 2).",
+  "given": {},
+  "final_answer": {
+    "expr": "10"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "sqrt((0 - 6)^2 + (2 - (-6))^2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "10"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.linear_two_variables.slope_intercept",
+  "generator": "slope_intercept_form",
+  "count": 5,
+  "seed": 1122,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 13,
+    "chapter_title": "Two Variables, One Line",
+    "topic": "c09.linear_two_variables"
+  },
+  "params": {}
+}

@@ -1,0 +1,46 @@
+{
+  "problem_id": "c09.linear_polynomials.pattern-002",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 2,
+    "chapter_title": "Introduction to Linear Polynomials",
+    "topic": "c09.linear_polynomials"
+  },
+  "display_label": "A pattern goes -5, 3, 11, 19, … Write the rule for its nth term (use n).",
+  "given": {},
+  "final_answer": {
+    "expr": "8n - 13"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "-5 + (n - 1)*8"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "8n - 13"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

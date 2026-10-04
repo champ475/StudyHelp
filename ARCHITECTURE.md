@@ -1125,3 +1125,45 @@ Also fixed: `evaluate_arithmetic` used `eval` on its own templates. It now evalu
 - New: `content/library/class8.py`, `content/classes/c08.py`.
 - Changed: `mathexpr/{equivalence,forms}.py`, `schemas/step_schema.py`, `verification/engine/{matching,verifier,validation}.py`, `dialogue/math_leakage.py`, `classification/malrules/transforms.py`, `scripts/build_content.py`.
 - Fixtures and the Class 8 RAG corpus/index generated.
+
+### D102 — Structured two-column proofs: `proof_step` check kind (2026-10-04)
+**Decision:** a proof line is a *statement* (typed in MathLive) plus a *reason* picked from the problem's closed `given["reasons"]` list. It is verified deterministically; the LLM never judges a proof step (D1).
+- **New value type.** `FactValue` represents `∥ ⊥ ≅ ~` between segments and triangles. A segment `AB` is the product of its two points, which is exactly what the editor sends. A triangle is `Triangle(A,B,C)`. The relevant Compute Engine 0.147 heads (`Parallel`, `Perpendicular`, `TildeFullEqual`, `Tilde`, `Triangle`, `Conjugate` for overline) are pinned in the contract fixture. They are allowed from Class 9 up.
+- **Statement equivalence** (`mathexpr/geometry.py`) compares claims after canonicalising names (`BA` = `AB`, `∠CBA` = `∠ABC`):
+  - for relations, the differences must be proportional;
+  - for parallel and perpendicular, the line pairs must match;
+  - for congruence and similarity, the vertex correspondence must match, in either order.
+- **The proof graph is a dependency graph.** A node's premises are the nodes that point at it. The frontier is "every unproved statement whose premises are proved", so independent steps can come in any order.
+- **Verdicts:**
+  - accepted;
+  - `proof:wrong_reason`;
+  - `proof:premise_missing` (the conclusion was stated before its premises);
+  - `proof:correspondence` (the right triangles with the wrong vertex order);
+  - restated given: accepted, but nothing advances;
+  - anything else is passed through, because there is no full fact base to call it wrong (D2).
+- **Classification:** verifier notes map deterministically to the `<topic>.<error>` misconceptions, with no LLM call.
+- **Leakage:**
+  - protected statements are caught in symbols, LaTeX or words ("triangle ABC is congruent to triangle CDA");
+  - the reason is protected through `correct_fields`, except "Given";
+  - the visible goal statement is exempt.
+- **Frontend:** a statement editor plus a reason `<select>`, the given facts listed, the reason shown on each locked line, and a new declarative `figure` diagram (labelled points, segments, circles).
+- **Rejected:** a full deductive fact closure. It would need per-figure fact bases and expert review at a scale we can't support yet. A closed reason list with authored alternatives keeps the verifier exact. A missing alternative is a content bug.
+- **Affects:** `mathexpr/{values,geometry,text_parser,mathjson,to_mathjson,render,equivalence}.py`, `verification/{frontier.py,engine/proof.py,engine/verifier.py,engine/validation.py,engine/protection.py}`, `dialogue/{math_leakage,orchestrator}.py`, `classification/{classifier.py,malrules/*}`, `api/routes/{problems,sessions}.py`, `content/{builders.py,library/proofs.py}`, frontend `ProblemSolver`/`FreeTextStepper`/`frontier`/`SpecRenderer`.
+
+### D103 — Class 9 (Ganita Manjari Parts 1–2) built (2026-10-04)
+**Class 9 audit** (14 chapters):
+- `full_step`: coordinates/distance, linear polynomials, real numbers/surds, identities/factorisation, perimeter and area (Heron, circle), probability, sequences (AP/GP), combined data, two-variable lines/slope, surface area and volume.
+- `structured_proof` (D102): Circles (Ch 5) and Quadrilaterals (Ch 12), plus their numeric chord and angle exercises.
+- `answer_check`: Propositions and Converses, World of Algorithms (Euclid HCF).
+
+**Result:** 154 problems, 16 skills, including 7 authored proofs.
+
+**New capabilities:**
+- **`simplest_exact` form:** a reduced number times one π or one square-free √k, e.g. `49π` or `2√5`.
+- **Two-variable linear equations are now decided exactly** by coefficient proportionality. They were previously "undecided" and passed through, so `y = 2/3x + 2` was accepted for `2x + 3y = 6`.
+
+**Bugs fixed:**
+- **`-1/2` failed the fraction and number forms.** It parses as (−1)·2⁻¹, which those forms didn't recognise.
+- **`_public_given` hashed every `given` value,** so any list or dict raised and the problem could not be opened. This affected proof reasons and **every Class 6 bar-chart `diagram_spec`**, which returned HTTP 500. It was caught by the new integration test.
+
+**RAG:** the Class 9 corpus and index are built and pass the garble gate. However, pypdf still flattens display formulas (exponents, fractions). Marker/Nougat (TODO #3) remains the fix.

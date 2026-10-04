@@ -30,6 +30,7 @@ import sympy
 
 from studyhelp.mathexpr.values import (
     ExprValue,
+    FactValue,
     MathValue,
     RelationValue,
     SequenceValue,
@@ -189,6 +190,30 @@ def _normalized(rel: RelationValue) -> tuple[Any, str]:
     return d, rel.op
 
 
+def _is_linear(d: Any, symbols: list[Any]) -> bool:
+    """`d` is a polynomial of total degree exactly 1 in `symbols`."""
+    try:
+        poly = sympy.Poly(sympy.expand(d), *symbols)
+    except (sympy.PolynomialError, sympy.GeneratorsNeeded, TypeError, ValueError):
+        return False
+    return bool(poly.total_degree() == 1)
+
+
+def _linear_proportional(d1: Any, d2: Any, symbols: list[Any]) -> bool:
+    p1 = sympy.Poly(sympy.expand(d1), *symbols)
+    p2 = sympy.Poly(sympy.expand(d2), *symbols)
+    monomials = [(0,) * len(symbols)] + [
+        tuple(1 if j == i else 0 for j in range(len(symbols))) for i in range(len(symbols))
+    ]
+    v1 = [p1.coeff_monomial(m) for m in monomials]
+    v2 = [p2.coeff_monomial(m) for m in monomials]
+    return all(
+        sympy.simplify(a * d - b * c) == 0
+        for a, b in zip(v1, v2, strict=True)
+        for c, d in zip(v1, v2, strict=True)
+    )
+
+
 def _proportional(d1: Any, d2: Any) -> sympy.Expr | None:
     """If `d1 == k * d2` for a constant `k != 0`, return `k` (numerically
     probed, then confirmed symbolically where possible)."""
@@ -298,6 +323,14 @@ def relations_equivalent(
             "constant_relation",
         )
     if len(symbols) > 1:
+        # Two *linear* equations (Class 9 "Two Variables, One Line") have
+        # the same solution set — the same line — exactly when their
+        # coefficient vectors are proportional; decided exactly (D103).
+        if op1 == op2 == "=" and _is_linear(d1, symbols) and _is_linear(d2, symbols):
+            same = _linear_proportional(d1, d2, symbols)
+            return Equivalence(
+                Verdict.EQUIVALENT if same else Verdict.NOT_EQUIVALENT, "linear_coefficients"
+            )
         return Equivalence(Verdict.UNDECIDED, "undecided:multivariate")
     var = symbols[0]
     s1 = _solution_set(d1, op1, var, domain_set)
@@ -347,6 +380,11 @@ def _normalize_text(text: str) -> str:
 
 
 def values_equivalent(a: MathValue, b: MathValue, *, ordered: bool = True) -> Equivalence:
+    if isinstance(a, FactValue) or isinstance(b, FactValue):
+        from studyhelp.mathexpr.geometry import statements_equivalent
+
+        same = statements_equivalent(a, b)
+        return Equivalence(Verdict.EQUIVALENT if same else Verdict.NOT_EQUIVALENT, "geometry")
     if isinstance(a, ExprValue) and isinstance(b, ExprValue):
         return exprs_equivalent(a.expr, b.expr)
     if isinstance(a, RelationValue) and isinstance(b, RelationValue):

@@ -1,0 +1,183 @@
+{
+  "problem_id": "c09.circle_proofs-002",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 5,
+    "chapter_title": "I'm Up and Down, and Round and Round",
+    "topic": "c09.circle_proofs"
+  },
+  "display_label": "AB and CD are equal chords of a circle with centre O. Prove that they subtend equal angles at the centre: ∠AOB = ∠COD.",
+  "given": {
+    "facts": [
+      "AB = CD"
+    ],
+    "reasons": [
+      "Given",
+      "Radii of the same circle",
+      "Common side",
+      "Each is 90°",
+      "Vertically opposite angles",
+      "SSS",
+      "SAS",
+      "ASA",
+      "RHS",
+      "CPCT"
+    ],
+    "diagram_spec": {
+      "type": "figure",
+      "points": [
+        {
+          "label": "O",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "label": "A",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "label": "B",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "label": "C",
+          "x": -3,
+          "y": 4
+        },
+        {
+          "label": "D",
+          "x": -5,
+          "y": 0
+        }
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "O",
+          "A"
+        ],
+        [
+          "O",
+          "B"
+        ],
+        [
+          "O",
+          "C"
+        ],
+        [
+          "O",
+          "D"
+        ]
+      ],
+      "circles": [
+        {
+          "center": "O",
+          "through": "A"
+        }
+      ]
+    }
+  },
+  "final_answer": {
+    "expr": "∠AOB = ∠COD"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "OA = OC",
+        "reason": "Radii of the same circle"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Radii of the same circle"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "OB = OD",
+        "reason": "Radii of the same circle"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Radii of the same circle"
+        ]
+      }
+    },
+    {
+      "step_id": "s3",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "AB = CD",
+        "reason": "Given"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Given"
+        ]
+      }
+    },
+    {
+      "step_id": "s4",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "△AOB ≅ △COD",
+        "reason": "SSS"
+      },
+      "next": [
+        "s5"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "SSS"
+        ]
+      }
+    },
+    {
+      "step_id": "s5",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "∠AOB = ∠COD",
+        "reason": "CPCT"
+      },
+      "next": [],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "CPCT"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

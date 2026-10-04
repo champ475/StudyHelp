@@ -14,7 +14,10 @@ from studyhelp.verification.engine.verifier import base_line
 
 
 def build_engine_context(
-    problem_state: ProblemState, node: StepNode | None, parsed_fields: dict[str, Any]
+    problem_state: ProblemState,
+    node: StepNode | None,
+    parsed_fields: dict[str, Any],
+    verifier_note: str | None = None,
 ) -> EngineErrorContext | None:
     """`None` for anything the malrule engine doesn't apply to: Class 5
     nodes (no check spec), word answers, or a line with no parsed form.
@@ -30,6 +33,19 @@ def build_engine_context(
         student = parse_text(text)
     except ValueError:
         return None
+    if node.check.kind == "proof_step":
+        proof_error = (
+            verifier_note.removeprefix("proof:")
+            if verifier_note and verifier_note.startswith("proof:")
+            else None
+        )
+        return EngineErrorContext(
+            kind="proof_step",
+            base=None,
+            correct=expected_value(node),
+            student=student,
+            proof_error=proof_error,
+        )
     return EngineErrorContext(
         kind=node.check.kind,
         base=base_line(problem_state.problem, problem_state),

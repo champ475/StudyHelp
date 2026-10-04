@@ -43,6 +43,28 @@ def node(
     }
 
 
+def proof_step(step_id: str, statement: str, reasons: list[str], nxt: list[str]) -> dict[str, Any]:
+    """A structured-proof node (D102): `statement` in the authoring grammar
+    (`AB = CD`, `AB ∥ CD`, `△ABC ≅ △CDA`), the reasons accepted for it
+    (the first is the one a worked example shows), and the statements that
+    depend on it."""
+    return {
+        "step_id": step_id,
+        "type": "proof_step",
+        "expected_state": {"expr": statement, "reason": reasons[0]},
+        "next": nxt,
+        "check": {"kind": "proof_step", "forms": [], "reasons": reasons},
+    }
+
+
+def proof_line(statement: str, reason: str) -> StudentStep:
+    """A proof line as the editor + reason picker would submit it."""
+    return StudentStep(
+        step_type="proof_line",
+        fields={"mathjson": to_mathjson(parse_text(statement)), "reason": reason},
+    )
+
+
 def problem(
     problem_id: str,
     nodes: list[dict[str, Any]],

@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.coordinates.quadrant",
+  "generator": "quadrant",
+  "count": 4,
+  "seed": 1003,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 1,
+    "chapter_title": "Orienting Yourself: The Use of Coordinates",
+    "topic": "c09.coordinates"
+  },
+  "params": {}
+}

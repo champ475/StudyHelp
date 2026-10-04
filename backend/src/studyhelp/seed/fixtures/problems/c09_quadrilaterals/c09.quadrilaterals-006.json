@@ -1,0 +1,32 @@
+{
+  "problem_id": "c09.quadrilaterals-006",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 12,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c09.quadrilaterals"
+  },
+  "display_label": "In parallelogram ABCD, ∠A = 116°. Find x = ∠C (in degrees).",
+  "given": {},
+  "final_answer": {
+    "expr": "x = 116"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 116"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

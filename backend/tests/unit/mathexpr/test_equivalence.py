@@ -100,3 +100,21 @@ def test_positive_domain_still_rejects_the_negative_root() -> None:
     a, b = parse_text("c^2 = 100"), parse_text("c = -10")
     assert isinstance(a, RelationValue) and isinstance(b, RelationValue)
     assert relations_equivalent(a, b, domain="positive").verdict == Verdict.NOT_EQUIVALENT
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "expected"),
+    [
+        ("2x + 3y = 6", "y = -2/3 x + 2", Verdict.EQUIVALENT),
+        ("2x + 3y = 6", "4x + 6y = 12", Verdict.EQUIVALENT),
+        ("2x + 3y = 6", "y = 2/3 x + 2", Verdict.NOT_EQUIVALENT),
+        ("2x + 3y = 6", "3y = 6 + 2x", Verdict.NOT_EQUIVALENT),
+        ("x^2 + y = 6", "y = 6 - x", Verdict.UNDECIDED),
+    ],
+)
+def test_lines_in_two_variables_are_decided(a: str, b: str, expected: Verdict) -> None:
+    """Two linear equations are the same line exactly when their
+    coefficients are proportional (D103); non-linear stays undecided."""
+    x, y = parse_text(a), parse_text(b)
+    assert isinstance(x, RelationValue) and isinstance(y, RelationValue)
+    assert relations_equivalent(x, y).verdict == expected

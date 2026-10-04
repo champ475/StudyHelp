@@ -20,6 +20,10 @@ def protected_math_for_node(node: StepNode | None) -> list[ProtectedMath]:
     if node.check.kind in ("short_answer", "choice"):
         # Word answers are protected by v1 via `correct_fields["answer"]`.
         return []
+    if node.check.kind == "proof_step" and not node.next:
+        # A proof's conclusion is the visible "Prove that ..." — what's
+        # secret there is the reason, protected via `correct_fields` (D102).
+        return []
     return [ProtectedMath(value=expected_value(node), forms=tuple(node.check.forms))]
 
 

@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.quadrilaterals",
+  "generator": "parallelogram_angle",
+  "count": 6,
+  "seed": 1111,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 12,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c09.quadrilaterals"
+  },
+  "params": {}
+}

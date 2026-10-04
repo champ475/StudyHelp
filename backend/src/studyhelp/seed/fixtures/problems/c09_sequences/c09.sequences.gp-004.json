@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.sequences.gp-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 8,
+    "chapter_title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+    "topic": "c09.sequences"
+  },
+  "display_label": "Find the 6th term of the GP 2, 6, 18, …",
+  "given": {},
+  "final_answer": {
+    "expr": "486"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "2*3^(6 - 1)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "486"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

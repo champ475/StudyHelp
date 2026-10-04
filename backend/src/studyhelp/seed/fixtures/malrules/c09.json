@@ -1,0 +1,44 @@
+[
+  {
+    "id": "c09.linear_polynomials.transpose",
+    "bug_code": "C09-linear_polynomials-transpose",
+    "transform": "transpose_without_sign_change",
+    "topics": [
+      "c09.linear_polynomials"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c09.linear_polynomials.zero_sign_error",
+    "typical_mindset": "The zero of ax + b is taken as b/a instead of −b/a.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  },
+  {
+    "id": "c09.algebraic_identities.cube_of_sum",
+    "bug_code": "C09-algebraic_identities-cube_of_sum",
+    "transform": "square_of_sum_as_sum_of_squares",
+    "topics": [
+      "c09.algebraic_identities"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c09.algebraic_identities.cube_of_sum",
+    "typical_mindset": "(a + b)³ is written as a³ + b³, dropping the middle terms.",
+    "citation": "Matz (1982), Towards a process model for high school algebra errors."
+  },
+  {
+    "id": "c09.linear_two_variables.transpose",
+    "bug_code": "C09-linear_two_variables-transpose",
+    "transform": "transpose_without_sign_change",
+    "topics": [
+      "c09.linear_two_variables"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c09.linear_two_variables.transpose_no_sign_change",
+    "typical_mindset": "A term is moved to the other side without changing its sign.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  }
+]

@@ -6,9 +6,21 @@ from studyhelp.content.library import (
     arithmetic,
     bank,
     class8,
+    class9,
     data,
     geometry,
     numbers7,
+    proofs,
 )
 
-__all__ = ["algebra7", "arithmetic", "bank", "class8", "data", "geometry", "numbers7"]
+__all__ = [
+    "algebra7",
+    "arithmetic",
+    "bank",
+    "class8",
+    "class9",
+    "data",
+    "geometry",
+    "numbers7",
+    "proofs",
+]

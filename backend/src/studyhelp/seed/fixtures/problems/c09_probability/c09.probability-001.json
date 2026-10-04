@@ -1,0 +1,31 @@
+{
+  "problem_id": "c09.probability-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 7,
+    "chapter_title": "The Mathematics of Maybe: Introduction to Probability",
+    "topic": "c09.probability"
+  },
+  "display_label": "A bag has 7 red, 4 blue and 4 green balls. One ball is drawn at random. What is the probability that it is red?",
+  "given": {},
+  "final_answer": {
+    "expr": "7/15"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "7/15"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

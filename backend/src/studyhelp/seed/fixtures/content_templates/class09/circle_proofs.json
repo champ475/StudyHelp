@@ -1,0 +1,328 @@
+{
+  "template_id": "c09.circle_proofs",
+  "generator": "proof_bank",
+  "count": 3,
+  "seed": 1043,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 5,
+    "chapter_title": "I'm Up and Down, and Round and Round",
+    "topic": "c09.circle_proofs"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "O is the centre of a circle, AB is a chord and OM ⊥ AB. Prove that the perpendicular bisects the chord: AM = BM.",
+        "facts": [
+          "OM ⊥ AB"
+        ],
+        "figure": {
+          "points": [
+            {
+              "label": "O",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "label": "A",
+              "x": -4,
+              "y": -3
+            },
+            {
+              "label": "B",
+              "x": 4,
+              "y": -3
+            },
+            {
+              "label": "M",
+              "x": 0,
+              "y": -3
+            }
+          ],
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "O",
+              "A"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "M"
+            ]
+          ],
+          "circles": [
+            {
+              "center": "O",
+              "through": "A"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "statement": "OA = OB",
+            "reasons": [
+              "Radii of the same circle"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "OM = OM",
+            "reasons": [
+              "Common side"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "∠OMA = ∠OMB",
+            "reasons": [
+              "Each is 90°"
+            ]
+          },
+          {
+            "id": "s4",
+            "statement": "△OMA ≅ △OMB",
+            "reasons": [
+              "RHS"
+            ],
+            "after": [
+              "s1",
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "id": "s5",
+            "statement": "AM = BM",
+            "reasons": [
+              "CPCT"
+            ],
+            "after": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      {
+        "q": "AB and CD are equal chords of a circle with centre O. Prove that they subtend equal angles at the centre: ∠AOB = ∠COD.",
+        "facts": [
+          "AB = CD"
+        ],
+        "figure": {
+          "points": [
+            {
+              "label": "O",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "label": "A",
+              "x": 5,
+              "y": 0
+            },
+            {
+              "label": "B",
+              "x": 3,
+              "y": 4
+            },
+            {
+              "label": "C",
+              "x": -3,
+              "y": 4
+            },
+            {
+              "label": "D",
+              "x": -5,
+              "y": 0
+            }
+          ],
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "D"
+            ],
+            [
+              "O",
+              "A"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "C"
+            ],
+            [
+              "O",
+              "D"
+            ]
+          ],
+          "circles": [
+            {
+              "center": "O",
+              "through": "A"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "statement": "OA = OC",
+            "reasons": [
+              "Radii of the same circle"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "OB = OD",
+            "reasons": [
+              "Radii of the same circle"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "AB = CD",
+            "reasons": [
+              "Given"
+            ]
+          },
+          {
+            "id": "s4",
+            "statement": "△AOB ≅ △COD",
+            "reasons": [
+              "SSS"
+            ],
+            "after": [
+              "s1",
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "id": "s5",
+            "statement": "∠AOB = ∠COD",
+            "reasons": [
+              "CPCT"
+            ],
+            "after": [
+              "s4"
+            ]
+          }
+        ]
+      },
+      {
+        "q": "M is the midpoint of chord AB of a circle with centre O. Prove that △OAM ≅ △OBM.",
+        "facts": [
+          "AM = BM"
+        ],
+        "figure": {
+          "points": [
+            {
+              "label": "O",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "label": "A",
+              "x": -4,
+              "y": -3
+            },
+            {
+              "label": "B",
+              "x": 4,
+              "y": -3
+            },
+            {
+              "label": "M",
+              "x": 0,
+              "y": -3
+            }
+          ],
+          "segments": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "O",
+              "A"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "M"
+            ]
+          ],
+          "circles": [
+            {
+              "center": "O",
+              "through": "A"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "statement": "OA = OB",
+            "reasons": [
+              "Radii of the same circle"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "AM = BM",
+            "reasons": [
+              "Given"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "OM = OM",
+            "reasons": [
+              "Common side"
+            ]
+          },
+          {
+            "id": "s4",
+            "statement": "△OAM ≅ △OBM",
+            "reasons": [
+              "SSS"
+            ],
+            "after": [
+              "s1",
+              "s2",
+              "s3"
+            ]
+          }
+        ]
+      }
+    ],
+    "reasons": [
+      "Given",
+      "Radii of the same circle",
+      "Common side",
+      "Each is 90°",
+      "Vertically opposite angles",
+      "SSS",
+      "SAS",
+      "ASA",
+      "RHS",
+      "CPCT"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "problem_id": "c09.perimeter_area.heron-002",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 6,
+    "chapter_title": "Measuring Space: Perimeter and Area",
+    "topic": "c09.perimeter_area"
+  },
+  "display_label": "Find the area of a triangle with sides 5 cm, 12 cm and 13 cm using Heron's formula (in sq cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "30"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "15"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "working",
+      "expected_state": {
+        "expr": "sqrt(15*(15 - 5)*(15 - 12)*(15 - 13))"
+      },
+      "next": [
+        "s3"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s3",
+      "type": "answer",
+      "expected_state": {
+        "expr": "30"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

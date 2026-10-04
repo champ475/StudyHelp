@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.coordinates.distance",
+  "generator": "distance_between_points",
+  "count": 6,
+  "seed": 1001,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 1,
+    "chapter_title": "Orienting Yourself: The Use of Coordinates",
+    "topic": "c09.coordinates"
+  },
+  "params": {}
+}

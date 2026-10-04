@@ -23,6 +23,11 @@ Grammar (lowest to highest precedence)::
     postfix  := atom "!"*
     atom     := NUMBER | MIXED | SYMBOL | CONST | FUNC "(" args ")"
               | "√" atom | "(" top ")" | "{" top "}" | "[" top "]" | "|" additive "|"
+              | "△" POINTS
+
+A relation may also be a geometric fact (`AB ∥ CD`, `AB ⊥ CD`,
+`△ABC ≅ △DEF`, `△ABC ~ △DEF` — D102); `AB` is the segment (the product
+of its two points), `∠ABC` an angle.
 
 Implicit multiplication covers `2x`, `2(x+1)`, `(a)(b)`, `xy`; a mixed
 number is `3 1/2` (whitespace-separated whole and simple fraction).
@@ -34,7 +39,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from studyhelp.mathexpr import builders
+from studyhelp.mathexpr import builders, geometry
 from studyhelp.mathexpr.limits import MAX_SOURCE_CHARS, check_limits
 from studyhelp.mathexpr.symbols import (
     GREEK_NAMES,
@@ -44,6 +49,7 @@ from studyhelp.mathexpr.symbols import (
 )
 from studyhelp.mathexpr.values import (
     ExprValue,
+    FactValue,
     MathValue,
     RelationOp,
     RelationValue,
@@ -72,11 +78,12 @@ _NORMALIZE = {
     "**": "^",
 }
 _ANGLE_RE = re.compile(r"∠\s*([A-Z]{1,3})(?![A-Za-z])")
+_TRIANGLE_RE = re.compile(r"[△∆]\s*([A-Z]{3})(?![A-Za-z])")
 _MIXED_RE = re.compile(r"(\d+)\s+(\d+)\s*/\s*(\d+)(?![\d.])")
 _NUMBER_RE = re.compile(r"\d+(?:\.\d+)?|\.\d+")
 _WORD_RE = re.compile(r"[A-Za-z]+")
 _TWO_CHAR_OPS = ("<=", ">=", "!=")
-_ONE_CHAR_OPS = set("+-*/^(){}[],=<>!√|≤≥≠π°")
+_ONE_CHAR_OPS = set("+-*/^(){}[],=<>!√|≤≥≠π°") | set(geometry.GLYPH_FACTS)
 
 
 @dataclass(frozen=True)
@@ -99,6 +106,11 @@ def _tokenize(source: str) -> list[_Token]:
         ch = text[i]
         if ch.isspace():
             i += 1
+            continue
+        tri = _TRIANGLE_RE.match(text, i)
+        if tri:
+            tokens.append(_Token("TRI", tri.group(1)))
+            i = tri.end()
             continue
         angle = _ANGLE_RE.match(text, i)
         if angle:
@@ -205,6 +217,14 @@ class _Parser:
             if follow is not None and follow.kind == "OP" and follow.text in _RELOPS:
                 raise ValueError("chained relations are not supported")
             return RelationValue(lhs=_expr(lhs), op=_RELOPS[token.text], rhs=_expr(rhs))
+        if token is not None and token.kind == "OP" and token.text in geometry.GLYPH_FACTS:
+            self.pos += 1
+            rhs = self.parse_additive()
+            follow = self.peek()
+            if follow is not None and follow.kind == "OP" and follow.text in geometry.GLYPH_FACTS:
+                raise ValueError("chained relations are not supported")
+            kind = geometry.GLYPH_FACTS[token.text]
+            return geometry.make_fact(kind, _expr(lhs), _expr(rhs))
         return lhs if isinstance(lhs, SequenceValue) else ExprValue(_expr(lhs))
 
     def parse_additive(self) -> Any:
@@ -288,6 +308,8 @@ class _Parser:
             return builders.mixed(whole, num, den)
         if token.kind == "SYM":
             return symbol(token.text)
+        if token.kind == "TRI":
+            return geometry.triangle(token.text)
         if token.kind == "CONST":
             return builders.CONSTANTS[token.text]
         if token.kind == "FUNC":
@@ -342,7 +364,7 @@ def _unwrap_single(value: MathValue) -> Any:
 
 
 def _expr(node: Any) -> Any:
-    if isinstance(node, SequenceValue | RelationValue):
+    if isinstance(node, SequenceValue | RelationValue | FactValue):
         raise ValueError("a list or relation can't appear inside an expression")
     if isinstance(node, ExprValue):
         return node.expr
@@ -352,7 +374,7 @@ def _expr(node: Any) -> Any:
 def _check(value: MathValue) -> MathValue:
     if isinstance(value, ExprValue):
         check_limits(value.expr)
-    elif isinstance(value, RelationValue):
+    elif isinstance(value, RelationValue | FactValue):
         check_limits(value.lhs)
         check_limits(value.rhs)
     elif isinstance(value, SequenceValue):
@@ -373,7 +395,7 @@ def parse_text(source: str) -> MathValue:
     value = parser.parse_top()
     if parser.peek() is not None:
         raise ValueError(f"unexpected trailing '{parser.peek().text}'")  # type: ignore[union-attr]
-    if not isinstance(value, ExprValue | RelationValue | SequenceValue):
+    if not isinstance(value, ExprValue | RelationValue | SequenceValue | FactValue):
         value = ExprValue(_expr(value))
     return _check(value)
 

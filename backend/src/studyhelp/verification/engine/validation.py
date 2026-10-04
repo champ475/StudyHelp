@@ -17,14 +17,19 @@ Checks, per problem:
    form constraint; otherwise the leakage filter (D90) couldn't tell
    "restating the problem" from "stating the answer", and the verifier
    couldn't tell "copied the question" from "reached the milestone".
+5. Structured proofs (D102): every statement is an equation, inequality
+   or geometric fact; every accepted reason is on the problem's closed
+   `given["reasons"]` list; the dependency graph has one conclusion (the
+   final answer) and no cycles; every given fact parses.
 """
 
 from __future__ import annotations
 
 from studyhelp.mathexpr.equivalence import Verdict, values_equivalent
 from studyhelp.mathexpr.forms import failed_forms
+from studyhelp.mathexpr.geometry import statements_equivalent
 from studyhelp.mathexpr.text_parser import parse_text
-from studyhelp.mathexpr.values import MathValue, TextValue
+from studyhelp.mathexpr.values import FactValue, MathValue, RelationValue, TextValue
 from studyhelp.schemas.step_schema import TRANSFORM_KINDS, Problem
 from studyhelp.verification.engine.matching import expected_value, is_valid_transform
 
@@ -91,6 +96,9 @@ def validate_engine_problem(problem: Problem) -> None:
     if not terminals:
         raise EngineProblemError(f"{pid}: no terminal node")
     final = _final_value(problem)
+    if any(n.check is not None and n.check.kind == "proof_step" for n in problem.step_graph):
+        _validate_proof(problem, values, final)
+        return
     for node in terminals:
         assert node.check is not None
         result = values_equivalent(values[node.step_id], final, ordered=node.check.kind != "set")
@@ -122,3 +130,48 @@ def validate_engine_problem(problem: Problem) -> None:
                         f"{pid}/{node.step_id}: expression milestone equivalent to the visible "
                         "start must declare a form constraint (D90/D91)"
                     )
+
+
+def _validate_proof(problem: Problem, values: dict[str, MathValue], final: MathValue) -> None:
+    pid = problem.problem_id
+    reasons = {str(r).strip().lower() for r in problem.given.get("reasons", [])}
+    if not reasons:
+        raise EngineProblemError(f"{pid}: a proof needs given['reasons'] (the closed list)")
+    for text in problem.given.get("facts", []):
+        try:
+            parse_text(str(text))
+        except ValueError as exc:
+            raise EngineProblemError(f"{pid}: unparseable given fact {text!r}: {exc}") from exc
+    for node in problem.step_graph:
+        assert node.check is not None
+        if node.check.kind != "proof_step":
+            raise EngineProblemError(f"{pid}/{node.step_id}: a proof mixes in a {node.check.kind}")
+        if not isinstance(values[node.step_id], RelationValue | FactValue):
+            raise EngineProblemError(f"{pid}/{node.step_id}: a proof statement must be a claim")
+        accepted = [r.strip().lower() for r in (node.check.reasons or [])]
+        if not accepted or not set(accepted) <= reasons:
+            raise EngineProblemError(f"{pid}/{node.step_id}: reasons must come from given.reasons")
+        primary = str(node.expected_state.get("reason", "")).strip().lower()
+        if primary not in accepted:
+            raise EngineProblemError(f"{pid}/{node.step_id}: expected_state.reason not accepted")
+
+    terminals = [n for n in problem.step_graph if not n.next]
+    if len(terminals) != 1:
+        raise EngineProblemError(f"{pid}: a proof has exactly one conclusion")
+    if not statements_equivalent(values[terminals[0].step_id], final):
+        raise EngineProblemError(f"{pid}: the conclusion is not the final answer")
+
+    # No cycles: repeatedly prove every statement whose premises are proved.
+    proved: set[str] = set()
+    while True:
+        ready = {
+            n.step_id
+            for n in problem.step_graph
+            if n.step_id not in proved
+            and all(n.step_id not in m.next or m.step_id in proved for m in problem.step_graph)
+        }
+        if not ready:
+            break
+        proved |= ready
+    if len(proved) != len(problem.step_graph):
+        raise EngineProblemError(f"{pid}: the proof's dependency graph has a cycle")

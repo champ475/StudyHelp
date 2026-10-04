@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.algebraic_identities.factorise-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 4,
+    "chapter_title": "Exploring Algebraic Identities",
+    "topic": "c09.algebraic_identities"
+  },
+  "display_label": "Factorise x^2 - 6x - 16",
+  "given": {
+    "start": "x^2 - 6x - 16"
+  },
+  "final_answer": {
+    "expr": "(x - 8)(x + 2)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "(x - 8)(x + 2)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "factored"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

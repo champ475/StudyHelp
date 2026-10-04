@@ -22,11 +22,12 @@ from typing import Any
 
 import sympy
 
-from studyhelp.mathexpr import builders
+from studyhelp.mathexpr import builders, geometry
 from studyhelp.mathexpr.limits import MAX_NODES, check_limits
 from studyhelp.mathexpr.symbols import angle_symbol_name, canonical_greek
 from studyhelp.mathexpr.values import (
     ExprValue,
+    FactValue,
     MathValue,
     RelationOp,
     RelationValue,
@@ -102,7 +103,13 @@ ARITHMETIC_HEADS = frozenset(
     }
 )
 ALGEBRA_HEADS = ARITHMETIC_HEADS | {"Power", "Square", "Sqrt", "Root", "Abs", "Degrees", "Angle"}
-SECONDARY_HEADS = ALGEBRA_HEADS | {"Sin", "Cos", "Tan", "Cot", "Sec", "Csc", "Cosec"}
+GEOMETRY_HEADS = frozenset({*geometry.FACT_HEADS, "Triangle", "Conjugate"})
+"""Structured-proof notation (D102): ∥ ⊥ ≅ ~, △ABC, and `\overline{AB}`
+(which the Compute Engine reads as `Conjugate` — accepted only around a
+segment; complex conjugates are a Class 11 concern)."""
+SECONDARY_HEADS = (
+    ALGEBRA_HEADS | {"Sin", "Cos", "Tan", "Cot", "Sec", "Csc", "Cosec"} | GEOMETRY_HEADS
+)
 SENIOR_HEADS = SECONDARY_HEADS | {
     "Ln",
     "Log",
@@ -155,6 +162,12 @@ class _Converter:
                 return RelationValue(
                     lhs=self.expr(node[1]), op=_RELATIONS[head], rhs=self.expr(node[2])
                 )
+            if head in geometry.FACT_HEADS:
+                self._require(head)
+                if len(node) != 3:
+                    raise ValueError("a fact compares exactly two figures")
+                lhs, rhs = self.expr(node[1]), self.expr(node[2])
+                return geometry.make_fact(geometry.FACT_HEADS[head], lhs, rhs)
             if head in _SEQUENCE_HEADS:
                 self._require(head)
                 items = self._sequence_items(node[1:])
@@ -339,6 +352,21 @@ class _Converter:
             raise ValueError("an angle is named by 1 to 3 capital letters")
         return symbol(angle_symbol_name("".join(points)))
 
+    def _triangle(self, args: list[Any]) -> Any:
+        points = [self._unwrap_object(a) for a in args]
+        if not all(isinstance(p, str) and len(p) == 1 for p in points):
+            raise ValueError("a triangle is named by 3 capital letters")
+        return geometry.triangle("".join(points))
+
+    def _overline(self, args: list[Any]) -> Any:
+        """`\overline{AB}` (segment notation) arrives as `Conjugate`."""
+        if len(args) != 1:
+            raise ValueError("unsupported overline")
+        inner = self.expr(args[0])
+        if geometry.segment_points(inner) is None:
+            raise ValueError("an overline names a segment, like AB")
+        return inner
+
     def _binomial(self, args: list[Any]) -> Any:
         if len(args) != 2:
             raise ValueError("Binomial takes two arguments")
@@ -394,6 +422,8 @@ class _Converter:
         "Lb": _lb,
         "Degrees": _degrees,
         "Angle": _angle,
+        "Triangle": _triangle,
+        "Conjugate": _overline,
         "Binomial": _binomial,
         "Apply": _apply,
         "Delimiter": _delimiter,
@@ -403,7 +433,7 @@ class _Converter:
 def _check(value: MathValue) -> MathValue:
     if isinstance(value, ExprValue):
         check_limits(value.expr)
-    elif isinstance(value, RelationValue):
+    elif isinstance(value, RelationValue | FactValue):
         check_limits(value.lhs)
         check_limits(value.rhs)
     elif isinstance(value, SequenceValue):

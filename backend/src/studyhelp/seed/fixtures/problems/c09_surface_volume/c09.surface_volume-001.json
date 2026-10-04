@@ -1,0 +1,45 @@
+{
+  "problem_id": "c09.surface_volume-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 14,
+    "chapter_title": "Math of Space: Surface Area and Volume",
+    "topic": "c09.surface_volume"
+  },
+  "display_label": "Find the volume of a cylinder with radius 10 cm and height 4 cm, in terms of π (cubic cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "400pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "pi*10^2*4"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "400pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

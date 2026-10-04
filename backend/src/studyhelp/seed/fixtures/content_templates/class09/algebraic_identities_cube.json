@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.algebraic_identities.cube",
+  "generator": "expand_cube",
+  "count": 4,
+  "seed": 1032,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 4,
+    "chapter_title": "Exploring Algebraic Identities",
+    "topic": "c09.algebraic_identities"
+  },
+  "params": {}
+}

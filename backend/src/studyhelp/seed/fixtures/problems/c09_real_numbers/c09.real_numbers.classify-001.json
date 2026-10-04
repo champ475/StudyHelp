@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.real_numbers.classify-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 3,
+    "chapter_title": "The World of Numbers",
+    "topic": "c09.real_numbers"
+  },
+  "display_label": "Is √2 rational or irrational?",
+  "given": {},
+  "final_answer": {
+    "answer": "irrational"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "irrational"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "rational",
+          "irrational"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

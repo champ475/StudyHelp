@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.real_numbers.classify-003",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 3,
+    "chapter_title": "The World of Numbers",
+    "topic": "c09.real_numbers"
+  },
+  "display_label": "Is √16 rational or irrational?",
+  "given": {},
+  "final_answer": {
+    "answer": "rational"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "rational"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "rational",
+          "irrational"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.circles.angle",
+  "generator": "circle_angle",
+  "count": 7,
+  "seed": 1042,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 5,
+    "chapter_title": "I'm Up and Down, and Round and Round",
+    "topic": "c09.circles"
+  },
+  "params": {}
+}

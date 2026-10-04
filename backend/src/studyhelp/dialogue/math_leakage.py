@@ -31,6 +31,10 @@ only where the answer is genuinely revealed):
   solution jumps ahead regardless of which line is protected). The solved
   side's value is also protected as a number.
 - **Tuple / set** → leaks if a span is an equivalent tuple / set.
+- **Proof statement** (D102) → leaks if a span states the same claim
+  (`geometry.statements_equivalent`: `BA = DC` for `AB = CD`, `△CDA ≅
+  △ABC` for `△ABC ≅ △CDA`), whether written with symbols, LaTeX, or in
+  words ("triangle ABC is congruent to triangle CDA").
 - **Word answer** → left to v1 (word-boundary match).
 """
 
@@ -53,10 +57,12 @@ from studyhelp.mathexpr.equivalence import (
     values_equivalent,
 )
 from studyhelp.mathexpr.forms import failed_forms
+from studyhelp.mathexpr.geometry import is_geometric, statements_equivalent
 from studyhelp.mathexpr.symbols import GREEK_NAMES, UNICODE_TO_NAME
 from studyhelp.mathexpr.text_parser import parse_text
 from studyhelp.mathexpr.values import (
     ExprValue,
+    FactValue,
     MathValue,
     RelationValue,
     SequenceValue,
@@ -79,6 +85,7 @@ class ProtectedMath:
 _LATEX_DELIMITED = re.compile(r"\$\$(.+?)\$\$|\$(.+?)\$|\\\((.+?)\\\)|\\\[(.+?)\\\]", re.DOTALL)
 _FRAC = re.compile(r"\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}")
 _SQRT = re.compile(r"\\sqrt\s*\{([^{}]*)\}")
+_OVERLINE = re.compile(r"\\overline\s*\{([A-Z]{2})\}")
 _POWER_GROUP = re.compile(r"\^\s*\{([^{}]*)\}")
 _LATEX_WORDS = {
     r"\cdot": "*",
@@ -91,6 +98,12 @@ _LATEX_WORDS = {
     r"\ne": "!=",
     r"\neq": "!=",
     r"\pi": "pi",
+    r"\parallel": "∥",
+    r"\perp": "⊥",
+    r"\cong": "≅",
+    r"\sim": "~",
+    r"\triangle": "△",
+    r"\angle": "∠",
     r"\left": "",
     r"\right": "",
     r"\,": " ",
@@ -117,6 +130,7 @@ def latex_to_text(latex: str) -> str:
     # turn `^{\circ}` into a power of the letters c·i·r·c (D97).
     for raw, replacement in _LATEX_PRE.items():
         text = text.replace(raw, replacement)
+    text = _OVERLINE.sub(r"\1", text)  # \overline{AB} is the segment AB (D102)
     for _ in range(4):  # nested \frac{\frac{..}{..}}{..}
         updated = _FRAC.sub(r"((\1)/(\2))", text)
         updated = _SQRT.sub(r"sqrt(\1)", updated)
@@ -283,7 +297,7 @@ def extract_numbers(message: str) -> list[Fraction]:
 # --- math spans ------------------------------------------------------------------
 
 _MATH_TOKEN = re.compile(
-    r"^[0-9A-Za-z.+\-*/^()=<>!,{}\[\]|√π×÷−·°⁻¹²³∠" + "".join(UNICODE_TO_NAME) + r"]+$"
+    r"^[0-9A-Za-z.+\-*/^()=<>!,{}\[\]|√π×÷−·°⁻¹²³∠∥⊥≅~△∆" + "".join(UNICODE_TO_NAME) + r"]+$"
 )
 _FUNCTION_WORDS = (
     frozenset({"sin", "cos", "tan", "cot", "sec", "csc", "cosec", "log", "ln", "sqrt", "pi"})
@@ -293,7 +307,7 @@ _FUNCTION_WORDS = (
 """Letter runs that are maths, not English, inside an LLM draft — function
 names and Greek letters, so `2 theta` or a LaTeX sine of theta is checked
 (D97)."""
-_OPERATOR = re.compile(r"[+\-*/^=<>√×÷−·]|\d[A-Za-z]|[A-Za-z]\d")
+_OPERATOR = re.compile(r"[+\-*/^=<>√×÷−·∥⊥≅~]|\d[A-Za-z]|[A-Za-z]\d")
 
 
 def _is_math_token(token: str) -> bool:
@@ -302,10 +316,34 @@ def _is_math_token(token: str) -> bool:
     letters = re.findall(r"[A-Za-z]+", token)
     # A real English word ("the", "answer") is not maths; a short letter
     # run glued to digits/operators ("xy" inside "2xy") is a variable product.
+    # Capital runs of 2–3 letters are points: a segment `AB`, a triangle
+    # `ABC` (D102).
     return not any(
-        len(run) > 1 and run.lower() not in _FUNCTION_WORDS and (token.isalpha() or len(run) > 3)
+        len(run) > 1
+        and run.lower() not in _FUNCTION_WORDS
+        and not (run.isupper() and len(run) <= 3)
+        and (token.isalpha() or len(run) > 3)
         for run in letters
     )
+
+
+_GEOMETRY_WORDS = (
+    (re.compile(r"\btriangles?\s+(?=[A-Z]{3}\b)", re.IGNORECASE), "△"),
+    (re.compile(r"\bangles?\s+(?=[A-Z]{1,3}\b)", re.IGNORECASE), "∠"),
+    (re.compile(r"\b(?:is|are)\s+congruent\s+to\b", re.IGNORECASE), "≅"),
+    (re.compile(r"\b(?:is|are)\s+similar\s+to\b", re.IGNORECASE), "~"),
+    (re.compile(r"\b(?:is|are)\s+parallel\s+to\b", re.IGNORECASE), "∥"),
+    (re.compile(r"\b(?:is|are)\s+perpendicular\s+to\b", re.IGNORECASE), "⊥"),
+    (re.compile(r"\b(?:is|are)\s+equal\s+to\b", re.IGNORECASE), "="),
+)
+"""Proof statements written out in words — "triangle ABC is congruent to
+triangle CDA" states `△ABC ≅ △CDA` as surely as the symbols do (D102)."""
+
+
+def _geometry_words_to_symbols(text: str) -> str:
+    for pattern, replacement in _GEOMETRY_WORDS:
+        text = pattern.sub(replacement, text)
+    return re.sub(r"([△∠])\s+", r"\1", text)
 
 
 def extract_math_spans(message: str) -> list[MathValue]:
@@ -313,7 +351,7 @@ def extract_math_spans(message: str) -> list[MathValue]:
     parse in the restricted grammar. Unparseable runs are skipped — this
     is a detector over LLM prose, so a miss here is caught by v1's number
     matching where it matters most."""
-    text = _with_latex_converted(message)
+    text = _geometry_words_to_symbols(_with_latex_converted(message))
     tokens = text.split()
     spans: list[str] = []
     current: list[str] = []
@@ -404,6 +442,15 @@ def _span_candidates(span: MathValue) -> list[MathValue]:
 
 def _span_reveals(span: MathValue, item: ProtectedMath) -> bool:
     target = item.value
+    if isinstance(target, FactValue):
+        return statements_equivalent(span, target)
+    if (
+        isinstance(target, RelationValue)
+        and isinstance(span, RelationValue)
+        and is_geometric(target)
+        and statements_equivalent(span, target)
+    ):
+        return True
     if isinstance(target, ExprValue) and target.expr.free_symbols:
         for candidate in _span_candidates(span):
             if (

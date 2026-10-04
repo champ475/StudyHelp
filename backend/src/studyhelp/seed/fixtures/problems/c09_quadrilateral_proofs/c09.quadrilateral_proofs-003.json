@@ -1,0 +1,180 @@
+{
+  "problem_id": "c09.quadrilateral_proofs-003",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 12,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c09.quadrilateral_proofs"
+  },
+  "display_label": "The diagonals AC and BD of parallelogram ABCD meet at O. Prove that OA = OC.",
+  "given": {
+    "facts": [
+      "AB ∥ DC",
+      "AD ∥ BC"
+    ],
+    "reasons": [
+      "Given",
+      "Alternate angles",
+      "Corresponding angles",
+      "Common side",
+      "Opposite sides of a parallelogram",
+      "Each is 90°",
+      "Vertically opposite angles",
+      "SSS",
+      "SAS",
+      "ASA",
+      "RHS",
+      "CPCT"
+    ],
+    "diagram_spec": {
+      "type": "figure",
+      "points": [
+        {
+          "label": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "label": "B",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "label": "C",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "label": "D",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "label": "O",
+          "x": 2.5,
+          "y": 1.5
+        }
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "A"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ]
+      ]
+    }
+  },
+  "final_answer": {
+    "expr": "OA = OC"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "∠OAB = ∠OCD",
+        "reason": "Alternate angles"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Alternate angles"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "∠OBA = ∠ODC",
+        "reason": "Alternate angles"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Alternate angles"
+        ]
+      }
+    },
+    {
+      "step_id": "s3",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "AB = CD",
+        "reason": "Opposite sides of a parallelogram"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Opposite sides of a parallelogram"
+        ]
+      }
+    },
+    {
+      "step_id": "s4",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "△AOB ≅ △COD",
+        "reason": "ASA"
+      },
+      "next": [
+        "s5"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "ASA"
+        ]
+      }
+    },
+    {
+      "step_id": "s5",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "OA = OC",
+        "reason": "CPCT"
+      },
+      "next": [],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "CPCT"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

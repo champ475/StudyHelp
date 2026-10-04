@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.algebraic_identities.factorise-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 4,
+    "chapter_title": "Exploring Algebraic Identities",
+    "topic": "c09.algebraic_identities"
+  },
+  "display_label": "Factorise x^2 + 17x + 72",
+  "given": {
+    "start": "x^2 + 17x + 72"
+  },
+  "final_answer": {
+    "expr": "(x + 9)(x + 8)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "(x + 9)(x + 8)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "factored"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

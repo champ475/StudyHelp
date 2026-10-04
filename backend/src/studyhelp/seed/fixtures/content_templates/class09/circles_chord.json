@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.circles.chord",
+  "generator": "circle_half_chord",
+  "count": 5,
+  "seed": 1041,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 5,
+    "chapter_title": "I'm Up and Down, and Round and Round",
+    "topic": "c09.circles"
+  },
+  "params": {}
+}

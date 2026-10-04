@@ -51,6 +51,7 @@ CheckKind = Literal[
     "set",
     "short_answer",
     "choice",
+    "proof_step",
 ]
 
 TRANSFORM_KINDS: frozenset[str] = frozenset({"expression", "equation", "inequality"})
@@ -83,6 +84,10 @@ class StepCheckSpec(BaseModel):
     """Where the unknown lives, for equation/inequality solution sets
     (unset = the reals) — a length is `positive`, so `c^2 = 100` →
     `c = 10` is a valid step (D101)."""
+
+    reasons: list[str] | None = None
+    """`proof_step` only: the reasons accepted for this statement — each
+    one of the problem's closed `given["reasons"]` list (D102)."""
 
     def accepts_intermediate(self) -> bool:
         if self.allow_intermediate is not None:

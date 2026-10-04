@@ -1,0 +1,48 @@
+{
+  "problem_id": "c09.linear_polynomials.zero-005",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 2,
+    "chapter_title": "Introduction to Linear Polynomials",
+    "topic": "c09.linear_polynomials"
+  },
+  "display_label": "Find the zero of p(x) = 5x + 13 (solve p(x) = 0).",
+  "given": {
+    "start": "5x + 13 = 0"
+  },
+  "final_answer": {
+    "expr": "x = -13/5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "5x = -13"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = -13/5"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

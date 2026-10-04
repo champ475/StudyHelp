@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.perimeter_area.heron",
+  "generator": "heron_area",
+  "count": 6,
+  "seed": 1051,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 6,
+    "chapter_title": "Measuring Space: Perimeter and Area",
+    "topic": "c09.perimeter_area"
+  },
+  "params": {}
+}

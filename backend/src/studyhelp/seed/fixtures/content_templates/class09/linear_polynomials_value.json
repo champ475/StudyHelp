@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.linear_polynomials.value",
+  "generator": "evaluate_linear_polynomial",
+  "count": 5,
+  "seed": 1012,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 2,
+    "chapter_title": "Introduction to Linear Polynomials",
+    "topic": "c09.linear_polynomials"
+  },
+  "params": {}
+}

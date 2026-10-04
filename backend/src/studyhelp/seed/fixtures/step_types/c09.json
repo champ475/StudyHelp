@@ -1,0 +1,158 @@
+[
+  {
+    "topic": "c09.coordinates",
+    "step_type_key": "working",
+    "description": "Write the distance formula with the coordinates put in.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.coordinates",
+    "step_type_key": "answer",
+    "description": "Type the distance (or choose the quadrant).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.linear_polynomials",
+    "step_type_key": "working",
+    "description": "Write a working line.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.linear_polynomials",
+    "step_type_key": "answer",
+    "description": "Type the answer (a value, a rule in n, or x = ...).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.real_numbers",
+    "step_type_key": "answer",
+    "description": "Write it in simplest form (or choose).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.algebraic_identities",
+    "step_type_key": "working",
+    "description": "Write a working line.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.algebraic_identities",
+    "step_type_key": "answer",
+    "description": "Write the factorised or expanded expression.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.circles",
+    "step_type_key": "working",
+    "description": "Write the next line, e.g. x^2 = ...",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.circles",
+    "step_type_key": "answer",
+    "description": "Write x = ...",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.circle_proofs",
+    "step_type_key": "proof_step",
+    "description": "Write the next statement and choose its reason.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.perimeter_area",
+    "step_type_key": "working",
+    "description": "Write a working line (e.g. s, or the formula with numbers in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.perimeter_area",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.probability",
+    "step_type_key": "working",
+    "description": "Write favourable outcomes over total outcomes.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.probability",
+    "step_type_key": "answer",
+    "description": "Type the probability as a fraction in simplest form.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.sequences",
+    "step_type_key": "working",
+    "description": "Write the formula with the numbers put in.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.sequences",
+    "step_type_key": "answer",
+    "description": "Type the term or the sum.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.propositions",
+    "step_type_key": "answer",
+    "description": "Choose the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.combined_data",
+    "step_type_key": "working",
+    "description": "Write the total over the count.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.combined_data",
+    "step_type_key": "answer",
+    "description": "Type the combined average.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.algorithms",
+    "step_type_key": "answer",
+    "description": "Type the HCF.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.quadrilaterals",
+    "step_type_key": "answer",
+    "description": "Write x = ...",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.quadrilateral_proofs",
+    "step_type_key": "proof_step",
+    "description": "Write the next statement and choose its reason.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.linear_two_variables",
+    "step_type_key": "working",
+    "description": "Write the next line.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.linear_two_variables",
+    "step_type_key": "answer",
+    "description": "Write the answer (y = mx + c, the slope, or choose).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.surface_volume",
+    "step_type_key": "working",
+    "description": "Write the formula with the numbers put in.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c09.surface_volume",
+    "step_type_key": "answer",
+    "description": "Type the answer (in terms of π where asked).",
+    "structured_input_schema": {}
+  }
+]

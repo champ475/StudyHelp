@@ -41,6 +41,13 @@ def literal_fraction(expr: Any) -> tuple[int, int] | None:
         expr = expr.args[1]
     if isinstance(expr, sympy.Rational) and not isinstance(expr, sympy.Integer):
         return sign * int(expr.p), int(expr.q)
+    if (
+        sign == -1
+        and isinstance(expr, sympy.Pow)
+        and expr.exp == -1
+        and isinstance(expr.base, sympy.Integer)
+    ):
+        return -1, int(expr.base)  # `-1/2` parses as (-1)·2⁻¹
     if isinstance(expr, sympy.Mul) and len(expr.args) == 2:
         numerator, denominator = expr.args
         if (
@@ -198,6 +205,8 @@ def is_number_literal(expr: Any) -> bool:
     fraction or mixed number, optionally negative, or a degree count —
     never an unevaluated calculation like `sin 30° + cos 60°` or `5 - 3`
     (D97: restating the question must not count as answering it)."""
+    if literal_fraction(expr) is not None:
+        return True  # includes `-1/2`, parsed as (-1)·2⁻¹
     expr = _strip_negation(expr)
     if isinstance(expr, sympy.Integer | sympy.Float):
         return True
@@ -283,8 +292,58 @@ def _is_single_power(value: MathValue, _arg: str | None) -> bool:
     )
 
 
+def _flat_factors(expr: Any) -> list[Any]:
+    if isinstance(expr, sympy.Mul):
+        return [f for arg in expr.args for f in _flat_factors(arg)]
+    return [expr]
+
+
+def _is_simplest_exact(value: MathValue, _arg: str | None) -> bool:
+    """An exact irrational answer in simplest form: a reduced number times
+    one π or one √k with k square-free — `49π`, `49π/2`, `6√2`, `-3√5/2`
+    (D103). `7 × 7 × π`, `π × 7²`, `√72` and `2√18` are not."""
+    expr = _target(value)
+    if expr is None:
+        return False
+    if is_number_literal(expr):
+        return True
+    numerator: list[int] = []
+    denominator: list[int] = []
+    irrational: list[Any] = []
+    for factor in _flat_factors(expr):
+        if isinstance(factor, sympy.Integer):
+            numerator.append(abs(int(factor)))
+        elif (
+            isinstance(factor, sympy.Pow)
+            and factor.exp == -1
+            and isinstance(factor.base, sympy.Integer)
+        ):
+            denominator.append(abs(int(factor.base)))
+        elif isinstance(factor, sympy.Rational):
+            numerator.append(abs(int(factor.p)))
+            denominator.append(int(factor.q))
+        else:
+            irrational.append(factor)
+    numerator = [n for n in numerator if n != 1]
+    if len(numerator) > 1 or len(denominator) > 1 or len(irrational) != 1:
+        return False
+    if numerator and denominator and gcd(numerator[0], denominator[0]) != 1:
+        return False
+    k = irrational[0]
+    if k is sympy.pi:
+        return True
+    return (
+        isinstance(k, sympy.Pow)
+        and k.exp == sympy.Rational(1, 2)
+        and isinstance(k.base, sympy.Integer)
+        and int(k.base) > 1
+        and all(e == 1 for e in sympy.factorint(int(k.base)).values())
+    )
+
+
 FORM_CHECKS: dict[str, Callable[[MathValue, str | None], bool]] = {
     "number": _is_number,
+    "simplest_exact": _is_simplest_exact,
     "single_power": _is_single_power,
     "prime_factorization": _is_prime_factorization,
     "common_denominator": _is_common_denominator,

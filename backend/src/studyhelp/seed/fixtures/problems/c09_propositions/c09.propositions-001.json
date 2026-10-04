@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.propositions-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 9,
+    "chapter_title": "Propositions and their Converses",
+    "topic": "c09.propositions"
+  },
+  "display_label": "Converse of 'If two sides of a triangle are equal, then the angles opposite them are equal.' Is the converse true?",
+  "given": {},
+  "final_answer": {
+    "answer": "yes"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "yes"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

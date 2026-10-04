@@ -1,0 +1,31 @@
+{
+  "problem_id": "c09.probability-003",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 7,
+    "chapter_title": "The Mathematics of Maybe: Introduction to Probability",
+    "topic": "c09.probability"
+  },
+  "display_label": "Two fair coins are tossed. What is the probability of getting two heads?",
+  "given": {},
+  "final_answer": {
+    "expr": "1/4"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1/4"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

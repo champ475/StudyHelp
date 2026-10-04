@@ -1,0 +1,13 @@
+{
+  "template_id": "c09.probability",
+  "generator": "probability_simple",
+  "count": 10,
+  "seed": 1061,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 7,
+    "chapter_title": "The Mathematics of Maybe: Introduction to Probability",
+    "topic": "c09.probability"
+  },
+  "params": {}
+}

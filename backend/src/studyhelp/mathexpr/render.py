@@ -13,10 +13,12 @@ from typing import Any
 
 import sympy
 
+from studyhelp.mathexpr import geometry
 from studyhelp.mathexpr.builders import is_degrees
 from studyhelp.mathexpr.symbols import GREEK_NAMES, LATEX_COMMAND, angle_points
 from studyhelp.mathexpr.values import (
     ExprValue,
+    FactValue,
     MathValue,
     RelationValue,
     SequenceValue,
@@ -119,6 +121,9 @@ class _Printer:
             return "e", _PREC_ATOM
         if expr is sympy.I:
             return "i", _PREC_ATOM
+        points = geometry.triangle_points(expr)
+        if points is not None:
+            return (rf"\triangle {points}" if self.latex else f"△{points}"), _PREC_ATOM
         if isinstance(expr, sympy.Add):
             return self.add(expr)
         if isinstance(expr, sympy.Mul):
@@ -200,7 +205,7 @@ class _Printer:
                 isinstance(previous, sympy.Number)
                 and not isinstance(factor, sympy.Number)
                 and not piece.startswith("-")
-            )
+            ) or (geometry.is_point(previous) and geometry.is_point(factor))  # segment AB
             if implicit:
                 out += piece
             else:
@@ -254,6 +259,9 @@ def _render(value: MathValue, printer: _Printer) -> str:
         return f"{opening}{inner}{closing}"
     if isinstance(value, TextValue):
         return rf"\text{{{value.text}}}" if printer.latex else value.text
+    if isinstance(value, FactValue):
+        op = geometry.FACT_LATEX[value.kind] if printer.latex else geometry.FACT_GLYPHS[value.kind]
+        return f"{printer.expr(value.lhs)[0]} {op} {printer.expr(value.rhs)[0]}"
     raise TypeError(f"not a MathValue: {value!r}")
 
 

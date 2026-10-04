@@ -1,0 +1,32 @@
+{
+  "problem_id": "c09.circles.angle-007",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 5,
+    "chapter_title": "I'm Up and Down, and Round and Round",
+    "topic": "c09.circles"
+  },
+  "display_label": "Points C and D are on the same side of chord AB, with ∠ACB = 35°. Find x = ∠ADB (in degrees).",
+  "given": {},
+  "final_answer": {
+    "expr": "x = 35"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 35"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

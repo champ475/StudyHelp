@@ -52,3 +52,25 @@ describe("computeFrontier", () => {
     expect(() => computeFrontier(problem, ["not-a-real-step"])).not.toThrow();
   });
 });
+
+describe("computeFrontier on a structured proof (D102)", () => {
+  const proof = {
+    problem_id: "p",
+    ncert_ref: { class: 9, chapter: 12, chapter_title: "Quadrilaterals", topic: "c09.quadrilateral_proofs" },
+    ncert_ref_legacy: null,
+    display_label: "Prove it",
+    given: {},
+    step_graph: [
+      { step_id: "s1", type: "proof_step", next: ["s3"], hint: "", input_mode: "proof" as const },
+      { step_id: "s2", type: "proof_step", next: ["s3"], hint: "", input_mode: "proof" as const },
+      { step_id: "s3", type: "proof_step", next: [], hint: "", input_mode: "proof" as const },
+    ],
+    alt_paths: [],
+  };
+
+  it("opens every statement whose premises are proved, in any order", () => {
+    expect(computeFrontier(proof, []).map((n) => n.step_id)).toEqual(["s1", "s2"]);
+    expect(computeFrontier(proof, ["s2"]).map((n) => n.step_id)).toEqual(["s1"]);
+    expect(computeFrontier(proof, ["s2", "s1"]).map((n) => n.step_id)).toEqual(["s3"]);
+  });
+});

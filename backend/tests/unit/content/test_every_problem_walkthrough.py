@@ -56,7 +56,12 @@ def _misconception_topics() -> set[str]:
     return topics
 
 
-def _submission(node: StepNode, value: MathValue) -> StudentStep:
+def _submission(node: StepNode, value: MathValue, reason: str | None = None) -> StudentStep:
+    if node.check is not None and node.check.kind == "proof_step":
+        primary = node.expected_state["reason"] if reason is None else reason
+        return StudentStep(
+            step_type="proof_line", fields={"mathjson": to_mathjson(value), "reason": primary}
+        )
     if isinstance(value, TextValue):
         return StudentStep(step_type="text", fields={"text": value.text})
     return StudentStep(step_type="math_line", fields={"mathjson": to_mathjson(value)})
@@ -74,7 +79,14 @@ def _perturb(value: MathValue) -> MathValue:
     return TextValue(value.text + " not")
 
 
+def _is_proof(problem: Problem) -> bool:
+    return any(n.check is not None and n.check.kind == "proof_step" for n in problem.step_graph)
+
+
 def _main_path(problem: Problem) -> list[StepNode]:
+    if _is_proof(problem):
+        # A proof's dependency graph is authored in a valid proving order.
+        return list(problem.step_graph)
     path: list[StepNode] = []
     current = problem.step_graph[0]
     while True:
@@ -114,6 +126,16 @@ def test_authored_solution_walks_to_the_end(problem_id: str) -> None:
 def test_a_wrong_first_step_is_never_accepted_as_that_step(problem_id: str) -> None:
     problem = next(p for p in _engine_problems() if p.problem_id == problem_id)
     first = problem.step_graph[0]
+    if _is_proof(problem):
+        # The right statement with a reason that isn't accepted for it.
+        assert first.check is not None
+        accepted = {r.lower() for r in first.check.reasons or []}
+        wrong_reason = next(r for r in problem.given["reasons"] if str(r).lower() not in accepted)
+        result = EngineVerifier(problem.ncert_ref.topic).verify_step(
+            ProblemState(problem=problem), _submission(first, expected_value(first), wrong_reason)
+        )
+        assert result.matched_step_id != first.step_id
+        return
     wrong = _perturb(expected_value(first))
     result = EngineVerifier(problem.ncert_ref.topic).verify_step(
         ProblemState(problem=problem), _submission(first, wrong)

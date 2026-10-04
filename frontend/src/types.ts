@@ -22,7 +22,9 @@ export interface PublicStepNode {
   // Classes 6-12 engine nodes (ARCHITECTURE.md D87/D91): "math" renders the
   // MathLive editor and submits MathJSON; "text" is the Class 5 free-text
   // box (D41) and word answers. Optional so an older backend still works.
-  input_mode?: "text" | "math";
+  // "proof" (D102): a structured-proof line — a statement in the editor
+  // plus a reason picked from `given.reasons`.
+  input_mode?: "text" | "math" | "proof";
   check_kind?: string | null;
   choices?: string[] | null;
 }
@@ -80,7 +82,14 @@ export interface MathLineStep {
   fields: { mathjson: unknown; latex: string };
 }
 
-export type StudentStep = FreeTextStep | MathLineStep;
+// A structured-proof line (ARCHITECTURE.md D102): the statement from the
+// editor plus a reason from the problem's closed `given.reasons` list.
+export interface ProofLineStep {
+  step_type: "proof_line";
+  fields: { mathjson: unknown; latex: string; reason: string };
+}
+
+export type StudentStep = FreeTextStep | MathLineStep | ProofLineStep;
 
 // --- verifier / pipeline response shapes -----------------------------------
 
@@ -106,8 +115,17 @@ export interface VerifyResult {
 
 // An engine line accepted without reaching a milestone (a correct step the
 // author never wrote, D91): locked as done, but the problem doesn't advance.
+// A correct line that doesn't advance the problem: an unauthored valid
+// transform (D91), or a proof line restating a given (D102).
 export function isValidIntermediate(verdict: VerifyResult): boolean {
-  return verdict.is_valid && verdict.error_signal?.note === "valid_intermediate_line";
+  const note = verdict.error_signal?.note;
+  return verdict.is_valid && (note === "valid_intermediate_line" || note === "restated_given");
+}
+
+// A proof statement the verifier can't place (D102): passed through, never
+// called wrong (D2), but not confirmed either.
+export function isUnconfirmedLine(verdict: VerifyResult): boolean {
+  return verdict.is_valid && verdict.error_signal?.note === "proof:unrecognised_statement";
 }
 
 export type DialogueEvent = "no_action" | "resolved" | "explaining" | "escalated";

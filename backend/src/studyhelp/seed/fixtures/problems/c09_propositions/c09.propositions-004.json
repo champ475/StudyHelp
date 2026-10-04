@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.propositions-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 9,
+    "chapter_title": "Propositions and their Converses",
+    "topic": "c09.propositions"
+  },
+  "display_label": "Converse of 'If a triangle has a right angle, then a² + b² = c² for its sides.' Is the converse true?",
+  "given": {},
+  "final_answer": {
+    "answer": "yes"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "yes"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

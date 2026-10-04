@@ -827,3 +827,27 @@ See ARCHITECTURE.md D96 for the design rationale.
 | Frontend | 163 passed |
 | ruff / mypy | clean |
 | `build_content --check` | clean |
+
+## 2026-10-04 — Structured proofs (D102) and Class 9 (Ganita Manjari) built (D103)
+
+- **Structured proofs:** new `proof_step` kind (statement plus a reason from a closed list), checked deterministically against a dependency graph.
+  - The errors it diagnoses (wrong reason, conclusion before its premises, wrong vertex correspondence) map to misconceptions without an LLM call.
+  - The leakage filter now covers geometry statements.
+  - The frontend has a reason picker and a `figure` diagram type.
+- **Class 9:** 14 chapters, 154 problems (including 7 two-column proofs), 16 skills, and RAG corpus and index.
+- **Supporting changes:**
+  - new `simplest_exact` form;
+  - two-variable linear equations are now decided exactly;
+  - `-1/2` fixed in the fraction and number forms.
+- **Bug fixed:** `/problems/{id}` returned HTTP 500 for any problem with a list or dict `given` value, including every Class 6 bar-chart problem.
+- **Tests:**
+
+| Suite | Result |
+|---|---|
+| Unit + golden | 2978 passed |
+| Integration | 30 passed (new proof and structured-`given` tests) |
+| Frontend | 173 passed |
+| ruff / mypy / tsc / eslint | clean |
+| `build_content --check` | clean |
+
+- **Not done:** live browser check. The Chrome extension was not connected.

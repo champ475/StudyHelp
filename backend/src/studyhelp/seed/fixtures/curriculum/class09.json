@@ -1,0 +1,269 @@
+{
+  "id": "ncert.c09.ganita_manjari.2026",
+  "board": "cbse",
+  "ncert_class": 9,
+  "title": "Ganita Manjari (Class 9, Parts 1–2)",
+  "book_codes": [
+    "iemh1",
+    "iemh2"
+  ],
+  "first_session": "2026-27",
+  "is_current": true,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Orienting Yourself: The Use of Coordinates",
+      "treatment": "full_step"
+    },
+    {
+      "number": 2,
+      "title": "Introduction to Linear Polynomials",
+      "treatment": "full_step"
+    },
+    {
+      "number": 3,
+      "title": "The World of Numbers",
+      "treatment": "full_step"
+    },
+    {
+      "number": 4,
+      "title": "Exploring Algebraic Identities",
+      "treatment": "full_step"
+    },
+    {
+      "number": 5,
+      "title": "I'm Up and Down, and Round and Round",
+      "treatment": "structured_proof",
+      "notes": "Circles: chord and angle theorems as two-column proofs (D102), plus numeric chord and angle exercises."
+    },
+    {
+      "number": 6,
+      "title": "Measuring Space: Perimeter and Area",
+      "treatment": "full_step"
+    },
+    {
+      "number": 7,
+      "title": "The Mathematics of Maybe: Introduction to Probability",
+      "treatment": "full_step"
+    },
+    {
+      "number": 8,
+      "title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+      "treatment": "full_step"
+    },
+    {
+      "number": 9,
+      "title": "Propositions and their Converses",
+      "treatment": "answer_check"
+    },
+    {
+      "number": 10,
+      "title": "How Quantities Combine: Understanding Data",
+      "treatment": "full_step"
+    },
+    {
+      "number": 11,
+      "title": "The World of Algorithms",
+      "treatment": "answer_check",
+      "notes": "The algorithm is carried out on paper; its result is checked."
+    },
+    {
+      "number": 12,
+      "title": "Quadrilaterals",
+      "treatment": "structured_proof",
+      "notes": "Parallelogram theorems as two-column proofs (D102), plus angle exercises."
+    },
+    {
+      "number": 13,
+      "title": "Two Variables, One Line",
+      "treatment": "full_step"
+    },
+    {
+      "number": 14,
+      "title": "Math of Space: Surface Area and Volume",
+      "treatment": "full_step"
+    }
+  ],
+  "skills": [
+    {
+      "id": "c09.coordinates",
+      "topic": "c09.coordinates",
+      "title": "Coordinates and the distance between two points",
+      "chapters": [
+        1
+      ],
+      "prerequisites": [
+        "c08.pythagoras"
+      ]
+    },
+    {
+      "id": "c09.linear_polynomials",
+      "topic": "c09.linear_polynomials",
+      "title": "Linear polynomials: patterns, values and zeros",
+      "chapters": [
+        2
+      ],
+      "prerequisites": [
+        "c08.linear_equations"
+      ]
+    },
+    {
+      "id": "c09.real_numbers",
+      "topic": "c09.real_numbers",
+      "title": "Rational and irrational numbers; surds",
+      "chapters": [
+        3
+      ],
+      "prerequisites": [
+        "c08.squares_cubes"
+      ]
+    },
+    {
+      "id": "c09.algebraic_identities",
+      "topic": "c09.algebraic_identities",
+      "title": "Algebraic identities and factorisation",
+      "chapters": [
+        4
+      ],
+      "prerequisites": [
+        "c08.algebraic_products"
+      ]
+    },
+    {
+      "id": "c09.circles",
+      "topic": "c09.circles",
+      "title": "Circles: chords and angles",
+      "chapters": [
+        5
+      ],
+      "prerequisites": [
+        "c08.pythagoras",
+        "c07.angle_pairs"
+      ]
+    },
+    {
+      "id": "c09.circle_proofs",
+      "topic": "c09.circle_proofs",
+      "title": "Proving circle theorems",
+      "chapters": [
+        5
+      ],
+      "prerequisites": [
+        "c07.congruence"
+      ]
+    },
+    {
+      "id": "c09.perimeter_area",
+      "topic": "c09.perimeter_area",
+      "title": "Heron's formula; circumference and area of a circle",
+      "chapters": [
+        6
+      ],
+      "prerequisites": [
+        "c08.area"
+      ]
+    },
+    {
+      "id": "c09.probability",
+      "topic": "c09.probability",
+      "title": "Theoretical probability",
+      "chapters": [
+        7
+      ],
+      "prerequisites": [
+        "c08.percentages"
+      ]
+    },
+    {
+      "id": "c09.sequences",
+      "topic": "c09.sequences",
+      "title": "Arithmetic and geometric progressions",
+      "chapters": [
+        8
+      ],
+      "prerequisites": [
+        "c09.linear_polynomials"
+      ]
+    },
+    {
+      "id": "c09.propositions",
+      "topic": "c09.propositions",
+      "title": "Propositions and their converses",
+      "chapters": [
+        9
+      ],
+      "prerequisites": [
+        "c07.congruence"
+      ]
+    },
+    {
+      "id": "c09.combined_data",
+      "topic": "c09.combined_data",
+      "title": "Combining averages",
+      "chapters": [
+        10
+      ],
+      "prerequisites": [
+        "c08.data_spread"
+      ]
+    },
+    {
+      "id": "c09.algorithms",
+      "topic": "c09.algorithms",
+      "title": "Euclid's algorithm for the HCF",
+      "chapters": [
+        11
+      ],
+      "prerequisites": [
+        "c07.hcf_lcm"
+      ]
+    },
+    {
+      "id": "c09.quadrilaterals",
+      "topic": "c09.quadrilaterals",
+      "title": "Angles of parallelograms",
+      "chapters": [
+        12
+      ],
+      "prerequisites": [
+        "c08.quadrilaterals"
+      ]
+    },
+    {
+      "id": "c09.quadrilateral_proofs",
+      "topic": "c09.quadrilateral_proofs",
+      "title": "Proving parallelogram theorems",
+      "chapters": [
+        12
+      ],
+      "prerequisites": [
+        "c07.congruence",
+        "c07.angle_pairs"
+      ]
+    },
+    {
+      "id": "c09.linear_two_variables",
+      "topic": "c09.linear_two_variables",
+      "title": "Linear equations in two variables; slope",
+      "chapters": [
+        13
+      ],
+      "prerequisites": [
+        "c09.linear_polynomials",
+        "c09.coordinates"
+      ]
+    },
+    {
+      "id": "c09.surface_volume",
+      "topic": "c09.surface_volume",
+      "title": "Surface area and volume of solids",
+      "chapters": [
+        14
+      ],
+      "prerequisites": [
+        "c08.area",
+        "c09.perimeter_area"
+      ]
+    }
+  ]
+}

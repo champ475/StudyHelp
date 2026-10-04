@@ -2,7 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { fetchProblem, submitStep } from "../api/client";
 import { computeFrontier } from "../frontier";
 import { latexToMathJson } from "../math/mathjson";
-import { isValidIntermediate, type PublicProblem, type StudentStep, type VerifyResult } from "../types";
+import {
+  isUnconfirmedLine,
+  isValidIntermediate,
+  type PublicProblem,
+  type StudentStep,
+  type VerifyResult,
+} from "../types";
 import type { ChatMessage } from "./ChatPanel";
 import { DiagramPanel } from "./DiagramPanel";
 import { FreeTextStepper, type LineMode } from "./FreeTextStepper";
@@ -29,6 +35,10 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
   const [lockedTexts, setLockedTexts] = useState<string[]>([]);
   const [lockedModes, setLockedModes] = useState<LineMode[]>([]);
   const [activeText, setActiveText] = useState("");
+  // Structured proofs (D102): the reason picked for the active line, and
+  // the reason shown beside each locked line.
+  const [activeReason, setActiveReason] = useState("");
+  const [lockedReasons, setLockedReasons] = useState<(string | null)[]>([]);
   // Engine problems (Classes 6-12, ARCHITECTURE.md D91): the fields of the
   // student's last locked math line, sent so the backend can accept an
   // unauthored line that's a valid transform of it.
@@ -51,7 +61,9 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
   const lockLine = useCallback((text: string, mode: LineMode, fields: Record<string, unknown>) => {
     setLockedTexts((prev) => [...prev, text]);
     setLockedModes((prev) => [...prev, mode]);
+    setLockedReasons((prev) => [...prev, typeof fields.reason === "string" ? fields.reason : null]);
     setActiveText("");
+    setActiveReason("");
     if (mode === "math") setPreviousLine(fields);
   }, []);
 
@@ -87,7 +99,7 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
               setAcceptedStepIds((prev) => (prev.includes(matchedId) ? prev : [...prev, matchedId]));
               lockLine(text, mode, step.fields as Record<string, unknown>);
               locked = true;
-            } else if (isValidIntermediate(event.data)) {
+            } else if (isValidIntermediate(event.data) || isUnconfirmedLine(event.data)) {
               lockLine(text, mode, step.fields as Record<string, unknown>);
               locked = true;
             }
@@ -166,20 +178,36 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
   );
   // Which input to offer is UI convenience only — the backend verifies
   // against every reachable node regardless (D1, D91).
-  const activeMode: LineMode = frontier.some((node) => node.input_mode === "math") ? "math" : "text";
+  const activeMode: LineMode = frontier.some((node) => node.input_mode === "proof")
+    ? "proof"
+    : frontier.some((node) => node.input_mode === "math")
+      ? "math"
+      : "text";
+  const reasons = Array.isArray(problem?.given.reasons)
+    ? (problem.given.reasons as unknown[]).filter((r): r is string => typeof r === "string")
+    : null;
+  const facts = Array.isArray(problem?.given.facts)
+    ? (problem.given.facts as unknown[]).filter((f): f is string => typeof f === "string")
+    : [];
   const activeChoices = frontier.find((node) => node.choices && node.choices.length > 0)?.choices ?? null;
 
   const handleCommit = useCallback(() => {
     if (!activeText.trim()) return;
     const text = activeText;
-    if (activeMode === "math") {
+    if (activeMode === "proof") {
+      if (!activeReason) return;
+      const reason = activeReason;
+      void latexToMathJson(text).then((mathjson) =>
+        handleSubmit({ step_type: "proof_line", fields: { mathjson, latex: text, reason } }, text, "proof"),
+      );
+    } else if (activeMode === "math") {
       void latexToMathJson(text).then((mathjson) =>
         handleSubmit({ step_type: "math_line", fields: { mathjson, latex: text } }, text, "math"),
       );
     } else {
       void handleSubmit({ step_type: "free_text_step", fields: { text } }, text, "text");
     }
-  }, [activeText, activeMode, handleSubmit]);
+  }, [activeText, activeMode, activeReason, handleSubmit]);
 
   // Every hook must run on every render regardless of the early returns
   // below (Rules of Hooks).
@@ -205,6 +233,16 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
   return (
     <div className="problem-solver">
       <h2>{problem.display_label}</h2>
+      {facts.length > 0 && (
+        <div className="proof-given">
+          <span className="proof-given-label">Given:</span>
+          <ul>
+            {facts.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <DiagramPanel problem={problem} />
       <div className="progress-track">
         <div
@@ -230,6 +268,11 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
           That line is correct — keep going.
         </p>
       )}
+      {lastVerdict && isUnconfirmedLine(lastVerdict) && (
+        <p className="verdict-banner intermediate" role="status">
+          Noted — keep going towards what you need to prove.
+        </p>
+      )}
 
       <FreeTextStepper
         lockedTexts={lockedTexts}
@@ -245,6 +288,10 @@ export function ProblemSolver({ sessionId, problemId }: ProblemSolverProps) {
         problem={problem}
         inputMode={activeMode}
         choices={activeChoices}
+        reasons={reasons}
+        activeReason={activeReason}
+        onReasonChange={setActiveReason}
+        lockedReasons={lockedReasons}
       />
 
       {solved && <p className="solved-banner">Solved! Great work.</p>}

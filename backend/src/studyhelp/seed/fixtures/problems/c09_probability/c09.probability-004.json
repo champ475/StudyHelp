@@ -1,0 +1,47 @@
+{
+  "problem_id": "c09.probability-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 7,
+    "chapter_title": "The Mathematics of Maybe: Introduction to Probability",
+    "topic": "c09.probability"
+  },
+  "display_label": "A bag has 8 red, 9 blue and 3 green balls. One ball is drawn at random. What is the probability that it is red?",
+  "given": {},
+  "final_answer": {
+    "expr": "2/5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "8/20"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "2/5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

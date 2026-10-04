@@ -55,6 +55,9 @@ class EngineErrorContext:
     base: MathValue | None
     correct: MathValue
     student: MathValue
+    proof_error: str | None = None
+    """Structured proofs only (D102): the verifier's own deterministic
+    diagnosis — `wrong_reason`, `premise_missing` or `correspondence`."""
 
 
 @dataclass(frozen=True)

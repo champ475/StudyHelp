@@ -18,6 +18,7 @@ from studyhelp.mathexpr.render import render_latex, render_text
 from studyhelp.mathexpr.text_parser import parse_text, parse_text_expr
 from studyhelp.mathexpr.values import (
     ExprValue,
+    FactValue,
     MathValue,
     RelationValue,
     SequenceValue,
@@ -27,6 +28,7 @@ from studyhelp.mathexpr.values import (
 __all__ = [
     "Equivalence",
     "ExprValue",
+    "FactValue",
     "MathValue",
     "RelationValue",
     "SequenceValue",

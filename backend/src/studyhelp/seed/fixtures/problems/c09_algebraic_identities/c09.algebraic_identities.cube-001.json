@@ -1,0 +1,34 @@
+{
+  "problem_id": "c09.algebraic_identities.cube-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 4,
+    "chapter_title": "Exploring Algebraic Identities",
+    "topic": "c09.algebraic_identities"
+  },
+  "display_label": "Expand (x + 1)^3",
+  "given": {
+    "start": "(x + 1)^3"
+  },
+  "final_answer": {
+    "expr": "x^3 + 3x^2 + 3x + 1"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x^3 + 3x^2 + 3x + 1"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

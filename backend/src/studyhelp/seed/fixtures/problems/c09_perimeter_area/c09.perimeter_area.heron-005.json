@@ -1,0 +1,61 @@
+{
+  "problem_id": "c09.perimeter_area.heron-005",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 6,
+    "chapter_title": "Measuring Space: Perimeter and Area",
+    "topic": "c09.perimeter_area"
+  },
+  "display_label": "Find the area of a triangle with sides 11 cm, 13 cm and 20 cm using Heron's formula (in sq cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "66"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "22"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "working",
+      "expected_state": {
+        "expr": "sqrt(22*(22 - 11)*(22 - 13)*(22 - 20))"
+      },
+      "next": [
+        "s3"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s3",
+      "type": "answer",
+      "expected_state": {
+        "expr": "66"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,34 @@
+{
+  "problem_id": "c09.circles.angle-001",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 5,
+    "chapter_title": "I'm Up and Down, and Round and Round",
+    "topic": "c09.circles"
+  },
+  "display_label": "ABCD is a cyclic quadrilateral with ∠A = 68°. Find x = ∠C (in degrees).",
+  "given": {
+    "start": "x + 68 = 180"
+  },
+  "final_answer": {
+    "expr": "x = 112"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 112"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

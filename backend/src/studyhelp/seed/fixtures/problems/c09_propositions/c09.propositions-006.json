@@ -1,0 +1,34 @@
+{
+  "problem_id": "c09.propositions-006",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 9,
+    "chapter_title": "Propositions and their Converses",
+    "topic": "c09.propositions"
+  },
+  "display_label": "Which is the converse of 'If P, then Q'?",
+  "given": {},
+  "final_answer": {
+    "answer": "If Q, then P"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "If Q, then P"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "If Q, then P",
+          "If not P, then not Q",
+          "If not Q, then not P"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

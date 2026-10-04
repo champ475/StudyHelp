@@ -1,0 +1,47 @@
+{
+  "problem_id": "c09.probability-009",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 7,
+    "chapter_title": "The Mathematics of Maybe: Introduction to Probability",
+    "topic": "c09.probability"
+  },
+  "display_label": "Two fair coins are tossed. What is the probability of getting exactly one head?",
+  "given": {},
+  "final_answer": {
+    "expr": "1/2"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "2/4"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1/2"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

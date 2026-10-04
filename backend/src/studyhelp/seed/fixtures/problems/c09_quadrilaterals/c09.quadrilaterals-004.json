@@ -1,0 +1,34 @@
+{
+  "problem_id": "c09.quadrilaterals-004",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 12,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c09.quadrilaterals"
+  },
+  "display_label": "In parallelogram ABCD, ∠A = 133°. Find x = ∠B (in degrees).",
+  "given": {
+    "start": "x + 133 = 180"
+  },
+  "final_answer": {
+    "expr": "x = 47"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 47"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

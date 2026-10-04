@@ -1,0 +1,33 @@
+{
+  "problem_id": "c09.propositions-002",
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 9,
+    "chapter_title": "Propositions and their Converses",
+    "topic": "c09.propositions"
+  },
+  "display_label": "Converse of 'If a number is a multiple of 4, then it is even.' Is the converse true?",
+  "given": {},
+  "final_answer": {
+    "answer": "no"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "no"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,18 @@
+{
+  "template_id": "c09.sequences.ap",
+  "generator": "progression_term",
+  "count": 8,
+  "seed": 1071,
+  "ncert_ref": {
+    "class": 9,
+    "chapter": 8,
+    "chapter_title": "Predicting What Comes Next: Exploring Sequences and Progressions",
+    "topic": "c09.sequences"
+  },
+  "params": {
+    "kinds": [
+      "ap_term",
+      "ap_sum"
+    ]
+  }
+}
