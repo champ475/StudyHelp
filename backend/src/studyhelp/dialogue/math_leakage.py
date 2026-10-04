@@ -250,9 +250,13 @@ def _number_words(message: str) -> list[Fraction]:
     return found
 
 
+_PERCENT = re.compile(r"(-?\d+(?:\.\d+)?)\s*(?:%|\\%|per ?cent)", re.IGNORECASE)
+
+
 def extract_numbers(message: str) -> list[Fraction]:
     text = _with_latex_converted(message)
-    numbers: list[Fraction] = []
+    # "40%" is the value 2/5 — the editor itself sends 45% as 0.45 (D101).
+    numbers: list[Fraction] = [Fraction(m.group(1)) / 100 for m in _PERCENT.finditer(message)]
     for match in _NUMBER_TOKEN.finditer(text):
         try:
             if match.group("mixed"):

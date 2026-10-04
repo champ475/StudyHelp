@@ -332,6 +332,26 @@ def _exponents_multiplied(ctx: MalruleContext) -> list[MathValue]:
     return _rewrite_everywhere(ctx.base, rewrite)
 
 
+@transform("power_of_power_added")
+def _power_of_power_added(ctx: MalruleContext) -> list[MathValue]:
+    """(x^a)^b → x^(a+b) instead of x^(ab): the product law's "add the
+    exponents" applied to a power of a power (Class 8 "Power Play")."""
+    if ctx.base is None:
+        return []
+
+    def rewrite(expr: Any) -> Any | None:
+        if (
+            isinstance(expr, sympy.Pow)
+            and isinstance(expr.base, sympy.Pow)
+            and expr.exp.is_number
+            and expr.base.exp.is_number
+        ):
+            return builders.power(expr.base.base, builders.add(expr.base.exp, expr.exp))
+        return None
+
+    return _rewrite_everywhere(ctx.base, rewrite)
+
+
 @transform("subtract_negative_as_subtract")
 def _subtract_negative_as_subtract(ctx: MalruleContext) -> list[MathValue]:
     """`a − (−b)` → `a − b`: subtracting a negative treated as subtracting

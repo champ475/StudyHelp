@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.exponents.laws-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "display_label": "Write 7^2 × 7^3 as a single power of 7",
+  "given": {
+    "start": "7^2 * 7^3"
+  },
+  "final_answer": {
+    "expr": "7^5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "7^5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "single_power"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

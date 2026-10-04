@@ -1,0 +1,50 @@
+{
+  "problem_id": "c08.pythagoras.side-007",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 9,
+    "chapter_title": "The Baudhayana-Pythagoras Theorem",
+    "topic": "c08.pythagoras"
+  },
+  "display_label": "A right triangle has hypotenuse 5 cm and one leg 3 cm. Find the other leg b (in cm).",
+  "given": {
+    "start": "3^2 + b^2 = 5^2"
+  },
+  "final_answer": {
+    "expr": "b = 4"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "b^2 = 16"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "b = 4"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:b",
+          "integer"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

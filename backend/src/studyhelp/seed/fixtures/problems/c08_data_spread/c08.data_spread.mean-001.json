@@ -1,0 +1,49 @@
+{
+  "problem_id": "c08.data_spread.mean-001",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 12,
+    "chapter_title": "Tales by Dots and Lines",
+    "topic": "c08.data_spread"
+  },
+  "display_label": "Find the mean of: 13, 7, 11, 56, 36, 45",
+  "given": {
+    "start": "(13 + 7 + 11 + 56 + 36 + 45) / 6"
+  },
+  "final_answer": {
+    "expr": "28"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "168 / 6"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "28"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,6 +1,6 @@
 {
  "compute_engine": "0.147.0",
- "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97).",
+ "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97). Percentages arrive already divided by 100 (ARCHITECTURE.md D101).",
  "samples": [
   {
    "latex": "2x+3=7",
@@ -941,6 +941,22 @@
      "Tan"
     ],
     1
+   ]
+  },
+  {
+   "latex": "40\\%",
+   "mathjson": 0.4
+  },
+  {
+   "latex": "12.5\\%",
+   "mathjson": 0.125
+  },
+  {
+   "latex": "x=40\\%",
+   "mathjson": [
+    "Equal",
+    "x",
+    0.4
    ]
   }
  ]

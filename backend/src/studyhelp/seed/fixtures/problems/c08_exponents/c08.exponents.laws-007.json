@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.exponents.laws-007",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "display_label": "Write 2^6 ÷ 2^4 as a single power of 2",
+  "given": {
+    "start": "2^6 / 2^4"
+  },
+  "final_answer": {
+    "expr": "2^2"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "2^2"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "single_power"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

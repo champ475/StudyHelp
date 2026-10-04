@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.exponents.laws-008",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "display_label": "Write 3^8 × 3^5 as a single power of 3",
+  "given": {
+    "start": "3^8 * 3^5"
+  },
+  "final_answer": {
+    "expr": "3^13"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "3^13"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "single_power"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

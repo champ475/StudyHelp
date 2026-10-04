@@ -1,0 +1,45 @@
+{
+  "problem_id": "c08.area-001",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 14,
+    "chapter_title": "Area",
+    "topic": "c08.area"
+  },
+  "display_label": "Find the area of a triangle with base 18 cm and height 9 cm (in sq cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "81"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "1/2 * 18 * 9"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "81"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

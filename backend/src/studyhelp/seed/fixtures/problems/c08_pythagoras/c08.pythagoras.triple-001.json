@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.pythagoras.triple-001",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 9,
+    "chapter_title": "The Baudhayana-Pythagoras Theorem",
+    "topic": "c08.pythagoras"
+  },
+  "display_label": "Can 3 cm, 4 cm and 5 cm be the sides of a right triangle?",
+  "given": {},
+  "final_answer": {
+    "answer": "yes"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "yes"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

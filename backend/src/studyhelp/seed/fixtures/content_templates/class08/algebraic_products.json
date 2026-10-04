@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.algebraic_products",
+  "generator": "expand_product",
+  "count": 10,
+  "seed": 851,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 6,
+    "chapter_title": "We Distribute, Yet Things Multiply",
+    "topic": "c08.algebraic_products"
+  },
+  "params": {}
+}

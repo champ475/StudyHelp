@@ -1,0 +1,420 @@
+[
+  {
+    "id": "c08.squares_cubes.root_as_half",
+    "topic": "c08.squares_cubes",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The square root is taken to be half the number (√64 = 32), or the cube root a third of it.",
+    "explanation_strategy": "Check the answer by multiplying it by itself: does 32 × 32 give 64?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What number times itself makes 64?"
+      },
+      {
+        "role": "student",
+        "text": "8."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.squares_cubes.square_ends_in_digit",
+    "topic": "c08.squares_cubes",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Any number ending in 1, 4, 5, 6 or 9 is taken to be a perfect square.",
+    "explanation_strategy": "The last digit can rule a square out, but never prove it is one; find the root or the prime factors.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Does 26 end in 6? Is it a perfect square?"
+      },
+      {
+        "role": "student",
+        "text": "Yes it ends in 6, but no, it isn't a square."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.exponents.exponents_multiplied",
+    "topic": "c08.exponents",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "When multiplying powers of the same base, the exponents are multiplied instead of added.",
+    "explanation_strategy": "Write the powers out as repeated multiplication and count the factors.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many 2s are there in 2 × 2 × 2 multiplied by 2 × 2?"
+      },
+      {
+        "role": "student",
+        "text": "Five."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.exponents.power_of_power_added",
+    "topic": "c08.exponents",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "For a power of a power, the exponents are added instead of multiplied.",
+    "explanation_strategy": "Write (a³)² as a³ × a³ and count the a's.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many a's are in a³ × a³?"
+      },
+      {
+        "role": "student",
+        "text": "Six."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.exponents.power_as_product",
+    "topic": "c08.exponents",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "A power is read as base times exponent (2⁵ = 10).",
+    "explanation_strategy": "An exponent counts how many times the base is multiplied by itself.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is 2 × 2 × 2 × 2 × 2?"
+      },
+      {
+        "role": "student",
+        "text": "32."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.number_systems.roman_subtractive",
+    "topic": "c08.number_systems",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Roman numerals are always added symbol by symbol, missing that a smaller symbol before a larger one is subtracted (IV = 4).",
+    "explanation_strategy": "Read the numeral in pairs: if a smaller symbol comes first, take it away from the next one.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In IX, which symbol is smaller, and where is it?"
+      },
+      {
+        "role": "student",
+        "text": "I, and it comes before X, so it's 9."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.quadrilaterals.angle_sum_180",
+    "topic": "c08.quadrilaterals",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The angles of a quadrilateral are taken to add up to 180°, as in a triangle.",
+    "explanation_strategy": "Cut the quadrilateral along a diagonal into two triangles and add their angles.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Into how many triangles does one diagonal split a quadrilateral?"
+      },
+      {
+        "role": "student",
+        "text": "Two, so 2 × 180 = 360."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.quadrilaterals.class_inclusion",
+    "topic": "c08.quadrilaterals",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Shape families are seen as separate: a square is not counted as a rectangle or a rhombus.",
+    "explanation_strategy": "List the rectangle's rules (four right angles) and test the square against each one.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Does a square have four right angles?"
+      },
+      {
+        "role": "student",
+        "text": "Yes, so it is a rectangle too."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.divisibility.last_digit_rule_for_all",
+    "topic": "c08.divisibility",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The last-digit test (used for 2, 5 and 10) is applied to 3 or 9, whose test uses the digit sum.",
+    "explanation_strategy": "Ask which divisors look at the last digits and which look at the sum of all the digits.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which test do we use for 9 — the last digit or the digit sum?"
+      },
+      {
+        "role": "student",
+        "text": "The digit sum."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.algebraic_products.square_of_sum",
+    "topic": "c08.algebraic_products",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "(a + b)² is written as a² + b², leaving out the middle term 2ab.",
+    "explanation_strategy": "Draw a square of side a + b and split it into four pieces; count every piece.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If a square has side 3 + 2, is its area 3² + 2²?"
+      },
+      {
+        "role": "student",
+        "text": "No, it's 25, not 13."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.algebraic_products.partial_distribution",
+    "topic": "c08.algebraic_products",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Only some of the products are formed when multiplying two brackets (first × first and last × last).",
+    "explanation_strategy": "Every term in the first bracket must multiply every term in the second.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many products do we get from (x + 2)(x + 3)?"
+      },
+      {
+        "role": "student",
+        "text": "Four."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.direct_proportion.additive_reasoning",
+    "topic": "c08.direct_proportion",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "A proportion is handled by adding the same amount instead of multiplying by the same factor.",
+    "explanation_strategy": "Find the cost of one first, then scale up.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If 3 pens cost ₹30, how much does 1 pen cost?"
+      },
+      {
+        "role": "student",
+        "text": "₹10."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.percentages.percent_of_new",
+    "topic": "c08.percentages",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The percentage change is worked out on the new amount instead of the original.",
+    "explanation_strategy": "Ask what the change is being compared with — where did we start?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "A price goes from ₹200 to ₹250. Is the ₹50 rise compared with 200 or 250?"
+      },
+      {
+        "role": "student",
+        "text": "With 200."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.percentages.percent_as_number",
+    "topic": "c08.percentages",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "A percentage is treated as a plain number (25% as 25) instead of a fraction of 100.",
+    "explanation_strategy": "Read 'per cent' as 'out of a hundred'.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What fraction is 25 out of 100?"
+      },
+      {
+        "role": "student",
+        "text": "A quarter."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.pythagoras.add_sides_not_squares",
+    "topic": "c08.pythagoras",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The sides are added (a + b = c) instead of their squares.",
+    "explanation_strategy": "Draw squares on each side and compare their areas.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "For legs 3 and 4, is the hypotenuse 7?"
+      },
+      {
+        "role": "student",
+        "text": "No — 3² + 4² = 25, so it's 5."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.pythagoras.forgot_square_root",
+    "topic": "c08.pythagoras",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "c² is found but taken as the length itself, forgetting the square root.",
+    "explanation_strategy": "c² is the area of the square on the side; the side is its square root.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If c² = 25, what is c?"
+      },
+      {
+        "role": "student",
+        "text": "5."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.inverse_proportion.treat_as_direct",
+    "topic": "c08.inverse_proportion",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "An inverse proportion is treated as direct: more workers is taken to mean more days.",
+    "explanation_strategy": "Ask whether adding workers should make the job take longer or shorter.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If more people help build the wall, does it take more days or fewer?"
+      },
+      {
+        "role": "student",
+        "text": "Fewer."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.polyhedra.euler_sign",
+    "topic": "c08.polyhedra",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Euler's formula is remembered with the wrong signs (F + V + E = 2 or F − V + E = 2).",
+    "explanation_strategy": "Check the formula on a cube you know: 6 faces, 8 vertices, 12 edges.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is 6 + 8 − 12?"
+      },
+      {
+        "role": "student",
+        "text": "2."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.data_spread.range_first_last",
+    "topic": "c08.data_spread",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The range is found from the first and last values as listed, not the largest and smallest.",
+    "explanation_strategy": "Find the biggest and the smallest values first.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which is the largest value in the list?"
+      },
+      {
+        "role": "student",
+        "text": "The biggest one, wherever it is."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.linear_equations.transpose_no_sign_change",
+    "topic": "c08.linear_equations",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "A term is moved to the other side without changing its sign.",
+    "explanation_strategy": "Use a balance: whatever is removed from one pan is removed from the other.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If we take 3x away from the left side, what must happen on the right?"
+      },
+      {
+        "role": "student",
+        "text": "Take 3x away there too."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.area.slant_side_as_height",
+    "topic": "c08.area",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The slanted side is used as the height instead of the perpendicular height.",
+    "explanation_strategy": "The height must meet the base at a right angle — imagine the parallelogram cut and rearranged into a rectangle.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "After cutting and moving the triangle, what is the rectangle's height?"
+      },
+      {
+        "role": "student",
+        "text": "The perpendicular height."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c08.area.triangle_forgot_half",
+    "topic": "c08.area",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The triangle's area is taken as base × height, forgetting the half.",
+    "explanation_strategy": "Two copies of the triangle make a parallelogram.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What fraction of the parallelogram is one triangle?"
+      },
+      {
+        "role": "student",
+        "text": "Half."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  }
+]

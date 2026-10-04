@@ -92,3 +92,15 @@ def test_latex_conversion() -> None:
 
 def test_display_lists_the_solved_value_too() -> None:
     assert protected_math_display(X_EQ_7_2) == ["x = 7/2", "7/2"]
+
+
+def test_percentages_are_read_as_fractions() -> None:
+    """MathLive sends 40% as 0.4, so a percentage answer is protected as
+    the fraction it denotes — and the tutor saying "40%" leaks it (D101)."""
+    assert extract_numbers("That is 40% of it, or 12.5 percent.")[:2] == [
+        Fraction(2, 5),
+        Fraction(1, 8),
+    ]
+    protected = [ProtectedMath.from_text("2/5")]
+    assert contains_leakage("So it's 40%, isn't it?", [], protected_math=protected)
+    assert not contains_leakage("What is 40 out of 200?", [], protected_math=protected)

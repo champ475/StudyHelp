@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.exponents.laws-010",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "display_label": "Write (x^3)^4 as a single power of x",
+  "given": {
+    "start": "(x^3)^4"
+  },
+  "final_answer": {
+    "expr": "x^12"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x^12"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "single_power"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

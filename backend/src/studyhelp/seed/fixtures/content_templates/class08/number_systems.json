@@ -1,0 +1,49 @@
+{
+  "template_id": "c08.number_systems",
+  "generator": "question_bank",
+  "count": 6,
+  "seed": 821,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 3,
+    "chapter_title": "A Story of Numbers",
+    "topic": "c08.number_systems"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "What number does the Roman numeral XIV stand for?",
+        "a": 14,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "What number does the Roman numeral XLII stand for?",
+        "a": 42,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "What number does the Roman numeral MCM stand for?",
+        "a": 1900,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "Does the Roman number system have a symbol for zero?",
+        "a": "no",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "In our place-value system, what is the value of the 7 in 4,72,315?",
+        "a": 70000,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "In base 2 (binary), what number does 1011 stand for?",
+        "a": 11,
+        "kind": "numeric_value"
+      }
+    ]
+  }
+}

@@ -199,7 +199,15 @@ class EngineVerifier:
         base = base_line(problem, problem_state)
         if base is None:
             return None
-        return is_valid_transform(value, base)
+        domain = next(
+            (
+                n.check.domain
+                for n in frontier_nodes
+                if n.check is not None and n.check.accepts_intermediate()
+            ),
+            None,
+        )
+        return is_valid_transform(value, base, domain=domain)
 
     @staticmethod
     def _nearest(matches: list[NodeMatch], frontier: set[str]) -> NodeMatch:

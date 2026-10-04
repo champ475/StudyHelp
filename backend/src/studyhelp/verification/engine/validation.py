@@ -110,7 +110,7 @@ def validate_engine_problem(problem: Problem) -> None:
             assert node.check is not None
             if node.check.kind not in TRANSFORM_KINDS:
                 continue
-            transform = is_valid_transform(values[node.step_id], start)
+            transform = is_valid_transform(values[node.step_id], start, domain=node.check.domain)
             if transform.verdict is Verdict.NOT_EQUIVALENT:
                 raise EngineProblemError(
                     f"{pid}/{node.step_id}: milestone is not a valid transform of given.start"

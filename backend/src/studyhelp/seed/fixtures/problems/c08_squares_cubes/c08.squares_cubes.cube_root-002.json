@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.squares_cubes.cube_root-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 1,
+    "chapter_title": "A Square and A Cube",
+    "topic": "c08.squares_cubes"
+  },
+  "display_label": "Find the cube root of 216",
+  "given": {
+    "start": "216^(1/3)"
+  },
+  "final_answer": {
+    "expr": "6"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "6"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

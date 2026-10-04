@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.quadrilaterals.angle_sum-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 4,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c08.quadrilaterals"
+  },
+  "display_label": "Three angles of a quadrilateral are 85°, 100° and 69°. Find the fourth angle x (in degrees).",
+  "given": {
+    "start": "x + 85 + 100 + 69 = 360"
+  },
+  "final_answer": {
+    "expr": "x = 106"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 106"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

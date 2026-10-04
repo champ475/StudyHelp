@@ -1,0 +1,128 @@
+[
+  {
+    "topic": "c08.squares_cubes",
+    "step_type_key": "answer",
+    "description": "Type the number (or choose).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.exponents",
+    "step_type_key": "answer",
+    "description": "Write a single power, like 2^7 (or type the number asked for).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.number_systems",
+    "step_type_key": "answer",
+    "description": "Choose or type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.quadrilaterals",
+    "step_type_key": "answer",
+    "description": "Write x = ... (or choose the answer).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.divisibility",
+    "step_type_key": "answer",
+    "description": "Choose the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.algebraic_products",
+    "step_type_key": "working",
+    "description": "Write a working line.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.algebraic_products",
+    "step_type_key": "answer",
+    "description": "Write the expanded, collected expression.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.direct_proportion",
+    "step_type_key": "working",
+    "description": "Write a working line (e.g. the cost of one).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.direct_proportion",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.percentages",
+    "step_type_key": "answer",
+    "description": "Type the answer (use the % sign for a percentage).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.pythagoras",
+    "step_type_key": "working",
+    "description": "Write the next line, e.g. c^2 = ...",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.pythagoras",
+    "step_type_key": "answer",
+    "description": "Write c = ... (or choose the answer).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.inverse_proportion",
+    "step_type_key": "working",
+    "description": "Write a working line (e.g. the total work).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.inverse_proportion",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.polyhedra",
+    "step_type_key": "answer",
+    "description": "Write x = ...",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.data_spread",
+    "step_type_key": "working",
+    "description": "Write the working line (e.g. largest − smallest, or total over count).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.data_spread",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.linear_equations",
+    "step_type_key": "working",
+    "description": "Write the next line of your working.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.linear_equations",
+    "step_type_key": "answer",
+    "description": "Write x = ...",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.area",
+    "step_type_key": "working",
+    "description": "Write the area formula with the numbers put in.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c08.area",
+    "step_type_key": "answer",
+    "description": "Type the area.",
+    "structured_input_schema": {}
+  }
+]

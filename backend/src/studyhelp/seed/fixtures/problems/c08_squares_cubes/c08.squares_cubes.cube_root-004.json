@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.squares_cubes.cube_root-004",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 1,
+    "chapter_title": "A Square and A Cube",
+    "topic": "c08.squares_cubes"
+  },
+  "display_label": "Find the cube root of 512",
+  "given": {
+    "start": "512^(1/3)"
+  },
+  "final_answer": {
+    "expr": "8"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "8"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

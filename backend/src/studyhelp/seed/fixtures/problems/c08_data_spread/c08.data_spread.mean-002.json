@@ -1,0 +1,49 @@
+{
+  "problem_id": "c08.data_spread.mean-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 12,
+    "chapter_title": "Tales by Dots and Lines",
+    "topic": "c08.data_spread"
+  },
+  "display_label": "Find the mean of: 22, 56, 28, 49, 5",
+  "given": {
+    "start": "(22 + 56 + 28 + 49 + 5) / 5"
+  },
+  "final_answer": {
+    "expr": "32"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "160 / 5"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "32"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

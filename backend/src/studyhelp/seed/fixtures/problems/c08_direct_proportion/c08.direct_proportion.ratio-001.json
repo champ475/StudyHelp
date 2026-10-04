@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.direct_proportion.ratio-001",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 7,
+    "chapter_title": "Proportional Reasoning-1",
+    "topic": "c08.direct_proportion"
+  },
+  "display_label": "Write the ratio 9 : 12 in its simplest form, as a fraction",
+  "given": {
+    "start": "9/12"
+  },
+  "final_answer": {
+    "expr": "3/4"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "3/4"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

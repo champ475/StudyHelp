@@ -1,0 +1,45 @@
+{
+  "problem_id": "c08.inverse_proportion-001",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 10,
+    "chapter_title": "Proportional Reasoning-2",
+    "topic": "c08.inverse_proportion"
+  },
+  "display_label": "12 workers build a wall in 16 days. How many days would 6 workers take, working at the same rate?",
+  "given": {},
+  "final_answer": {
+    "expr": "32"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "12 * 16 / 6"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "32"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.polyhedra-001",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 11,
+    "chapter_title": "Exploring Some Geometric Themes",
+    "topic": "c08.polyhedra"
+  },
+  "display_label": "A square pyramid has 5 faces and 5 vertices. Use F + V − E = 2 to find the number of edges, x.",
+  "given": {
+    "start": "5 + 5 - x = 2"
+  },
+  "final_answer": {
+    "expr": "x = 8"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 8"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

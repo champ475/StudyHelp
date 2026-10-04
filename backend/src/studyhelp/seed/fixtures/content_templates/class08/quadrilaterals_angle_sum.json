@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.quadrilaterals.angle_sum",
+  "generator": "quadrilateral_angle",
+  "count": 6,
+  "seed": 831,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 4,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c08.quadrilaterals"
+  },
+  "params": {}
+}

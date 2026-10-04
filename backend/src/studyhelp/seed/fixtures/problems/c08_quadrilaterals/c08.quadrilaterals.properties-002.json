@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.quadrilaterals.properties-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 4,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c08.quadrilaterals"
+  },
+  "display_label": "Is every rectangle a square?",
+  "given": {},
+  "final_answer": {
+    "answer": "no"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "no"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

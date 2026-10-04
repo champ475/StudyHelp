@@ -1,0 +1,34 @@
+{
+  "problem_id": "c08.algebraic_products-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 6,
+    "chapter_title": "We Distribute, Yet Things Multiply",
+    "topic": "c08.algebraic_products"
+  },
+  "display_label": "Expand (2x - 2)(2x + 9)",
+  "given": {
+    "start": "(2x - 2)(2x + 9)"
+  },
+  "final_answer": {
+    "expr": "4x^2 + 14x - 18"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "4x^2 + 14x - 18"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

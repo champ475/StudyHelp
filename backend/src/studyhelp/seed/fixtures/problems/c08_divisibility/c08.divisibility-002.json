@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.divisibility-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 5,
+    "chapter_title": "Number Play",
+    "topic": "c08.divisibility"
+  },
+  "display_label": "Is 52002 divisible by 9?",
+  "given": {},
+  "final_answer": {
+    "answer": "yes"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "yes"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

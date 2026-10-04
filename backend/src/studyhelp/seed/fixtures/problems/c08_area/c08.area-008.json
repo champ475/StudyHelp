@@ -1,0 +1,45 @@
+{
+  "problem_id": "c08.area-008",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 14,
+    "chapter_title": "Area",
+    "topic": "c08.area"
+  },
+  "display_label": "Find the area of a trapezium with parallel sides 11 cm and 11 cm and height 6 cm (in sq cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "66"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "1/2 * (11 + 11) * 6"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "66"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

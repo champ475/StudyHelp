@@ -1,0 +1,17 @@
+{
+  "template_id": "c08.percentages.of",
+  "generator": "percentage",
+  "count": 6,
+  "seed": 871,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 8,
+    "chapter_title": "Fractions in Disguise",
+    "topic": "c08.percentages"
+  },
+  "params": {
+    "kinds": [
+      "of"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "c08.exponents.exponents_multiplied",
+    "bug_code": "C08-exponents-exponents_multiplied",
+    "transform": "exponents_multiplied_not_added",
+    "topics": [
+      "c08.exponents"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c08.exponents.exponents_multiplied",
+    "typical_mindset": "When multiplying powers of the same base, the exponents are multiplied instead of added.",
+    "citation": "Matz (1982), Towards a process model for high school algebra errors."
+  },
+  {
+    "id": "c08.exponents.power_of_power_added",
+    "bug_code": "C08-exponents-power_of_power_added",
+    "transform": "power_of_power_added",
+    "topics": [
+      "c08.exponents"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c08.exponents.power_of_power_added",
+    "typical_mindset": "For a power of a power, the exponents are added instead of multiplied.",
+    "citation": "Matz (1982), Towards a process model for high school algebra errors."
+  },
+  {
+    "id": "c08.algebraic_products.square_of_sum",
+    "bug_code": "C08-algebraic_products-square_of_sum",
+    "transform": "square_of_sum_as_sum_of_squares",
+    "topics": [
+      "c08.algebraic_products"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c08.algebraic_products.square_of_sum",
+    "typical_mindset": "(a + b)² is written as a² + b², leaving out the middle term 2ab.",
+    "citation": "Matz (1982), Towards a process model for high school algebra errors."
+  },
+  {
+    "id": "c08.pythagoras.sqrt_of_sum",
+    "bug_code": "C08-pythagoras-sqrt_of_sum",
+    "transform": "sqrt_of_sum_as_sum_of_sqrts",
+    "topics": [
+      "c08.pythagoras"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c08.pythagoras.add_sides_not_squares",
+    "typical_mindset": "The sides are added (a + b = c) instead of their squares.",
+    "citation": "Matz (1982), Towards a process model for high school algebra errors."
+  },
+  {
+    "id": "c08.linear_equations.transpose",
+    "bug_code": "C08-linear_equations-transpose",
+    "transform": "transpose_without_sign_change",
+    "topics": [
+      "c08.linear_equations"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c08.linear_equations.transpose_no_sign_change",
+    "typical_mindset": "A term is moved to the other side without changing its sign.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  }
+]

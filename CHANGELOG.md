@@ -810,3 +810,20 @@ See ARCHITECTURE.md D96 for the design rationale.
   - The text grammar was flattening `a/b * c/d`, so it no longer matched the fraction structure MathLive sends. `/` now binds to the factor before it.
   - Removed an `eval` from a generator.
 - **Tests:** unit and golden 2030 passed; integration 27 passed (fresh Postgres); ruff, mypy and `build_content --check` all clean.
+
+## 2026-10-04 — Class 8 (Ganita Prakash Parts 1–2) built
+
+- **Content:** 14 chapters (11 step-by-step, 3 answer-only), 140 problems, 14 topic skills, 21 misconceptions, 6 topic malrules, and RAG corpus and index. Details in ARCHITECTURE.md D101.
+- **Equation domains:** a step can now declare that its unknown is `positive` or `nonnegative`, so `c² = 25` → `c = 5` is accepted for a length while `c = −5` is still rejected. The field is optional; existing fixtures are unchanged.
+- **Percentages:** the editor sends `40%` as 0.4 (pinned in the Compute Engine contract fixture), so percentage answers are authored as fractions. The leakage filter now reads "40%" / "40 percent" as 2/5.
+- **New form and malrule:** `single_power` (answers like `2^11`); `power_of_power_added` ((x^a)^b → x^(a+b)).
+- **Build check:** `build_content.py` rejects unknown prerequisite skills (a wrong Class 8 prerequisite id was caught this way).
+- **Tests:**
+
+| Suite | Result |
+|---|---|
+| Unit + golden | 2469 passed |
+| Integration (fresh Postgres) | 27 passed |
+| Frontend | 163 passed |
+| ruff / mypy | clean |
+| `build_content --check` | clean |

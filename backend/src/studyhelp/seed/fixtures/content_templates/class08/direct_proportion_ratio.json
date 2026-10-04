@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.direct_proportion.ratio",
+  "generator": "ratio_simplest",
+  "count": 5,
+  "seed": 862,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 7,
+    "chapter_title": "Proportional Reasoning-1",
+    "topic": "c08.direct_proportion"
+  },
+  "params": {}
+}

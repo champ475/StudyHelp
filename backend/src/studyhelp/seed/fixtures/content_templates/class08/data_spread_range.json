@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.data_spread.range",
+  "generator": "range_of_data",
+  "count": 5,
+  "seed": 911,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 12,
+    "chapter_title": "Tales by Dots and Lines",
+    "topic": "c08.data_spread"
+  },
+  "params": {}
+}

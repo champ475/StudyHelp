@@ -1,0 +1,47 @@
+{
+  "problem_id": "c08.linear_equations-006",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 13,
+    "chapter_title": "Algebra Play",
+    "topic": "c08.linear_equations"
+  },
+  "display_label": "Solve 9x + 12 = 2x - 30",
+  "given": {
+    "start": "9x + 12 = 2x - 30"
+  },
+  "final_answer": {
+    "expr": "x = -6"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "7x = -42"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = -6"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

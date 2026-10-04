@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.number_systems-004",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 3,
+    "chapter_title": "A Story of Numbers",
+    "topic": "c08.number_systems"
+  },
+  "display_label": "Does the Roman number system have a symbol for zero?",
+  "given": {},
+  "final_answer": {
+    "answer": "no"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "no"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

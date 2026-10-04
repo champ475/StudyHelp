@@ -1,0 +1,55 @@
+{
+  "template_id": "c08.quadrilaterals.properties",
+  "generator": "question_bank",
+  "count": 5,
+  "seed": 832,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 4,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c08.quadrilaterals"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "Is every square a rectangle?",
+        "a": "yes",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Is every rectangle a square?",
+        "a": "no",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Which quadrilateral has all sides equal but its angles need not be right angles?",
+        "a": "rhombus",
+        "choices": [
+          "rectangle",
+          "rhombus",
+          "trapezium",
+          "kite"
+        ]
+      },
+      {
+        "q": "In a parallelogram, one angle is 70°. What is the angle next to it (in degrees)?",
+        "a": 110,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "Do the diagonals of a rectangle have equal lengths?",
+        "a": "yes",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    ]
+  }
+}

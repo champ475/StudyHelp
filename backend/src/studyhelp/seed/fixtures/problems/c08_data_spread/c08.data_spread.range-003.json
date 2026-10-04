@@ -1,0 +1,45 @@
+{
+  "problem_id": "c08.data_spread.range-003",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 12,
+    "chapter_title": "Tales by Dots and Lines",
+    "topic": "c08.data_spread"
+  },
+  "display_label": "Find the range of: 43, 11, 19, 56, 38, 40",
+  "given": {},
+  "final_answer": {
+    "expr": "45"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "56 - 11"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "45"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

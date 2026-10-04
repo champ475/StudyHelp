@@ -118,7 +118,7 @@ def compare(value: MathValue, node: StepNode) -> NodeMatch:
             if failed:
                 return NodeMatch(node, "wrong_form", "sides_match", failed)
             return NodeMatch(node, "exact", "sides_match")
-        result = relations_equivalent(value, expected)
+        result = relations_equivalent(value, expected, domain=spec.domain)
         if result.verdict is Verdict.EQUIVALENT:
             return NodeMatch(node, "solution_equivalent", result.method)
         if result.verdict is Verdict.UNDECIDED:
@@ -154,11 +154,13 @@ def _within_tolerance(
     return NodeMatch(node, "exact", "tolerance")
 
 
-def is_valid_transform(value: MathValue, base: MathValue) -> Equivalence:
+def is_valid_transform(
+    value: MathValue, base: MathValue, *, domain: str | None = None
+) -> Equivalence:
     """Is `value` a correct next line after `base`? For expressions: equal
     as functions. For equations/inequalities: same solution set."""
     if isinstance(value, ExprValue) and isinstance(base, ExprValue):
         return exprs_equivalent(value.expr, base.expr)
     if isinstance(value, RelationValue) and isinstance(base, RelationValue):
-        return relations_equivalent(value, base)
+        return relations_equivalent(value, base, domain=domain)
     return Equivalence(Verdict.NOT_EQUIVALENT, "shape_mismatch")

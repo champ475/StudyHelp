@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.exponents.standard_form",
+  "generator": "standard_form_exponent",
+  "count": 4,
+  "seed": 812,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "params": {}
+}

@@ -1,0 +1,29 @@
+{
+  "problem_id": "c08.percentages.change-005",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 8,
+    "chapter_title": "Fractions in Disguise",
+    "topic": "c08.percentages"
+  },
+  "display_label": "A price changes from ₹780 to ₹741. What is the percentage decrease? (type it with the % sign)",
+  "given": {},
+  "final_answer": {
+    "expr": "1/20"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1/20"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

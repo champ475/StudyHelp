@@ -218,16 +218,25 @@ def _proportional(d1: Any, d2: Any) -> sympy.Expr | None:
     return sympy.nsimplify(ratio, rational=True)
 
 
-def _solution_set(d: Any, op: str, var: Any) -> Any | None:
+DOMAINS: dict[str, Any] = {
+    "real": sympy.S.Reals,
+    "positive": sympy.Interval.open(0, sympy.oo),
+    "nonnegative": sympy.Interval(0, sympy.oo),
+}
+"""Where the unknown lives. `positive` is for lengths, counts and rates:
+there `c² = 100` and `c = 10` have the same solutions (D101)."""
+
+
+def _solution_set(d: Any, op: str, var: Any, domain: Any = sympy.S.Reals) -> Any | None:
     try:
         if op == "=":
-            result = sympy.solveset(sympy.Eq(d, 0), var, domain=sympy.S.Reals)
+            result = sympy.solveset(sympy.Eq(d, 0), var, domain=domain)
         elif op == "!=":
-            result = sympy.solveset(sympy.Ne(d, 0), var, domain=sympy.S.Reals)
+            result = sympy.solveset(sympy.Ne(d, 0), var, domain=domain)
         elif op == "<":
-            result = sympy.solveset(sympy.Lt(d, 0), var, domain=sympy.S.Reals)
+            result = sympy.solveset(sympy.Lt(d, 0), var, domain=domain)
         else:
-            result = sympy.solveset(sympy.Le(d, 0), var, domain=sympy.S.Reals)
+            result = sympy.solveset(sympy.Le(d, 0), var, domain=domain)
     except (NotImplementedError, TypeError, ValueError, ArithmeticError, RecursionError):
         return None
     if isinstance(result, sympy.ConditionSet):
@@ -259,9 +268,13 @@ def _sets_equal(s1: Any, s2: Any) -> Verdict:
     return Verdict.UNDECIDED
 
 
-def relations_equivalent(a: RelationValue, b: RelationValue) -> Equivalence:
-    """Same solution set (over the reals). A valid algebraic transform of
-    an equation/inequality is exactly a solution-set-preserving one."""
+def relations_equivalent(
+    a: RelationValue, b: RelationValue, *, domain: str | None = None
+) -> Equivalence:
+    """Same solution set (over `domain`, default the reals). A valid
+    algebraic transform of an equation/inequality is exactly a
+    solution-set-preserving one."""
+    domain_set = DOMAINS[domain or "real"]
     try:
         d1, op1 = _normalized(a)
         d2, op2 = _normalized(b)
@@ -287,8 +300,8 @@ def relations_equivalent(a: RelationValue, b: RelationValue) -> Equivalence:
     if len(symbols) > 1:
         return Equivalence(Verdict.UNDECIDED, "undecided:multivariate")
     var = symbols[0]
-    s1 = _solution_set(d1, op1, var)
-    s2 = _solution_set(d2, op2, var)
+    s1 = _solution_set(d1, op1, var, domain_set)
+    s2 = _solution_set(d2, op2, var, domain_set)
     if s1 is None or s2 is None:
         return Equivalence(Verdict.UNDECIDED, "undecided:solver")
     verdict = _sets_equal(s1, s2)

@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.exponents.laws",
+  "generator": "exponent_law",
+  "count": 10,
+  "seed": 811,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "params": {}
+}

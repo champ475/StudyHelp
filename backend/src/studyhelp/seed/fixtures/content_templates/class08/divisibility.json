@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.divisibility",
+  "generator": "divisibility",
+  "count": 8,
+  "seed": 841,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 5,
+    "chapter_title": "Number Play",
+    "topic": "c08.divisibility"
+  },
+  "params": {}
+}

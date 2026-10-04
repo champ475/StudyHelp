@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.percentages.of-005",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 8,
+    "chapter_title": "Fractions in Disguise",
+    "topic": "c08.percentages"
+  },
+  "display_label": "Find 10% of 460",
+  "given": {
+    "start": "10/100 * 460"
+  },
+  "final_answer": {
+    "expr": "46"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "46"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

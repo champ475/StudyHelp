@@ -7,6 +7,11 @@ from studyhelp.mathexpr.forms import failed_forms, parse_form
 @pytest.mark.parametrize(
     ("text", "form", "expected"),
     [
+        ("2^11", "single_power", True),
+        ("a^-3", "single_power", True),
+        ("2048", "single_power", False),
+        ("2^5 * 2^6", "single_power", False),
+        ("(2^3)^4", "single_power", False),
         ("4/6", "reduced_fraction", False),
         ("2/3", "reduced_fraction", True),
         ("-2/3", "reduced_fraction", True),

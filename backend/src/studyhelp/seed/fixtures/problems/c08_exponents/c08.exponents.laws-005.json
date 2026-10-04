@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.exponents.laws-005",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "display_label": "Write 5^5 × 5^3 as a single power of 5",
+  "given": {
+    "start": "5^5 * 5^3"
+  },
+  "final_answer": {
+    "expr": "5^8"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "5^8"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "single_power"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

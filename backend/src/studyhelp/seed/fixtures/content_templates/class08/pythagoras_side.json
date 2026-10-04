@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.pythagoras.side",
+  "generator": "pythagoras",
+  "count": 8,
+  "seed": 881,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 9,
+    "chapter_title": "The Baudhayana-Pythagoras Theorem",
+    "topic": "c08.pythagoras"
+  },
+  "params": {}
+}

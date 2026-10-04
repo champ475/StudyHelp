@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.polyhedra-006",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 11,
+    "chapter_title": "Exploring Some Geometric Themes",
+    "topic": "c08.polyhedra"
+  },
+  "display_label": "A pentagonal prism has 7 faces and 15 edges. Use F + V − E = 2 to find the number of vertices, x.",
+  "given": {
+    "start": "7 + x - 15 = 2"
+  },
+  "final_answer": {
+    "expr": "x = 10"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 10"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

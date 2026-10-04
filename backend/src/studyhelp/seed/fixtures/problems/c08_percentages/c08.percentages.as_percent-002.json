@@ -1,0 +1,29 @@
+{
+  "problem_id": "c08.percentages.as_percent-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 8,
+    "chapter_title": "Fractions in Disguise",
+    "topic": "c08.percentages"
+  },
+  "display_label": "Write 7/20 as a percentage (type it with the % sign)",
+  "given": {},
+  "final_answer": {
+    "expr": "7/20"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "7/20"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

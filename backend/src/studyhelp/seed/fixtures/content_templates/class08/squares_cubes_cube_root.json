@@ -1,0 +1,15 @@
+{
+  "template_id": "c08.squares_cubes.cube_root",
+  "generator": "square_root",
+  "count": 4,
+  "seed": 802,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 1,
+    "chapter_title": "A Square and A Cube",
+    "topic": "c08.squares_cubes"
+  },
+  "params": {
+    "cube": true
+  }
+}

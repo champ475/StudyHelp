@@ -1,0 +1,29 @@
+{
+  "problem_id": "c08.exponents.standard_form-004",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "display_label": "7200000000 = 7.2 × 10ⁿ. What is n?",
+  "given": {},
+  "final_answer": {
+    "expr": "9"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "9"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

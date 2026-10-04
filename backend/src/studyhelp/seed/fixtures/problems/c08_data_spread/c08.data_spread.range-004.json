@@ -1,0 +1,45 @@
+{
+  "problem_id": "c08.data_spread.range-004",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 12,
+    "chapter_title": "Tales by Dots and Lines",
+    "topic": "c08.data_spread"
+  },
+  "display_label": "Find the range of: 72, 38, 13, 46, 97, 28, 61",
+  "given": {},
+  "final_answer": {
+    "expr": "84"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "97 - 13"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "84"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

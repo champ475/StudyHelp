@@ -1082,3 +1082,46 @@ Also fixed: `evaluate_arithmetic` used `eval` on its own templates. It now evalu
 - New: `content/library/{numbers7,algebra7}.py`, `content/classes/c07.py`.
 - Changed: `mathexpr/{forms,text_parser}.py`, `classification/malrules/transforms.py`.
 - Fixtures and the Class 7 RAG corpus/index generated.
+
+### D101 — Class 8 (Ganita Prakash Parts 1–2) built; equation domains; percentages in leakage and input (2026-10-04)
+**Class 8 audit** (14 chapters; Part 2's chapters are numbered 1–7 in the book and 8–14 here, following Part 1, as in D100):
+
+| Ch | Title | Treatment | What's built |
+|---|---|---|---|
+| 1 | A Square and A Cube | full_step | square and cube roots (`integer` form); perfect-square choice |
+| 2 | Power Play | full_step | product/quotient/power laws with a new `single_power` answer form; standard form asks for the exponent n; new `power_of_power_added` malrule plus the shared exponents-multiplied one |
+| 3 | A Story of Numbers | answer_check | Roman numerals, place value, binary |
+| 4 | Quadrilaterals | full_step | fourth angle from the 360° sum; properties bank (class inclusion) |
+| 5 | Number Play | answer_check | divisibility by 3, 4, 6, 8, 9, 11 |
+| 6 | We Distribute, Yet Things Multiply | full_step | expand binomial products and (x + a)²; square-of-sum malrule |
+| 7 | Proportional Reasoning-1 | full_step | unitary method (working line → answer); ratio in simplest form |
+| 8 | Fractions in Disguise | full_step | percentage of, as a percentage, percentage change |
+| 9 | The Baudhayana-Pythagoras Theorem | full_step | `c² = a² + b²` → `c² = N` → `c = v` over the positive domain; triple check |
+| 10 | Proportional Reasoning-2 | full_step | inverse proportion |
+| 11 | Exploring Some Geometric Themes | answer_check | Euler's formula F + V − E = 2 (fractals are drawn on paper) |
+| 12 | Tales by Dots and Lines | full_step | range and mean |
+| 13 | Algebra Play | full_step | unknown on both sides; transpose malrule |
+| 14 | Area | full_step | parallelogram, triangle, trapezium |
+
+**Result:** 140 problems, 14 skills, 21 misconceptions, 6 topic malrules, RAG corpus and index (no chapter tripped the garble gate).
+
+**Equation domains (new `StepCheckSpec.domain`: unset = reals, `positive`, `nonnegative`).**
+- **Problem:** over the reals, `c² = 100` has solutions {−10, 10}, so `c = 10` is *not* solution-set-preserving and the engine rejected the correct Pythagoras step.
+- **Decision:** a step can declare where its unknown lives. `relations_equivalent`/`is_valid_transform` solve over that set, and the intermediate-line check uses the domain of the frontier node that allows intermediates. The field is optional (None = reals), so existing fixtures are byte-identical.
+- **Rejected alternatives:**
+  - accepting any root that is a *subset* of the reals solution set — this would also accept `c = −10`;
+  - a special "take the positive root" transform — too narrow, since speeds, counts and rates need the same thing at Classes 9–12.
+- `c = −10` is still rejected under `positive`.
+
+**Percentages.**
+- **Input:** the pinned Compute Engine (0.147.0) sends `40\%` as the number `0.4`, already divided by 100. This is now pinned in the shared contract fixture. A percentage answer is therefore authored as the fraction it denotes (`numeric_value` 2/5), and the hint tells the student to type the % sign; typing 40 without % is wrong.
+- **Leakage:** `extract_numbers` reads "40%", "40\%" and "40 percent" as 2/5, so a tutor draft saying "it's 40%" is caught for a protected 2/5.
+
+**Also:**
+- `build_content.py` now fails on an unknown prerequisite skill. Before, only the DB loader caught it.
+- The `single_power` form: one integer or letter base to one integer exponent. `2048` for `2^5 × 2^6` is a true intermediate line but doesn't finish the problem.
+
+**Affects:**
+- New: `content/library/class8.py`, `content/classes/c08.py`.
+- Changed: `mathexpr/{equivalence,forms}.py`, `schemas/step_schema.py`, `verification/engine/{matching,verifier,validation}.py`, `dialogue/math_leakage.py`, `classification/malrules/transforms.py`, `scripts/build_content.py`.
+- Fixtures and the Class 8 RAG corpus/index generated.

@@ -108,5 +108,8 @@
  "\\cos(\\omega t+\\phi)": "cos(omega*t + phi)",
  "\\alpha+\\beta=90^\\circ": "alpha + beta = 90°",
  "\\angle A=60^\\circ": "∠A = 60°",
- "\\tan^{-1}(1)": "arctan(1)"
+ "\\tan^{-1}(1)": "arctan(1)",
+ "40\\%": "0.4",
+ "12.5\\%": "0.125",
+ "x=40\\%": "x = 0.4"
 }

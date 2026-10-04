@@ -1,0 +1,108 @@
+{
+  "ncert_class": 8,
+  "edition_id": "ncert.c08.ganita_prakash.2025",
+  "citation_prefix": "NCERT Ganita Prakash Class 8",
+  "textbook_subdir": "class08",
+  "chapters": {
+    "1": {
+      "title": "A Square and A Cube",
+      "file": "hegp101.pdf"
+    },
+    "2": {
+      "title": "Power Play",
+      "file": "hegp102.pdf"
+    },
+    "3": {
+      "title": "A Story of Numbers",
+      "file": "hegp103.pdf"
+    },
+    "4": {
+      "title": "Quadrilaterals",
+      "file": "hegp104.pdf"
+    },
+    "5": {
+      "title": "Number Play",
+      "file": "hegp105.pdf"
+    },
+    "6": {
+      "title": "We Distribute, Yet Things Multiply",
+      "file": "hegp106.pdf"
+    },
+    "7": {
+      "title": "Proportional Reasoning-1",
+      "file": "hegp107.pdf"
+    },
+    "8": {
+      "title": "Fractions in Disguise",
+      "file": "hegp201.pdf"
+    },
+    "9": {
+      "title": "The Baudhayana-Pythagoras Theorem",
+      "file": "hegp202.pdf"
+    },
+    "10": {
+      "title": "Proportional Reasoning-2",
+      "file": "hegp203.pdf"
+    },
+    "11": {
+      "title": "Exploring Some Geometric Themes",
+      "file": "hegp204.pdf"
+    },
+    "12": {
+      "title": "Tales by Dots and Lines",
+      "file": "hegp205.pdf"
+    },
+    "13": {
+      "title": "Algebra Play",
+      "file": "hegp206.pdf"
+    },
+    "14": {
+      "title": "Area",
+      "file": "hegp207.pdf"
+    }
+  },
+  "topics": {
+    "c08.squares_cubes": [
+      1
+    ],
+    "c08.exponents": [
+      2
+    ],
+    "c08.number_systems": [
+      3
+    ],
+    "c08.quadrilaterals": [
+      4
+    ],
+    "c08.divisibility": [
+      5
+    ],
+    "c08.algebraic_products": [
+      6
+    ],
+    "c08.direct_proportion": [
+      7
+    ],
+    "c08.percentages": [
+      8
+    ],
+    "c08.pythagoras": [
+      9
+    ],
+    "c08.inverse_proportion": [
+      10
+    ],
+    "c08.polyhedra": [
+      11
+    ],
+    "c08.data_spread": [
+      12
+    ],
+    "c08.linear_equations": [
+      13
+    ],
+    "c08.area": [
+      14
+    ]
+  }
+}

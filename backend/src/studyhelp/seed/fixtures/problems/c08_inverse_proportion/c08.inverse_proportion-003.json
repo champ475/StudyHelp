@@ -1,0 +1,45 @@
+{
+  "problem_id": "c08.inverse_proportion-003",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 10,
+    "chapter_title": "Proportional Reasoning-2",
+    "topic": "c08.inverse_proportion"
+  },
+  "display_label": "4 workers build a wall in 4 days. How many days would 2 workers take, working at the same rate?",
+  "given": {},
+  "final_answer": {
+    "expr": "8"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "4 * 4 / 2"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "8"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

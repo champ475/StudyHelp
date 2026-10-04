@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.polyhedra",
+  "generator": "euler_formula",
+  "count": 6,
+  "seed": 901,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 11,
+    "chapter_title": "Exploring Some Geometric Themes",
+    "topic": "c08.polyhedra"
+  },
+  "params": {}
+}

@@ -1,0 +1,35 @@
+{
+  "problem_id": "c08.quadrilaterals.properties-003",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 4,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c08.quadrilaterals"
+  },
+  "display_label": "Which quadrilateral has all sides equal but its angles need not be right angles?",
+  "given": {},
+  "final_answer": {
+    "answer": "rhombus"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "rhombus"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "rectangle",
+          "rhombus",
+          "trapezium",
+          "kite"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

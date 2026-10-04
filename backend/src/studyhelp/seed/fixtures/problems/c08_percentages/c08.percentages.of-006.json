@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.percentages.of-006",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 8,
+    "chapter_title": "Fractions in Disguise",
+    "topic": "c08.percentages"
+  },
+  "display_label": "Find 20% of 500",
+  "given": {
+    "start": "20/100 * 500"
+  },
+  "final_answer": {
+    "expr": "100"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "100"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

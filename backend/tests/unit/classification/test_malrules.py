@@ -195,3 +195,13 @@ def test_shared_step_type_name_no_longer_crosses_topics() -> None:
         match_buggy_rule("write_final_answer", correct, student, topic="subtraction_with_borrowing")
         is None
     )
+
+
+def test_class8_power_of_power_malrule_is_topic_scoped() -> None:
+    """(x^a)^b → x^(a+b) (D101): fires for Class 8 Power Play only."""
+    args = {"kind": "expression", "base": _v("(2^3)^4"), "correct": _v("2^12")}
+    match = match_malrule(topic="c08.exponents", student=_v("2^7"), **args)
+    assert match is not None
+    assert match.spec.bug_code == "C08-exponents-power_of_power_added"
+    assert match_malrule(topic="c08.exponents", student=_v("2^12"), **args) is None
+    assert match_malrule(topic="c07.any", student=_v("2^7"), **args) is None

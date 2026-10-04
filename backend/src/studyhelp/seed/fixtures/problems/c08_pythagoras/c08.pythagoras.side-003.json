@@ -1,0 +1,50 @@
+{
+  "problem_id": "c08.pythagoras.side-003",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 9,
+    "chapter_title": "The Baudhayana-Pythagoras Theorem",
+    "topic": "c08.pythagoras"
+  },
+  "display_label": "A right triangle has hypotenuse 10 cm and one leg 6 cm. Find the other leg b (in cm).",
+  "given": {
+    "start": "6^2 + b^2 = 10^2"
+  },
+  "final_answer": {
+    "expr": "b = 8"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "b^2 = 64"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "b = 8"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:b",
+          "integer"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,29 @@
+{
+  "problem_id": "c08.quadrilaterals.properties-004",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 4,
+    "chapter_title": "Quadrilaterals",
+    "topic": "c08.quadrilaterals"
+  },
+  "display_label": "In a parallelogram, one angle is 70°. What is the angle next to it (in degrees)?",
+  "given": {},
+  "final_answer": {
+    "expr": "110"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "110"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

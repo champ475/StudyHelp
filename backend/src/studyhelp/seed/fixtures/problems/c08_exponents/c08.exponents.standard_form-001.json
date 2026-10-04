@@ -1,0 +1,29 @@
+{
+  "problem_id": "c08.exponents.standard_form-001",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "display_label": "1500000 = 1.5 × 10ⁿ. What is n?",
+  "given": {},
+  "final_answer": {
+    "expr": "6"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "6"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.pythagoras.triple",
+  "generator": "pythagorean_triple_check",
+  "count": 4,
+  "seed": 882,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 9,
+    "chapter_title": "The Baudhayana-Pythagoras Theorem",
+    "topic": "c08.pythagoras"
+  },
+  "params": {}
+}

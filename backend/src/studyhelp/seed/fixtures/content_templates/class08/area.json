@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.area",
+  "generator": "quadrilateral_area",
+  "count": 8,
+  "seed": 931,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 14,
+    "chapter_title": "Area",
+    "topic": "c08.area"
+  },
+  "params": {}
+}

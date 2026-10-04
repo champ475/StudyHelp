@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.squares_cubes.perfect_square",
+  "generator": "perfect_square_check",
+  "count": 4,
+  "seed": 803,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 1,
+    "chapter_title": "A Square and A Cube",
+    "topic": "c08.squares_cubes"
+  },
+  "params": {}
+}

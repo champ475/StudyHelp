@@ -1,0 +1,242 @@
+{
+  "id": "ncert.c08.ganita_prakash.2025",
+  "board": "cbse",
+  "ncert_class": 8,
+  "title": "Ganita Prakash (Class 8, Parts 1–2)",
+  "book_codes": [
+    "hegp1",
+    "hegp2"
+  ],
+  "first_session": "2025-26",
+  "is_current": true,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "A Square and A Cube",
+      "treatment": "full_step"
+    },
+    {
+      "number": 2,
+      "title": "Power Play",
+      "treatment": "full_step"
+    },
+    {
+      "number": 3,
+      "title": "A Story of Numbers",
+      "treatment": "answer_check",
+      "notes": "Number systems (Roman, Egyptian, place value) are read and written, not worked step by step."
+    },
+    {
+      "number": 4,
+      "title": "Quadrilaterals",
+      "treatment": "full_step"
+    },
+    {
+      "number": 5,
+      "title": "Number Play",
+      "treatment": "answer_check"
+    },
+    {
+      "number": 6,
+      "title": "We Distribute, Yet Things Multiply",
+      "treatment": "full_step"
+    },
+    {
+      "number": 7,
+      "title": "Proportional Reasoning-1",
+      "treatment": "full_step"
+    },
+    {
+      "number": 8,
+      "title": "Fractions in Disguise",
+      "treatment": "full_step"
+    },
+    {
+      "number": 9,
+      "title": "The Baudhayana-Pythagoras Theorem",
+      "treatment": "full_step"
+    },
+    {
+      "number": 10,
+      "title": "Proportional Reasoning-2",
+      "treatment": "full_step"
+    },
+    {
+      "number": 11,
+      "title": "Exploring Some Geometric Themes",
+      "treatment": "answer_check",
+      "notes": "Fractals are drawn on paper; the polyhedra facts (Euler's formula) are checked."
+    },
+    {
+      "number": 12,
+      "title": "Tales by Dots and Lines",
+      "treatment": "full_step"
+    },
+    {
+      "number": 13,
+      "title": "Algebra Play",
+      "treatment": "full_step"
+    },
+    {
+      "number": 14,
+      "title": "Area",
+      "treatment": "full_step"
+    }
+  ],
+  "skills": [
+    {
+      "id": "c08.squares_cubes",
+      "topic": "c08.squares_cubes",
+      "title": "Squares, cubes and their roots",
+      "chapters": [
+        1
+      ],
+      "prerequisites": [
+        "c06.prime_time"
+      ]
+    },
+    {
+      "id": "c08.exponents",
+      "topic": "c08.exponents",
+      "title": "Exponent laws and standard form",
+      "chapters": [
+        2
+      ],
+      "prerequisites": [
+        "c08.squares_cubes"
+      ]
+    },
+    {
+      "id": "c08.number_systems",
+      "topic": "c08.number_systems",
+      "title": "Number systems through history",
+      "chapters": [
+        3
+      ],
+      "prerequisites": [
+        "c07.large_numbers"
+      ]
+    },
+    {
+      "id": "c08.quadrilaterals",
+      "topic": "c08.quadrilaterals",
+      "title": "Angles and properties of quadrilaterals",
+      "chapters": [
+        4
+      ],
+      "prerequisites": [
+        "c07.triangles"
+      ]
+    },
+    {
+      "id": "c08.divisibility",
+      "topic": "c08.divisibility",
+      "title": "Divisibility reasoning",
+      "chapters": [
+        5
+      ],
+      "prerequisites": [
+        "c06.prime_time"
+      ]
+    },
+    {
+      "id": "c08.algebraic_products",
+      "topic": "c08.algebraic_products",
+      "title": "Multiplying expressions and the identities",
+      "chapters": [
+        6
+      ],
+      "prerequisites": [
+        "c07.letter_numbers"
+      ]
+    },
+    {
+      "id": "c08.direct_proportion",
+      "topic": "c08.direct_proportion",
+      "title": "Ratios, unitary method and direct proportion",
+      "chapters": [
+        7
+      ],
+      "prerequisites": [
+        "c07.fraction_mul_div"
+      ]
+    },
+    {
+      "id": "c08.percentages",
+      "topic": "c08.percentages",
+      "title": "Percentages as fractions",
+      "chapters": [
+        8
+      ],
+      "prerequisites": [
+        "c07.fraction_mul_div"
+      ]
+    },
+    {
+      "id": "c08.pythagoras",
+      "topic": "c08.pythagoras",
+      "title": "The Baudhayana-Pythagoras theorem",
+      "chapters": [
+        9
+      ],
+      "prerequisites": [
+        "c08.squares_cubes"
+      ]
+    },
+    {
+      "id": "c08.inverse_proportion",
+      "topic": "c08.inverse_proportion",
+      "title": "Inverse proportion",
+      "chapters": [
+        10
+      ],
+      "prerequisites": [
+        "c08.direct_proportion"
+      ]
+    },
+    {
+      "id": "c08.polyhedra",
+      "topic": "c08.polyhedra",
+      "title": "Faces, vertices and edges (Euler's formula)",
+      "chapters": [
+        11
+      ],
+      "prerequisites": [
+        "c07.tilings"
+      ]
+    },
+    {
+      "id": "c08.data_spread",
+      "topic": "c08.data_spread",
+      "title": "Mean, median and range",
+      "chapters": [
+        12
+      ],
+      "prerequisites": [
+        "c07.averages"
+      ]
+    },
+    {
+      "id": "c08.linear_equations",
+      "topic": "c08.linear_equations",
+      "title": "Equations with the unknown on both sides",
+      "chapters": [
+        13
+      ],
+      "prerequisites": [
+        "c07.linear_equations"
+      ]
+    },
+    {
+      "id": "c08.area",
+      "topic": "c08.area",
+      "title": "Area of parallelograms, triangles and trapeziums",
+      "chapters": [
+        14
+      ],
+      "prerequisites": [
+        "c06.perimeter_area"
+      ]
+    }
+  ]
+}

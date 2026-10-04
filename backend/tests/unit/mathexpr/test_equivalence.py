@@ -4,6 +4,7 @@ from studyhelp.mathexpr import (
     Verdict,
     parse_text,
     relation_sides_match,
+    relations_equivalent,
     values_equivalent,
 )
 from studyhelp.mathexpr.values import RelationValue
@@ -78,3 +79,24 @@ def test_verdicts_are_reproducible() -> None:
         values_equivalent(parse_text("x^3 - x"), parse_text("x(x-1)(x+1)")) for _ in range(5)
     }
     assert len(results) == 1
+
+
+@pytest.mark.parametrize(
+    ("domain", "expected"),
+    [
+        ("real", Verdict.NOT_EQUIVALENT),
+        ("positive", Verdict.EQUIVALENT),
+        ("nonnegative", Verdict.EQUIVALENT),
+    ],
+)
+def test_equation_domain_decides_square_roots(domain: str, expected: Verdict) -> None:
+    """A length is positive, so c² = 100 → c = 10 is a valid step (D101)."""
+    a, b = parse_text("c^2 = 100"), parse_text("c = 10")
+    assert isinstance(a, RelationValue) and isinstance(b, RelationValue)
+    assert relations_equivalent(a, b, domain=domain).verdict == expected
+
+
+def test_positive_domain_still_rejects_the_negative_root() -> None:
+    a, b = parse_text("c^2 = 100"), parse_text("c = -10")
+    assert isinstance(a, RelationValue) and isinstance(b, RelationValue)
+    assert relations_equivalent(a, b, domain="positive").verdict == Verdict.NOT_EQUIVALENT

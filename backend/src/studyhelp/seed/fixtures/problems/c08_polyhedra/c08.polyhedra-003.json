@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.polyhedra-003",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 11,
+    "chapter_title": "Exploring Some Geometric Themes",
+    "topic": "c08.polyhedra"
+  },
+  "display_label": "A tetrahedron has 4 vertices and 6 edges. Use F + V − E = 2 to find the number of faces, x.",
+  "given": {
+    "start": "x + 4 - 6 = 2"
+  },
+  "final_answer": {
+    "expr": "x = 4"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 4"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

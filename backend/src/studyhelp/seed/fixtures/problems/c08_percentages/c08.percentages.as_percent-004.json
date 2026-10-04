@@ -1,0 +1,29 @@
+{
+  "problem_id": "c08.percentages.as_percent-004",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 8,
+    "chapter_title": "Fractions in Disguise",
+    "topic": "c08.percentages"
+  },
+  "display_label": "Write 1/4 as a percentage (type it with the % sign)",
+  "given": {},
+  "final_answer": {
+    "expr": "1/4"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1/4"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

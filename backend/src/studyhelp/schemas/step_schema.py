@@ -79,6 +79,10 @@ class StepCheckSpec(BaseModel):
     (e.g. 0.005 for "correct to 2 decimal places"). `None` = exact."""
     choices: list[str] | None = None
     """`choice` only: the options shown to the student (visible, not secret)."""
+    domain: Literal["real", "positive", "nonnegative"] | None = None
+    """Where the unknown lives, for equation/inequality solution sets
+    (unset = the reals) — a length is `positive`, so `c^2 = 100` →
+    `c = 10` is a valid step (D101)."""
 
     def accepts_intermediate(self) -> bool:
         if self.allow_intermediate is not None:

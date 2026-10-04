@@ -6,7 +6,7 @@ For each `content/classes/cNN.py` spec:
   2. expand its templates into problem fixtures (CAS-validated),
   3. cross-check: every problem node's step type and every misconception's
      step type is declared by its topic; every malrule names a known
-     transform and misconception.
+     transform and misconception; every prerequisite is a known skill.
 Files a spec no longer produces are removed (or reported with --check).
 
 Run from `backend/`:  python scripts/build_content.py [--class 7] [--check]
@@ -40,6 +40,14 @@ def _class_outputs(spec: ClassSpec) -> dict[Path, str]:
                 raise SystemExit(f"{topic.slug}.{r.key}: unknown transform {r.transform}")
             if r.misconception not in known:
                 raise SystemExit(f"{topic.slug}.{r.key}: unknown misconception {r.misconception}")
+
+    known_skills = {other.topic_id(t.slug) for other in CLASSES.values() for t in other.topics}
+    for path in (FIXTURES / "curriculum").glob("class*.json"):
+        known_skills |= {s["id"] for s in json.loads(path.read_text(encoding="utf-8"))["skills"]}
+    for topic in spec.topics:
+        unknown = [p for p in topic.prerequisites if p not in known_skills]
+        if unknown:
+            raise SystemExit(f"{topic.slug}: unknown prerequisites {unknown}")
 
     nn = f"{spec.ncert_class:02d}"
     for rel, text in emit_class(spec).items():

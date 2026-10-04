@@ -1,0 +1,45 @@
+{
+  "problem_id": "c08.direct_proportion.unitary-005",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 7,
+    "chapter_title": "Proportional Reasoning-1",
+    "topic": "c08.direct_proportion"
+  },
+  "display_label": "3 metres of cloth cost ₹69. How much do 14 metres of cloth cost (in ₹)?",
+  "given": {},
+  "final_answer": {
+    "expr": "322"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "69/3 * 14"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "322"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

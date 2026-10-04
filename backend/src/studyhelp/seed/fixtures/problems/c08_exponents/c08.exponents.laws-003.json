@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.exponents.laws-003",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 2,
+    "chapter_title": "Power Play",
+    "topic": "c08.exponents"
+  },
+  "display_label": "Write m^9 ÷ m^6 as a single power of m",
+  "given": {
+    "start": "m^9 / m^6"
+  },
+  "final_answer": {
+    "expr": "m^3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "m^3"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "single_power"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

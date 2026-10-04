@@ -271,8 +271,21 @@ def _is_prime_factorization(value: MathValue, _arg: str | None) -> bool:
     return True
 
 
+def _is_single_power(value: MathValue, _arg: str | None) -> bool:
+    """`2^11` or `a^-3`: one base (a number or a letter) to one integer
+    power — the answer form of the Class 8 exponent laws ("Power Play"),
+    so neither `2^5 × 2^6` nor its value 2048 counts (D101)."""
+    expr = _target(value)
+    return (
+        isinstance(expr, sympy.Pow)
+        and isinstance(expr.base, sympy.Integer | sympy.Symbol)
+        and isinstance(expr.exp, sympy.Integer)
+    )
+
+
 FORM_CHECKS: dict[str, Callable[[MathValue, str | None], bool]] = {
     "number": _is_number,
+    "single_power": _is_single_power,
     "prime_factorization": _is_prime_factorization,
     "common_denominator": _is_common_denominator,
     "fraction_product": _is_fraction_product,

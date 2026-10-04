@@ -1,0 +1,47 @@
+{
+  "problem_id": "c08.linear_equations-004",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 13,
+    "chapter_title": "Algebra Play",
+    "topic": "c08.linear_equations"
+  },
+  "display_label": "Solve 3x + 12 = 5x - 6",
+  "given": {
+    "start": "3x + 12 = 5x - 6"
+  },
+  "final_answer": {
+    "expr": "x = 9"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "-2x = -18"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 9"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

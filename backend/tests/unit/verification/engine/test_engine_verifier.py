@@ -152,7 +152,7 @@ def test_undecidable_maths_passes_through(monkeypatch: pytest.MonkeyPatch) -> No
     monkeypatch.setattr(
         verifier,
         "is_valid_transform",
-        lambda value, base: Equivalence(Verdict.UNDECIDED, "undecided:test"),
+        lambda value, base, **_: Equivalence(Verdict.UNDECIDED, "undecided:test"),
     )
     result = V.verify_step(state(LINEAR), line("2x = 10"))
     assert result.is_valid

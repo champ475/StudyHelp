@@ -1,0 +1,34 @@
+{
+  "problem_id": "c08.algebraic_products-004",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 6,
+    "chapter_title": "We Distribute, Yet Things Multiply",
+    "topic": "c08.algebraic_products"
+  },
+  "display_label": "Expand (x + 5)(4x + 7)",
+  "given": {
+    "start": "(x + 5)(4x + 7)"
+  },
+  "final_answer": {
+    "expr": "4x^2 + 27x + 35"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "4x^2 + 27x + 35"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

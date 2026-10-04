@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.squares_cubes.perfect_square-001",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 1,
+    "chapter_title": "A Square and A Cube",
+    "topic": "c08.squares_cubes"
+  },
+  "display_label": "Is 272 a perfect square?",
+  "given": {},
+  "final_answer": {
+    "answer": "no"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "no"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

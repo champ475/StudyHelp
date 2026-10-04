@@ -1,0 +1,33 @@
+{
+  "problem_id": "c08.squares_cubes.square_root-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 1,
+    "chapter_title": "A Square and A Cube",
+    "topic": "c08.squares_cubes"
+  },
+  "display_label": "Find the square root of 576",
+  "given": {
+    "start": "sqrt(576)"
+  },
+  "final_answer": {
+    "expr": "24"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "24"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

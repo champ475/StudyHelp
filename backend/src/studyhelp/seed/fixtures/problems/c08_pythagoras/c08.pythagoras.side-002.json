@@ -1,0 +1,50 @@
+{
+  "problem_id": "c08.pythagoras.side-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 9,
+    "chapter_title": "The Baudhayana-Pythagoras Theorem",
+    "topic": "c08.pythagoras"
+  },
+  "display_label": "A right triangle has hypotenuse 29 cm and one leg 20 cm. Find the other leg b (in cm).",
+  "given": {
+    "start": "20^2 + b^2 = 29^2"
+  },
+  "final_answer": {
+    "expr": "b = 21"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "b^2 = 441"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "b = 21"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:b",
+          "integer"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

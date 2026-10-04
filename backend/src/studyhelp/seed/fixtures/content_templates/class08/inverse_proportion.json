@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.inverse_proportion",
+  "generator": "inverse_proportion",
+  "count": 6,
+  "seed": 891,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 10,
+    "chapter_title": "Proportional Reasoning-2",
+    "topic": "c08.inverse_proportion"
+  },
+  "params": {}
+}

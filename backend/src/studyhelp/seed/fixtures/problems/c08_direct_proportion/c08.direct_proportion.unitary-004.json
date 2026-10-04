@@ -1,0 +1,45 @@
+{
+  "problem_id": "c08.direct_proportion.unitary-004",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 7,
+    "chapter_title": "Proportional Reasoning-1",
+    "topic": "c08.direct_proportion"
+  },
+  "display_label": "7 notebooks cost ₹371. How much do 8 notebooks cost (in ₹)?",
+  "given": {},
+  "final_answer": {
+    "expr": "424"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "371/7 * 8"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "424"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

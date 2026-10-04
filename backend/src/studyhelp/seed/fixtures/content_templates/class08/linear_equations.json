@@ -1,0 +1,13 @@
+{
+  "template_id": "c08.linear_equations",
+  "generator": "linear_equation_both_sides",
+  "count": 8,
+  "seed": 921,
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 13,
+    "chapter_title": "Algebra Play",
+    "topic": "c08.linear_equations"
+  },
+  "params": {}
+}

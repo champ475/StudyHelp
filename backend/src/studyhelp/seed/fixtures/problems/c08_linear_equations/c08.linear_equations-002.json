@@ -1,0 +1,47 @@
+{
+  "problem_id": "c08.linear_equations-002",
+  "ncert_ref": {
+    "class": 8,
+    "chapter": 13,
+    "chapter_title": "Algebra Play",
+    "topic": "c08.linear_equations"
+  },
+  "display_label": "Solve 2x + 5 = 4x + 11",
+  "given": {
+    "start": "2x + 5 = 4x + 11"
+  },
+  "final_answer": {
+    "expr": "x = -3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "-2x = 6"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = -3"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}
