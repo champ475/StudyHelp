@@ -1,6 +1,6 @@
 {
  "compute_engine": "0.147.0",
- "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97). Percentages arrive already divided by 100 (ARCHITECTURE.md D101). Geometry notation for structured proofs (ARCHITECTURE.md D102).",
+ "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97). Percentages arrive already divided by 100 (ARCHITECTURE.md D101). Geometry notation for structured proofs (ARCHITECTURE.md D102). The typed i is the imaginary unit (ARCHITECTURE.md D105).",
  "samples": [
   {
    "latex": "2x+3=7",
@@ -1081,6 +1081,64 @@
       "D"
      ]
     ]
+   ]
+  },
+  {
+   "latex": "3i",
+   "mathjson": [
+    "InvisibleOperator",
+    3,
+    "i"
+   ]
+  },
+  {
+   "latex": "2+3i",
+   "mathjson": [
+    "Add",
+    2,
+    [
+     "InvisibleOperator",
+     3,
+     "i"
+    ]
+   ]
+  },
+  {
+   "latex": "2-i",
+   "mathjson": [
+    "Subtract",
+    2,
+    "i"
+   ]
+  },
+  {
+   "latex": "\\left|3+4i\\right|",
+   "mathjson": [
+    "Abs",
+    [
+     "Add",
+     3,
+     [
+      "InvisibleOperator",
+      4,
+      "i"
+     ]
+    ]
+   ]
+  },
+  {
+   "latex": "\\binom{8}{3}",
+   "mathjson": [
+    "Binomial",
+    8,
+    3
+   ]
+  },
+  {
+   "latex": "8!",
+   "mathjson": [
+    "Factorial",
+    8
    ]
   }
  ]

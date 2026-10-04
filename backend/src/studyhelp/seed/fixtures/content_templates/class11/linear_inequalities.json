@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.linear_inequalities",
+  "generator": "linear_inequality",
+  "count": 8,
+  "seed": 1441,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 5,
+    "chapter_title": "Linear Inequalities",
+    "topic": "c11.linear_inequalities"
+  },
+  "params": {}
+}

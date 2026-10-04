@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.straight_lines.distance-001",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 9,
+    "chapter_title": "Straight Lines",
+    "topic": "c11.straight_lines"
+  },
+  "display_label": "Find the distance of the point (-2, 1) from the line 3x - 4y - 7 = 0.",
+  "given": {},
+  "final_answer": {
+    "expr": "17/5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "abs(3*(-2) + -4*1 + (-7))/sqrt(3^2 + (-4)^2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "17/5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

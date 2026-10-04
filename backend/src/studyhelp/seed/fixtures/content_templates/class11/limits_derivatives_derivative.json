@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.limits_derivatives.derivative",
+  "generator": "derivative",
+  "count": 8,
+  "seed": 1512,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 12,
+    "chapter_title": "Limits and Derivatives",
+    "topic": "c11.limits_derivatives"
+  },
+  "params": {}
+}

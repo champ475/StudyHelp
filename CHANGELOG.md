@@ -867,3 +867,20 @@ See ARCHITECTURE.md D96 for the design rationale.
 | Frontend | 173 passed |
 | ruff / mypy | clean |
 | `build_content --check` | clean |
+
+## 2026-10-04 — Class 11 (rationalised Mathematics) built (D105)
+
+- **Content:** 14 chapters, 129 problems, 14 skills. RAG corpus and index built for all chapters.
+- **Complex numbers:** a typed `i` is now the imaginary unit (it was a real variable). New `complex_standard` (a + bi) form.
+- **Fixes:**
+  - `simplest_exact` no longer accepts a degree count as a radian answer, and accepts negated fractions;
+  - `solved_for` works for inequalities.
+- **Tests:**
+
+| Suite | Result |
+|---|---|
+| Unit + golden | 3804 passed |
+| Integration | 30 passed |
+| Frontend contract | passing |
+| ruff / mypy | clean |
+| `build_content --check` | clean |

@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.statistics",
+  "generator": "variance",
+  "count": 6,
+  "seed": 1521,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 13,
+    "chapter_title": "Statistics",
+    "topic": "c11.statistics"
+  },
+  "params": {}
+}

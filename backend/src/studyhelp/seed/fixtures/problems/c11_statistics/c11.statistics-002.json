@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.statistics-002",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 13,
+    "chapter_title": "Statistics",
+    "topic": "c11.statistics"
+  },
+  "display_label": "Find the variance of: 4, 18, 7, 2, 14 (the mean is 9).",
+  "given": {},
+  "final_answer": {
+    "expr": "184/5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "((4 - 9)^2 + (18 - 9)^2 + (7 - 9)^2 + (2 - 9)^2 + (14 - 9)^2)/5"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "184/5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

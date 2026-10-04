@@ -1,0 +1,29 @@
+{
+  "problem_id": "c11.trigonometric_functions.compound-003",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 3,
+    "chapter_title": "Trigonometric Functions",
+    "topic": "c11.trigonometric_functions"
+  },
+  "display_label": "A and B are acute angles with sin A = 7/25 and cos B = 15/17. Find sin(A + B).",
+  "given": {},
+  "final_answer": {
+    "expr": "297/425"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "297/425"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

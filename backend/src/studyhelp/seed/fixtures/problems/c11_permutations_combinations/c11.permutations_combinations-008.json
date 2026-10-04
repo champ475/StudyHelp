@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.permutations_combinations-008",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 6,
+    "chapter_title": "Permutations and Combinations",
+    "topic": "c11.permutations_combinations"
+  },
+  "display_label": "In how many ways can 4 people be seated in a row of 4 chairs chosen from 6 people?",
+  "given": {},
+  "final_answer": {
+    "expr": "360"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "6!/(6 - 4)!"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "360"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,401 @@
+[
+  {
+    "id": "c11.sets.union_intersection_swapped",
+    "topic": "c11.sets",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Union and intersection are swapped: A ∪ B is taken as the common elements.",
+    "explanation_strategy": "Union collects everything in either set; intersection keeps only what both share.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is 1 in A ∪ B if it is only in A?"
+      },
+      {
+        "role": "student",
+        "text": "Yes."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.sets.subsets_2n_minus",
+    "topic": "c11.sets",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The number of subsets is taken as n or 2n, or the empty set and the set itself are left out.",
+    "explanation_strategy": "List the subsets of {a, b}: ∅, {a}, {b}, {a, b} — four of them.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many subsets does {a, b} have?"
+      },
+      {
+        "role": "student",
+        "text": "Four."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.functions.negative_square",
+    "topic": "c11.functions",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "A negative input is squared without brackets, so (−3)² is taken as −9.",
+    "explanation_strategy": "Put the input in brackets before squaring.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is (−3) × (−3)?"
+      },
+      {
+        "role": "student",
+        "text": "9."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.trigonometric_functions.radian_factor_inverted",
+    "topic": "c11.trigonometric_functions",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "Degrees are multiplied by 180/π instead of π/180 to get radians.",
+    "explanation_strategy": "Check with 180°: it must come out as π.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What should 180° be in radians?"
+      },
+      {
+        "role": "student",
+        "text": "π."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.trigonometric_functions.sin_of_sum_linear",
+    "topic": "c11.trigonometric_functions",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "sin(A + B) is taken as sin A + sin B.",
+    "explanation_strategy": "Test with A = B = 45°: is sin 90° equal to sin 45° + sin 45°?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is 1 equal to √2?"
+      },
+      {
+        "role": "student",
+        "text": "No."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.complex_numbers.i_squared_positive",
+    "topic": "c11.complex_numbers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "i² is taken as +1 (or the i² term is dropped) when multiplying out.",
+    "explanation_strategy": "i is defined by i² = −1: replace every i² with −1.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is i × i?"
+      },
+      {
+        "role": "student",
+        "text": "−1."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.complex_numbers.divide_without_conjugate",
+    "topic": "c11.complex_numbers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "A complex quotient is divided part by part ((a + bi)/(c + di) = a/c + (b/d)i).",
+    "explanation_strategy": "Multiply the top and bottom by the conjugate of the bottom to make it real.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What do you multiply 1 − i by to get a real number?"
+      },
+      {
+        "role": "student",
+        "text": "1 + i."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.linear_inequalities.no_flip_negative",
+    "topic": "c11.linear_inequalities",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Dividing by a negative number leaves the inequality sign as it was.",
+    "explanation_strategy": "Test a value: does it satisfy the original inequality?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is −3 < −2 still true after multiplying both by −1?"
+      },
+      {
+        "role": "student",
+        "text": "No — 3 > 2."
+      }
+    ],
+    "source": "Tsamir & Bazzini (2004), IJMEST 35(6)."
+  },
+  {
+    "id": "c11.permutations_combinations.order_confusion",
+    "topic": "c11.permutations_combinations",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "Order is counted when it doesn't matter (a committee counted as an arrangement), or the other way round.",
+    "explanation_strategy": "Ask whether swapping two chosen people gives a different outcome.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is the committee {Asha, Ravi} different from {Ravi, Asha}?"
+      },
+      {
+        "role": "student",
+        "text": "No — so order doesn't matter."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.permutations_combinations.repeats_not_divided",
+    "topic": "c11.permutations_combinations",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "Repeated letters aren't divided out, so identical arrangements are counted several times.",
+    "explanation_strategy": "Swapping two identical letters gives the same word: divide by the arrangements of the repeats.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many ways can the two P's in APPLE be swapped?"
+      },
+      {
+        "role": "student",
+        "text": "2!, and they all look the same."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.binomial_theorem.power_of_constant_dropped",
+    "topic": "c11.binomial_theorem",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The constant term's power (a^(n−k)) or its sign is left out of the coefficient.",
+    "explanation_strategy": "Write the general term in full: C(n, k) x^k a^(n−k).",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In (x − 2)⁴, what is the term with x³?"
+      },
+      {
+        "role": "student",
+        "text": "4 × x³ × (−2)."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.sequences_series.gp_as_ap",
+    "topic": "c11.sequences_series",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "A geometric progression is summed with the arithmetic formula.",
+    "explanation_strategy": "Check how the terms change: by adding the same amount or multiplying by the same factor?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In 2, 6, 18, … do we add or multiply to get the next term?"
+      },
+      {
+        "role": "student",
+        "text": "Multiply by 3."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.straight_lines.point_slope_sign",
+    "topic": "c11.straight_lines",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The point's coordinates are added instead of subtracted in y − y₁ = m(x − x₁).",
+    "explanation_strategy": "Check the line passes through the given point by substituting it.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Does your equation hold at the given point?"
+      },
+      {
+        "role": "student",
+        "text": "It should — let me check."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.straight_lines.distance_no_abs",
+    "topic": "c11.straight_lines",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The absolute value in the distance formula is dropped, giving a negative distance.",
+    "explanation_strategy": "A distance can't be negative.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Can a length be −2?"
+      },
+      {
+        "role": "student",
+        "text": "No."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.conic_sections.centre_sign",
+    "topic": "c11.conic_sections",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The centre of x² + y² + 2gx + 2fy + c = 0 is read as (g, f) instead of (−g, −f).",
+    "explanation_strategy": "Complete the square: (x − h)² means the centre's x is +h.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In (x − 3)², what is the centre's x-coordinate?"
+      },
+      {
+        "role": "student",
+        "text": "3."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.three_d_geometry.missing_z",
+    "topic": "c11.three_d_geometry",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The z-coordinates are left out of the distance formula.",
+    "explanation_strategy": "In space there are three directions: x, y and z.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many differences go under the square root in 3D?"
+      },
+      {
+        "role": "student",
+        "text": "Three."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.limits_derivatives.substitute_zero_over_zero",
+    "topic": "c11.limits_derivatives",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Substituting gives 0/0 and the limit is declared undefined or 0, without simplifying first.",
+    "explanation_strategy": "Factor and cancel the common factor, then substitute.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What does (x² − 4)/(x − 2) simplify to?"
+      },
+      {
+        "role": "student",
+        "text": "x + 2."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.limits_derivatives.product_rule_as_product",
+    "topic": "c11.limits_derivatives",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The derivative of a product is taken as the product of the derivatives.",
+    "explanation_strategy": "Use (uv)′ = u′v + uv′; check with x · x = x².",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is the derivative of x² equal to 1 × 1?"
+      },
+      {
+        "role": "student",
+        "text": "No — it's 2x."
+      }
+    ],
+    "source": "Orton (1983), Students' understanding of differentiation, ESM 14(3)."
+  },
+  {
+    "id": "c11.limits_derivatives.power_rule_exponent",
+    "topic": "c11.limits_derivatives",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "In the power rule the exponent isn't reduced by one, or the coefficient isn't multiplied by it.",
+    "explanation_strategy": "d/dx xⁿ = n xⁿ⁻¹: both bring the power down and lower it.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is the derivative of x³?"
+      },
+      {
+        "role": "student",
+        "text": "3x²."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.statistics.deviations_not_squared",
+    "topic": "c11.statistics",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The deviations from the mean are added without squaring, so they cancel to 0.",
+    "explanation_strategy": "Square each deviation before adding.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What do the plain deviations from the mean always add up to?"
+      },
+      {
+        "role": "student",
+        "text": "0."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c11.probability.union_double_count",
+    "topic": "c11.probability",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "P(A or B) is taken as P(A) + P(B), counting the overlap twice.",
+    "explanation_strategy": "Draw a Venn diagram: the overlap is in both circles.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many times is the overlap counted in P(A) + P(B)?"
+      },
+      {
+        "role": "student",
+        "text": "Twice."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.sets.count",
+  "generator": "count_subsets_products",
+  "count": 4,
+  "seed": 1402,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 1,
+    "chapter_title": "Sets",
+    "topic": "c11.sets"
+  },
+  "params": {}
+}

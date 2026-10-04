@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.sequences_series.sum-005",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 8,
+    "chapter_title": "Sequences and Series",
+    "topic": "c11.sequences_series"
+  },
+  "display_label": "Find the sum of the first 7 terms of the GP 6, 12, 24, …",
+  "given": {},
+  "final_answer": {
+    "expr": "762"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "6*(2^7 - 1)/(2 - 1)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "762"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

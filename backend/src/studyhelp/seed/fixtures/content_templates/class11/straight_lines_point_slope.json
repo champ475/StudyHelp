@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.straight_lines.point_slope",
+  "generator": "line_point_slope",
+  "count": 6,
+  "seed": 1481,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 9,
+    "chapter_title": "Straight Lines",
+    "topic": "c11.straight_lines"
+  },
+  "params": {}
+}

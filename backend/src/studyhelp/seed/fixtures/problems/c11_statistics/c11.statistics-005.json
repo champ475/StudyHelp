@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.statistics-005",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 13,
+    "chapter_title": "Statistics",
+    "topic": "c11.statistics"
+  },
+  "display_label": "Find the variance of: 20, 7, 19, 6, 4, 16 (the mean is 12).",
+  "given": {},
+  "final_answer": {
+    "expr": "127/3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "((20 - 12)^2 + (7 - 12)^2 + (19 - 12)^2 + (6 - 12)^2 + (4 - 12)^2 + (16 - 12)^2)/6"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "127/3"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,47 @@
+{
+  "problem_id": "c11.linear_inequalities-002",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 5,
+    "chapter_title": "Linear Inequalities",
+    "topic": "c11.linear_inequalities"
+  },
+  "display_label": "Solve 3x - 8 < -5 for real x.",
+  "given": {
+    "start": "3x - 8 < -5"
+  },
+  "final_answer": {
+    "expr": "x < 1"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "3x < 3"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "inequality",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x < 1"
+      },
+      "next": [],
+      "check": {
+        "kind": "inequality",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

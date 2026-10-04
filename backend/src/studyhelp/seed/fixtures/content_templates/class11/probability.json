@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.probability",
+  "generator": "probability_union",
+  "count": 6,
+  "seed": 1531,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 14,
+    "chapter_title": "Probability",
+    "topic": "c11.probability"
+  },
+  "params": {}
+}

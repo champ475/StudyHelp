@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.functions-003",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 2,
+    "chapter_title": "Relations and Functions",
+    "topic": "c11.functions"
+  },
+  "display_label": "f(x) = -3x^2 + 7x - 4. Find f(-4).",
+  "given": {},
+  "final_answer": {
+    "expr": "-80"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "-3*(-4)^2 + 7*(-4) + (-4)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-80"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

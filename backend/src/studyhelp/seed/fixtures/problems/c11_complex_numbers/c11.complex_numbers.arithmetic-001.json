@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.complex_numbers.arithmetic-001",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 4,
+    "chapter_title": "Complex Numbers and Quadratic Equations",
+    "topic": "c11.complex_numbers"
+  },
+  "display_label": "Find the modulus of 5 - 12i.",
+  "given": {},
+  "final_answer": {
+    "expr": "13"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "sqrt(5^2 + (-12)^2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "13"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

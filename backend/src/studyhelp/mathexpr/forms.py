@@ -95,7 +95,8 @@ def _is_decimal(value: MathValue, _arg: str | None) -> bool:
 
 
 def _is_solved_for(value: MathValue, arg: str | None) -> bool:
-    if not isinstance(value, RelationValue) or value.op != "=" or not arg:
+    """`x = 7/2`, and for inequalities `x < 4` / `4 > x` (D105)."""
+    if not isinstance(value, RelationValue) or value.op == "!=" or not arg:
         return False
     for side, other in ((value.lhs, value.rhs), (value.rhs, value.lhs)):
         if isinstance(side, sympy.Symbol) and side.name == arg:
@@ -307,8 +308,8 @@ def _is_simplest_exact(value: MathValue, _arg: str | None) -> bool:
     one π or one √k with k square-free — `49π`, `49π/2`, `6√2`, `-3√5/2`
     (D103). `7 × 7 × π`, `π × 7²`, `√72` and `2√18` are not."""
     expr = _target(value)
-    if expr is None:
-        return False
+    if expr is None or is_degrees(expr) is not None:
+        return False  # `18°` is not a radian measure in simplest form (D105)
     if is_number_literal(expr):
         return True
     numerator: list[int] = []
@@ -329,10 +330,12 @@ def _is_simplest_exact(value: MathValue, _arg: str | None) -> bool:
         else:
             irrational.append(factor)
     numerator = [n for n in numerator if n != 1]
-    if len(numerator) > 1 or len(denominator) > 1 or len(irrational) != 1:
+    if len(numerator) > 1 or len(denominator) > 1 or len(irrational) > 1:
         return False
     if numerator and denominator and gcd(numerator[0], denominator[0]) != 1:
         return False
+    if not irrational:
+        return not denominator or denominator[0] > 1  # `-7/29` written as −(7/29)
     k = irrational[0]
     if k is sympy.pi:
         return True
@@ -345,8 +348,35 @@ def _is_simplest_exact(value: MathValue, _arg: str | None) -> bool:
     )
 
 
+def _is_complex_standard(value: MathValue, _arg: str | None) -> bool:
+    """`a + bi` with a and b each a simplest exact number — `5 + i`,
+    `-1/2 + 5/2 i`, `3i`, `4` — not `(2 + 3i)(1 - i)` or `2 + 3i + i`
+    (Class 11 complex numbers, D105)."""
+    expr = _target(value)
+    if expr is None:
+        return False
+    terms = list(expr.args) if isinstance(expr, sympy.Add) else [expr]
+    real = [t for t in terms if sympy.I not in _flat_factors(_strip_negation(t))]
+    imaginary = [t for t in terms if t not in real]
+    if len(real) > 1 or len(imaginary) > 1:
+        return False
+    if real and not _is_simplest_exact(ExprValue(real[0]), None):
+        return False
+    if imaginary:
+        factors = [f for f in _flat_factors(imaginary[0]) if f is not sympy.I]
+        if len(factors) == len(_flat_factors(imaginary[0])) - 1:
+            if factors and not _is_simplest_exact(
+                ExprValue(sympy.Mul(*factors, evaluate=False)), None
+            ):
+                return False
+        else:
+            return False  # i appears more than once (i·i)
+    return True
+
+
 FORM_CHECKS: dict[str, Callable[[MathValue, str | None], bool]] = {
     "number": _is_number,
+    "complex_standard": _is_complex_standard,
     "simplest_exact": _is_simplest_exact,
     "single_power": _is_single_power,
     "prime_factorization": _is_prime_factorization,

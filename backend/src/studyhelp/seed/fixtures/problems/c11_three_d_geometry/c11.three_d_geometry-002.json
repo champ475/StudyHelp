@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.three_d_geometry-002",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 11,
+    "chapter_title": "Introduction to Three Dimensional Geometry",
+    "topic": "c11.three_d_geometry"
+  },
+  "display_label": "Find the distance between P(-1, 0, 5) and Q(-1, -5, -2).",
+  "given": {},
+  "final_answer": {
+    "expr": "sqrt(74)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "sqrt((-1 - (-1))^2 + (-5 - 0)^2 + (-2 - 5)^2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "sqrt(74)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

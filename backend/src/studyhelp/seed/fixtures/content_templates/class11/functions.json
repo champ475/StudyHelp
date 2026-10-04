@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.functions",
+  "generator": "function_value",
+  "count": 6,
+  "seed": 1411,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 2,
+    "chapter_title": "Relations and Functions",
+    "topic": "c11.functions"
+  },
+  "params": {}
+}

@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.functions-004",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 2,
+    "chapter_title": "Relations and Functions",
+    "topic": "c11.functions"
+  },
+  "display_label": "f(x) = 2x^2 - 2x - 6. Find f(5).",
+  "given": {},
+  "final_answer": {
+    "expr": "34"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "2*5^2 + -2*5 + (-6)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "34"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

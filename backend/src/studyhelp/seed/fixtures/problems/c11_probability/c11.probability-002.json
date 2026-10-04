@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.probability-002",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 14,
+    "chapter_title": "Probability",
+    "topic": "c11.probability"
+  },
+  "display_label": "P(A) = 9/40, P(B) = 11/40 and P(A and B) = 1/40. Find P(A or B).",
+  "given": {},
+  "final_answer": {
+    "expr": "19/40"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "9/40 + 11/40 - 1/40"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "19/40"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,29 @@
+{
+  "problem_id": "c11.sets.operations-006",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 1,
+    "chapter_title": "Sets",
+    "topic": "c11.sets"
+  },
+  "display_label": "A = {2, 10, 11}, B = {3, 7, 9}. Find A ∪ B.",
+  "given": {},
+  "final_answer": {
+    "expr": "{2, 3, 7, 9, 10, 11}"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "{2, 3, 7, 9, 10, 11}"
+      },
+      "next": [],
+      "check": {
+        "kind": "set",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

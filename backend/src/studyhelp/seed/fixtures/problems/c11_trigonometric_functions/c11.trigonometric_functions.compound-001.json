@@ -1,0 +1,29 @@
+{
+  "problem_id": "c11.trigonometric_functions.compound-001",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 3,
+    "chapter_title": "Trigonometric Functions",
+    "topic": "c11.trigonometric_functions"
+  },
+  "display_label": "A and B are acute angles with sin A = 5/13 and cos B = 24/25. Find cos(A − B).",
+  "given": {},
+  "final_answer": {
+    "expr": "323/325"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "323/325"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

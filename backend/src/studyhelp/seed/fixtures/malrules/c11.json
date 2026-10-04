@@ -1,0 +1,16 @@
+[
+  {
+    "id": "c11.linear_inequalities.no_flip",
+    "bug_code": "C11-linear_inequalities-no_flip",
+    "transform": "inequality_no_flip",
+    "topics": [
+      "c11.linear_inequalities"
+    ],
+    "applies_to_kinds": [
+      "inequality"
+    ],
+    "misconception_id": "c11.linear_inequalities.no_flip_negative",
+    "typical_mindset": "Dividing by a negative number leaves the inequality sign as it was.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  }
+]

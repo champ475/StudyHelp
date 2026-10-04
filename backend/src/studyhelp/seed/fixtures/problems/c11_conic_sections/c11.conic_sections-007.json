@@ -1,0 +1,29 @@
+{
+  "problem_id": "c11.conic_sections-007",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 10,
+    "chapter_title": "Conic Sections",
+    "topic": "c11.conic_sections"
+  },
+  "display_label": "Find the centre of the circle x^2 + y^2 - 10x + 10y + 1 = 0, as (h, k).",
+  "given": {},
+  "final_answer": {
+    "expr": "(5, -5)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "(5, -5)"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

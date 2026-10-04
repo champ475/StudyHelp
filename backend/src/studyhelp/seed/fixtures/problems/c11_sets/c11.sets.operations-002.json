@@ -1,0 +1,29 @@
+{
+  "problem_id": "c11.sets.operations-002",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 1,
+    "chapter_title": "Sets",
+    "topic": "c11.sets"
+  },
+  "display_label": "A = {7, 8, 9, 12}, B = {2, 6, 8, 12}. Find A − B.",
+  "given": {},
+  "final_answer": {
+    "expr": "{7, 9}"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "{7, 9}"
+      },
+      "next": [],
+      "check": {
+        "kind": "set",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

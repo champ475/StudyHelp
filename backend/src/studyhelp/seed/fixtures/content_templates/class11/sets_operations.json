@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.sets.operations",
+  "generator": "set_operation",
+  "count": 8,
+  "seed": 1401,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 1,
+    "chapter_title": "Sets",
+    "topic": "c11.sets"
+  },
+  "params": {}
+}

@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.statistics-004",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 13,
+    "chapter_title": "Statistics",
+    "topic": "c11.statistics"
+  },
+  "display_label": "Find the variance of: 19, 17, 18, 10 (the mean is 16).",
+  "given": {},
+  "final_answer": {
+    "expr": "25/2"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "((19 - 16)^2 + (17 - 16)^2 + (18 - 16)^2 + (10 - 16)^2)/4"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "25/2"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

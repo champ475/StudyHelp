@@ -44,6 +44,9 @@ _SYMBOL_CONSTANTS: dict[str, Any] = {
     # (verified against Compute Engine 0.147, D96) — same convention as
     # the text grammar: `e` is Euler's number.
     "e": sympy.E,
+    # Likewise a typed `3i` arrives as `InvisibleOperator(3, "i")`: the
+    # imaginary unit, as in the text grammar (Class 11 complex numbers, D105).
+    "i": sympy.I,
     "ImaginaryUnit": sympy.I,
 }
 _RELATIONS: dict[str, RelationOp] = {

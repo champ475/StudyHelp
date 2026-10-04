@@ -1,0 +1,29 @@
+{
+  "problem_id": "c11.conic_sections-003",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 10,
+    "chapter_title": "Conic Sections",
+    "topic": "c11.conic_sections"
+  },
+  "display_label": "Find the focus of the parabola y^2 = 20x, as (x, y).",
+  "given": {},
+  "final_answer": {
+    "expr": "(5, 0)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "(5, 0)"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

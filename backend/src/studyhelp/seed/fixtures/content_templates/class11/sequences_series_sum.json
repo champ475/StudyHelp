@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.sequences_series.sum",
+  "generator": "gp_sum",
+  "count": 6,
+  "seed": 1471,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 8,
+    "chapter_title": "Sequences and Series",
+    "topic": "c11.sequences_series"
+  },
+  "params": {}
+}

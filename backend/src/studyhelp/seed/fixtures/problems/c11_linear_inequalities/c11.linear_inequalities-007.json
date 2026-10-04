@@ -1,0 +1,47 @@
+{
+  "problem_id": "c11.linear_inequalities-007",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 5,
+    "chapter_title": "Linear Inequalities",
+    "topic": "c11.linear_inequalities"
+  },
+  "display_label": "Solve -6x - 1 > -7 for real x.",
+  "given": {
+    "start": "-6x - 1 > -7"
+  },
+  "final_answer": {
+    "expr": "x < 1"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "-6x > -6"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "inequality",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x < 1"
+      },
+      "next": [],
+      "check": {
+        "kind": "inequality",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

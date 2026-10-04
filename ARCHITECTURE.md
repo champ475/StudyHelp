@@ -1200,3 +1200,31 @@ Also fixed: `evaluate_arithmetic` used `eval` on its own templates. It now evalu
 **Affects:**
 - New: `mathexpr/systems.py`, `content/library/class10.py`, `content/classes/c10.py`.
 - Changed: `mathexpr/forms.py`, `verification/engine/{matching,verifier}.py`, `dialogue/math_leakage.py`.
+
+### D105 — Class 11 (rationalised Mathematics) built; complex numbers, a + bi form (2026-10-04)
+**Class 11 audit** (14 chapters, all `full_step`):
+- **Edition:** old, keyed `ncert.c11.mathematics.2023`.
+- **No proof chapters:** Mathematical Reasoning was removed in the rationalised book.
+- **What's built:**
+  - sets (operations as set answers, counting subsets) and functions (values);
+  - radians and compound angles;
+  - complex numbers (×, ÷ and modulus in a + bi form; quadratics with complex roots) and linear inequalities (sign flip, shared malrule);
+  - permutations and combinations, binomial coefficients, GP sums;
+  - straight lines (point-slope form, point-to-line distance) and conic features (circle centre, parabola focus and latus rectum);
+  - 3D distance, limits, derivatives, variance, P(A or B).
+- **Answer by result:** where the notation (d/dx, lim, ⁿCᵣ, ∪, intervals) has no step kind yet, the student types the result (TODO #4).
+- **Result:** 129 problems, 14 skills. All 14 chapters pass the garble gate, but display formulas are still flattened (D98, TODO #3).
+
+**Changes:**
+- **Typed `i` → imaginary unit.** The editor sends `3i` as `InvisibleOperator(3, "i")`, which used to become a *real* symbol `i`, so complex arithmetic would have been checked as algebra. It now maps to `sympy.I`, matching the text grammar's existing convention, like `e`. Pinned in the contract fixture.
+  - Trade-off: `i` can no longer be a variable name. No NCERT 6–12 exercise in scope uses one.
+- **`complex_standard` form:** each part simplest-exact; one real and one imaginary term.
+- **`simplest_exact` changes:**
+  - it now rejects degree literals. `18·π/180` is our tree for `18°`, so "18°" had passed as a radian answer; the working line is now authored as `18/180·π`;
+  - it accepts pure reduced rationals written as a negation (`-7/29`).
+- **`solved_for` covers inequalities** (`x < 4`, `4 > x`).
+- **Known limitation:** relations over the reals can't express complex solution sets (`x² + 4 = 0` and `x = 2i` both have the empty real solution set). So complex-root problems have no `start` and no intermediate lines; the answer is the root set.
+
+**Affects:**
+- New: `content/library/class11.py`, `content/classes/c11.py`.
+- Changed: `mathexpr/{mathjson,forms}.py`.

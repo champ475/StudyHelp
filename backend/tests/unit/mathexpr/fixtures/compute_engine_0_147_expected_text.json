@@ -118,5 +118,11 @@
  "\\triangle ABC\\sim\\triangle DEF": "△ABC ~ △DEF",
  "\\angle ABC=\\angle DEF": "∠ABC = ∠DEF",
  "AB=CD": "AB = CD",
- "\\overline{AB}=\\overline{CD}": "AB = CD"
+ "\\overline{AB}=\\overline{CD}": "AB = CD",
+ "3i": "3i",
+ "2+3i": "2 + 3i",
+ "2-i": "2 - i",
+ "\\left|3+4i\\right|": "abs(3 + 4i)",
+ "\\binom{8}{3}": "binomial(8, 3)",
+ "8!": "8!"
 }

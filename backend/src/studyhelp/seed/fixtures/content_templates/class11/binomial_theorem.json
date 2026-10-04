@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.binomial_theorem",
+  "generator": "binomial_coefficient",
+  "count": 6,
+  "seed": 1461,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 7,
+    "chapter_title": "Binomial Theorem",
+    "topic": "c11.binomial_theorem"
+  },
+  "params": {}
+}

@@ -1,0 +1,32 @@
+{
+  "problem_id": "c11.limits_derivatives.derivative-008",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 12,
+    "chapter_title": "Limits and Derivatives",
+    "topic": "c11.limits_derivatives"
+  },
+  "display_label": "Differentiate 2x^5 - 3x^3 + 5x - 6 with respect to x.",
+  "given": {},
+  "final_answer": {
+    "expr": "10x^4 - 9x^2 + 5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "10x^4 - 9x^2 + 5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,29 @@
+{
+  "problem_id": "c11.complex_numbers.quadratic-001",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 4,
+    "chapter_title": "Complex Numbers and Quadratic Equations",
+    "topic": "c11.complex_numbers"
+  },
+  "display_label": "Solve x^2 - 6x + 10 = 0. (Write x = …, x = …)",
+  "given": {},
+  "final_answer": {
+    "expr": "{3 + i, 3 - i}"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "{3 + i, 3 - i}"
+      },
+      "next": [],
+      "check": {
+        "kind": "set",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

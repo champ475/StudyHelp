@@ -1,0 +1,33 @@
+{
+  "problem_id": "c11.complex_numbers.arithmetic-006",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 4,
+    "chapter_title": "Complex Numbers and Quadratic Equations",
+    "topic": "c11.complex_numbers"
+  },
+  "display_label": "Write (5 - 2i)(2 + 4i) in the form a + bi.",
+  "given": {
+    "start": "(5 - 2i)*(2 + 4i)"
+  },
+  "final_answer": {
+    "expr": "18 + 16i"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "18 + 16i"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "complex_standard"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

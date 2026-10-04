@@ -1,0 +1,241 @@
+{
+  "id": "ncert.c11.mathematics.2023",
+  "board": "cbse",
+  "ncert_class": 11,
+  "title": "Mathematics (Class 11, rationalised)",
+  "book_codes": [
+    "kemh1"
+  ],
+  "first_session": "2023-24",
+  "is_current": true,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Sets",
+      "treatment": "full_step"
+    },
+    {
+      "number": 2,
+      "title": "Relations and Functions",
+      "treatment": "full_step"
+    },
+    {
+      "number": 3,
+      "title": "Trigonometric Functions",
+      "treatment": "full_step"
+    },
+    {
+      "number": 4,
+      "title": "Complex Numbers and Quadratic Equations",
+      "treatment": "full_step"
+    },
+    {
+      "number": 5,
+      "title": "Linear Inequalities",
+      "treatment": "full_step"
+    },
+    {
+      "number": 6,
+      "title": "Permutations and Combinations",
+      "treatment": "full_step"
+    },
+    {
+      "number": 7,
+      "title": "Binomial Theorem",
+      "treatment": "full_step"
+    },
+    {
+      "number": 8,
+      "title": "Sequences and Series",
+      "treatment": "full_step"
+    },
+    {
+      "number": 9,
+      "title": "Straight Lines",
+      "treatment": "full_step"
+    },
+    {
+      "number": 10,
+      "title": "Conic Sections",
+      "treatment": "full_step"
+    },
+    {
+      "number": 11,
+      "title": "Introduction to Three Dimensional Geometry",
+      "treatment": "full_step"
+    },
+    {
+      "number": 12,
+      "title": "Limits and Derivatives",
+      "treatment": "full_step",
+      "notes": "Answered by the value / derivative; lim and d/dx notation has no step kind yet (TODO #4)."
+    },
+    {
+      "number": 13,
+      "title": "Statistics",
+      "treatment": "full_step"
+    },
+    {
+      "number": 14,
+      "title": "Probability",
+      "treatment": "full_step"
+    }
+  ],
+  "skills": [
+    {
+      "id": "c11.sets",
+      "topic": "c11.sets",
+      "title": "Set operations and counting subsets",
+      "chapters": [
+        1
+      ],
+      "prerequisites": [
+        "c09.propositions"
+      ]
+    },
+    {
+      "id": "c11.functions",
+      "topic": "c11.functions",
+      "title": "Cartesian products and function values",
+      "chapters": [
+        2
+      ],
+      "prerequisites": [
+        "c09.linear_polynomials"
+      ]
+    },
+    {
+      "id": "c11.trigonometric_functions",
+      "topic": "c11.trigonometric_functions",
+      "title": "Radian measure and compound angles",
+      "chapters": [
+        3
+      ],
+      "prerequisites": [
+        "c10.trigonometry"
+      ]
+    },
+    {
+      "id": "c11.complex_numbers",
+      "topic": "c11.complex_numbers",
+      "title": "Complex numbers and quadratics with complex roots",
+      "chapters": [
+        4
+      ],
+      "prerequisites": [
+        "c10.quadratic_equations"
+      ]
+    },
+    {
+      "id": "c11.linear_inequalities",
+      "topic": "c11.linear_inequalities",
+      "title": "Solving linear inequalities",
+      "chapters": [
+        5
+      ],
+      "prerequisites": [
+        "c08.linear_equations"
+      ]
+    },
+    {
+      "id": "c11.permutations_combinations",
+      "topic": "c11.permutations_combinations",
+      "title": "Permutations and combinations",
+      "chapters": [
+        6
+      ],
+      "prerequisites": [
+        "c09.probability"
+      ]
+    },
+    {
+      "id": "c11.binomial_theorem",
+      "topic": "c11.binomial_theorem",
+      "title": "Binomial coefficients",
+      "chapters": [
+        7
+      ],
+      "prerequisites": [
+        "c11.permutations_combinations"
+      ]
+    },
+    {
+      "id": "c11.sequences_series",
+      "topic": "c11.sequences_series",
+      "title": "Geometric progressions",
+      "chapters": [
+        8
+      ],
+      "prerequisites": [
+        "c09.sequences"
+      ]
+    },
+    {
+      "id": "c11.straight_lines",
+      "topic": "c11.straight_lines",
+      "title": "Equations of lines and distance from a line",
+      "chapters": [
+        9
+      ],
+      "prerequisites": [
+        "c09.linear_two_variables"
+      ]
+    },
+    {
+      "id": "c11.conic_sections",
+      "topic": "c11.conic_sections",
+      "title": "Circles and parabolas",
+      "chapters": [
+        10
+      ],
+      "prerequisites": [
+        "c09.coordinates"
+      ]
+    },
+    {
+      "id": "c11.three_d_geometry",
+      "topic": "c11.three_d_geometry",
+      "title": "Distance in three dimensions",
+      "chapters": [
+        11
+      ],
+      "prerequisites": [
+        "c09.coordinates"
+      ]
+    },
+    {
+      "id": "c11.limits_derivatives",
+      "topic": "c11.limits_derivatives",
+      "title": "Limits and derivatives",
+      "chapters": [
+        12
+      ],
+      "prerequisites": [
+        "c11.functions"
+      ]
+    },
+    {
+      "id": "c11.statistics",
+      "topic": "c11.statistics",
+      "title": "Variance",
+      "chapters": [
+        13
+      ],
+      "prerequisites": [
+        "c10.statistics"
+      ]
+    },
+    {
+      "id": "c11.probability",
+      "topic": "c11.probability",
+      "title": "Probability of combined events",
+      "chapters": [
+        14
+      ],
+      "prerequisites": [
+        "c10.probability",
+        "c11.sets"
+      ]
+    }
+  ]
+}

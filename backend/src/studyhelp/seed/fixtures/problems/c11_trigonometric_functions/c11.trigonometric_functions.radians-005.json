@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.trigonometric_functions.radians-005",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 3,
+    "chapter_title": "Trigonometric Functions",
+    "topic": "c11.trigonometric_functions"
+  },
+  "display_label": "Convert 100° into radians (in terms of π).",
+  "given": {},
+  "final_answer": {
+    "expr": "5pi/9"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "100/180*pi"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "5pi/9"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

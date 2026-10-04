@@ -1,0 +1,32 @@
+{
+  "problem_id": "c11.limits_derivatives.derivative-003",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 12,
+    "chapter_title": "Limits and Derivatives",
+    "topic": "c11.limits_derivatives"
+  },
+  "display_label": "Differentiate 4x^5 + x^3 - 2 with respect to x.",
+  "given": {},
+  "final_answer": {
+    "expr": "20x^4 + 3x^2"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "20x^4 + 3x^2"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

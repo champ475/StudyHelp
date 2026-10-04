@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.complex_numbers.arithmetic",
+  "generator": "complex_arithmetic",
+  "count": 9,
+  "seed": 1431,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 4,
+    "chapter_title": "Complex Numbers and Quadratic Equations",
+    "topic": "c11.complex_numbers"
+  },
+  "params": {}
+}

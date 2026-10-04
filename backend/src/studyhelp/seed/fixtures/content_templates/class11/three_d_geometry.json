@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.three_d_geometry",
+  "generator": "distance_3d",
+  "count": 6,
+  "seed": 1501,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 11,
+    "chapter_title": "Introduction to Three Dimensional Geometry",
+    "topic": "c11.three_d_geometry"
+  },
+  "params": {}
+}

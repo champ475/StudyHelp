@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.straight_lines.distance-002",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 9,
+    "chapter_title": "Straight Lines",
+    "topic": "c11.straight_lines"
+  },
+  "display_label": "Find the distance of the point (0, -5) from the line 8x - 15y - 4 = 0.",
+  "given": {},
+  "final_answer": {
+    "expr": "71/17"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "abs(8*0 + -15*(-5) + (-4))/sqrt(8^2 + (-15)^2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "71/17"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

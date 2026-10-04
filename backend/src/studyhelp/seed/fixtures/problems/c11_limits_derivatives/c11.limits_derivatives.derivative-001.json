@@ -1,0 +1,29 @@
+{
+  "problem_id": "c11.limits_derivatives.derivative-001",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 12,
+    "chapter_title": "Limits and Derivatives",
+    "topic": "c11.limits_derivatives"
+  },
+  "display_label": "Differentiate x^4 sin(x) with respect to x.",
+  "given": {},
+  "final_answer": {
+    "expr": "4x^3*sin(x) + x^4*cos(x)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "4x^3*sin(x) + x^4*cos(x)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

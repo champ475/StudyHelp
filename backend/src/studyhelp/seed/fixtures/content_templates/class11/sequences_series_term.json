@@ -1,0 +1,17 @@
+{
+  "template_id": "c11.sequences_series.term",
+  "generator": "progression_term",
+  "count": 4,
+  "seed": 1472,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 8,
+    "chapter_title": "Sequences and Series",
+    "topic": "c11.sequences_series"
+  },
+  "params": {
+    "kinds": [
+      "gp_term"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.permutations_combinations-003",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 6,
+    "chapter_title": "Permutations and Combinations",
+    "topic": "c11.permutations_combinations"
+  },
+  "display_label": "How many different arrangements are there of the letters of the word LETTER?",
+  "given": {},
+  "final_answer": {
+    "expr": "180"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "6!/(2!*2!)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "180"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

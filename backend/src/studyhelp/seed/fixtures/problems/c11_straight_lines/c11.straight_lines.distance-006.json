@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.straight_lines.distance-006",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 9,
+    "chapter_title": "Straight Lines",
+    "topic": "c11.straight_lines"
+  },
+  "display_label": "Find the distance of the point (0, -3) from the line -x + y - 12 = 0.",
+  "given": {},
+  "final_answer": {
+    "expr": "15sqrt(2)/2"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "abs(-1*0 + 1*(-3) + (-12))/sqrt((-1)^2 + 1^2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "15sqrt(2)/2"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

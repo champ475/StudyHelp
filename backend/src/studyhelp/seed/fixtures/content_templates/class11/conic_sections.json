@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.conic_sections",
+  "generator": "conic_features",
+  "count": 8,
+  "seed": 1491,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 10,
+    "chapter_title": "Conic Sections",
+    "topic": "c11.conic_sections"
+  },
+  "params": {}
+}

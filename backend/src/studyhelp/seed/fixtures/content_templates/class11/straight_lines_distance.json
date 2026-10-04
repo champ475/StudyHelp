@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.straight_lines.distance",
+  "generator": "point_line_distance",
+  "count": 6,
+  "seed": 1482,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 9,
+    "chapter_title": "Straight Lines",
+    "topic": "c11.straight_lines"
+  },
+  "params": {}
+}

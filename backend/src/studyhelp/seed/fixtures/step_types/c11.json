@@ -1,0 +1,158 @@
+[
+  {
+    "topic": "c11.sets",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.sets",
+    "step_type_key": "answer",
+    "description": "Type the set, like {1, 2, 3}, or the number.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.functions",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.functions",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.trigonometric_functions",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.trigonometric_functions",
+    "step_type_key": "answer",
+    "description": "Type the answer (in terms of π where asked).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.complex_numbers",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.complex_numbers",
+    "step_type_key": "answer",
+    "description": "Write the answer as a + bi (or the roots x = …, x = …).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.linear_inequalities",
+    "step_type_key": "working",
+    "description": "Write the next line of your working.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.linear_inequalities",
+    "step_type_key": "answer",
+    "description": "Write x < …, x ≥ …, and so on.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.permutations_combinations",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.permutations_combinations",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.binomial_theorem",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.binomial_theorem",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.sequences_series",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.sequences_series",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.straight_lines",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.straight_lines",
+    "step_type_key": "answer",
+    "description": "Write y = mx + c, or the distance.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.conic_sections",
+    "step_type_key": "answer",
+    "description": "Type the point as (x, y), or the length.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.three_d_geometry",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.three_d_geometry",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.limits_derivatives",
+    "step_type_key": "answer",
+    "description": "Type the limit's value or the derivative.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.statistics",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.statistics",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.probability",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c11.probability",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  }
+]

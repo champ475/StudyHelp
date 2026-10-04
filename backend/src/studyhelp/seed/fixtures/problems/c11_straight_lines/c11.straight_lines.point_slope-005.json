@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.straight_lines.point_slope-005",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 9,
+    "chapter_title": "Straight Lines",
+    "topic": "c11.straight_lines"
+  },
+  "display_label": "Find the equation of the line through (-1, -6) with slope 3, in the form y = mx + c.",
+  "given": {},
+  "final_answer": {
+    "expr": "y = 3x - 3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "y - (-6) = 3*(x - (-1))"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "y = 3x - 3"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:y"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

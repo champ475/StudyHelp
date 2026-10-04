@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.statistics-006",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 13,
+    "chapter_title": "Statistics",
+    "topic": "c11.statistics"
+  },
+  "display_label": "Find the variance of: 4, 16, 14, 18 (the mean is 13).",
+  "given": {},
+  "final_answer": {
+    "expr": "29"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "((4 - 13)^2 + (16 - 13)^2 + (14 - 13)^2 + (18 - 13)^2)/4"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "29"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,108 @@
+{
+  "ncert_class": 11,
+  "edition_id": "ncert.c11.mathematics.2023",
+  "citation_prefix": "NCERT Mathematics Class 11",
+  "textbook_subdir": "class11",
+  "chapters": {
+    "1": {
+      "title": "Sets",
+      "file": "kemh101.pdf"
+    },
+    "2": {
+      "title": "Relations and Functions",
+      "file": "kemh102.pdf"
+    },
+    "3": {
+      "title": "Trigonometric Functions",
+      "file": "kemh103.pdf"
+    },
+    "4": {
+      "title": "Complex Numbers and Quadratic Equations",
+      "file": "kemh104.pdf"
+    },
+    "5": {
+      "title": "Linear Inequalities",
+      "file": "kemh105.pdf"
+    },
+    "6": {
+      "title": "Permutations and Combinations",
+      "file": "kemh106.pdf"
+    },
+    "7": {
+      "title": "Binomial Theorem",
+      "file": "kemh107.pdf"
+    },
+    "8": {
+      "title": "Sequences and Series",
+      "file": "kemh108.pdf"
+    },
+    "9": {
+      "title": "Straight Lines",
+      "file": "kemh109.pdf"
+    },
+    "10": {
+      "title": "Conic Sections",
+      "file": "kemh110.pdf"
+    },
+    "11": {
+      "title": "Introduction to Three Dimensional Geometry",
+      "file": "kemh111.pdf"
+    },
+    "12": {
+      "title": "Limits and Derivatives",
+      "file": "kemh112.pdf"
+    },
+    "13": {
+      "title": "Statistics",
+      "file": "kemh113.pdf"
+    },
+    "14": {
+      "title": "Probability",
+      "file": "kemh114.pdf"
+    }
+  },
+  "topics": {
+    "c11.sets": [
+      1
+    ],
+    "c11.functions": [
+      2
+    ],
+    "c11.trigonometric_functions": [
+      3
+    ],
+    "c11.complex_numbers": [
+      4
+    ],
+    "c11.linear_inequalities": [
+      5
+    ],
+    "c11.permutations_combinations": [
+      6
+    ],
+    "c11.binomial_theorem": [
+      7
+    ],
+    "c11.sequences_series": [
+      8
+    ],
+    "c11.straight_lines": [
+      9
+    ],
+    "c11.conic_sections": [
+      10
+    ],
+    "c11.three_d_geometry": [
+      11
+    ],
+    "c11.limits_derivatives": [
+      12
+    ],
+    "c11.statistics": [
+      13
+    ],
+    "c11.probability": [
+      14
+    ]
+  }
+}

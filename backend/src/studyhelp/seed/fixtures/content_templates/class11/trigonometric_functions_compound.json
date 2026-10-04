@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.trigonometric_functions.compound",
+  "generator": "compound_angle",
+  "count": 6,
+  "seed": 1422,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 3,
+    "chapter_title": "Trigonometric Functions",
+    "topic": "c11.trigonometric_functions"
+  },
+  "params": {}
+}

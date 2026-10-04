@@ -1,0 +1,13 @@
+{
+  "template_id": "c11.permutations_combinations",
+  "generator": "permutation_combination",
+  "count": 10,
+  "seed": 1451,
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 6,
+    "chapter_title": "Permutations and Combinations",
+    "topic": "c11.permutations_combinations"
+  },
+  "params": {}
+}

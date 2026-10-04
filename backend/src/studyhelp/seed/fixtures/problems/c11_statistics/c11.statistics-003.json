@@ -1,0 +1,45 @@
+{
+  "problem_id": "c11.statistics-003",
+  "ncert_ref": {
+    "class": 11,
+    "chapter": 13,
+    "chapter_title": "Statistics",
+    "topic": "c11.statistics"
+  },
+  "display_label": "Find the variance of: 16, 3, 20, 20, 11 (the mean is 14).",
+  "given": {},
+  "final_answer": {
+    "expr": "206/5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "((16 - 14)^2 + (3 - 14)^2 + (20 - 14)^2 + (20 - 14)^2 + (11 - 14)^2)/5"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "206/5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}
