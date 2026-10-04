@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.differentiability-002",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 5,
+    "chapter_title": "Continuity and Differentiability",
+    "topic": "c12.differentiability"
+  },
+  "display_label": "Differentiate ln(5x + 2) with respect to x.",
+  "given": {},
+  "final_answer": {
+    "expr": "5/(5x + 2)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "5/(5x + 2)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

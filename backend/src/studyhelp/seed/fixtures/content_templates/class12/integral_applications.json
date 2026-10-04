@@ -1,0 +1,15 @@
+{
+  "template_id": "c12.integral_applications",
+  "generator": "definite_integral",
+  "count": 6,
+  "seed": 1671,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 8,
+    "chapter_title": "Application of Integrals",
+    "topic": "c12.integral_applications"
+  },
+  "params": {
+    "area": true
+  }
+}

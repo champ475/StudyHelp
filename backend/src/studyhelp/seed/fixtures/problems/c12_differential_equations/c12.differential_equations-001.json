@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.differential_equations-001",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 9,
+    "chapter_title": "Differential Equations",
+    "topic": "c12.differential_equations"
+  },
+  "display_label": "Find the general solution of dy/dx = 3x^2 - 4. (Write y = … + C.)",
+  "given": {},
+  "final_answer": {
+    "expr": "y = x^3 - 4x + C"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "y = x^3 - 4x + C"
+      },
+      "next": [],
+      "check": {
+        "kind": "antiderivative",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

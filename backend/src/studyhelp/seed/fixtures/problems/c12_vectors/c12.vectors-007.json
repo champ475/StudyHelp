@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.vectors-007",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 10,
+    "chapter_title": "Vector Algebra",
+    "topic": "c12.vectors"
+  },
+  "display_label": "Find the magnitude of a = 3ihat - 4jhat - 4khat.",
+  "given": {},
+  "final_answer": {
+    "expr": "sqrt(41)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "sqrt(3^2 + (-4)^2 + (-4)^2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "sqrt(41)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

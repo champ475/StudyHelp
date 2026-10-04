@@ -1,0 +1,32 @@
+{
+  "problem_id": "c12.functions-006",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 1,
+    "chapter_title": "Relations and Functions",
+    "topic": "c12.functions"
+  },
+  "display_label": "f(x) = x^2 - 2 and g(x) = -3x + 3. Find f(g(x)), expanded.",
+  "given": {},
+  "final_answer": {
+    "expr": "9x^2 - 18x + 7"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "9x^2 - 18x + 7"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

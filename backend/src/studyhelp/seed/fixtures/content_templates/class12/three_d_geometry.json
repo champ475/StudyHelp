@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.three_d_geometry",
+  "generator": "angle_between_lines",
+  "count": 6,
+  "seed": 1701,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 11,
+    "chapter_title": "Three Dimensional Geometry",
+    "topic": "c12.three_d_geometry"
+  },
+  "params": {}
+}

@@ -1,0 +1,224 @@
+{
+  "id": "ncert.c12.mathematics.2023",
+  "board": "cbse",
+  "ncert_class": 12,
+  "title": "Mathematics (Class 12, Parts I–II, rationalised)",
+  "book_codes": [
+    "lemh1",
+    "lemh2"
+  ],
+  "first_session": "2023-24",
+  "is_current": true,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Relations and Functions",
+      "treatment": "full_step"
+    },
+    {
+      "number": 2,
+      "title": "Inverse Trigonometric Functions",
+      "treatment": "full_step"
+    },
+    {
+      "number": 3,
+      "title": "Matrices",
+      "treatment": "full_step"
+    },
+    {
+      "number": 4,
+      "title": "Determinants",
+      "treatment": "full_step"
+    },
+    {
+      "number": 5,
+      "title": "Continuity and Differentiability",
+      "treatment": "full_step"
+    },
+    {
+      "number": 6,
+      "title": "Application of Derivatives",
+      "treatment": "full_step"
+    },
+    {
+      "number": 7,
+      "title": "Integrals",
+      "treatment": "full_step"
+    },
+    {
+      "number": 8,
+      "title": "Application of Integrals",
+      "treatment": "full_step"
+    },
+    {
+      "number": 9,
+      "title": "Differential Equations",
+      "treatment": "full_step"
+    },
+    {
+      "number": 10,
+      "title": "Vector Algebra",
+      "treatment": "full_step"
+    },
+    {
+      "number": 11,
+      "title": "Three Dimensional Geometry",
+      "treatment": "full_step"
+    },
+    {
+      "number": 12,
+      "title": "Linear Programming",
+      "treatment": "full_step"
+    },
+    {
+      "number": 13,
+      "title": "Probability",
+      "treatment": "full_step"
+    }
+  ],
+  "skills": [
+    {
+      "id": "c12.functions",
+      "topic": "c12.functions",
+      "title": "Composition of functions",
+      "chapters": [
+        1
+      ],
+      "prerequisites": [
+        "c11.functions"
+      ]
+    },
+    {
+      "id": "c12.inverse_trigonometry",
+      "topic": "c12.inverse_trigonometry",
+      "title": "Principal values of inverse trigonometric functions",
+      "chapters": [
+        2
+      ],
+      "prerequisites": [
+        "c11.trigonometric_functions"
+      ]
+    },
+    {
+      "id": "c12.matrices",
+      "topic": "c12.matrices",
+      "title": "Matrix arithmetic and inverses",
+      "chapters": [
+        3
+      ],
+      "prerequisites": [
+        "c11.functions"
+      ]
+    },
+    {
+      "id": "c12.determinants",
+      "topic": "c12.determinants",
+      "title": "Determinants",
+      "chapters": [
+        4
+      ],
+      "prerequisites": [
+        "c12.matrices"
+      ]
+    },
+    {
+      "id": "c12.differentiability",
+      "topic": "c12.differentiability",
+      "title": "Chain rule",
+      "chapters": [
+        5
+      ],
+      "prerequisites": [
+        "c11.limits_derivatives"
+      ]
+    },
+    {
+      "id": "c12.derivative_applications",
+      "topic": "c12.derivative_applications",
+      "title": "Tangents, extrema and rates of change",
+      "chapters": [
+        6
+      ],
+      "prerequisites": [
+        "c12.differentiability"
+      ]
+    },
+    {
+      "id": "c12.integrals",
+      "topic": "c12.integrals",
+      "title": "Indefinite and definite integrals",
+      "chapters": [
+        7
+      ],
+      "prerequisites": [
+        "c12.differentiability"
+      ]
+    },
+    {
+      "id": "c12.integral_applications",
+      "topic": "c12.integral_applications",
+      "title": "Area under a curve",
+      "chapters": [
+        8
+      ],
+      "prerequisites": [
+        "c12.integrals"
+      ]
+    },
+    {
+      "id": "c12.differential_equations",
+      "topic": "c12.differential_equations",
+      "title": "Order and general solutions of differential equations",
+      "chapters": [
+        9
+      ],
+      "prerequisites": [
+        "c12.integrals"
+      ]
+    },
+    {
+      "id": "c12.vectors",
+      "topic": "c12.vectors",
+      "title": "Vectors: magnitude, dot and cross products",
+      "chapters": [
+        10
+      ],
+      "prerequisites": [
+        "c11.three_d_geometry"
+      ]
+    },
+    {
+      "id": "c12.three_d_geometry",
+      "topic": "c12.three_d_geometry",
+      "title": "Angle between lines in space",
+      "chapters": [
+        11
+      ],
+      "prerequisites": [
+        "c12.vectors"
+      ]
+    },
+    {
+      "id": "c12.linear_programming",
+      "topic": "c12.linear_programming",
+      "title": "Optimising at corner points",
+      "chapters": [
+        12
+      ],
+      "prerequisites": [
+        "c11.linear_inequalities"
+      ]
+    },
+    {
+      "id": "c12.probability",
+      "topic": "c12.probability",
+      "title": "Conditional probability and Bayes' theorem",
+      "chapters": [
+        13
+      ],
+      "prerequisites": [
+        "c11.probability"
+      ]
+    }
+  ]
+}

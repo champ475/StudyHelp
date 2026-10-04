@@ -52,6 +52,7 @@ CheckKind = Literal[
     "short_answer",
     "choice",
     "proof_step",
+    "antiderivative",
 ]
 
 TRANSFORM_KINDS: frozenset[str] = frozenset({"expression", "equation", "inequality"})

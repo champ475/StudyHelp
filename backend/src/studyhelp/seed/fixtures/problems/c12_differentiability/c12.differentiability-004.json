@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.differentiability-004",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 5,
+    "chapter_title": "Continuity and Differentiability",
+    "topic": "c12.differentiability"
+  },
+  "display_label": "Differentiate (6x + 4)^4 with respect to x.",
+  "given": {},
+  "final_answer": {
+    "expr": "24*(6x + 4)^3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "24*(6x + 4)^3"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

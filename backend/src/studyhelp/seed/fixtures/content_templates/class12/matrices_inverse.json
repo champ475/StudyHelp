@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.matrices.inverse",
+  "generator": "matrix_inverse",
+  "count": 5,
+  "seed": 1622,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 3,
+    "chapter_title": "Matrices",
+    "topic": "c12.matrices"
+  },
+  "params": {}
+}

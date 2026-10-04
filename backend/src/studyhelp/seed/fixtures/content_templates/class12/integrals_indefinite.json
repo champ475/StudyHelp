@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.integrals.indefinite",
+  "generator": "indefinite_integral",
+  "count": 10,
+  "seed": 1661,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 7,
+    "chapter_title": "Integrals",
+    "topic": "c12.integrals"
+  },
+  "params": {}
+}

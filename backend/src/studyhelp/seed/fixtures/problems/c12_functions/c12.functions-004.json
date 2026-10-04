@@ -1,0 +1,32 @@
+{
+  "problem_id": "c12.functions-004",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 1,
+    "chapter_title": "Relations and Functions",
+    "topic": "c12.functions"
+  },
+  "display_label": "f(x) = x^2 + 1 and g(x) = -x - 2. Find f(g(x)), expanded.",
+  "given": {},
+  "final_answer": {
+    "expr": "x^2 + 4x + 5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x^2 + 4x + 5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

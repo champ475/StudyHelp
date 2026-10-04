@@ -1,0 +1,363 @@
+[
+  {
+    "id": "c12.functions.composition_order",
+    "topic": "c12.functions",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "f(g(x)) is worked out as g(f(x)) — the inner function is applied last.",
+    "explanation_strategy": "Work from the inside out: first g, then f of the result.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In f(g(2)), which function do we apply first?"
+      },
+      {
+        "role": "student",
+        "text": "g."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.functions.composition_as_product",
+    "topic": "c12.functions",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "f(g(x)) is taken as the product f(x) · g(x).",
+    "explanation_strategy": "Substitute the whole g(x) wherever x appears in f.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If f(x) = x², what is f(x + 1)?"
+      },
+      {
+        "role": "student",
+        "text": "(x + 1)²."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.inverse_trigonometry.outside_principal_range",
+    "topic": "c12.inverse_trigonometry",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "A value outside the principal range is given (cos⁻¹(−1/2) as −π/3, or sin⁻¹(−1/2) as 7π/6).",
+    "explanation_strategy": "Recall each function's principal range: sin⁻¹ and tan⁻¹ in [−π/2, π/2], cos⁻¹ in [0, π].",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which range must cos⁻¹ answers lie in?"
+      },
+      {
+        "role": "student",
+        "text": "From 0 to π."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.inverse_trigonometry.inverse_as_reciprocal",
+    "topic": "c12.inverse_trigonometry",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "sin⁻¹ x is read as 1/sin x.",
+    "explanation_strategy": "sin⁻¹ x asks for the angle whose sine is x.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which angle has sine 1/2?"
+      },
+      {
+        "role": "student",
+        "text": "π/6."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.matrices.multiply_entrywise",
+    "topic": "c12.matrices",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Matrices are multiplied entry by entry instead of row by column.",
+    "explanation_strategy": "Each entry of AB is a row of A times a column of B, added up.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which row and column give the top-left entry of AB?"
+      },
+      {
+        "role": "student",
+        "text": "Row 1 of A and column 1 of B."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.matrices.inverse_no_swap",
+    "topic": "c12.matrices",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "In the 2×2 inverse, the diagonal entries aren't swapped or the off-diagonal signs aren't changed.",
+    "explanation_strategy": "adj A swaps a and d and negates b and c; then divide by det A.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What happens to the entries a and d in adj A?"
+      },
+      {
+        "role": "student",
+        "text": "They swap places."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.determinants.cofactor_sign",
+    "topic": "c12.determinants",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The middle term of a 3×3 expansion is added instead of subtracted (the sign pattern + − + is lost).",
+    "explanation_strategy": "Write the sign pattern above the first row before expanding.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What sign goes with the middle entry of the first row?"
+      },
+      {
+        "role": "student",
+        "text": "Minus."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.determinants.diagonal_sum",
+    "topic": "c12.determinants",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The determinant of a 2×2 matrix is computed as ad + bc.",
+    "explanation_strategy": "It's the product of the main diagonal minus the product of the other diagonal.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "For [[2, 1], [3, 4]], what is 2 × 4 − 1 × 3?"
+      },
+      {
+        "role": "student",
+        "text": "5."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.differentiability.chain_rule_dropped",
+    "topic": "c12.differentiability",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The derivative of the inner function is left out (d/dx sin(3x) taken as cos(3x)).",
+    "explanation_strategy": "Multiply by the derivative of what's inside.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is the derivative of 3x?"
+      },
+      {
+        "role": "student",
+        "text": "3, so the answer is 3cos(3x)."
+      }
+    ],
+    "source": "Orton (1983), Students' understanding of integration, ESM 14(1)."
+  },
+  {
+    "id": "c12.derivative_applications.extremum_at_x",
+    "topic": "c12.derivative_applications",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The x-value where the extremum occurs is given instead of the extreme value of f.",
+    "explanation_strategy": "f′(x) = 0 tells us *where*; substitute it back into f to get the value.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "After finding x where f′(x) = 0, what do we still need?"
+      },
+      {
+        "role": "student",
+        "text": "f at that x."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.integrals.forgot_constant",
+    "topic": "c12.integrals",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The arbitrary constant + C is left off an indefinite integral.",
+    "explanation_strategy": "Every function F(x) + C has the same derivative, so the family needs + C.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Do x² and x² + 5 have the same derivative?"
+      },
+      {
+        "role": "student",
+        "text": "Yes."
+      }
+    ],
+    "source": "Orton (1983), Students' understanding of integration, ESM 14(1)."
+  },
+  {
+    "id": "c12.integrals.power_rule_reversed",
+    "topic": "c12.integrals",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The integral of xⁿ is taken as n xⁿ⁻¹ (differentiating instead of integrating) or the power isn't divided by n + 1.",
+    "explanation_strategy": "Check by differentiating your answer: do you get back the integrand?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is the derivative of x³/3?"
+      },
+      {
+        "role": "student",
+        "text": "x²."
+      }
+    ],
+    "source": "Orton (1983), Students' understanding of integration, ESM 14(1)."
+  },
+  {
+    "id": "c12.integral_applications.limits_swapped",
+    "topic": "c12.integral_applications",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The lower limit is evaluated first and the upper subtracted from it, giving the negative of the area.",
+    "explanation_strategy": "It's F(upper) − F(lower).",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which value of F comes first in the subtraction?"
+      },
+      {
+        "role": "student",
+        "text": "The upper limit's."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.differential_equations.order_as_degree",
+    "topic": "c12.differential_equations",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The order is read off the power of a derivative (the degree) instead of the highest derivative.",
+    "explanation_strategy": "Order = the highest derivative that appears; degree = its power.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is the highest derivative in (dy/dx)³ + y = x?"
+      },
+      {
+        "role": "student",
+        "text": "dy/dx, so the order is 1."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.vectors.dot_as_vector",
+    "topic": "c12.vectors",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The dot product is given as a vector (component-wise products) instead of their sum.",
+    "explanation_strategy": "a · b is a number: multiply matching components and add.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is a · b a vector or a number?"
+      },
+      {
+        "role": "student",
+        "text": "A number."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.vectors.cross_sign",
+    "topic": "c12.vectors",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The middle (ĵ) component of a × b is given without its minus sign.",
+    "explanation_strategy": "Expand the determinant with the sign pattern + − +.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which sign goes with ĵ?"
+      },
+      {
+        "role": "student",
+        "text": "Minus."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.three_d_geometry.forgot_normalising",
+    "topic": "c12.three_d_geometry",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The dot product of the direction ratios is given as cos θ without dividing by the magnitudes.",
+    "explanation_strategy": "cos θ = (a · b) / (|a| |b|).",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What must the dot product be divided by?"
+      },
+      {
+        "role": "student",
+        "text": "The product of the lengths."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.linear_programming.corner_not_checked",
+    "topic": "c12.linear_programming",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Z is evaluated at only one or two corners, or the optimum is taken at the largest coordinates.",
+    "explanation_strategy": "Evaluate Z at every corner point and compare.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many corner points must we check?"
+      },
+      {
+        "role": "student",
+        "text": "All of them."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c12.probability.conditional_reversed",
+    "topic": "c12.probability",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "P(A | B) is computed as P(A and B)/P(A) — conditioning on the wrong event.",
+    "explanation_strategy": "Given B means B is the new whole: divide by P(B).",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In P(A | B), which event do we know has happened?"
+      },
+      {
+        "role": "student",
+        "text": "B."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "topic": "c12.functions",
+    "step_type_key": "answer",
+    "description": "Type f(g(x)), expanded.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.inverse_trigonometry",
+    "step_type_key": "answer",
+    "description": "Type the principal value in radians (in terms of π).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.matrices",
+    "step_type_key": "working",
+    "description": "Write the determinant first.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.matrices",
+    "step_type_key": "answer",
+    "description": "Type the matrix using the matrix template.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.determinants",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.determinants",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.differentiability",
+    "step_type_key": "answer",
+    "description": "Type the derivative.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.derivative_applications",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.derivative_applications",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.integrals",
+    "step_type_key": "working",
+    "description": "Write the antiderivative evaluated at the limits.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.integrals",
+    "step_type_key": "answer",
+    "description": "Type the integral (+ C for an indefinite integral).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.integral_applications",
+    "step_type_key": "working",
+    "description": "Write the antiderivative evaluated at the limits.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.integral_applications",
+    "step_type_key": "answer",
+    "description": "Type the area.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.differential_equations",
+    "step_type_key": "answer",
+    "description": "Type the order, or y = … + C.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.vectors",
+    "step_type_key": "working",
+    "description": "Write a working line.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.vectors",
+    "step_type_key": "answer",
+    "description": "Type the answer (a vector using î, ĵ, k̂, or a number).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.three_d_geometry",
+    "step_type_key": "answer",
+    "description": "Type cos θ.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.linear_programming",
+    "step_type_key": "answer",
+    "description": "Type the optimal value of Z.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.probability",
+    "step_type_key": "working",
+    "description": "Write a working line (the formula with the numbers put in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c12.probability",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  }
+]

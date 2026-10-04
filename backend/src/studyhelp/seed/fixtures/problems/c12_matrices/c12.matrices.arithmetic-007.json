@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.matrices.arithmetic-007",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 3,
+    "chapter_title": "Matrices",
+    "topic": "c12.matrices"
+  },
+  "display_label": "A = [[0, 1], [-1, 5]] and B = [[2, 4], [1, -4]]. Find 5A − B. (Use the matrix template.)",
+  "given": {},
+  "final_answer": {
+    "expr": "[[-2, 1], [-6, 29]]"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "[[-2, 1], [-6, 29]]"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

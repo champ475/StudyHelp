@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.linear_programming-004",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 12,
+    "chapter_title": "Linear Programming",
+    "topic": "c12.linear_programming"
+  },
+  "display_label": "The feasible region of an LPP has corner points (0, 0), (6, 0), (3, 5), (0, 4). Find the minimum value of Z = 8x + 4y other than at the origin.",
+  "given": {},
+  "final_answer": {
+    "expr": "16"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "16"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

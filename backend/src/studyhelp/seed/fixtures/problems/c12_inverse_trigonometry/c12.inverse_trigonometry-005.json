@@ -1,0 +1,33 @@
+{
+  "problem_id": "c12.inverse_trigonometry-005",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 2,
+    "chapter_title": "Inverse Trigonometric Functions",
+    "topic": "c12.inverse_trigonometry"
+  },
+  "display_label": "Find the principal value of cos⁻¹(-1/2) (in radians).",
+  "given": {
+    "start": "arccos(-1/2)"
+  },
+  "final_answer": {
+    "expr": "2pi/3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "2pi/3"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

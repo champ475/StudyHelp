@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.determinants",
+  "generator": "determinant",
+  "count": 8,
+  "seed": 1631,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 4,
+    "chapter_title": "Determinants",
+    "topic": "c12.determinants"
+  },
+  "params": {}
+}

@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.derivative_applications-007",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 6,
+    "chapter_title": "Application of Derivatives",
+    "topic": "c12.derivative_applications"
+  },
+  "display_label": "Find the minimum value of f(x) = 2x^2 - 12x + 14.",
+  "given": {},
+  "final_answer": {
+    "expr": "-4"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "2*3^2 + (-12)*3 + 14"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-4"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

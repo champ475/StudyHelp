@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.derivative_applications",
+  "generator": "derivative_application",
+  "count": 8,
+  "seed": 1651,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 6,
+    "chapter_title": "Application of Derivatives",
+    "topic": "c12.derivative_applications"
+  },
+  "params": {}
+}

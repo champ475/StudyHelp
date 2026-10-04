@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.matrices.arithmetic-002",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 3,
+    "chapter_title": "Matrices",
+    "topic": "c12.matrices"
+  },
+  "display_label": "A = [[0, -1], [-2, 2]] and B = [[-4, -1], [2, -1]]. Find AB. (Use the matrix template.)",
+  "given": {},
+  "final_answer": {
+    "expr": "[[-2, 1], [12, 0]]"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "[[-2, 1], [12, 0]]"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

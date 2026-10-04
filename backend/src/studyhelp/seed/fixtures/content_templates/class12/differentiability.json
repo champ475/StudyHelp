@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.differentiability",
+  "generator": "chain_rule",
+  "count": 8,
+  "seed": 1641,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 5,
+    "chapter_title": "Continuity and Differentiability",
+    "topic": "c12.differentiability"
+  },
+  "params": {}
+}

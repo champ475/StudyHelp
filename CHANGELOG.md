@@ -884,3 +884,21 @@ See ARCHITECTURE.md D96 for the design rationale.
 | Frontend contract | passing |
 | ruff / mypy | clean |
 | `build_content --check` | clean |
+
+## 2026-10-04 — Class 12 (rationalised Mathematics) built (D106) — Classes 6–12 content complete
+
+- **Content:** 13 chapters, 115 problems, 13 skills. RAG corpus and index built; Ch 2–4 were skipped by the garble gate.
+- **Matrices:** entered with the editor's matrix template and compared elementwise.
+- **Unit vectors:** î ĵ k̂.
+- **New `antiderivative` check:** an answer is right when its derivative matches and it includes + C.
+- **Keyboard:** new layer for proofs, matrices, vectors and i, plus typed shortcuts.
+- **Totals across Classes 6–12:** 97 + 142 + 140 + 154 + 139 + 129 + 115 = **916 engine problems**.
+- **Tests:**
+
+| Suite | Result |
+|---|---|
+| Unit + golden | 4157 passed |
+| Integration | 30 passed |
+| Frontend | 183 passed |
+| ruff / mypy / tsc / eslint | clean |
+| `build_content --check` | clean |

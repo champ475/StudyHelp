@@ -24,10 +24,46 @@ export const SCHOOL_LAYOUT = {
   ],
 };
 
-export const KEYBOARD_LAYOUTS = ["numeric", SCHOOL_LAYOUT, "greek", "alphabetic"];
+// Proof notation (Classes 9-10, ARCHITECTURE.md D102) and Class 11-12
+// objects (D105/D106): parallel, perpendicular, triangle, congruent,
+// similar; matrix templates; unit vectors; the imaginary unit.
+export const ADVANCED_LAYOUT = {
+  label: "∥ △ [ ] î",
+  tooltip: "Proofs, matrices, vectors and complex numbers",
+  rows: [
+    [
+      { latex: "\\parallel", label: "∥" },
+      { latex: "\\perp", label: "⊥" },
+      { latex: "\\triangle", label: "△" },
+      { latex: "\\cong", label: "≅" },
+      { latex: "\\sim", label: "~" },
+      "\\angle",
+    ],
+    [
+      { latex: "\\begin{bmatrix}#0 & #0\\\\ #0 & #0\\end{bmatrix}", label: "[2×2]" },
+      {
+        latex: "\\begin{bmatrix}#0 & #0 & #0\\\\ #0 & #0 & #0\\\\ #0 & #0 & #0\\end{bmatrix}",
+        label: "[3×3]",
+      },
+      { latex: "\\hat{i}", label: "î" },
+      { latex: "\\hat{j}", label: "ĵ" },
+      { latex: "\\hat{k}", label: "k̂" },
+      { latex: "i", label: "i" },
+    ],
+  ],
+};
+
+export const KEYBOARD_LAYOUTS = ["numeric", SCHOOL_LAYOUT, ADVANCED_LAYOUT, "greek", "alphabetic"];
 
 export const EXTRA_SHORTCUTS: Record<string, string> = {
   cosec: "\\operatorname{cosec}",
   deg: "^{\\circ}",
   angle: "\\angle",
+  parallel: "\\parallel",
+  perp: "\\perp",
+  cong: "\\cong",
+  triangle: "\\triangle",
+  ihat: "\\hat{i}",
+  jhat: "\\hat{j}",
+  khat: "\\hat{k}",
 };

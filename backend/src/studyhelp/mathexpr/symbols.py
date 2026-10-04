@@ -150,3 +150,10 @@ def angle_symbol_name(points: str) -> str:
 
 def angle_points(name: str) -> str | None:
     return name[len(ANGLE_PREFIX) :] if name.startswith(ANGLE_PREFIX) else None
+
+
+UNIT_VECTORS: dict[str, str] = {"ihat": "i", "jhat": "j", "khat": "k"}
+"""Unit vectors î, ĵ, k̂ (Class 12 Vector Algebra, D106): the editor sends
+`\\hat{i}` as `OverHat("i")`; they are ordinary symbols to the CAS, so
+`2î + 3ĵ` is compared like any linear expression."""
+UNIT_VECTOR_GLYPHS: dict[str, str] = {"ihat": "î", "jhat": "ĵ", "khat": "k\u0302"}

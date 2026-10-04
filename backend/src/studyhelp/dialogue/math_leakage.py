@@ -297,7 +297,9 @@ def extract_numbers(message: str) -> list[Fraction]:
 # --- math spans ------------------------------------------------------------------
 
 _MATH_TOKEN = re.compile(
-    r"^[0-9A-Za-z.+\-*/^()=<>!,{}\[\]|√π×÷−·°⁻¹²³∠∥⊥≅~△∆" + "".join(UNICODE_TO_NAME) + r"]+$"
+    r"^[0-9A-Za-z.+\-*/^()=<>!,{}\[\]|√π×÷−·°⁻¹²³∠∥⊥≅~△∆îĵ\u0302"
+    + "".join(UNICODE_TO_NAME)
+    + r"]+$"
 )
 _FUNCTION_WORDS = (
     frozenset({"sin", "cos", "tan", "cot", "sec", "csc", "cosec", "log", "ln", "sqrt", "pi"})

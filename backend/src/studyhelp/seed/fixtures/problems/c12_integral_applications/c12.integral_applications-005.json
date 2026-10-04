@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.integral_applications-005",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 8,
+    "chapter_title": "Application of Integrals",
+    "topic": "c12.integral_applications"
+  },
+  "display_label": "Evaluate the integral of 2x^2 - 5 from x = 2 to x = 4.",
+  "given": {},
+  "final_answer": {
+    "expr": "82/3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(2*4^3/3 + (-5)*4) - (2*2^3/3 + (-5)*2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "82/3"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

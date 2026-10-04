@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.linear_programming",
+  "generator": "lpp_corner",
+  "count": 6,
+  "seed": 1711,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 12,
+    "chapter_title": "Linear Programming",
+    "topic": "c12.linear_programming"
+  },
+  "params": {}
+}

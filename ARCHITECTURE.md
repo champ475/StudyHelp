@@ -1228,3 +1228,36 @@ Also fixed: `evaluate_arithmetic` used `eval` on its own templates. It now evalu
 **Affects:**
 - New: `content/library/class11.py`, `content/classes/c11.py`.
 - Changed: `mathexpr/{mathjson,forms}.py`.
+
+### D106 — Class 12 (rationalised Mathematics, Parts I–II) built; matrices, unit vectors, antiderivatives (2026-10-04)
+**Class 12 audit** (13 chapters, all `full_step`; Part II numbered 7–13 here):
+- **Edition:** old, keyed `ncert.c12.mathematics.2023`.
+- **What's built:**
+  - composition of functions; principal values (radians, `simplest_exact`, so degree counts are rejected — D105);
+  - matrix + / × / scalar and 2×2 inverses; determinants (2×2 and 3×3 with a working line);
+  - chain rule; tangent slopes, extrema and rates;
+  - indefinite and definite integrals; area under a curve; differential equations (order, and general solutions `y = F(x) + C`);
+  - vectors (magnitude, ·, ×, +) and the angle between lines;
+  - LPP at corner points; conditional probability and Bayes.
+- **Result:** 115 problems, 13 skills.
+
+**Matrices.**
+- The editor's `bmatrix` template sends `Matrix(List(List…), "'[]'")`. It is converted to a bracket list of equal-length bracket rows, `[[1, 2], [3, 4]]`, which is also the authoring text.
+- Compared with the ordered `tuple` check, elementwise.
+- Rendered as a KaTeX `bmatrix`; `to_mathjson` emits `Matrix` again.
+- **Rejected:** a new matrix value type. A nested ordered sequence already has exactly the right equivalence, so a new type would duplicate it.
+
+**Unit vectors.** `\hat{i}` arrives as `OverHat("i")` and becomes the symbol `ihat`, so `2î + 3ĵ − k̂` is an ordinary linear expression for equivalence and forms. The `i` inside `OverHat` is a name, not the imaginary unit (D105). The text grammar reads `î ĵ k̂` and `ihat`.
+
+**`antiderivative` check kind.**
+- A line `F(x) + C`, or `y = F(x) + C`, is right when its *derivative* equals the authored antiderivative's derivative and it contains the arbitrary constant `C`. So `(x³ + 6)/3 + C` is right, and `x³/3` alone is `wrong_form` with failed form `plus_constant`.
+- Leakage protects the antiderivative *without* `+ C` too.
+- **Rejected:** expression equivalence against `x³/3 + C`. It would mark every other valid antiderivative wrong (false negatives, D2).
+
+**Frontend:** a new keyboard layer with ∥ ⊥ △ ≅ ~ ∠, 2×2 and 3×3 matrix templates, î ĵ k̂ and i, plus typed shortcuts (`parallel`, `perp`, `cong`, `triangle`, `ihat`, …). Every key's payload is pinned in the contract fixture.
+
+**RAG:** `lemh102`–`lemh104` (inverse trig, matrices, determinants) still fail the garble gate (TODO #3).
+
+**Affects:**
+- New: `content/library/class12.py`, `content/classes/c12.py`.
+- Changed: `mathexpr/{symbols,text_parser,mathjson,to_mathjson,render}.py`, `schemas/step_schema.py`, `verification/engine/{matching,protection}.py`, `dialogue/math_leakage.py`, frontend `math/keyboard.ts`, walkthrough harness (antiderivatives are perturbed by scaling: F + 1 + C is still right).

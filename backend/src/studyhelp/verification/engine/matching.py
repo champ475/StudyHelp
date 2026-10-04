@@ -16,11 +16,14 @@ A comparison has four possible outcomes:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal
+from typing import Any, Literal
+
+import sympy
 
 from studyhelp.mathexpr.equivalence import (
     Equivalence,
     Verdict,
+    exactify,
     exprs_equivalent,
     relation_sides_match,
     relations_equivalent,
@@ -40,6 +43,7 @@ from studyhelp.mathexpr.values import (
     RelationValue,
     SequenceValue,
     TextValue,
+    symbol,
 )
 from studyhelp.schemas.step_schema import StepCheckSpec, StepNode
 
@@ -111,6 +115,9 @@ def compare(value: MathValue, node: StepNode) -> NodeMatch:
             return NodeMatch(node, "wrong_form", match.method, ("number",))
         return match
 
+    if spec.kind == "antiderivative":
+        return _compare_antiderivative(node, value, expected)
+
     if spec.kind == "expression":
         if not isinstance(value, ExprValue):
             return NodeMatch(node, "mismatch", "shape_mismatch")
@@ -153,6 +160,51 @@ def compare(value: MathValue, node: StepNode) -> NodeMatch:
         # not the finished answer (D104).
         return NodeMatch(node, "partial", "partial_roots")
     return _from_equivalence(node, value, values_equivalent(value, expected, ordered=ordered), spec)
+
+
+ARBITRARY_CONSTANT = "C"
+
+
+def _integral_body(value: MathValue) -> Any | None:
+    """The expression of an antiderivative line: `F(x) + C`, or the
+    right-hand side of `y = F(x) + C` (a differential equation's general
+    solution)."""
+    if isinstance(value, ExprValue):
+        return value.expr
+    if (
+        isinstance(value, RelationValue)
+        and value.op == "="
+        and isinstance(value.lhs, sympy.Symbol)
+        and value.lhs not in value.rhs.free_symbols
+    ):
+        return value.rhs
+    return None
+
+
+def _compare_antiderivative(node: StepNode, value: MathValue, expected: MathValue) -> NodeMatch:
+    """An indefinite integral is right when its *derivative* is the
+    integrand — `x^3/3 + C`, `(x^3 + 6)/3 + C` and `x^3/3 + 5 + C` all are
+    — and it carries the arbitrary constant `C` (D106). Without `+ C` it's
+    the right function in the wrong form."""
+    body, target = _integral_body(value), _integral_body(expected)
+    if body is None or target is None:
+        return NodeMatch(node, "mismatch", "shape_mismatch")
+    c = symbol(ARBITRARY_CONSTANT)
+    variables = sorted(target.free_symbols - {c}, key=lambda s: s.name)
+    if len(variables) != 1:
+        return NodeMatch(node, "undecided", "undecided:antiderivative_variable")
+    x = variables[0]
+    try:
+        result = exprs_equivalent(sympy.diff(exactify(body), x), sympy.diff(exactify(target), x))
+    except (TypeError, ValueError, ArithmeticError, RecursionError):
+        return NodeMatch(node, "undecided", "undecided:evaluation_failed")
+    if result.verdict is Verdict.UNDECIDED:
+        return NodeMatch(node, "undecided", result.method)
+    if result.verdict is Verdict.NOT_EQUIVALENT:
+        return NodeMatch(node, "mismatch", result.method)
+    if c not in body.free_symbols:
+        return NodeMatch(node, "wrong_form", result.method, ("plus_constant",))
+    return NodeMatch(node, "exact", result.method)
 
 
 def expected_text(value: MathValue) -> str:

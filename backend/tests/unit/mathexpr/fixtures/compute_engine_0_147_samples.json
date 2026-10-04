@@ -1,6 +1,6 @@
 {
  "compute_engine": "0.147.0",
- "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97). Percentages arrive already divided by 100 (ARCHITECTURE.md D101). Geometry notation for structured proofs (ARCHITECTURE.md D102). The typed i is the imaginary unit (ARCHITECTURE.md D105).",
+ "note": "Captured from ce.parse(latex,{canonical:false}).json - the exact payload the MathLive editor sends (ARCHITECTURE.md D96). Regenerate when upgrading @cortex-js/compute-engine. Extended with Greek letters, trig and degree forms (ARCHITECTURE.md D97). Percentages arrive already divided by 100 (ARCHITECTURE.md D101). Geometry notation for structured proofs (ARCHITECTURE.md D102). The typed i is the imaginary unit (ARCHITECTURE.md D105). Matrices, unit vectors and + C (ARCHITECTURE.md D106).",
  "samples": [
   {
    "latex": "2x+3=7",
@@ -1139,6 +1139,85 @@
    "mathjson": [
     "Factorial",
     8
+   ]
+  },
+  {
+   "latex": "\\begin{bmatrix}1 & 2\\\\ 3 & 4\\end{bmatrix}",
+   "mathjson": [
+    "Matrix",
+    [
+     "List",
+     [
+      "List",
+      1,
+      2
+     ],
+     [
+      "List",
+      3,
+      4
+     ]
+    ],
+    "'[]'"
+   ]
+  },
+  {
+   "latex": "\\hat{i}+\\hat{j}",
+   "mathjson": [
+    "Add",
+    [
+     "OverHat",
+     "i"
+    ],
+    [
+     "OverHat",
+     "j"
+    ]
+   ]
+  },
+  {
+   "latex": "2\\hat{i}+3\\hat{j}-\\hat{k}",
+   "mathjson": [
+    "Add",
+    [
+     "InvisibleOperator",
+     2,
+     [
+      "OverHat",
+      "i"
+     ]
+    ],
+    [
+     "Subtract",
+     [
+      "InvisibleOperator",
+      3,
+      [
+       "OverHat",
+       "j"
+      ]
+     ],
+     [
+      "OverHat",
+      "k"
+     ]
+    ]
+   ]
+  },
+  {
+   "latex": "\\frac{x^3}{3}+C",
+   "mathjson": [
+    "Add",
+    [
+     "Divide",
+     [
+      "Power",
+      "x",
+      3
+     ],
+     3
+    ],
+    "C"
    ]
   }
  ]

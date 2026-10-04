@@ -1,0 +1,32 @@
+{
+  "problem_id": "c12.vectors-011",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 10,
+    "chapter_title": "Vector Algebra",
+    "topic": "c12.vectors"
+  },
+  "display_label": "Find a × b for a = 3ihat - 4jhat + 3khat and b = 4ihat - 4jhat - 5khat.",
+  "given": {},
+  "final_answer": {
+    "expr": "32ihat + 27jhat + 4khat"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "32ihat + 27jhat + 4khat"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

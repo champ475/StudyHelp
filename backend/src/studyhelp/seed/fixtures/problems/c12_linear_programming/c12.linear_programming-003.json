@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.linear_programming-003",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 12,
+    "chapter_title": "Linear Programming",
+    "topic": "c12.linear_programming"
+  },
+  "display_label": "The feasible region of an LPP has corner points (0, 0), (4, 0), (4, 3), (0, 8). Find the minimum value of Z = 9x + 7y other than at the origin.",
+  "given": {},
+  "final_answer": {
+    "expr": "36"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "36"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

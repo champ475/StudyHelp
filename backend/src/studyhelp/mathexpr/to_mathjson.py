@@ -13,7 +13,7 @@ import sympy
 
 from studyhelp.mathexpr import geometry
 from studyhelp.mathexpr.builders import is_degrees
-from studyhelp.mathexpr.symbols import angle_points
+from studyhelp.mathexpr.symbols import UNIT_VECTORS, angle_points
 from studyhelp.mathexpr.values import (
     ExprValue,
     FactValue,
@@ -77,6 +77,8 @@ def _expr(expr: Any) -> Any:
     if isinstance(expr, sympy.Number):
         return _number(expr)
     if isinstance(expr, sympy.Symbol):
+        if expr.name in UNIT_VECTORS:
+            return ["OverHat", UNIT_VECTORS[expr.name]]
         points = angle_points(expr.name)
         return ["Angle", *points] if points is not None else expr.name
     if expr is sympy.pi:
@@ -131,6 +133,11 @@ def to_mathjson(value: MathValue) -> Any:
     if isinstance(value, RelationValue):
         return [_RELATION_HEADS[value.op], _expr(value.lhs), _expr(value.rhs)]
     if isinstance(value, SequenceValue):
+        from studyhelp.mathexpr.render import matrix_rows
+
+        rows = matrix_rows(value)
+        if rows is not None:
+            return ["Matrix", ["List", *(["List", *(_expr(e) for e in row)] for row in rows)]]
         items = [to_mathjson(item) for item in value.items]
         if value.bracket == "brace":
             return ["Set", *items]

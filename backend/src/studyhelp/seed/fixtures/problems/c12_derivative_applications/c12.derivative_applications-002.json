@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.derivative_applications-002",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 6,
+    "chapter_title": "Application of Derivatives",
+    "topic": "c12.derivative_applications"
+  },
+  "display_label": "Find the slope of the tangent to y = x^3 - 3x + 9 at x = -2.",
+  "given": {},
+  "final_answer": {
+    "expr": "9"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "3*1*(-2)^2 + (-3)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "9"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

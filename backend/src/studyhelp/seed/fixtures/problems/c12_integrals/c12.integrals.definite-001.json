@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.integrals.definite-001",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 7,
+    "chapter_title": "Integrals",
+    "topic": "c12.integrals"
+  },
+  "display_label": "Evaluate the integral of 3x^2 from x = 0 to x = 3.",
+  "given": {},
+  "final_answer": {
+    "expr": "27"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(3*3^3/3 + 0*3) - (3*0^3/3 + 0*0)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "27"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

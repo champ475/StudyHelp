@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.matrices.arithmetic-003",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 3,
+    "chapter_title": "Matrices",
+    "topic": "c12.matrices"
+  },
+  "display_label": "A = [[3, -1], [4, -4]] and B = [[-3, -1], [1, -4]]. Find A + B. (Use the matrix template.)",
+  "given": {},
+  "final_answer": {
+    "expr": "[[0, -2], [5, -8]]"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "[[0, -2], [5, -8]]"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

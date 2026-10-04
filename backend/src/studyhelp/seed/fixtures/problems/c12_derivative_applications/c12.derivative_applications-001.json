@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.derivative_applications-001",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 6,
+    "chapter_title": "Application of Derivatives",
+    "topic": "c12.derivative_applications"
+  },
+  "display_label": "Find the slope of the tangent to y = 2x^3 - 2x - 8 at x = 0.",
+  "given": {},
+  "final_answer": {
+    "expr": "-2"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "3*2*0^2 + (-2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-2"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

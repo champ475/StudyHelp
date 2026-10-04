@@ -10,8 +10,9 @@ from fractions import Fraction
 from typing import Any
 
 from studyhelp.dialogue.math_leakage import ProtectedMath, visible_numbers_in
+from studyhelp.mathexpr.values import ExprValue, RelationValue, symbol
 from studyhelp.schemas.step_schema import Problem, StepNode
-from studyhelp.verification.engine.matching import expected_value
+from studyhelp.verification.engine.matching import ARBITRARY_CONSTANT, expected_value
 
 
 def protected_math_for_node(node: StepNode | None) -> list[ProtectedMath]:
@@ -24,7 +25,16 @@ def protected_math_for_node(node: StepNode | None) -> list[ProtectedMath]:
         # A proof's conclusion is the visible "Prove that ..." — what's
         # secret there is the reason, protected via `correct_fields` (D102).
         return []
-    return [ProtectedMath(value=expected_value(node), forms=tuple(node.check.forms))]
+    value = expected_value(node)
+    protected = [ProtectedMath(value=value, forms=tuple(node.check.forms))]
+    if node.check.kind == "antiderivative":
+        # "x^3/3" gives the integral away with or without its `+ C` (D106).
+        c = symbol(ARBITRARY_CONSTANT)
+        if isinstance(value, ExprValue):
+            protected.append(ProtectedMath(value=ExprValue(value.expr.subs(c, 0))))
+        elif isinstance(value, RelationValue):
+            protected.append(ProtectedMath(value=ExprValue(value.rhs.subs(c, 0))))
+    return protected
 
 
 def _flatten_visible(value: Any) -> Iterable[str]:

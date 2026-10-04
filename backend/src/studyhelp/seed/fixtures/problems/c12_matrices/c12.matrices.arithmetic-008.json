@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.matrices.arithmetic-008",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 3,
+    "chapter_title": "Matrices",
+    "topic": "c12.matrices"
+  },
+  "display_label": "A = [[-4, 6], [-2, 2]] and B = [[-2, 5], [5, 5]]. Find 4A − B. (Use the matrix template.)",
+  "given": {},
+  "final_answer": {
+    "expr": "[[-14, 19], [-13, 3]]"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "[[-14, 19], [-13, 3]]"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

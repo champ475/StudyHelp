@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.integrals.indefinite-009",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 7,
+    "chapter_title": "Integrals",
+    "topic": "c12.integrals"
+  },
+  "display_label": "Integrate -8x^3 - 18x^2 - 12x with respect to x. (Remember + C.)",
+  "given": {},
+  "final_answer": {
+    "expr": "-2x^4 - 6x^3 - 6x^2 + C"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-2x^4 - 6x^3 - 6x^2 + C"
+      },
+      "next": [],
+      "check": {
+        "kind": "antiderivative",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

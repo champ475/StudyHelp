@@ -1,0 +1,32 @@
+{
+  "problem_id": "c12.vectors-002",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 10,
+    "chapter_title": "Vector Algebra",
+    "topic": "c12.vectors"
+  },
+  "display_label": "Find a + b for a = -ihat - jhat and b = -3ihat + 2jhat - 2khat.",
+  "given": {},
+  "final_answer": {
+    "expr": "-4ihat + jhat - 2khat"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-4ihat + jhat - 2khat"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded",
+          "collected"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

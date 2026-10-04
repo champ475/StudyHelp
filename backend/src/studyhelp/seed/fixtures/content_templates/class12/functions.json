@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.functions",
+  "generator": "compose_functions",
+  "count": 6,
+  "seed": 1601,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 1,
+    "chapter_title": "Relations and Functions",
+    "topic": "c12.functions"
+  },
+  "params": {}
+}

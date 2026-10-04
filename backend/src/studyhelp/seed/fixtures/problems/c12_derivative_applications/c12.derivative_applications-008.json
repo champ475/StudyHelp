@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.derivative_applications-008",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 6,
+    "chapter_title": "Application of Derivatives",
+    "topic": "c12.derivative_applications"
+  },
+  "display_label": "Find the minimum value of f(x) = 3x^2 - 18x + 20.",
+  "given": {},
+  "final_answer": {
+    "expr": "-7"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "3*3^2 + (-18)*3 + 20"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-7"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

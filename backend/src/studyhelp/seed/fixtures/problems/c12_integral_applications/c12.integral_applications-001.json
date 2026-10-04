@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.integral_applications-001",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 8,
+    "chapter_title": "Application of Integrals",
+    "topic": "c12.integral_applications"
+  },
+  "display_label": "Find the area under y = 4x^2 + 1 between x = 0 and x = 4.",
+  "given": {},
+  "final_answer": {
+    "expr": "268/3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(4*4^3/3 + 1*4) - (4*0^3/3 + 1*0)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "268/3"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

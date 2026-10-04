@@ -1,0 +1,43 @@
+{
+  "problem_id": "c12.matrices.inverse-001",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 3,
+    "chapter_title": "Matrices",
+    "topic": "c12.matrices"
+  },
+  "display_label": "Find the inverse of A = [[2, 2], [0, 4]]. (Use the matrix template.)",
+  "given": {},
+  "final_answer": {
+    "expr": "[[1/2, -1/4], [0, 1/4]]"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "8"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "[[1/2, -1/4], [0, 1/4]]"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

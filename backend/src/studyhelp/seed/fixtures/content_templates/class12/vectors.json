@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.vectors",
+  "generator": "vector_operation",
+  "count": 12,
+  "seed": 1691,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 10,
+    "chapter_title": "Vector Algebra",
+    "topic": "c12.vectors"
+  },
+  "params": {}
+}

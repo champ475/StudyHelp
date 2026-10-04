@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.integrals.indefinite-001",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 7,
+    "chapter_title": "Integrals",
+    "topic": "c12.integrals"
+  },
+  "display_label": "Integrate 7/x with respect to x. (Remember + C.)",
+  "given": {},
+  "final_answer": {
+    "expr": "7*ln(abs(x)) + C"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "7*ln(abs(x)) + C"
+      },
+      "next": [],
+      "check": {
+        "kind": "antiderivative",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

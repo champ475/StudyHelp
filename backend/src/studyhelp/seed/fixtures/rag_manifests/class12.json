@@ -1,0 +1,101 @@
+{
+  "ncert_class": 12,
+  "edition_id": "ncert.c12.mathematics.2023",
+  "citation_prefix": "NCERT Mathematics Class 12",
+  "textbook_subdir": "class12",
+  "chapters": {
+    "1": {
+      "title": "Relations and Functions",
+      "file": "lemh101.pdf"
+    },
+    "2": {
+      "title": "Inverse Trigonometric Functions",
+      "file": "lemh102.pdf"
+    },
+    "3": {
+      "title": "Matrices",
+      "file": "lemh103.pdf"
+    },
+    "4": {
+      "title": "Determinants",
+      "file": "lemh104.pdf"
+    },
+    "5": {
+      "title": "Continuity and Differentiability",
+      "file": "lemh105.pdf"
+    },
+    "6": {
+      "title": "Application of Derivatives",
+      "file": "lemh106.pdf"
+    },
+    "7": {
+      "title": "Integrals",
+      "file": "lemh201.pdf"
+    },
+    "8": {
+      "title": "Application of Integrals",
+      "file": "lemh202.pdf"
+    },
+    "9": {
+      "title": "Differential Equations",
+      "file": "lemh203.pdf"
+    },
+    "10": {
+      "title": "Vector Algebra",
+      "file": "lemh204.pdf"
+    },
+    "11": {
+      "title": "Three Dimensional Geometry",
+      "file": "lemh205.pdf"
+    },
+    "12": {
+      "title": "Linear Programming",
+      "file": "lemh206.pdf"
+    },
+    "13": {
+      "title": "Probability",
+      "file": "lemh207.pdf"
+    }
+  },
+  "topics": {
+    "c12.functions": [
+      1
+    ],
+    "c12.inverse_trigonometry": [
+      2
+    ],
+    "c12.matrices": [
+      3
+    ],
+    "c12.determinants": [
+      4
+    ],
+    "c12.differentiability": [
+      5
+    ],
+    "c12.derivative_applications": [
+      6
+    ],
+    "c12.integrals": [
+      7
+    ],
+    "c12.integral_applications": [
+      8
+    ],
+    "c12.differential_equations": [
+      9
+    ],
+    "c12.vectors": [
+      10
+    ],
+    "c12.three_d_geometry": [
+      11
+    ],
+    "c12.linear_programming": [
+      12
+    ],
+    "c12.probability": [
+      13
+    ]
+  }
+}

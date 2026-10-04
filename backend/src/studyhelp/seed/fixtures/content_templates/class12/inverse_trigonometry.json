@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.inverse_trigonometry",
+  "generator": "principal_value",
+  "count": 10,
+  "seed": 1611,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 2,
+    "chapter_title": "Inverse Trigonometric Functions",
+    "topic": "c12.inverse_trigonometry"
+  },
+  "params": {}
+}

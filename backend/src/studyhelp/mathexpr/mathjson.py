@@ -24,7 +24,7 @@ import sympy
 
 from studyhelp.mathexpr import builders, geometry
 from studyhelp.mathexpr.limits import MAX_NODES, check_limits
-from studyhelp.mathexpr.symbols import angle_symbol_name, canonical_greek
+from studyhelp.mathexpr.symbols import UNIT_VECTORS, angle_symbol_name, canonical_greek
 from studyhelp.mathexpr.values import (
     ExprValue,
     FactValue,
@@ -127,6 +127,8 @@ SENIOR_HEADS = SECONDARY_HEADS | {
     "Arcsec",
     "Arccsc",
     "Apply",
+    "OverHat",
+    "Matrix",
 }
 ALL_HEADS = SENIOR_HEADS
 
@@ -165,6 +167,9 @@ class _Converter:
                 return RelationValue(
                     lhs=self.expr(node[1]), op=_RELATIONS[head], rhs=self.expr(node[2])
                 )
+            if head == "Matrix":
+                self._require(head)
+                return self._matrix(node[1:])
             if head in geometry.FACT_HEADS:
                 self._require(head)
                 if len(node) != 3:
@@ -355,6 +360,36 @@ class _Converter:
             raise ValueError("an angle is named by 1 to 3 capital letters")
         return symbol(angle_symbol_name("".join(points)))
 
+    def _matrix(self, args: list[Any]) -> MathValue:
+        """`Matrix(List(List(1, 2), List(3, 4)), "'[]'"?)` → a bracket list
+        of bracket rows (D106)."""
+        rows = self._unwrap_object(args[0]) if args else None
+        if not (isinstance(rows, list) and rows and rows[0] == "List"):
+            raise ValueError("malformed matrix")
+        out: list[MathValue] = []
+        for row in rows[1:]:
+            row = self._unwrap_object(row)
+            if not (isinstance(row, list) and row and row[0] == "List"):
+                raise ValueError("malformed matrix row")
+            out.append(
+                SequenceValue(
+                    items=tuple(ExprValue(self.expr(e)) for e in row[1:]), bracket="bracket"
+                )
+            )
+        if len({len(r.items) for r in out if isinstance(r, SequenceValue)}) != 1:
+            raise ValueError("matrix rows must have the same length")
+        return SequenceValue(items=tuple(out), bracket="bracket")
+
+    def _overhat(self, args: list[Any]) -> Any:
+        """`\\hat{i}` → the unit-vector symbol `ihat` (D106)."""
+        letter = self._unwrap_object(args[0]) if len(args) == 1 else None
+        name = (
+            {v: k for k, v in UNIT_VECTORS.items()}.get(letter) if isinstance(letter, str) else None
+        )
+        if name is None:
+            raise ValueError("only î, ĵ and k̂ are supported")
+        return symbol(name)
+
     def _triangle(self, args: list[Any]) -> Any:
         points = [self._unwrap_object(a) for a in args]
         if not all(isinstance(p, str) and len(p) == 1 for p in points):
@@ -426,6 +461,7 @@ class _Converter:
         "Degrees": _degrees,
         "Angle": _angle,
         "Triangle": _triangle,
+        "OverHat": _overhat,
         "Conjugate": _overline,
         "Binomial": _binomial,
         "Apply": _apply,

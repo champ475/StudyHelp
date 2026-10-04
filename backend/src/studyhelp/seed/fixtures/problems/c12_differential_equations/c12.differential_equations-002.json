@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.differential_equations-002",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 9,
+    "chapter_title": "Differential Equations",
+    "topic": "c12.differential_equations"
+  },
+  "display_label": "What is the order of the differential equation (dy/dx)³ + y = x?",
+  "given": {},
+  "final_answer": {
+    "expr": "1"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

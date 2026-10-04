@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.probability-002",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 13,
+    "chapter_title": "Probability",
+    "topic": "c12.probability"
+  },
+  "display_label": "Bag I has 2 red and 2 black balls; bag II has 3 red and 6 black. A bag is chosen at random and a ball drawn from it is red. Find the probability it came from bag I.",
+  "given": {},
+  "final_answer": {
+    "expr": "3/5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(1/2*2/4)/(1/2*2/4 + 1/2*3/9)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "3/5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

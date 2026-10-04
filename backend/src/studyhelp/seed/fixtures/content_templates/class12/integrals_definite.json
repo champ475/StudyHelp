@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.integrals.definite",
+  "generator": "definite_integral",
+  "count": 6,
+  "seed": 1662,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 7,
+    "chapter_title": "Integrals",
+    "topic": "c12.integrals"
+  },
+  "params": {}
+}

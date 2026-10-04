@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.integrals.indefinite-002",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 7,
+    "chapter_title": "Integrals",
+    "topic": "c12.integrals"
+  },
+  "display_label": "Integrate 15x^4 + 18x^2 + 1 with respect to x. (Remember + C.)",
+  "given": {},
+  "final_answer": {
+    "expr": "3x^5 + 6x^3 + x + C"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "3x^5 + 6x^3 + x + C"
+      },
+      "next": [],
+      "check": {
+        "kind": "antiderivative",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

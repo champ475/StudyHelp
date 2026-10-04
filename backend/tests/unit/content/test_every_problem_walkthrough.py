@@ -136,7 +136,17 @@ def test_a_wrong_first_step_is_never_accepted_as_that_step(problem_id: str) -> N
         )
         assert result.matched_step_id != first.step_id
         return
-    wrong = _perturb(expected_value(first))
+    value = expected_value(first)
+    if first.check is not None and first.check.kind == "antiderivative":
+        # F + 1 + C is still an antiderivative; 2F isn't (D106).
+        two = b.number(2)
+        wrong: MathValue = (
+            RelationValue(value.lhs, value.op, b.mul(two, value.rhs))
+            if isinstance(value, RelationValue)
+            else ExprValue(b.mul(two, value.expr))  # type: ignore[union-attr]
+        )
+    else:
+        wrong = _perturb(value)
     result = EngineVerifier(problem.ncert_ref.topic).verify_step(
         ProblemState(problem=problem), _submission(first, wrong)
     )

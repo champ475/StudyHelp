@@ -15,7 +15,13 @@ import sympy
 
 from studyhelp.mathexpr import geometry
 from studyhelp.mathexpr.builders import is_degrees
-from studyhelp.mathexpr.symbols import GREEK_NAMES, LATEX_COMMAND, angle_points
+from studyhelp.mathexpr.symbols import (
+    GREEK_NAMES,
+    LATEX_COMMAND,
+    UNIT_VECTOR_GLYPHS,
+    UNIT_VECTORS,
+    angle_points,
+)
 from studyhelp.mathexpr.values import (
     ExprValue,
     FactValue,
@@ -111,6 +117,10 @@ class _Printer:
             name = expr.name
             if self.latex and name in GREEK_NAMES:
                 return LATEX_COMMAND[name], _PREC_ATOM
+            if name in UNIT_VECTORS:
+                if self.latex:
+                    return rf"\hat{{{UNIT_VECTORS[name]}}}", _PREC_ATOM
+                return UNIT_VECTOR_GLYPHS[name], _PREC_ATOM
             points = angle_points(name)
             if points is not None:
                 return (rf"\angle {points}" if self.latex else f"∠{points}"), _PREC_ATOM
@@ -251,6 +261,10 @@ def _render(value: MathValue, printer: _Printer) -> str:
         op = _LATEX_OPS[value.op] if printer.latex else value.op
         return f"{printer.expr(value.lhs)[0]} {op} {printer.expr(value.rhs)[0]}"
     if isinstance(value, SequenceValue):
+        rows = matrix_rows(value)
+        if rows is not None and printer.latex:
+            body = r" \\ ".join(" & ".join(printer.expr(e)[0] for e in row) for row in rows)
+            return rf"\begin{{bmatrix}}{body}\end{{bmatrix}}"
         inner = ", ".join(_render(item, printer) for item in value.items)
         brackets = _BRACKETS.get(value.bracket)
         if brackets is None:
@@ -263,6 +277,23 @@ def _render(value: MathValue, printer: _Printer) -> str:
         op = geometry.FACT_LATEX[value.kind] if printer.latex else geometry.FACT_GLYPHS[value.kind]
         return f"{printer.expr(value.lhs)[0]} {op} {printer.expr(value.rhs)[0]}"
     raise TypeError(f"not a MathValue: {value!r}")
+
+
+def matrix_rows(value: SequenceValue) -> list[list[Any]] | None:
+    """`[[1, 2], [3, 4]]` — a bracket list of equal-length bracket lists of
+    expressions — is a matrix (Class 12, D106)."""
+    if value.bracket != "bracket" or not value.items:
+        return None
+    rows: list[list[Any]] = []
+    for item in value.items:
+        if not isinstance(item, SequenceValue) or item.bracket != "bracket":
+            return None
+        if not all(isinstance(e, ExprValue) for e in item.items):
+            return None
+        rows.append([e.expr for e in item.items if isinstance(e, ExprValue)])
+    if len({len(r) for r in rows}) != 1:
+        return None
+    return rows
 
 
 def render_text(value: MathValue) -> str:

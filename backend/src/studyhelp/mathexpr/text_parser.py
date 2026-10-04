@@ -44,6 +44,8 @@ from studyhelp.mathexpr.limits import MAX_SOURCE_CHARS, check_limits
 from studyhelp.mathexpr.symbols import (
     GREEK_NAMES,
     UNICODE_TO_NAME,
+    UNIT_VECTOR_GLYPHS,
+    UNIT_VECTORS,
     angle_symbol_name,
     canonical_greek,
 )
@@ -99,6 +101,8 @@ def _tokenize(source: str) -> list[_Token]:
         text = text.replace(raw, replacement)
     for greek, name in UNICODE_TO_NAME.items():
         text = text.replace(greek, f" {name} ")
+    for name, glyph in UNIT_VECTOR_GLYPHS.items():
+        text = text.replace(glyph, f" {name} ")
     text = text.replace("⁻¹", "^-1").replace("²", "^2").replace("³", "^3")
     tokens: list[_Token] = []
     i = 0
@@ -154,6 +158,8 @@ def _word_tokens(word: str) -> list[_Token]:
     greek = canonical_greek(word)
     if greek is not None and (word in GREEK_NAMES or greek != word):
         return [_Token("SYM", greek)]
+    if word in UNIT_VECTORS:
+        return [_Token("SYM", word)]
     lowered = word.lower()
     if lowered in builders.FUNCTION_NAMES:
         return [_Token("FUNC", lowered)]

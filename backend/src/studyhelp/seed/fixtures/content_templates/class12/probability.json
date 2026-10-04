@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.probability",
+  "generator": "conditional_probability",
+  "count": 8,
+  "seed": 1721,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 13,
+    "chapter_title": "Probability",
+    "topic": "c12.probability"
+  },
+  "params": {}
+}

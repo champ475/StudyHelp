@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.probability-003",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 13,
+    "chapter_title": "Probability",
+    "topic": "c12.probability"
+  },
+  "display_label": "P(B) = 1/4 and P(A and B) = 1/5. Find P(A | B).",
+  "given": {},
+  "final_answer": {
+    "expr": "4/5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(1/5)/(1/4)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "4/5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

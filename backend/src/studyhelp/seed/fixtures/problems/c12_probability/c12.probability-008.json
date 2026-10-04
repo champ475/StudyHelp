@@ -1,0 +1,45 @@
+{
+  "problem_id": "c12.probability-008",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 13,
+    "chapter_title": "Probability",
+    "topic": "c12.probability"
+  },
+  "display_label": "P(B) = 7/12 and P(A and B) = 1/2. Find P(A | B).",
+  "given": {},
+  "final_answer": {
+    "expr": "6/7"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(1/2)/(7/12)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "6/7"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

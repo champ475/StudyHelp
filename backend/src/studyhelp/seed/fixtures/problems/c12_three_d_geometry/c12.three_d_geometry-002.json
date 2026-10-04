@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.three_d_geometry-002",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 11,
+    "chapter_title": "Three Dimensional Geometry",
+    "topic": "c12.three_d_geometry"
+  },
+  "display_label": "Two lines have direction ratios -2, -1, -2 and 1, 0, 0. Find cos θ for the angle θ between them.",
+  "given": {},
+  "final_answer": {
+    "expr": "2/3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "2/3"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

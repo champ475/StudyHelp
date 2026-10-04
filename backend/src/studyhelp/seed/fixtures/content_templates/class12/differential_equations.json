@@ -1,0 +1,13 @@
+{
+  "template_id": "c12.differential_equations",
+  "generator": "differential_equation",
+  "count": 8,
+  "seed": 1681,
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 9,
+    "chapter_title": "Differential Equations",
+    "topic": "c12.differential_equations"
+  },
+  "params": {}
+}

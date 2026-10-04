@@ -1,0 +1,29 @@
+{
+  "problem_id": "c12.integrals.indefinite-006",
+  "ncert_ref": {
+    "class": 12,
+    "chapter": 7,
+    "chapter_title": "Integrals",
+    "topic": "c12.integrals"
+  },
+  "display_label": "Integrate e^(4x) with respect to x. (Remember + C.)",
+  "given": {},
+  "final_answer": {
+    "expr": "e^(4x)/4 + C"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "e^(4x)/4 + C"
+      },
+      "next": [],
+      "check": {
+        "kind": "antiderivative",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}
