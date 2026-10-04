@@ -1,0 +1,29 @@
+{
+  "problem_id": "c10.coordinate_geometry.section-008",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 7,
+    "chapter_title": "Coordinate Geometry",
+    "topic": "c10.coordinate_geometry"
+  },
+  "display_label": "Find the point that divides the segment joining A(2, 0) and B(4, -6) internally in the ratio 1 : 1.",
+  "given": {},
+  "final_answer": {
+    "expr": "(3, -3)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "(3, -3)"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

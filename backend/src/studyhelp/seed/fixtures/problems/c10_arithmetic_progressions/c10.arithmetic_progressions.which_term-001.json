@@ -1,0 +1,50 @@
+{
+  "problem_id": "c10.arithmetic_progressions.which_term-001",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 5,
+    "chapter_title": "Arithmetic Progressions",
+    "topic": "c10.arithmetic_progressions"
+  },
+  "display_label": "Which term of the AP -8, -1, 6, … is 223?",
+  "given": {
+    "start": "-8 + (n - 1)*7 = 223"
+  },
+  "final_answer": {
+    "expr": "n = 34"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(n - 1)*7 = 231"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "n = 34"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:n",
+          "integer"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

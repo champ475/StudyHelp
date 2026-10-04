@@ -1,0 +1,18 @@
+{
+  "template_id": "c10.arithmetic_progressions.term_sum",
+  "generator": "progression_term",
+  "count": 6,
+  "seed": 1241,
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 5,
+    "chapter_title": "Arithmetic Progressions",
+    "topic": "c10.arithmetic_progressions"
+  },
+  "params": {
+    "kinds": [
+      "ap_term",
+      "ap_sum"
+    ]
+  }
+}

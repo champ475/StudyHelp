@@ -851,3 +851,19 @@ See ARCHITECTURE.md D96 for the design rationale.
 | `build_content --check` | clean |
 
 - **Not done:** live browser check. The Chrome extension was not connected.
+
+## 2026-10-04 — Class 10 (rationalised Mathematics) built (D104)
+
+- **Content:** 14 chapters, 139 problems, 15 skills, including AA-similarity and equal-tangent proofs. RAG corpus and index built; Ch 2 and Ch 8 were skipped by the garble gate.
+- **Linear systems:** every line is checked as a consequence of the system, and the answer is a pair (`(2, 3)` or `x = 2, y = 3`).
+- **Quadratics:** "or" lists after factorising (`x - 2 = 0, x - 3 = 0`); root sets written as `x = 2, x = 3`; a correct partial root list is not marked wrong; factored-equation form.
+- **Leakage:** each number of a protected root set or solution pair is now protected.
+- **Tests:**
+
+| Suite | Result |
+|---|---|
+| Unit + golden | 3407 passed |
+| Integration | 30 passed |
+| Frontend | 173 passed |
+| ruff / mypy | clean |
+| `build_content --check` | clean |

@@ -104,3 +104,15 @@ def test_percentages_are_read_as_fractions() -> None:
     protected = [ProtectedMath.from_text("2/5")]
     assert contains_leakage("So it's 40%, isn't it?", [], protected_math=protected)
     assert not contains_leakage("What is 40 out of 200?", [], protected_math=protected)
+
+
+def test_each_number_of_a_root_set_is_protected() -> None:
+    """A root set's numbers are each the answer (D104)."""
+    protected = [ProtectedMath.from_text("{2, 3}")]
+    assert contains_leakage("The roots are 2 and 3.", [], protected_math=protected)
+    assert not contains_leakage(
+        "Which factors of 6 add up to 5?",
+        [],
+        protected_math=protected,
+        visible_numbers=visible_numbers_in(["x^2 - 5x + 6 = 0"]),
+    )

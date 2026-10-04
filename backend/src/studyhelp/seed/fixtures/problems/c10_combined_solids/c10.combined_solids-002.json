@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.combined_solids-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 12,
+    "chapter_title": "Surface Areas and Volumes",
+    "topic": "c10.combined_solids"
+  },
+  "display_label": "A solid is a cylinder of radius 3 cm and height 11 cm with a hemisphere of the same radius on top. Find its volume, in terms of π (cubic cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "117pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "pi*3^2*11 + 2/3*pi*3^3"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "117pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

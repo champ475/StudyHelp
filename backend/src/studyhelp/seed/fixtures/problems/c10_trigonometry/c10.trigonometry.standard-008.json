@@ -1,0 +1,33 @@
+{
+  "problem_id": "c10.trigonometry.standard-008",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 8,
+    "chapter_title": "Introduction to Trigonometry",
+    "topic": "c10.trigonometry"
+  },
+  "display_label": "Evaluate cos(60°)/sin(30°)",
+  "given": {
+    "start": "cos(60°)/sin(30°)"
+  },
+  "final_answer": {
+    "expr": "1"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

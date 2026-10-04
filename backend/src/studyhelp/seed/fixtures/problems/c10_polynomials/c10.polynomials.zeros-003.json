@@ -1,0 +1,48 @@
+{
+  "problem_id": "c10.polynomials.zeros-003",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 2,
+    "chapter_title": "Polynomials",
+    "topic": "c10.polynomials"
+  },
+  "display_label": "Find the zeros of p(x) = x^2 + 3x - 10. (Write x = …, x = …)",
+  "given": {
+    "start": "x^2 + 3x - 10 = 0"
+  },
+  "final_answer": {
+    "expr": "{2, -5}"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(x - 2)(x + 5) = 0"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "factored"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "{2, -5}"
+      },
+      "next": [],
+      "check": {
+        "kind": "set",
+        "forms": [],
+        "allow_intermediate": true
+      }
+    }
+  ],
+  "alt_paths": []
+}

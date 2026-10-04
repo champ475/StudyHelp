@@ -1,0 +1,132 @@
+{
+  "template_id": "c10.tangent_proofs",
+  "generator": "proof_bank",
+  "count": 1,
+  "seed": 1292,
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 10,
+    "chapter_title": "Circles",
+    "topic": "c10.tangent_proofs"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "PA and PB are tangents from an external point P to a circle with centre O. Prove that PA = PB.",
+        "facts": [
+          "∠OAP = 90°",
+          "∠OBP = 90°"
+        ],
+        "figure": {
+          "points": [
+            {
+              "label": "O",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "label": "A",
+              "x": 3.6,
+              "y": 4.8
+            },
+            {
+              "label": "B",
+              "x": 3.6,
+              "y": -4.8
+            },
+            {
+              "label": "P",
+              "x": 10,
+              "y": 0
+            }
+          ],
+          "segments": [
+            [
+              "P",
+              "A"
+            ],
+            [
+              "P",
+              "B"
+            ],
+            [
+              "O",
+              "A"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "P"
+            ]
+          ],
+          "circles": [
+            {
+              "center": "O",
+              "through": "A"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "id": "s1",
+            "statement": "OA = OB",
+            "reasons": [
+              "Radii of the same circle"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "OP = OP",
+            "reasons": [
+              "Common side"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "∠OAP = ∠OBP",
+            "reasons": [
+              "Each is 90°",
+              "Tangent is perpendicular to the radius"
+            ]
+          },
+          {
+            "id": "s4",
+            "statement": "△OAP ≅ △OBP",
+            "reasons": [
+              "RHS"
+            ],
+            "after": [
+              "s1",
+              "s2",
+              "s3"
+            ]
+          },
+          {
+            "id": "s5",
+            "statement": "PA = PB",
+            "reasons": [
+              "CPCT"
+            ],
+            "after": [
+              "s4"
+            ]
+          }
+        ]
+      }
+    ],
+    "reasons": [
+      "Given",
+      "Radii of the same circle",
+      "Common side",
+      "Each is 90°",
+      "Tangent is perpendicular to the radius",
+      "SSS",
+      "SAS",
+      "RHS",
+      "CPCT"
+    ]
+  }
+}

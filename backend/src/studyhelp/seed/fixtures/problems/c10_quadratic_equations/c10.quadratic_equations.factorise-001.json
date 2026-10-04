@@ -1,0 +1,48 @@
+{
+  "problem_id": "c10.quadratic_equations.factorise-001",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 4,
+    "chapter_title": "Quadratic Equations",
+    "topic": "c10.quadratic_equations"
+  },
+  "display_label": "Solve 3x^2 + 3x - 18 = 0 by factorisation. (Write x = …, x = …)",
+  "given": {
+    "start": "3x^2 + 3x - 18 = 0"
+  },
+  "final_answer": {
+    "expr": "{2, -3}"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "3(x - 2)(x + 3) = 0"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "factored"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "{2, -3}"
+      },
+      "next": [],
+      "check": {
+        "kind": "set",
+        "forms": [],
+        "allow_intermediate": true
+      }
+    }
+  ],
+  "alt_paths": []
+}

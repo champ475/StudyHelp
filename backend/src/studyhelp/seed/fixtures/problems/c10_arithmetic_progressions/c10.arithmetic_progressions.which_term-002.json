@@ -1,0 +1,50 @@
+{
+  "problem_id": "c10.arithmetic_progressions.which_term-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 5,
+    "chapter_title": "Arithmetic Progressions",
+    "topic": "c10.arithmetic_progressions"
+  },
+  "display_label": "Which term of the AP -7, 1, 9, … is 73?",
+  "given": {
+    "start": "-7 + (n - 1)*8 = 73"
+  },
+  "final_answer": {
+    "expr": "n = 11"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(n - 1)*8 = 80"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "n = 11"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:n",
+          "integer"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

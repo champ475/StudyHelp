@@ -1,0 +1,29 @@
+{
+  "problem_id": "c10.polynomials.sum_product-005",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 2,
+    "chapter_title": "Polynomials",
+    "topic": "c10.polynomials"
+  },
+  "display_label": "Without solving, find the sum of the zeros of 5x^2 + 9x + 6.",
+  "given": {},
+  "final_answer": {
+    "expr": "-9/5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-9/5"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

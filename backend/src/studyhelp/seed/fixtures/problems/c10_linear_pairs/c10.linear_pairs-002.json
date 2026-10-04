@@ -1,0 +1,47 @@
+{
+  "problem_id": "c10.linear_pairs-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 3,
+    "chapter_title": "Pair of Linear Equations in Two Variables",
+    "topic": "c10.linear_pairs"
+  },
+  "display_label": "Solve the pair of equations: 4x + 3y = 9 and 2x + 3y = 3. Finish with (x, y).",
+  "given": {
+    "start": "4x + 3y = 9, 2x + 3y = 3"
+  },
+  "final_answer": {
+    "expr": "(3, -1)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "x = 3"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "(3, -1)"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

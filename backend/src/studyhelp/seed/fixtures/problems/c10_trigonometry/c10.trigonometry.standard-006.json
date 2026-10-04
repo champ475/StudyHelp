@@ -1,0 +1,33 @@
+{
+  "problem_id": "c10.trigonometry.standard-006",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 8,
+    "chapter_title": "Introduction to Trigonometry",
+    "topic": "c10.trigonometry"
+  },
+  "display_label": "Evaluate 2 sin(30°) cos(30°)",
+  "given": {
+    "start": "2*sin(30°)*cos(30°)"
+  },
+  "final_answer": {
+    "expr": "sqrt(3)/2"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "sqrt(3)/2"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.combined_solids-001",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 12,
+    "chapter_title": "Surface Areas and Volumes",
+    "topic": "c10.combined_solids"
+  },
+  "display_label": "A toy is a cone of radius 3 cm and height 9 cm on a hemisphere of the same radius. Find its volume, in terms of π (cubic cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "45pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "1/3*pi*3^2*9 + 2/3*pi*3^3"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "45pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

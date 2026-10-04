@@ -1,0 +1,29 @@
+{
+  "problem_id": "c10.trigonometry.ratios-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 8,
+    "chapter_title": "Introduction to Trigonometry",
+    "topic": "c10.trigonometry"
+  },
+  "display_label": "A is an acute angle and sin A = 21/29. Find cos A.",
+  "given": {},
+  "final_answer": {
+    "expr": "20/29"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "20/29"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

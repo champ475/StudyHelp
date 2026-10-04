@@ -28,6 +28,7 @@ from __future__ import annotations
 from studyhelp.curriculum.profiles import profile_for_class
 from studyhelp.mathexpr.equivalence import Equivalence, Verdict
 from studyhelp.mathexpr.render import render_text
+from studyhelp.mathexpr.systems import is_system
 from studyhelp.mathexpr.text_parser import parse_text
 from studyhelp.mathexpr.values import MathValue
 from studyhelp.schemas.step_schema import Problem, StepNode
@@ -105,12 +106,15 @@ class EngineVerifier:
             return self._accept_milestone(exact, frontier, fields)
 
         intermediate = self._intermediate(problem, problem_state, value, frontier_nodes)
-        if intermediate is not None and intermediate.verdict is Verdict.EQUIVALENT:
+        partial = any(m.level == "partial" for m in matches)
+        if partial or (intermediate is not None and intermediate.verdict is Verdict.EQUIVALENT):
             return VerifyResult(
                 is_valid=True,
                 matched_step_id=None,
                 confidence=(
-                    NUMERIC_EQUIVALENCE_CONFIDENCE if intermediate.method == "numeric" else 1.0
+                    NUMERIC_EQUIVALENCE_CONFIDENCE
+                    if intermediate is not None and intermediate.method == "numeric"
+                    else 1.0
                 ),
                 error_signal=ErrorSignal(kind="none", note="valid_intermediate_line"),
                 parsed_fields=fields,
@@ -231,6 +235,16 @@ def base_line(problem: Problem, problem_state: ProblemState) -> MathValue | None
     """The line the student's next line must be a valid transform of: their
     last accepted line, else the problem's `given["start"]`."""
     profile = profile_for_class(problem.ncert_ref.ncert_class)
+    start = problem.given.get("start")
+    if isinstance(start, str):
+        try:
+            start_value = parse_text(start)
+        except ValueError:
+            start_value = None
+        if start_value is not None and is_system(start_value):
+            # Every line of a system problem must follow from the system
+            # itself, not from the student's previous line (D104).
+            return start_value
     if problem_state.previous_line is not None:
         try:
             return parse_student_value(

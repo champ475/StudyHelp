@@ -1,0 +1,48 @@
+{
+  "problem_id": "c10.polynomials.zeros-004",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 2,
+    "chapter_title": "Polynomials",
+    "topic": "c10.polynomials"
+  },
+  "display_label": "Find the zeros of p(x) = x^2 + 5x - 24. (Write x = …, x = …)",
+  "given": {
+    "start": "x^2 + 5x - 24 = 0"
+  },
+  "final_answer": {
+    "expr": "{-8, 3}"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(x + 8)(x - 3) = 0"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "factored"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "{-8, 3}"
+      },
+      "next": [],
+      "check": {
+        "kind": "set",
+        "forms": [],
+        "allow_intermediate": true
+      }
+    }
+  ],
+  "alt_paths": []
+}

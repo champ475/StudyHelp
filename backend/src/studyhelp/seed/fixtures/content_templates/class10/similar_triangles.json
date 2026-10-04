@@ -1,0 +1,13 @@
+{
+  "template_id": "c10.similar_triangles",
+  "generator": "bpt_ratio",
+  "count": 6,
+  "seed": 1251,
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 6,
+    "chapter_title": "Triangles",
+    "topic": "c10.similar_triangles"
+  },
+  "params": {}
+}

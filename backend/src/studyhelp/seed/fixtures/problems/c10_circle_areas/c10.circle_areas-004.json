@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.circle_areas-004",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 11,
+    "chapter_title": "Areas Related to Circles",
+    "topic": "c10.circle_areas"
+  },
+  "display_label": "Find the length of the arc of a sector of angle 30° in a circle of radius 14 cm, in terms of π (cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "7/3 pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "30/360*2*pi*14"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "7/3 pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

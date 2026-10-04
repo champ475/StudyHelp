@@ -1,0 +1,114 @@
+{
+  "ncert_class": 10,
+  "edition_id": "ncert.c10.mathematics.2023",
+  "citation_prefix": "NCERT Mathematics Class 10",
+  "textbook_subdir": "class10",
+  "chapters": {
+    "1": {
+      "title": "Real Numbers",
+      "file": "jemh101.pdf"
+    },
+    "2": {
+      "title": "Polynomials",
+      "file": "jemh102.pdf"
+    },
+    "3": {
+      "title": "Pair of Linear Equations in Two Variables",
+      "file": "jemh103.pdf"
+    },
+    "4": {
+      "title": "Quadratic Equations",
+      "file": "jemh104.pdf"
+    },
+    "5": {
+      "title": "Arithmetic Progressions",
+      "file": "jemh105.pdf"
+    },
+    "6": {
+      "title": "Triangles",
+      "file": "jemh106.pdf"
+    },
+    "7": {
+      "title": "Coordinate Geometry",
+      "file": "jemh107.pdf"
+    },
+    "8": {
+      "title": "Introduction to Trigonometry",
+      "file": "jemh108.pdf"
+    },
+    "9": {
+      "title": "Some Applications of Trigonometry",
+      "file": "jemh109.pdf"
+    },
+    "10": {
+      "title": "Circles",
+      "file": "jemh110.pdf"
+    },
+    "11": {
+      "title": "Areas Related to Circles",
+      "file": "jemh111.pdf"
+    },
+    "12": {
+      "title": "Surface Areas and Volumes",
+      "file": "jemh112.pdf"
+    },
+    "13": {
+      "title": "Statistics",
+      "file": "jemh113.pdf"
+    },
+    "14": {
+      "title": "Probability",
+      "file": "jemh114.pdf"
+    }
+  },
+  "topics": {
+    "c10.real_numbers": [
+      1
+    ],
+    "c10.polynomials": [
+      2
+    ],
+    "c10.linear_pairs": [
+      3
+    ],
+    "c10.quadratic_equations": [
+      4
+    ],
+    "c10.arithmetic_progressions": [
+      5
+    ],
+    "c10.similar_triangles": [
+      6
+    ],
+    "c10.similarity_proofs": [
+      6
+    ],
+    "c10.coordinate_geometry": [
+      7
+    ],
+    "c10.trigonometry": [
+      8
+    ],
+    "c10.heights_distances": [
+      9
+    ],
+    "c10.tangents": [
+      10
+    ],
+    "c10.tangent_proofs": [
+      10
+    ],
+    "c10.circle_areas": [
+      11
+    ],
+    "c10.combined_solids": [
+      12
+    ],
+    "c10.statistics": [
+      13
+    ],
+    "c10.probability": [
+      14
+    ]
+  }
+}

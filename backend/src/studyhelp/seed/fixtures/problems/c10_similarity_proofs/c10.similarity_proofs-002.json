@@ -1,0 +1,150 @@
+{
+  "problem_id": "c10.similarity_proofs-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 6,
+    "chapter_title": "Triangles",
+    "topic": "c10.similarity_proofs"
+  },
+  "display_label": "In △ABC, D is on AB and E is on AC with DE ∥ BC. Prove that △ADE ~ △ABC, then that AD/AB = DE/BC.",
+  "given": {
+    "facts": [
+      "DE ∥ BC"
+    ],
+    "reasons": [
+      "Given",
+      "Corresponding angles",
+      "Alternate angles",
+      "Common angle",
+      "Vertically opposite angles",
+      "AA",
+      "SSS similarity",
+      "SAS similarity",
+      "Corresponding sides of similar triangles"
+    ],
+    "diagram_spec": {
+      "type": "figure",
+      "points": [
+        {
+          "label": "A",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "label": "B",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "label": "C",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "label": "D",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "label": "E",
+          "x": 3.5,
+          "y": 2
+        }
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ],
+        [
+          "D",
+          "E"
+        ]
+      ]
+    }
+  },
+  "final_answer": {
+    "expr": "AD/AB = DE/BC"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "∠ADE = ∠ABC",
+        "reason": "Corresponding angles"
+      },
+      "next": [
+        "s3"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Corresponding angles"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "∠AED = ∠ACB",
+        "reason": "Corresponding angles"
+      },
+      "next": [
+        "s3"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Corresponding angles"
+        ]
+      }
+    },
+    {
+      "step_id": "s3",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "△ADE ~ △ABC",
+        "reason": "AA"
+      },
+      "next": [
+        "s4"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "AA"
+        ]
+      }
+    },
+    {
+      "step_id": "s4",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "AD/AB = DE/BC",
+        "reason": "Corresponding sides of similar triangles"
+      },
+      "next": [],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Corresponding sides of similar triangles"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

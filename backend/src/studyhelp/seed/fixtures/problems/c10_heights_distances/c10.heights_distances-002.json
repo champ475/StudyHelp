@@ -1,0 +1,50 @@
+{
+  "problem_id": "c10.heights_distances-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 9,
+    "chapter_title": "Some Applications of Trigonometry",
+    "topic": "c10.heights_distances"
+  },
+  "display_label": "From a point 50 m from the foot of a tower on level ground, the angle of elevation of its top is 60°. Find the height h of the tower (in m).",
+  "given": {
+    "start": "tan(60°) = h/50"
+  },
+  "final_answer": {
+    "expr": "h = 50sqrt(3)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "h = 50*tan(60°)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "h = 50sqrt(3)"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:h",
+          "simplest_exact"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

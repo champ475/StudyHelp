@@ -1167,3 +1167,36 @@ Also fixed: `evaluate_arithmetic` used `eval` on its own templates. It now evalu
 - **`_public_given` hashed every `given` value,** so any list or dict raised and the problem could not be opened. This affected proof reasons and **every Class 6 bar-chart `diagram_spec`**, which returned HTTP 500. It was caught by the new integration test.
 
 **RAG:** the Class 9 corpus and index are built and pass the garble gate. However, pypdf still flattens display formulas (exponents, fractions). Marker/Nougat (TODO #3) remains the fix.
+
+### D104 — Class 10 (rationalised Mathematics) built; systems, "or" lists and root sets (2026-10-04)
+**Class 10 audit** (14 chapters):
+- **Old edition.** Keyed `ncert.c10.mathematics.2023`. A new book becomes a new edition (plan flaw 27).
+- **`full_step`:** real numbers (HCF × LCM), polynomials (zeros, sum and product), pairs of linear equations, quadratic equations (factorisation, discriminant), APs (term, sum, which term), coordinate geometry (distance, section formula, midpoint), trigonometry (ratios, standard angles), heights and distances, tangent length, sectors and arcs, combined solids, grouped mean and mode, two-dice probability.
+- **`structured_proof` (D102):** similarity by AA (Triangles, Ch 6) and equal tangents by RHS (Circles, Ch 10).
+- **Result:** 139 problems, 15 skills.
+
+**Linear systems (`mathexpr/systems.py`).**
+- A problem whose `start` is a comma list of equations is a **system** ("and").
+- Every line must follow from the system itself, not from the previous line. For two independent linear equations this is exact: a linear line is implied exactly when the unique solution satisfies it.
+- So elimination results, `y = 3` first, or a restated equation are all valid. `x = 3` or `x + y = 6` is wrong.
+- The answer is a `tuple`. `x = 2, y = 3` is read as `(2, 3)`, with unknowns in alphabetical order.
+- **Rejected:** authoring every elimination/substitution path as milestones. The combinations are unbounded, and the consequence test is both exact and simpler.
+
+**Quadratics.**
+- A comma list written after a *single* equation is an **"or"**. `x - 2 = 0, x - 3 = 0` is valid when the union of its solution sets equals the equation's.
+- `factored` now also reads `(x - 2)(x - 3) = 0`, i.e. a factored side against zero.
+- Root sets accept `x = 2, x = 3`.
+- A correct *partial* list (`x = 2`) is a true, non-advancing line, so it is not called wrong (D2). A brace set `{2}` still claims to be the whole answer and stays wrong.
+- Root-set nodes allow intermediate lines.
+
+**Leakage:** each number of a protected root set or solution pair is now protected ("the roots are 2 and 3").
+
+**Not done:**
+- **±** (quadratic formula) still has no step kind. Discriminant problems use perfect squares or ask for the nature of the roots (TODO #4).
+- **Proof alternatives** need "any k of" premises (TODO #5a).
+
+**RAG:** Ch 2 (`jemh102`) and Ch 8 (`jemh108`) still fail the garble gate, so they have no textbook grounding. Marker on this machine (no GPU, 7.7 GB RAM) is doubtful (TODO #3).
+
+**Affects:**
+- New: `mathexpr/systems.py`, `content/library/class10.py`, `content/classes/c10.py`.
+- Changed: `mathexpr/forms.py`, `verification/engine/{matching,verifier}.py`, `dialogue/math_leakage.py`.

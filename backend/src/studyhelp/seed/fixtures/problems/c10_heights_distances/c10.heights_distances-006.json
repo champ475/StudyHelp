@@ -1,0 +1,50 @@
+{
+  "problem_id": "c10.heights_distances-006",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 9,
+    "chapter_title": "Some Applications of Trigonometry",
+    "topic": "c10.heights_distances"
+  },
+  "display_label": "From a point 30 m from the foot of a tower on level ground, the angle of elevation of its top is 45°. Find the height h of the tower (in m).",
+  "given": {
+    "start": "tan(45°) = h/30"
+  },
+  "final_answer": {
+    "expr": "h = 30"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "h = 30*tan(45°)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "h = 30"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:h",
+          "simplest_exact"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

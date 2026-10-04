@@ -27,6 +27,12 @@ from studyhelp.mathexpr.equivalence import (
     values_equivalent,
 )
 from studyhelp.mathexpr.forms import failed_forms, is_number_literal
+from studyhelp.mathexpr.systems import (
+    as_root_list,
+    disjunction_equivalent,
+    implied_by_system,
+    is_system,
+)
 from studyhelp.mathexpr.text_parser import parse_text
 from studyhelp.mathexpr.values import (
     ExprValue,
@@ -37,7 +43,9 @@ from studyhelp.mathexpr.values import (
 )
 from studyhelp.schemas.step_schema import StepCheckSpec, StepNode
 
-MatchLevel = Literal["exact", "wrong_form", "solution_equivalent", "mismatch", "undecided"]
+MatchLevel = Literal[
+    "exact", "wrong_form", "solution_equivalent", "partial", "mismatch", "undecided"
+]
 
 
 @dataclass(frozen=True)
@@ -126,9 +134,24 @@ def compare(value: MathValue, node: StepNode) -> NodeMatch:
         return NodeMatch(node, "mismatch", result.method)
 
     # tuple / set
+    ordered = spec.kind == "tuple"
+    # `x = 2, x = 3` is the root set {2, 3}; `x = 2, y = 3` the pair (2, 3) (D104).
+    roots = as_root_list(value, ordered=ordered)
+    value = roots or value
     if not isinstance(value, SequenceValue):
         return NodeMatch(node, "mismatch", "shape_mismatch")
-    ordered = spec.kind == "tuple"
+    if (
+        not ordered
+        and roots is not None  # `x = 2` states a root; `{2}` claims the whole set
+        and isinstance(expected, SequenceValue)
+        and 0 < len(value.items) < len(expected.items)
+        and all(
+            any(values_equivalent(v, e).equivalent for e in expected.items) for v in value.items
+        )
+    ):
+        # Some of the roots, all correct (`x = 2` of {2, 3}): a true line,
+        # not the finished answer (D104).
+        return NodeMatch(node, "partial", "partial_roots")
     return _from_equivalence(node, value, values_equivalent(value, expected, ordered=ordered), spec)
 
 
@@ -158,7 +181,14 @@ def is_valid_transform(
     value: MathValue, base: MathValue, *, domain: str | None = None
 ) -> Equivalence:
     """Is `value` a correct next line after `base`? For expressions: equal
-    as functions. For equations/inequalities: same solution set."""
+    as functions. For equations/inequalities: same solution set. After a
+    system: implied by it; a comma list after one equation: an "or" with
+    the same solutions (D104)."""
+    if is_system(base):
+        assert isinstance(base, SequenceValue)
+        return implied_by_system(value, base)
+    if isinstance(value, SequenceValue) and isinstance(base, RelationValue):
+        return disjunction_equivalent(value, base, domain=domain)
     if isinstance(value, ExprValue) and isinstance(base, ExprValue):
         return exprs_equivalent(value.expr, base.expr)
     if isinstance(value, RelationValue) and isinstance(base, RelationValue):

@@ -1,0 +1,50 @@
+{
+  "problem_id": "c10.tangents-004",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 10,
+    "chapter_title": "Circles",
+    "topic": "c10.tangents"
+  },
+  "display_label": "A tangent PQ touches a circle of radius 3 cm at P. The distance from the centre O to Q is 5 cm. Find x = PQ, the length of the tangent (in cm).",
+  "given": {
+    "start": "x^2 + 3^2 = 5^2"
+  },
+  "final_answer": {
+    "expr": "x = 4"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "x^2 = 16"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 4"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "integer"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,31 @@
+{
+  "problem_id": "c10.probability.simple-005",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 14,
+    "chapter_title": "Probability",
+    "topic": "c10.probability"
+  },
+  "display_label": "A bag has 7 red, 4 blue and 2 green balls. One ball is drawn at random. What is the probability that it is red?",
+  "given": {},
+  "final_answer": {
+    "expr": "7/13"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "7/13"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

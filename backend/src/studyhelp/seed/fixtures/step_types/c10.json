@@ -1,0 +1,176 @@
+[
+  {
+    "topic": "c10.real_numbers",
+    "step_type_key": "working",
+    "description": "Write the working line (e.g. the product over the HCF).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.real_numbers",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.polynomials",
+    "step_type_key": "working",
+    "description": "Write the factorised form, e.g. (x - 2)(x - 3) = 0.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.polynomials",
+    "step_type_key": "answer",
+    "description": "Write the zeros (x = …, x = …) or the value asked for.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.linear_pairs",
+    "step_type_key": "working",
+    "description": "Write any line that follows from the two equations (e.g. after eliminating y).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.linear_pairs",
+    "step_type_key": "answer",
+    "description": "Write x = …, then the solution as (x, y).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.quadratic_equations",
+    "step_type_key": "working",
+    "description": "Write the next line, e.g. the factorised equation or the discriminant.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.quadratic_equations",
+    "step_type_key": "answer",
+    "description": "Write the roots (x = …, x = …) or choose the nature of the roots.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.arithmetic_progressions",
+    "step_type_key": "working",
+    "description": "Write the formula with the numbers put in.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.arithmetic_progressions",
+    "step_type_key": "answer",
+    "description": "Type the term, the sum, or n = …",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.similar_triangles",
+    "step_type_key": "working",
+    "description": "Write the next line of the proportion.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.similar_triangles",
+    "step_type_key": "answer",
+    "description": "Write x = …",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.similarity_proofs",
+    "step_type_key": "proof_step",
+    "description": "Write the next statement and choose its reason.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.coordinate_geometry",
+    "step_type_key": "working",
+    "description": "Write the formula with the coordinates put in.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.coordinate_geometry",
+    "step_type_key": "answer",
+    "description": "Type the distance, or the point as (x, y).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.trigonometry",
+    "step_type_key": "answer",
+    "description": "Type the value (you can write working lines first).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.heights_distances",
+    "step_type_key": "working",
+    "description": "Write h = … using the ratio.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.heights_distances",
+    "step_type_key": "answer",
+    "description": "Write h = … in simplest form.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.tangents",
+    "step_type_key": "working",
+    "description": "Write the next line, e.g. x^2 = …",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.tangents",
+    "step_type_key": "answer",
+    "description": "Write x = …",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.tangent_proofs",
+    "step_type_key": "proof_step",
+    "description": "Write the next statement and choose its reason.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.circle_areas",
+    "step_type_key": "working",
+    "description": "Write the formula with the numbers put in.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.circle_areas",
+    "step_type_key": "answer",
+    "description": "Type the answer in terms of π.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.combined_solids",
+    "step_type_key": "working",
+    "description": "Write the sum of the parts' volumes.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.combined_solids",
+    "step_type_key": "answer",
+    "description": "Type the volume in terms of π.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.statistics",
+    "step_type_key": "working",
+    "description": "Write the working line (Σfx over Σf, or the mode formula with numbers in).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.statistics",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.probability",
+    "step_type_key": "working",
+    "description": "Write favourable outcomes over total outcomes.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c10.probability",
+    "step_type_key": "answer",
+    "description": "Type the probability in simplest form.",
+    "structured_input_schema": {}
+  }
+]

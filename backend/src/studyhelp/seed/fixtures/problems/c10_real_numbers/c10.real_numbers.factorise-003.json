@@ -1,0 +1,33 @@
+{
+  "problem_id": "c10.real_numbers.factorise-003",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 1,
+    "chapter_title": "Real Numbers",
+    "topic": "c10.real_numbers"
+  },
+  "display_label": "Write the prime factorisation of 858",
+  "given": {
+    "start": "858"
+  },
+  "final_answer": {
+    "expr": "2 * 3 * 11 * 13"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "2 * 3 * 11 * 13"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "prime_factorization"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

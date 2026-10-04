@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.circle_areas-008",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 11,
+    "chapter_title": "Areas Related to Circles",
+    "topic": "c10.circle_areas"
+  },
+  "display_label": "Find the area of a sector of angle 72° in a circle of radius 7 cm, in terms of π (sq cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "49/5 pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "72/360*pi*7^2"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "49/5 pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

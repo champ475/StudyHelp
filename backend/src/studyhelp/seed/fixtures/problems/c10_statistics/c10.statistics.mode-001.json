@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.statistics.mode-001",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 13,
+    "chapter_title": "Statistics",
+    "topic": "c10.statistics"
+  },
+  "display_label": "The modal class is 10–30 with frequency 16; the classes before and after it have frequencies 2 and 2. Find the mode using l + (f1 − f0)/(2f1 − f0 − f2) × h.",
+  "given": {},
+  "final_answer": {
+    "expr": "20"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "10 + (16 - 2)/(2*16 - 2 - 2)*20"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "20"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,47 @@
+{
+  "problem_id": "c10.probability.dice-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 14,
+    "chapter_title": "Probability",
+    "topic": "c10.probability"
+  },
+  "display_label": "Two dice are thrown together. What is the probability that the sum is 10?",
+  "given": {},
+  "final_answer": {
+    "expr": "1/12"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "3/36"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1/12"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

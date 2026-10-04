@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.real_numbers.lcm-004",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 1,
+    "chapter_title": "Real Numbers",
+    "topic": "c10.real_numbers"
+  },
+  "display_label": "The HCF of 28 and 24 is 4. Use HCF × LCM = product of the numbers to find their LCM.",
+  "given": {},
+  "final_answer": {
+    "expr": "168"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "28*24/4"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "168"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

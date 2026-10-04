@@ -1,0 +1,49 @@
+{
+  "problem_id": "c10.similar_triangles-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 6,
+    "chapter_title": "Triangles",
+    "topic": "c10.similar_triangles"
+  },
+  "display_label": "In △ABC, DE ∥ BC with D on AB and E on AC. AD = 5 cm, DB = 8 cm and AE = 20 cm. Find x = EC (in cm).",
+  "given": {
+    "start": "5/8 = 20/x"
+  },
+  "final_answer": {
+    "expr": "x = 32"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "5x = 160"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [],
+        "domain": "positive"
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 32"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ],
+        "domain": "positive"
+      }
+    }
+  ],
+  "alt_paths": []
+}

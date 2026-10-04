@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.arithmetic_progressions.term_sum-006",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 5,
+    "chapter_title": "Arithmetic Progressions",
+    "topic": "c10.arithmetic_progressions"
+  },
+  "display_label": "Find the 37th term of the AP 20, 14, 8, …",
+  "given": {},
+  "final_answer": {
+    "expr": "-196"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "20 + (37 - 1)*(-6)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-196"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

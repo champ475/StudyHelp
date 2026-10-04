@@ -417,6 +417,11 @@ def protected_numbers(protected: Sequence[ProtectedMath]) -> set[Fraction]:
     numbers: set[Fraction] = set()
     for item in protected:
         value = item.value
+        if isinstance(value, SequenceValue):
+            # A root set / solution pair: each number is the answer too —
+            # "the roots are 2 and 3" gives away {2, 3} (D104).
+            numbers |= protected_numbers([ProtectedMath(value=v) for v in value.items])
+            continue
         expr = None
         if isinstance(value, ExprValue) and not value.expr.free_symbols:
             expr = value.expr

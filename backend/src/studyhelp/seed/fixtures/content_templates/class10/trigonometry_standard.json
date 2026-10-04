@@ -1,0 +1,13 @@
+{
+  "template_id": "c10.trigonometry.standard",
+  "generator": "trig_standard_angles",
+  "count": 10,
+  "seed": 1272,
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 8,
+    "chapter_title": "Introduction to Trigonometry",
+    "topic": "c10.trigonometry"
+  },
+  "params": {}
+}

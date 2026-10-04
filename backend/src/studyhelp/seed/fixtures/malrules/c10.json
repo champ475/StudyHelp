@@ -1,0 +1,44 @@
+[
+  {
+    "id": "c10.polynomials.sign",
+    "bug_code": "C10-polynomials-sign",
+    "transform": "answer_sign_flip",
+    "topics": [
+      "c10.polynomials"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c10.polynomials.zero_sign_from_factor",
+    "typical_mindset": "The zero is read off a factor with the wrong sign: (x − 3) taken to give x = −3.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  },
+  {
+    "id": "c10.linear_pairs.transpose",
+    "bug_code": "C10-linear_pairs-transpose",
+    "transform": "transpose_without_sign_change",
+    "topics": [
+      "c10.linear_pairs"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c10.linear_pairs.substitute_sign_error",
+    "typical_mindset": "A term is moved across without changing its sign while substituting.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  },
+  {
+    "id": "c10.quadratic_equations.sign",
+    "bug_code": "C10-quadratic_equations-sign",
+    "transform": "answer_sign_flip",
+    "topics": [
+      "c10.quadratic_equations"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c10.quadratic_equations.zero_product_misread",
+    "typical_mindset": "From (x − p)(x − q) = 0 the roots are written as −p and −q.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  }
+]

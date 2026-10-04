@@ -1,0 +1,48 @@
+{
+  "problem_id": "c10.quadratic_equations.factorise-006",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 4,
+    "chapter_title": "Quadratic Equations",
+    "topic": "c10.quadratic_equations"
+  },
+  "display_label": "Solve 2x^2 - 20x + 48 = 0 by factorisation. (Write x = …, x = …)",
+  "given": {
+    "start": "2x^2 - 20x + 48 = 0"
+  },
+  "final_answer": {
+    "expr": "{4, 6}"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "2(x - 4)(x - 6) = 0"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "factored"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "{4, 6}"
+      },
+      "next": [],
+      "check": {
+        "kind": "set",
+        "forms": [],
+        "allow_intermediate": true
+      }
+    }
+  ],
+  "alt_paths": []
+}

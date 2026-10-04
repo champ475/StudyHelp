@@ -1,0 +1,140 @@
+{
+  "problem_id": "c10.similarity_proofs-003",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 6,
+    "chapter_title": "Triangles",
+    "topic": "c10.similarity_proofs"
+  },
+  "display_label": "Diagonals AC and BD of trapezium ABCD (AB ∥ DC) meet at O. Prove that △AOB ~ △COD.",
+  "given": {
+    "facts": [
+      "AB ∥ DC"
+    ],
+    "reasons": [
+      "Given",
+      "Corresponding angles",
+      "Alternate angles",
+      "Common angle",
+      "Vertically opposite angles",
+      "AA",
+      "SSS similarity",
+      "SAS similarity",
+      "Corresponding sides of similar triangles"
+    ],
+    "diagram_spec": {
+      "type": "figure",
+      "points": [
+        {
+          "label": "A",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "label": "B",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "label": "C",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "label": "D",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "label": "O",
+          "x": 2.4,
+          "y": 1.8
+        }
+      ],
+      "segments": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "D",
+          "A"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ]
+      ]
+    }
+  },
+  "final_answer": {
+    "expr": "△AOB ~ △COD"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "∠OAB = ∠OCD",
+        "reason": "Alternate angles"
+      },
+      "next": [
+        "s3"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Alternate angles"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "∠AOB = ∠COD",
+        "reason": "Vertically opposite angles"
+      },
+      "next": [
+        "s3"
+      ],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "Vertically opposite angles"
+        ]
+      }
+    },
+    {
+      "step_id": "s3",
+      "type": "proof_step",
+      "expected_state": {
+        "expr": "△AOB ~ △COD",
+        "reason": "AA"
+      },
+      "next": [],
+      "check": {
+        "kind": "proof_step",
+        "forms": [],
+        "reasons": [
+          "AA"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

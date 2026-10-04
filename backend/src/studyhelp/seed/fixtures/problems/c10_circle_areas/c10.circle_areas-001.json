@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.circle_areas-001",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 11,
+    "chapter_title": "Areas Related to Circles",
+    "topic": "c10.circle_areas"
+  },
+  "display_label": "Find the length of the arc of a sector of angle 120° in a circle of radius 12 cm, in terms of π (cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "8pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "120/360*2*pi*12"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "8pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

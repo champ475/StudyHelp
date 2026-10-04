@@ -1,0 +1,13 @@
+{
+  "template_id": "c10.statistics.mode",
+  "generator": "grouped_mode",
+  "count": 5,
+  "seed": 1322,
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 13,
+    "chapter_title": "Statistics",
+    "topic": "c10.statistics"
+  },
+  "params": {}
+}

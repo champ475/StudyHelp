@@ -1,0 +1,29 @@
+{
+  "problem_id": "c10.coordinate_geometry.section-003",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 7,
+    "chapter_title": "Coordinate Geometry",
+    "topic": "c10.coordinate_geometry"
+  },
+  "display_label": "Find the midpoint of the segment joining A(-6, -2) and B(-2, 4).",
+  "given": {},
+  "final_answer": {
+    "expr": "(-4, 1)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "(-4, 1)"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

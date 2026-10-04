@@ -1,0 +1,496 @@
+[
+  {
+    "id": "c10.real_numbers.hcf_lcm_swapped",
+    "topic": "c10.real_numbers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The HCF and LCM are mixed up — the larger one is taken as the HCF.",
+    "explanation_strategy": "The HCF divides both numbers, so it can't be bigger than either; the LCM is a multiple of both.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Can the HCF of 12 and 18 be bigger than 12?"
+      },
+      {
+        "role": "student",
+        "text": "No."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.polynomials.zero_sign_from_factor",
+    "topic": "c10.polynomials",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The zero is read off a factor with the wrong sign: (x − 3) taken to give x = −3.",
+    "explanation_strategy": "A factor is 0 when x makes it 0: ask what x makes x − 3 equal 0.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What value of x makes x − 3 equal 0?"
+      },
+      {
+        "role": "student",
+        "text": "3."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.polynomials.sum_of_zeros_sign",
+    "topic": "c10.polynomials",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The sum of the zeros is taken as b/a instead of −b/a.",
+    "explanation_strategy": "Check on (x − 2)(x − 3) = x² − 5x + 6: the zeros add to 5, and b is −5.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "For x² − 5x + 6, what do the zeros add up to?"
+      },
+      {
+        "role": "student",
+        "text": "5, which is −b."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.linear_pairs.eliminate_without_matching",
+    "topic": "c10.linear_pairs",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The equations are added or subtracted before the coefficients of one variable are made equal, so neither variable cancels.",
+    "explanation_strategy": "Multiply one equation so a variable has the same coefficient in both, then subtract.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What can you multiply the second equation by so that y has the same coefficient?"
+      },
+      {
+        "role": "student",
+        "text": "By the number in front of y in the first one."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.linear_pairs.substitute_sign_error",
+    "topic": "c10.linear_pairs",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "A term is moved across without changing its sign while substituting.",
+    "explanation_strategy": "Do the same operation to both sides, one step at a time.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If x + y = 7, what is y on its own?"
+      },
+      {
+        "role": "student",
+        "text": "7 − x."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.quadratic_equations.zero_product_misread",
+    "topic": "c10.quadratic_equations",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "From (x − p)(x − q) = 0 the roots are written as −p and −q.",
+    "explanation_strategy": "Set each factor equal to 0 and solve it.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If x − 4 = 0, what is x?"
+      },
+      {
+        "role": "student",
+        "text": "4."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.quadratic_equations.discriminant_sign",
+    "topic": "c10.quadratic_equations",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The discriminant is computed as b² + 4ac, or the sign of c is dropped.",
+    "explanation_strategy": "Write D = b² − 4ac, then substitute with brackets around each number.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "For x² + 3x − 4, what is −4ac?"
+      },
+      {
+        "role": "student",
+        "text": "+16."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.quadratic_equations.divide_by_variable",
+    "topic": "c10.quadratic_equations",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "Both sides are divided by x, losing the root x = 0.",
+    "explanation_strategy": "Factor x out instead of dividing by it.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What happens to the root x = 0 if we divide by x?"
+      },
+      {
+        "role": "student",
+        "text": "It disappears."
+      }
+    ],
+    "source": "Kieran (1992), The learning and teaching of school algebra."
+  },
+  {
+    "id": "c10.arithmetic_progressions.n_instead_of_n_minus_1",
+    "topic": "c10.arithmetic_progressions",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The nth term is taken as a + nd instead of a + (n − 1)d.",
+    "explanation_strategy": "Check the formula on n = 1: it must give a.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What does a + nd give when n = 1?"
+      },
+      {
+        "role": "student",
+        "text": "The second term."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.similar_triangles.ratio_parts_mismatched",
+    "topic": "c10.similar_triangles",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The ratio is set up with mismatched parts (AD/AB = AE/EC), mixing a part with a whole.",
+    "explanation_strategy": "Compare like with like: part to part on both sides.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If the left side is AD/DB, what must the right side be?"
+      },
+      {
+        "role": "student",
+        "text": "AE/EC."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.similarity_proofs.wrong_reason",
+    "topic": "c10.similarity_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The statement is right but the reason given for it isn't the one that justifies it — often a congruence criterion mixed up (SAS for SSA, ASA for AAS) or a fact used without naming where it comes from.",
+    "explanation_strategy": "Ask what is actually known about this pair of sides or angles, and which rule turns that into the statement.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Two pairs of equal angles are enough for similarity — which rule is that?"
+      },
+      {
+        "role": "student",
+        "text": "The angle has to be between the two sides."
+      }
+    ],
+    "source": "Healy & Hoyles (2000), A study of proof conceptions in algebra, JRME 31(4); topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c10.similarity_proofs.premise_missing",
+    "topic": "c10.similarity_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The conclusion is stated before the facts it rests on have been established — the proof jumps to the answer.",
+    "explanation_strategy": "List what the conclusion needs (three equal parts for congruence) and check each is already written down.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Before we can say the triangles are congruent, which three facts must we already have?"
+      },
+      {
+        "role": "student",
+        "text": "Two angles and the side between them."
+      }
+    ],
+    "source": "Healy & Hoyles (2000), A study of proof conceptions in algebra, JRME 31(4); topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c10.similarity_proofs.correspondence",
+    "topic": "c10.similarity_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The right two triangles are named, but their vertices are matched in the wrong order, so the congruence pairs the wrong sides and angles.",
+    "explanation_strategy": "Match the vertices pair by pair from the equal parts: which vertex goes with which?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which vertex of the second triangle matches vertex A?"
+      },
+      {
+        "role": "student",
+        "text": "The one where the equal angle is."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c10.coordinate_geometry.section_ratio_swapped",
+    "topic": "c10.coordinate_geometry",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "In the section formula the ratio is applied the wrong way round (m with x₁ instead of x₂).",
+    "explanation_strategy": "The point is closer to the end with the larger share of the ratio's other part: check with a midpoint (1 : 1).",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "For the ratio m : n, which end's x is multiplied by m?"
+      },
+      {
+        "role": "student",
+        "text": "The far end, x₂."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.trigonometry.ratio_sides_swapped",
+    "topic": "c10.trigonometry",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The opposite and adjacent sides are swapped, so sin and cos (or tan and cot) are exchanged.",
+    "explanation_strategy": "Label the sides from angle A first: opposite is across from A.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which side is opposite angle A?"
+      },
+      {
+        "role": "student",
+        "text": "The one that doesn't touch A."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.trigonometry.sin_of_sum_linear",
+    "topic": "c10.trigonometry",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "sin(A + B) is taken as sin A + sin B, or sin 2A as 2 sin A.",
+    "explanation_strategy": "Test with A = B = 30°: is sin 60° equal to 2 sin 30°?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is sin 60° equal to 1?"
+      },
+      {
+        "role": "student",
+        "text": "No, it's √3/2."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.heights_distances.wrong_ratio_for_height",
+    "topic": "c10.heights_distances",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "sin or cos is used where the height and the distance along the ground call for tan.",
+    "explanation_strategy": "Name the sides you know and want: opposite and adjacent means tan.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "The height is opposite the angle and the distance is adjacent. Which ratio links them?"
+      },
+      {
+        "role": "student",
+        "text": "tan."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.tangents.tangent_not_perpendicular",
+    "topic": "c10.tangents",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The right angle between the tangent and the radius isn't used, so Pythagoras isn't applied.",
+    "explanation_strategy": "Draw the radius to the point of contact: it meets the tangent at 90°.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What angle does the radius make with the tangent?"
+      },
+      {
+        "role": "student",
+        "text": "90°."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.tangent_proofs.wrong_reason",
+    "topic": "c10.tangent_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The statement is right but the reason given for it isn't the one that justifies it — often a congruence criterion mixed up (SAS for SSA, ASA for AAS) or a fact used without naming where it comes from.",
+    "explanation_strategy": "Ask what is actually known about this pair of sides or angles, and which rule turns that into the statement.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "We have a right angle, a hypotenuse and a side — which criterion uses exactly those?"
+      },
+      {
+        "role": "student",
+        "text": "The angle has to be between the two sides."
+      }
+    ],
+    "source": "Healy & Hoyles (2000), A study of proof conceptions in algebra, JRME 31(4); topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c10.tangent_proofs.premise_missing",
+    "topic": "c10.tangent_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The conclusion is stated before the facts it rests on have been established — the proof jumps to the answer.",
+    "explanation_strategy": "List what the conclusion needs (three equal parts for congruence) and check each is already written down.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Before we can say the triangles are congruent, which three facts must we already have?"
+      },
+      {
+        "role": "student",
+        "text": "Two angles and the side between them."
+      }
+    ],
+    "source": "Healy & Hoyles (2000), A study of proof conceptions in algebra, JRME 31(4); topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c10.tangent_proofs.correspondence",
+    "topic": "c10.tangent_proofs",
+    "step_type": "proof_step",
+    "bug_signature": null,
+    "typical_mindset": "The right two triangles are named, but their vertices are matched in the wrong order, so the congruence pairs the wrong sides and angles.",
+    "explanation_strategy": "Match the vertices pair by pair from the equal parts: which vertex goes with which?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which vertex of the second triangle matches vertex A?"
+      },
+      {
+        "role": "student",
+        "text": "The one where the equal angle is."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter."
+  },
+  {
+    "id": "c10.circle_areas.sector_without_fraction",
+    "topic": "c10.circle_areas",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The whole circle's area or circumference is used, without taking the fraction θ/360.",
+    "explanation_strategy": "A sector is only part of the circle: what fraction of 360° is its angle?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What fraction of the circle is a 90° sector?"
+      },
+      {
+        "role": "student",
+        "text": "A quarter."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.combined_solids.hemisphere_as_sphere",
+    "topic": "c10.combined_solids",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "A hemisphere's volume is taken as the whole sphere's (4/3 πr³ instead of 2/3 πr³).",
+    "explanation_strategy": "A hemisphere is half a sphere.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is half of 4/3?"
+      },
+      {
+        "role": "student",
+        "text": "2/3."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.statistics.class_limit_not_mark",
+    "topic": "c10.statistics",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "A class limit is used for x instead of the class mark (the middle of the class).",
+    "explanation_strategy": "Each class is represented by its middle value.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What is the middle of the class 10–20?"
+      },
+      {
+        "role": "student",
+        "text": "15."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.statistics.mode_frequencies_swapped",
+    "topic": "c10.statistics",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "f0 and f2 (the classes before and after the modal class) are swapped in the mode formula.",
+    "explanation_strategy": "f0 is the class just before the modal class.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which class's frequency is f0?"
+      },
+      {
+        "role": "student",
+        "text": "The one before the modal class."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c10.probability.sums_equally_likely",
+    "topic": "c10.probability",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The 11 possible sums of two dice are treated as equally likely.",
+    "explanation_strategy": "List the 36 ordered outcomes and count those with the sum.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In how many ways can two dice show a sum of 7?"
+      },
+      {
+        "role": "student",
+        "text": "Six."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  }
+]

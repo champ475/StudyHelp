@@ -1,0 +1,13 @@
+{
+  "template_id": "c10.tangents",
+  "generator": "tangent_length",
+  "count": 5,
+  "seed": 1291,
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 10,
+    "chapter_title": "Circles",
+    "topic": "c10.tangents"
+  },
+  "params": {}
+}

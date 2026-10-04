@@ -1,0 +1,13 @@
+{
+  "template_id": "c10.polynomials.zeros",
+  "generator": "zeros_of_quadratic",
+  "count": 6,
+  "seed": 1211,
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 2,
+    "chapter_title": "Polynomials",
+    "topic": "c10.polynomials"
+  },
+  "params": {}
+}

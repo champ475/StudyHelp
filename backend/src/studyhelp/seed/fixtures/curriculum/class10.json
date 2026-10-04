@@ -1,0 +1,265 @@
+{
+  "id": "ncert.c10.mathematics.2023",
+  "board": "cbse",
+  "ncert_class": 10,
+  "title": "Mathematics (Class 10, rationalised)",
+  "book_codes": [
+    "jemh1"
+  ],
+  "first_session": "2023-24",
+  "is_current": true,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Real Numbers",
+      "treatment": "full_step"
+    },
+    {
+      "number": 2,
+      "title": "Polynomials",
+      "treatment": "full_step"
+    },
+    {
+      "number": 3,
+      "title": "Pair of Linear Equations in Two Variables",
+      "treatment": "full_step"
+    },
+    {
+      "number": 4,
+      "title": "Quadratic Equations",
+      "treatment": "full_step"
+    },
+    {
+      "number": 5,
+      "title": "Arithmetic Progressions",
+      "treatment": "full_step"
+    },
+    {
+      "number": 6,
+      "title": "Triangles",
+      "treatment": "structured_proof",
+      "notes": "Similarity proofs by AA (D102) beside basic-proportionality exercises."
+    },
+    {
+      "number": 7,
+      "title": "Coordinate Geometry",
+      "treatment": "full_step"
+    },
+    {
+      "number": 8,
+      "title": "Introduction to Trigonometry",
+      "treatment": "full_step"
+    },
+    {
+      "number": 9,
+      "title": "Some Applications of Trigonometry",
+      "treatment": "full_step"
+    },
+    {
+      "number": 10,
+      "title": "Circles",
+      "treatment": "structured_proof",
+      "notes": "Equal tangents by RHS (D102) beside tangent-length exercises."
+    },
+    {
+      "number": 11,
+      "title": "Areas Related to Circles",
+      "treatment": "full_step"
+    },
+    {
+      "number": 12,
+      "title": "Surface Areas and Volumes",
+      "treatment": "full_step"
+    },
+    {
+      "number": 13,
+      "title": "Statistics",
+      "treatment": "full_step"
+    },
+    {
+      "number": 14,
+      "title": "Probability",
+      "treatment": "full_step"
+    }
+  ],
+  "skills": [
+    {
+      "id": "c10.real_numbers",
+      "topic": "c10.real_numbers",
+      "title": "HCF and LCM",
+      "chapters": [
+        1
+      ],
+      "prerequisites": [
+        "c09.algorithms"
+      ]
+    },
+    {
+      "id": "c10.polynomials",
+      "topic": "c10.polynomials",
+      "title": "Zeros of quadratic polynomials",
+      "chapters": [
+        2
+      ],
+      "prerequisites": [
+        "c09.algebraic_identities"
+      ]
+    },
+    {
+      "id": "c10.linear_pairs",
+      "topic": "c10.linear_pairs",
+      "title": "Pairs of linear equations",
+      "chapters": [
+        3
+      ],
+      "prerequisites": [
+        "c09.linear_two_variables"
+      ]
+    },
+    {
+      "id": "c10.quadratic_equations",
+      "topic": "c10.quadratic_equations",
+      "title": "Solving quadratic equations; the discriminant",
+      "chapters": [
+        4
+      ],
+      "prerequisites": [
+        "c10.polynomials"
+      ]
+    },
+    {
+      "id": "c10.arithmetic_progressions",
+      "topic": "c10.arithmetic_progressions",
+      "title": "Arithmetic progressions: nth term and sum",
+      "chapters": [
+        5
+      ],
+      "prerequisites": [
+        "c09.sequences"
+      ]
+    },
+    {
+      "id": "c10.similar_triangles",
+      "topic": "c10.similar_triangles",
+      "title": "Basic proportionality and similar triangles",
+      "chapters": [
+        6
+      ],
+      "prerequisites": [
+        "c08.direct_proportion",
+        "c07.congruence"
+      ]
+    },
+    {
+      "id": "c10.similarity_proofs",
+      "topic": "c10.similarity_proofs",
+      "title": "Proving triangles similar",
+      "chapters": [
+        6
+      ],
+      "prerequisites": [
+        "c09.quadrilateral_proofs"
+      ]
+    },
+    {
+      "id": "c10.coordinate_geometry",
+      "topic": "c10.coordinate_geometry",
+      "title": "Distance, section formula and midpoint",
+      "chapters": [
+        7
+      ],
+      "prerequisites": [
+        "c09.coordinates"
+      ]
+    },
+    {
+      "id": "c10.trigonometry",
+      "topic": "c10.trigonometry",
+      "title": "Trigonometric ratios and standard angles",
+      "chapters": [
+        8
+      ],
+      "prerequisites": [
+        "c09.real_numbers",
+        "c08.pythagoras"
+      ]
+    },
+    {
+      "id": "c10.heights_distances",
+      "topic": "c10.heights_distances",
+      "title": "Heights and distances",
+      "chapters": [
+        9
+      ],
+      "prerequisites": [
+        "c10.trigonometry"
+      ]
+    },
+    {
+      "id": "c10.tangents",
+      "topic": "c10.tangents",
+      "title": "Tangents to a circle",
+      "chapters": [
+        10
+      ],
+      "prerequisites": [
+        "c09.circles"
+      ]
+    },
+    {
+      "id": "c10.tangent_proofs",
+      "topic": "c10.tangent_proofs",
+      "title": "Proving tangent theorems",
+      "chapters": [
+        10
+      ],
+      "prerequisites": [
+        "c09.circle_proofs"
+      ]
+    },
+    {
+      "id": "c10.circle_areas",
+      "topic": "c10.circle_areas",
+      "title": "Sectors and arcs",
+      "chapters": [
+        11
+      ],
+      "prerequisites": [
+        "c09.perimeter_area"
+      ]
+    },
+    {
+      "id": "c10.combined_solids",
+      "topic": "c10.combined_solids",
+      "title": "Volumes of combined solids",
+      "chapters": [
+        12
+      ],
+      "prerequisites": [
+        "c09.surface_volume"
+      ]
+    },
+    {
+      "id": "c10.statistics",
+      "topic": "c10.statistics",
+      "title": "Mean and mode of grouped data",
+      "chapters": [
+        13
+      ],
+      "prerequisites": [
+        "c09.combined_data"
+      ]
+    },
+    {
+      "id": "c10.probability",
+      "topic": "c10.probability",
+      "title": "Probability with two dice and more",
+      "chapters": [
+        14
+      ],
+      "prerequisites": [
+        "c09.probability"
+      ]
+    }
+  ]
+}

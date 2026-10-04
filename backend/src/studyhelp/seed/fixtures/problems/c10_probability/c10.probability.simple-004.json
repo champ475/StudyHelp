@@ -1,0 +1,47 @@
+{
+  "problem_id": "c10.probability.simple-004",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 14,
+    "chapter_title": "Probability",
+    "topic": "c10.probability"
+  },
+  "display_label": "A fair die is rolled. What is the probability of getting a number greater than 4?",
+  "given": {},
+  "final_answer": {
+    "expr": "1/3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "2/6"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1/3"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

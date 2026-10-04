@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.real_numbers.lcm-005",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 1,
+    "chapter_title": "Real Numbers",
+    "topic": "c10.real_numbers"
+  },
+  "display_label": "The HCF of 108 and 132 is 12. Use HCF × LCM = product of the numbers to find their LCM.",
+  "given": {},
+  "final_answer": {
+    "expr": "1188"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "108*132/12"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1188"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

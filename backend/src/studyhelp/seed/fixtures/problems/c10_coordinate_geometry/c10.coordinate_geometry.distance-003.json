@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.coordinate_geometry.distance-003",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 7,
+    "chapter_title": "Coordinate Geometry",
+    "topic": "c10.coordinate_geometry"
+  },
+  "display_label": "Find the distance between A(6, -3) and B(12, -4).",
+  "given": {},
+  "final_answer": {
+    "expr": "sqrt(37)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "sqrt((12 - 6)^2 + (-4 - (-3))^2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "sqrt(37)"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

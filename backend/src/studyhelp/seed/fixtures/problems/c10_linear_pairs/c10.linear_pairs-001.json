@@ -1,0 +1,47 @@
+{
+  "problem_id": "c10.linear_pairs-001",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 3,
+    "chapter_title": "Pair of Linear Equations in Two Variables",
+    "topic": "c10.linear_pairs"
+  },
+  "display_label": "Solve the pair of equations: -x + 4y = 6 and 4x - 4y = -24. Finish with (x, y).",
+  "given": {
+    "start": "-x + 4y = 6, 4x - 4y = -24"
+  },
+  "final_answer": {
+    "expr": "(-6, 0)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "x = -6"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "(-6, 0)"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

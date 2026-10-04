@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.combined_solids-004",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 12,
+    "chapter_title": "Surface Areas and Volumes",
+    "topic": "c10.combined_solids"
+  },
+  "display_label": "A capsule is a cylinder of radius 9 cm and length 6 cm with a hemisphere at each end. Find its volume, in terms of π (cubic cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "1458pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "pi*9^2*6 + 4/3*pi*9^3"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1458pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

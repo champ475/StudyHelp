@@ -1,0 +1,13 @@
+{
+  "template_id": "c10.real_numbers.lcm",
+  "generator": "hcf_lcm_product",
+  "count": 5,
+  "seed": 1201,
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 1,
+    "chapter_title": "Real Numbers",
+    "topic": "c10.real_numbers"
+  },
+  "params": {}
+}

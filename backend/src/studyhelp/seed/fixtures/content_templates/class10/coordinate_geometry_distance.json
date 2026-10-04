@@ -1,0 +1,15 @@
+{
+  "template_id": "c10.coordinate_geometry.distance",
+  "generator": "distance_between_points",
+  "count": 4,
+  "seed": 1261,
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 7,
+    "chapter_title": "Coordinate Geometry",
+    "topic": "c10.coordinate_geometry"
+  },
+  "params": {
+    "surd": true
+  }
+}

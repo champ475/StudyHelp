@@ -1,0 +1,47 @@
+{
+  "problem_id": "c10.statistics.mean-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 13,
+    "chapter_title": "Statistics",
+    "topic": "c10.statistics"
+  },
+  "display_label": "Find the mean of this grouped data (class: frequency) — 10–30: 9, 30–50: 7, 50–70: 7, 70–90: 8, 90–110: 9.",
+  "given": {},
+  "final_answer": {
+    "expr": "60.5"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "2420/40"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "60.5"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "decimal"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

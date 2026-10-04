@@ -185,7 +185,11 @@ def _is_simplified(value: MathValue, arg: str | None) -> bool:
 
 
 def _is_factored(value: MathValue, _arg: str | None) -> bool:
-    expr = _target(value) if isinstance(value, RelationValue) else _expression_of(value)
+    if isinstance(value, RelationValue) and value.op == "=" and (value.lhs == 0 or value.rhs == 0):
+        # `(x - 2)(x - 3) = 0`: the non-zero side is factored (D104).
+        expr = value.rhs if value.lhs == 0 else value.lhs
+    else:
+        expr = _target(value) if isinstance(value, RelationValue) else _expression_of(value)
     if expr is None:
         return False
     expr = _strip_negation(expr)

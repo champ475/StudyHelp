@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.arithmetic_progressions.term_sum-002",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 5,
+    "chapter_title": "Arithmetic Progressions",
+    "topic": "c10.arithmetic_progressions"
+  },
+  "display_label": "Find the sum of the first 20 terms of the AP 15, 17, 19, …",
+  "given": {},
+  "final_answer": {
+    "expr": "680"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "20/2*(2*15 + (20 - 1)*2)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "680"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

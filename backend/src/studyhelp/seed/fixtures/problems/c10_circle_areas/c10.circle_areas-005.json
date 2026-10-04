@@ -1,0 +1,45 @@
+{
+  "problem_id": "c10.circle_areas-005",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 11,
+    "chapter_title": "Areas Related to Circles",
+    "topic": "c10.circle_areas"
+  },
+  "display_label": "Find the area of a sector of angle 120° in a circle of radius 8 cm, in terms of π (sq cm).",
+  "given": {},
+  "final_answer": {
+    "expr": "64/3 pi"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "120/360*pi*8^2"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "64/3 pi"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "simplest_exact"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

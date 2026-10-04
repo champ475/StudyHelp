@@ -1,0 +1,47 @@
+{
+  "problem_id": "c10.linear_pairs-003",
+  "ncert_ref": {
+    "class": 10,
+    "chapter": 3,
+    "chapter_title": "Pair of Linear Equations in Two Variables",
+    "topic": "c10.linear_pairs"
+  },
+  "display_label": "Solve the pair of equations: 3x - 2y = -4 and 4x + 5y = -13. Finish with (x, y).",
+  "given": {
+    "start": "3x - 2y = -4, 4x + 5y = -13"
+  },
+  "final_answer": {
+    "expr": "(-2, -1)"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "x = -2"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "(-2, -1)"
+      },
+      "next": [],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}
