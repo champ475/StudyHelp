@@ -1261,3 +1261,35 @@ Also fixed: `evaluate_arithmetic` used `eval` on its own templates. It now evalu
 **Affects:**
 - New: `content/library/class12.py`, `content/classes/c12.py`.
 - Changed: `mathexpr/{symbols,text_parser,mathjson,to_mathjson,render}.py`, `schemas/step_schema.py`, `verification/engine/{matching,protection}.py`, `dialogue/math_leakage.py`, frontend `math/keyboard.ts`, walkthrough harness (antiderivatives are perturbed by scaling: F + 1 + C is still right).
+
+### D107 — Math-glyph normalisation replaces Marker/Nougat for textbook extraction (2026-10-04)
+**Problem.** Six chapters failed the garble gate, so the tutor had no textbook grounding for them:
+- Class 10 Ch 2 and Ch 8;
+- Class 12 Ch 2–4;
+- Class 7 Ch 9.
+
+The plan (TODO #3) was to run Marker or Nougat locally. But this machine has 7.7 GB of RAM (2.1 GB free at the time) and no GPU. That makes Marker's model stack on CPU impractical, and the D86 run had already hit memory limits.
+
+**Finding.** Profiling the rejected characters showed the text was never lost, only *mis-encoded*. Three deterministic encodings accounted for every rejected character:
+1. Adobe Symbol font codes in the private-use area. U+F02D is −, U+F03D is =, U+F071 is θ, U+F0D0 is ∠.
+2. Large-bracket drawing pieces (U+F8EB–F8FB, and Symbol E6–FE) for tall parentheses and matrix brackets.
+3. U+0007 used as a word space.
+
+**Decision.** `rag/glyphs.py` maps them back with the published Symbol encoding:
+- each top bracket piece becomes one bracket, and extensions are dropped;
+- U+0007 becomes a space.
+
+It runs inside the `pypdf` extractor, before the garble gate.
+
+**Result:** all six chapters now score ≤0.0004 garble, and every chapter of Classes 6–12 passes. The corpora and index for Classes 6–12 were rebuilt. Class 5's corpus was left unchanged so its D86 RAG calibration still holds.
+
+**Rejected alternatives:**
+- **Marker/Nougat on this machine:** the RAM and GPU limits above.
+- **Mathpix:** a paid external service for text we already have.
+- **Lowering the gate threshold:** that would embed unreadable glyphs.
+
+**Remaining limit:** detached sub- and superscripts (`x2` for x²) are a layout problem that this fix can't solve. The text is still readable.
+
+**Supersedes:** the extractor half of TODO #3. An OCR backend can still register in `EXTRACTORS` later if scanned books arrive.
+
+**Affects:** new `rag/glyphs.py`; `rag/build.py` (`extract_pages_pypdf`); rebuilt (gitignored) corpora and index.

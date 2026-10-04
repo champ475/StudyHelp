@@ -28,6 +28,8 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from studyhelp.rag.glyphs import normalize_math_glyphs
+
 _MIN_CHUNK_CHARS = 120
 _MAX_CHUNK_CHARS = 700
 GARBLE_THRESHOLD = 0.02
@@ -79,7 +81,9 @@ def extract_pages_pypdf(pdf_path: Path) -> list[str]:
 
     logging.getLogger("pypdf").setLevel(logging.ERROR)
     reader = PdfReader(str(pdf_path))
-    return [page.extract_text() or "" for page in reader.pages]
+    # Symbol-font codes, bracket pieces and stray control spaces map back
+    # to real characters (D107) before the garble gate scores the text.
+    return [normalize_math_glyphs(page.extract_text() or "") for page in reader.pages]
 
 
 EXTRACTORS: dict[str, PageExtractor] = {"pypdf": extract_pages_pypdf}

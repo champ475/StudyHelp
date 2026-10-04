@@ -12,7 +12,7 @@ Tracked here so nothing decided in conversation gets lost. Each item points at t
 
 ## Needed when the relevant grade phase starts
 
-3. **Math-aware PDF extraction (Marker or Nougat, run locally when required — Arnav, 2026-10-04).**
+3. ~~**Math-aware PDF extraction (Marker or Nougat, run locally when required — Arnav, 2026-10-04).**~~ — done in D107 by mapping the font glyphs instead; every Class 6–12 chapter passes the gate. What remains: detached superscripts (`x2`). An OCR backend is only needed if scanned books arrive.
    - **Why:** `pypdf` keeps prose but flattens formulas, e.g. `cot x = cos x / sin x` comes out as `cot x = cos sin x x`. This was verified on Class 11 and 12 (D98).
    - **Needed for:** textbook grounding from Class 8–9 onward.
    - **Chapters already flagged by the garble gate:** `gegp201`, `jemh102`, `jemh108`, `lemh102`–`lemh104`.

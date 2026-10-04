@@ -902,3 +902,11 @@ See ARCHITECTURE.md D96 for the design rationale.
 | Frontend | 183 passed |
 | ruff / mypy / tsc / eslint | clean |
 | `build_content --check` | clean |
+
+## 2026-10-04 — Textbook formula extraction fixed for the six rejected chapters (D107)
+
+- **What changed:** new `rag/glyphs.py`, which maps Symbol-font private-use codes (operators, Greek letters, ∠), large-bracket pieces and U+0007 back to real characters inside the `pypdf` extractor.
+- **Chapters recovered:** Class 10 Ch 2 and Ch 8, Class 12 Ch 2–4, and Class 7 Ch 9 now pass the garble gate (≤0.0004). Every Class 6–12 chapter now has textbook grounding.
+- **Rebuilt:** the RAG corpora for Classes 6–12 and the index.
+- **Why no Marker/Nougat:** this machine has 7.7 GB of RAM and no GPU, and the fix needed no model.
+- **Tests:** new `tests/unit/rag/test_glyphs.py`.
