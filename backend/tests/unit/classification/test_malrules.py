@@ -164,7 +164,9 @@ async def test_classifier_short_circuits_on_a_malrule_without_touching_the_db() 
     assert result.source == "rule"
     assert result.bug_code == "ALG1-transpose-no-sign-change"
     assert result.rationale
-    assert result.stage_confidence is not None and result.stage_confidence.calibrated is False
+    # Calibrated from the Classes 6–12 malrule injection set (D109).
+    assert result.stage_confidence is not None
+    assert result.stage_confidence.signal == "rule=ALG1-transpose-no-sign-change"
 
 
 # --- Class 5 buggy-rule library: topic scoping (D78 collision closed) ---------

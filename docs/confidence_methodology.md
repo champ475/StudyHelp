@@ -149,3 +149,17 @@ LLM calls are cached in `backend/eval_cache/`, so an interrupted, rate-limited r
 - Zadrozny, B., & Elkan, C. (2001). Obtaining calibrated probability estimates from decision trees and naive Bayesian classifiers. *ICML 2001*.
 - Zadrozny, B., & Elkan, C. (2002). Transforming classifier scores into accurate multiclass probability estimates. *KDD 2002*.
 - Zheng, L., Chiang, W.-L., Sheng, Y., et al. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. *NeurIPS 2023 Datasets and Benchmarks*.
+
+
+## Classes 6–12 (ARCHITECTURE.md D109)
+
+**`verify_engine`.**
+- **Raw signal and calibrator:** the engine verifier's tier × grade band (`primary`/`middle`/`secondary`/`senior`), with a Jeffreys binned calibrator and the tier pooled over bands as the fallback key.
+- **Cases:** built from every engine problem. The label is truth by construction: the authored milestone, alternative valid forms and transforms, slips, malrule rewrites, proof errors, malformed input.
+- **Oracle:** an independent plain-sympy check (`simplify`, `solveset`) drops any case whose constructed label it can't confirm.
+
+**`classify_malrule`.**
+- **Method:** as D86's `classify_rule`. Each code's sensitivity is measured on its own injections and its false-fire rate on every other eligible invalid case, combined by Bayes under a prior of 0.5, with a Monte Carlo 95% interval.
+- **Controls:** +1 slips. A negated answer is excluded, because it *is* the sign-flip rewrite.
+
+**LLM-dependent stages** (`classify_llm`, `decide`, `generate`, `textbook_lookup`) remain uncalibrated until the Groq-bound run in TODO.md #10.

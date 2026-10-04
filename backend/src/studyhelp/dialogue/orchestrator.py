@@ -257,6 +257,7 @@ async def _run_gated_generate(
     problem_id: str,
     protected_math: Sequence[ProtectedMath] = (),
     visible_numbers: frozenset[Fraction] = frozenset(),
+    visible_choices: Sequence[str] = (),
 ) -> _GatedGenerateResult:
     """Shared leakage/readability regeneration loop (D8/D9) behind both the
     normal explaining-turn generate() call and the post-resolution concept
@@ -271,6 +272,7 @@ async def _run_gated_generate(
             protected_values,
             protected_math=protected_math,
             visible_numbers=visible_numbers,
+            visible_choices=visible_choices,
         ):
             # Logging the rejected draft itself (truncated) and the exact
             # protected values it was checked against is what actually
@@ -344,6 +346,7 @@ async def _generate_concept_check_message(
     problem_id: str,
     protected_math: Sequence[ProtectedMath] = (),
     visible_numbers: frozenset[Fraction] = frozenset(),
+    visible_choices: Sequence[str] = (),
 ) -> tuple[str, StageConfidence]:
     """Returns `(message, generate_confidence)`. One follow-up message after a student's retry resolves an error
     dialogue (open-ended review finding #3): a short, warm, REFLECTIVE
@@ -398,6 +401,7 @@ async def _generate_concept_check_message(
         problem_id=problem_id,
         protected_math=protected_math,
         visible_numbers=visible_numbers,
+        visible_choices=visible_choices,
     )
     confidence = score_generate(
         attempts_used=gated.attempts_used,
@@ -437,6 +441,7 @@ async def handle_step_submission(
     student_class: int = DEFAULT_CLASS,
     protected_math: Sequence[ProtectedMath] = (),
     visible_numbers: frozenset[Fraction] = frozenset(),
+    visible_choices: Sequence[str] = (),
 ) -> DialogueTurnResult:
     settings = get_settings()
     profile = profile_for_class(student_class)
@@ -488,6 +493,7 @@ async def handle_step_submission(
                 problem_id=problem_id,
                 protected_math=protected_math,
                 visible_numbers=visible_numbers,
+                visible_choices=visible_choices,
             )
             return DialogueTurnResult(
                 event="resolved",
@@ -641,6 +647,7 @@ async def handle_step_submission(
         problem_id=problem_id,
         protected_math=protected_math,
         visible_numbers=visible_numbers,
+        visible_choices=visible_choices,
     )
     turn_generate_confidence = score_generate(
         attempts_used=gated.attempts_used,

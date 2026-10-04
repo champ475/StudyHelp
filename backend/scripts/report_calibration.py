@@ -20,6 +20,8 @@ REPORT = BACKEND.parent / "docs" / "evaluation" / "confidence_report.md"
 STAGE_TITLES = {
     "verify": "Verify (deterministic verifier)",
     "classify_rule": "Classify — buggy-rule matcher",
+    "verify_engine": "Verify — Classes 6–12 engine (by grade band)",
+    "classify_malrule": "Classify — Classes 6–12 malrules and proof errors",
     "classify_llm": "Classify — closed-set LLM fallback",
     "textbook_lookup": "Textbook lookup (RAG retrieval)",
     "decide": "Decide",
@@ -130,7 +132,7 @@ def write_report(artifact: dict[str, Any], path: Path) -> None:
                 f"bias `{cal['bias']}`, n={cal['n']}, L2={cal['l2']}"
             )
             out.append("")
-        if stage == "classify_rule":
+        if stage in ("classify_rule", "classify_malrule"):
             out.append(
                 f"**Per-rule posterior** (prior P(bug)={entry.get('prior')} vs a random slip; "
                 "0.25 / 0.75 shown as sensitivity analysis)"
@@ -162,7 +164,9 @@ def write_report(artifact: dict[str, Any], path: Path) -> None:
             out.append("")
             for e in entry["verdict_errors_outside_passthrough"]:
                 out.append(
-                    f"- `{e['problem_id']}` after `{e['accepted']}`: `{e['text']}` ({e['origin']}, {e['tier']}, truth_valid={e['truth_valid']})"
+                    f"- `{e['problem_id']}` after `{e.get('accepted', [])}`: "
+                    f"`{e.get('text', json.dumps(e.get('fields'), ensure_ascii=False))}` "
+                    f"({e['origin']}, {e['tier']}, truth_valid={e['truth_valid']})"
                 )
             out.append("")
         if entry.get("pending"):

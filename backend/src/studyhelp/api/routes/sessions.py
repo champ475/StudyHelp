@@ -312,6 +312,11 @@ async def _pipeline_events(
             student_class=student_class,
             protected_math=protected_math,
             visible_numbers=visible_numbers,
+            visible_choices=(
+                target_node.check.choices or []
+                if target_node is not None and target_node.check is not None
+                else []
+            ),
         )
     except Exception:
         # The verifier's verdict already streamed and is durable regardless

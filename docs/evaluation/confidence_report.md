@@ -2,7 +2,7 @@
 
 > **Generated file.** Produced by `backend/scripts/run_calibration.py` from `backend/src/studyhelp/seed/fixtures/calibration/calibration.json`; do not edit by hand. Method and citations: [`docs/confidence_methodology.md`](../confidence_methodology.md) (ARCHITECTURE.md D86).
 
-- Generated: `2026-09-23T20:27:24Z` at commit `7c467fa`, seed 7, 5-fold cross-fitting for every calibrated-score metric.
+- Generated: `2026-10-04T09:58:14Z` at commit `fcac8ca`, seed 7, 5-fold cross-fitting for every calibrated-score metric.
 - Models: tutor `openai/gpt-oss-120b`, judge `qwen/qwen3.8-27b`, embedding `sentence-transformers/all-MiniLM-L6-v2`.
 - **Definition used for every stage:** confidence = calibrated estimate of P(stage output is correct), fitted on a labeled evaluation set. `legacy_d84` = the hand-set value D84 logged; `raw_d86` = the measured raw signal; `calibrated_oof` = calibrated score, out-of-fold.
 
@@ -80,6 +80,79 @@
 | MD4-divide-tens-drops-remainder | 4 | 0 | 0 | 35 | 0.9000 | 0.0139 | 0.9847 | [0.9255, 1.0000] | 0.9577 | 0.9948 | — |
 | SA2-right-straight-swap | 2 | 0 | 0 | 3 | 0.8333 | 0.1250 | 0.8821 | [0.5752, 0.9998] | 0.7554 | 0.9522 | — |
 | DEC4-decimal-point-shifted-final | 10 | 0 | 0 | 265 | 0.9545 | 0.0019 | 0.9981 | [0.9904, 1.0000] | 0.9942 | 0.9993 | — |
+
+## Verify — Classes 6–12 engine (by grade band)
+
+- **Raw signal:** engine verifier tier (decision path) × grade band; VerifyResult.confidence kept as raw
+- **Label (ground truth):** verdict equals construction truth, cross-checked by an independent sympy oracle (D109)
+- **Dataset:** `{"cases": 7422, "problems": 921, "by_band": {"middle": 2470, "secondary": 3215, "senior": 1737}, "origins": {"correct:frontier": 1386, "distractor:distractor": 136, "correct:swapped": 237, "correct:intermediate_scaled": 198, "slip:plus_one": 1239, "slip:negate": 1214, "malrule:answer_reciprocal": 126, "malrule:answer_sign_flip": 150, "malrule:transpose_without_sign_change": 148, "malformed:malformed": 1253, "correct:non_adjacent": 434, "malrule:add_fractions_across": 12, "malrule:add_negative_ignore_sign": 9, "malrule:subtract_negative_as_subtract": 4, "malrule:distribute_first_term_only": 103, "malrule:distribute_sign_first_term_only": 10, "malrule:divide_fractions_flip_dividend": 6, "malrule:divide_fractions_without_reciprocal": 6, "malrule:divide_one_side_only_term": 48, "malrule:square_of_sum_as_sum_of_squares": 48, "malrule:power_of_power_added": 7, "malrule:exponents_multiplied_not_added": 8, "proof:wrong_reason": 453, "proof:premise_missing": 37, "proof:false_statement": 37, "correct:restated_given": 48, "proof:correspondence": 11, "malrule:sqrt_of_sum_as_sum_of_sqrts": 30, "malrule:inequality_no_flip": 10, "slip:double": 14}}`
+
+**evaluation**
+
+| Score | n | Accuracy | Mean conf. | ECE ↓ | MCE ↓ | Brier ↓ | AUROC ↑ |
+|---|---|---|---|---|---|---|---|
+| raw_d86 | 7422 | 0.9935 | 0.9880 | 0.0120 | 0.5000 | 0.0029 | 1.0000 |
+| calibrated_oof | 7422 | 0.9935 | 0.9925 | 0.0015 | 0.1250 | 0.0000 | 1.0000 |
+
+**Calibration table (fitted on all examples; shipped at runtime)**
+
+| Raw signal (key) | Correct / n | Calibrated P(correct) | 95% CI (Wilson) |
+|---|---|---|---|
+| `band=middle|tier=exact_frontier` | 579 / 579 | 0.9991 | [0.9934, 1.0000] |
+| `band=middle|tier=exact_non_adjacent` | 106 / 106 | 0.9953 | [0.9650, 1.0000] |
+| `band=middle|tier=reject_field_mismatch` | 1273 / 1273 | 0.9996 | [0.9970, 1.0000] |
+| `band=middle|tier=reject_malformed` | 426 / 426 | 0.9988 | [0.9911, 1.0000] |
+| `band=middle|tier=valid_intermediate` | 86 / 86 | 0.9943 | [0.9572, 1.0000] |
+| `band=secondary|tier=exact_frontier` | 645 / 645 | 0.9992 | [0.9941, 1.0000] |
+| `band=secondary|tier=exact_non_adjacent` | 200 / 200 | 0.9975 | [0.9812, 1.0000] |
+| `band=secondary|tier=passthrough_low_agreement` | 0 / 5 | 0.0833 | [0.0000, 0.4345] |
+| `band=secondary|tier=passthrough_unrecognised` | 0 / 37 | 0.0132 | [0.0000, 0.0941] |
+| `band=secondary|tier=reject_field_mismatch` | 1724 / 1724 | 0.9997 | [0.9978, 1.0000] |
+| `band=secondary|tier=reject_malformed` | 455 / 455 | 0.9989 | [0.9916, 1.0000] |
+| `band=secondary|tier=valid_intermediate` | 149 / 149 | 0.9967 | [0.9749, 1.0000] |
+| `band=senior|tier=exact_frontier` | 404 / 404 | 0.9988 | [0.9906, 1.0000] |
+| `band=senior|tier=exact_non_adjacent` | 128 / 128 | 0.9961 | [0.9709, 1.0000] |
+| `band=senior|tier=passthrough_low_agreement` | 0 / 6 | 0.0714 | [0.0000, 0.3903] |
+| `band=senior|tier=reject_field_mismatch` | 821 / 821 | 0.9994 | [0.9953, 1.0000] |
+| `band=senior|tier=reject_malformed` | 372 / 372 | 0.9987 | [0.9898, 1.0000] |
+| `band=senior|tier=valid_intermediate` | 6 / 6 | 0.9286 | [0.6097, 1.0000] |
+| `tier=exact_frontier` | 1628 / 1628 | 0.9997 | [0.9976, 1.0000] |
+| `tier=exact_non_adjacent` | 434 / 434 | 0.9989 | [0.9912, 1.0000] |
+| `tier=passthrough_low_agreement` | 0 / 11 | 0.0417 | [0.0000, 0.2588] |
+| `tier=passthrough_unrecognised` | 0 / 37 | 0.0132 | [0.0000, 0.0941] |
+| `tier=reject_field_mismatch` | 3818 / 3818 | 0.9999 | [0.9990, 1.0000] |
+| `tier=reject_malformed` | 1253 / 1253 | 0.9996 | [0.9969, 1.0000] |
+| `tier=valid_intermediate` | 241 / 241 | 0.9979 | [0.9843, 1.0000] |
+
+## Classify — Classes 6–12 malrules and proof errors
+
+- **Raw signal:** fired malrule (by its transform) or proof-error verifier note
+- **Label (ground truth):** fired rewrite == the rewrite that generated the invalid line (+1 slips: none)
+- **Dataset:** `{"invalid_cases": 5119, "injections_by_code": {"answer_reciprocal": 126, "answer_sign_flip": 150, "transpose_without_sign_change": 148, "add_fractions_across": 12, "add_negative_ignore_sign": 9, "subtract_negative_as_subtract": 4, "distribute_first_term_only": 103, "distribute_sign_first_term_only": 10, "divide_fractions_flip_dividend": 6, "divide_fractions_without_reciprocal": 6, "divide_one_side_only_term": 48, "square_of_sum_as_sum_of_squares": 48, "power_of_power_added": 7, "exponents_multiplied_not_added": 8, "PROOF-wrong_reason": 453, "PROOF-premise_missing": 37, "PROOF-correspondence": 11, "sqrt_of_sum_as_sum_of_sqrts": 30, "inequality_no_flip": 10}}`
+
+**Per-rule posterior** (prior P(bug)=0.5 vs a random slip; 0.25 / 0.75 shown as sensitivity analysis)
+
+| Rule | TP | FN | FP | TN | Sensitivity | False-fire rate | P(correct) | 95% CI | @0.25 | @0.75 | False fires from |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| PROOF-correspondence | 11 | 0 | 0 | 527 | 0.9583 | 0.0009 | 0.9990 | [0.9951, 1.0000] | 0.9971 | 0.9997 | — |
+| PROOF-premise_missing | 37 | 0 | 0 | 501 | 0.9868 | 0.0010 | 0.9990 | [0.9950, 1.0000] | 0.9970 | 0.9997 | — |
+| PROOF-wrong_reason | 453 | 0 | 0 | 85 | 0.9989 | 0.0058 | 0.9942 | [0.9710, 1.0000] | 0.9831 | 0.9980 | — |
+| add_fractions_across | 12 | 0 | 0 | 2101 | 0.9615 | 0.0002 | 0.9997 | [0.9988, 1.0000] | 0.9993 | 0.9999 | — |
+| add_negative_ignore_sign | 9 | 0 | 0 | 24 | 0.9500 | 0.0200 | 0.9800 | [0.9048, 1.0000] | 0.9457 | 0.9931 | — |
+| answer_reciprocal | 115 | 11 | 0 | 774 | 0.9094 | 0.0006 | 0.9993 | [0.9965, 1.0000] | 0.9979 | 0.9998 | — |
+| answer_sign_flip | 150 | 0 | 0 | 1070 | 0.9967 | 0.0005 | 0.9995 | [0.9976, 1.0000] | 0.9986 | 0.9998 | — |
+| distribute_first_term_only | 103 | 0 | 0 | 2662 | 0.9952 | 0.0002 | 0.9998 | [0.9991, 1.0000] | 0.9994 | 0.9999 | — |
+| distribute_sign_first_term_only | 10 | 0 | 0 | 2755 | 0.9545 | 0.0002 | 0.9998 | [0.9990, 1.0000] | 0.9994 | 0.9999 | — |
+| divide_fractions_flip_dividend | 4 | 2 | 0 | 38 | 0.6429 | 0.0128 | 0.9795 | [0.8974, 1.0000] | 0.9449 | 0.9929 | — |
+| divide_fractions_without_reciprocal | 6 | 0 | 3 | 35 | 0.9286 | 0.0897 | 0.9128 | [0.8211, 0.9770] | 0.7832 | 0.9687 | — |
+| divide_one_side_only_term | 48 | 0 | 0 | 852 | 0.9898 | 0.0006 | 0.9994 | [0.9971, 1.0000] | 0.9982 | 0.9998 | — |
+| exponents_multiplied_not_added | 8 | 0 | 0 | 1815 | 0.9444 | 0.0003 | 0.9997 | [0.9985, 1.0000] | 0.9991 | 0.9999 | — |
+| inequality_no_flip | 10 | 0 | 0 | 32 | 0.9545 | 0.0152 | 0.9847 | [0.9255, 1.0000] | 0.9576 | 0.9947 | — |
+| power_of_power_added | 7 | 0 | 0 | 23 | 0.9375 | 0.0208 | 0.9787 | [0.8999, 1.0000] | 0.9425 | 0.9926 | — |
+| sqrt_of_sum_as_sum_of_sqrts | 30 | 0 | 0 | 2693 | 0.9839 | 0.0002 | 0.9998 | [0.9990, 1.0000] | 0.9994 | 0.9999 | — |
+| square_of_sum_as_sum_of_squares | 48 | 0 | 0 | 2675 | 0.9898 | 0.0002 | 0.9998 | [0.9991, 1.0000] | 0.9994 | 0.9999 | — |
+| subtract_negative_as_subtract | 4 | 0 | 0 | 29 | 0.9000 | 0.0167 | 0.9820 | [0.9138, 1.0000] | 0.9508 | 0.9938 | — |
+| transpose_without_sign_change | 148 | 0 | 0 | 752 | 0.9966 | 0.0007 | 0.9993 | [0.9966, 1.0000] | 0.9980 | 0.9998 | — |
 
 ## Classify — closed-set LLM fallback
 

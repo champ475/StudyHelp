@@ -13,7 +13,9 @@
   agreement subset (`scripts/score_human_agreement.py`).
 
 Stages (`--stages`, comma-separated, default all):
-  deterministic  verify + buggy-rule classify. No LLM calls, seconds.
+  deterministic  verify + buggy-rule classify (Class 5). No LLM calls, seconds.
+  engine         Classes 6–12: engine verifier by grade band + malrule and
+                 proof-error classifiers (D109). No LLM calls, minutes.
   llm            classify (LLM path), decide, generate (+ judge rubric).
   rag            retrieval IR metrics + cosine calibrator/threshold + RAGAS.
                  Reuses `eval_output/llm_cases.jsonl` if `llm` isn't re-run.
@@ -61,6 +63,7 @@ from studyhelp.calibration.metrics import (
     reliability_bins,
 )
 from studyhelp.calibration.scoring import GENERATE_FEATURES, generate_raw
+from studyhelp.classification.malrules.library import load_malrules
 from studyhelp.config import get_settings
 from studyhelp.curriculum.profiles import profile_for_class
 from studyhelp.dialogue.orchestrator import MAX_GATE_REGENERATION_ATTEMPTS
@@ -72,11 +75,17 @@ from studyhelp.evaluation.deterministic import (
     run_rule_cases,
     run_verify_cases,
 )
+from studyhelp.evaluation.engine_eval import (
+    build_engine_cases,
+    classifier_counts,
+    run_engine_cases,
+)
 from studyhelp.evaluation.judge import RUBRIC_ITEMS, Judge
 from studyhelp.evaluation.llm_infra import DiskCache
 from studyhelp.evaluation.llm_stages import LLMCaseResult, evaluate_cases, select_cases
 from studyhelp.llm.client import build_llm_client
-from studyhelp.seed.loader import load_legacy_problems, load_misconceptions
+from studyhelp.seed.loader import load_legacy_problems, load_misconceptions, load_problems
+from studyhelp.verification.engine.validation import is_engine_problem
 
 BACKEND = Path(__file__).resolve().parents[1]
 ARTIFACT = BACKEND / "src" / "studyhelp" / "seed" / "fixtures" / "calibration" / "calibration.json"
@@ -356,6 +365,90 @@ def run_deterministic(seed: int) -> tuple[dict[str, Any], dict[str, Any]]:
         ),
     }
     return {"verify": verify_stage, "classify_rule": rule_stage}, {}
+
+
+def run_engine(seed: int) -> dict[str, Any]:
+    """Classes 6–12 (D109): the engine verifier calibrated per grade band ×
+    tier (plus the tier pooled over bands as a fallback key), and the
+    deterministic classifiers — malrules (keyed by every spec's bug code,
+    through its transform) and the proof-error notes — as Bayes posteriors
+    from sensitivity and false-fire rate, exactly as D86 did for Class 5."""
+    problems = [p for p in load_problems() if is_engine_problem(p)]
+    cases = build_engine_cases(problems, seed=seed)
+    outcomes = run_engine_cases(problems, cases)
+    band_keys = [o.tier for o in outcomes]
+    tier_keys = [o.tier.split("|", 1)[1] for o in outcomes]
+    labels = [o.correct for o in outcomes]
+    verify_cal = BinnedCalibrator.fit(band_keys + tier_keys, labels + labels)
+    oof = oof_binned(band_keys, labels, seed)
+    misses = [
+        {
+            "problem_id": o.case.problem_id,
+            "origin": o.case.origin,
+            "tier": o.tier,
+            "truth_valid": o.case.truth_valid,
+            "fields": o.case.fields,
+        }
+        for o in outcomes
+        if not o.correct and "passthrough" not in o.tier
+    ]
+    verify_stage = {
+        "calibrator": verify_cal.to_dict(),
+        "raw_signal": "engine verifier tier (decision path) × grade band; VerifyResult.confidence kept as raw",
+        "label": "verdict equals construction truth, cross-checked by an independent sympy oracle (D109)",
+        "dataset": {
+            "cases": len(cases),
+            "problems": len(problems),
+            "by_band": dict(Counter(c.band for c in cases)),
+            "origins": dict(
+                Counter(c.origin.split(":")[0] + ":" + c.origin.split(":")[-1] for c in cases)
+            ),
+        },
+        "evaluation": comparison(
+            labels,
+            {"raw_d86": [o.raw for o in outcomes], "calibrated_oof": oof},
+        ),
+        "reliability_calibrated_oof": reliability_table(oof, labels),
+        "verdict_errors_outside_passthrough": misses[:50],
+    }
+
+    rng = np.random.default_rng(seed)
+    counts = classifier_counts(outcomes)
+    by_code: dict[str, dict[str, Any]] = {}
+    rows: list[dict[str, Any]] = []
+    pooled = Counter()
+    for code, c in counts.items():
+        entry, row = _posterior_entry(c["tp"], c["fn"], c["fp"], c["tn"], 0.5, rng)
+        by_code[code] = entry
+        pooled.update(c)
+        rows.append({"bug_code": code, **c, "false_fires_by_origin": {}, **row})
+    table: dict[str, Any] = {}
+    for spec in load_malrules():
+        if spec.transform in by_code:
+            table[f"rule={spec.bug_code}"] = by_code[spec.transform]
+    for code, entry in by_code.items():
+        if code.startswith("PROOF-"):
+            table[f"rule={code}"] = entry
+    table[POOLED_KEY], _ = _posterior_entry(
+        pooled["tp"], pooled["fn"], pooled["fp"], pooled["tn"], 0.5, rng
+    )
+    classify_stage = {
+        "calibrator": {
+            **TableCalibrator(entries=table).to_dict(),
+            "method": "bayes(sensitivity,false_fire_rate;prior=0.5)",
+        },
+        "raw_signal": "fired malrule (by its transform) or proof-error verifier note",
+        "label": "fired rewrite == the rewrite that generated the invalid line (+1 slips: none)",
+        "prior": 0.5,
+        "dataset": {
+            "invalid_cases": sum(1 for o in outcomes if not o.case.truth_valid),
+            "injections_by_code": dict(
+                Counter(o.case.true_bug for o in outcomes if o.case.true_bug)
+            ),
+        },
+        "per_rule": rows,
+    }
+    return {"verify_engine": verify_stage, "classify_malrule": classify_stage}
 
 
 # ---------------------------------------------------------------------------
@@ -761,7 +854,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--stages", default="deterministic,llm,rag")
+    parser.add_argument("--stages", default="deterministic,engine,llm,rag")
     parser.add_argument("--per-bug", type=int, default=4)
     parser.add_argument("--slips", type=int, default=40)
     parser.add_argument("--seed", type=int, default=7)
@@ -778,6 +871,9 @@ def main() -> None:
         det, _ = run_deterministic(args.seed)
         stages.update(det)
         print("deterministic: verify + classify_rule fitted")
+    if "engine" in wanted:
+        stages.update(run_engine(args.seed))
+        print("engine: verify_engine + classify_malrule fitted (Classes 6-12)")
     llm_results: list[LLMCaseResult] = []
     if "llm" in wanted:
         llm_results = asyncio.run(run_llm(args))

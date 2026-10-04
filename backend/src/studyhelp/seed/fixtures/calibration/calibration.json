@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "generated_at": "2026-09-23T20:27:24Z",
+ "generated_at": "2026-10-04T09:58:14Z",
  "generated_by": "backend/scripts/run_calibration.py",
- "git_commit": "7c467fa",
+ "git_commit": "fcac8ca",
  "seed": 7,
  "folds": 5,
  "models": {
@@ -1048,6 +1048,1002 @@
      "auroc": 0.9298
     }
    }
+  },
+  "verify_engine": {
+   "calibrator": {
+    "type": "binned",
+    "prior": "jeffreys_beta(0.5,0.5)",
+    "interval": "wilson_95",
+    "bins": {
+     "band=middle|tier=exact_frontier": {
+      "successes": 579,
+      "n": 579,
+      "posterior_mean": 0.9991,
+      "ci95": [
+       0.9934,
+       1.0
+      ]
+     },
+     "band=middle|tier=exact_non_adjacent": {
+      "successes": 106,
+      "n": 106,
+      "posterior_mean": 0.9953,
+      "ci95": [
+       0.965,
+       1.0
+      ]
+     },
+     "band=middle|tier=reject_field_mismatch": {
+      "successes": 1273,
+      "n": 1273,
+      "posterior_mean": 0.9996,
+      "ci95": [
+       0.997,
+       1.0
+      ]
+     },
+     "band=middle|tier=reject_malformed": {
+      "successes": 426,
+      "n": 426,
+      "posterior_mean": 0.9988,
+      "ci95": [
+       0.9911,
+       1.0
+      ]
+     },
+     "band=middle|tier=valid_intermediate": {
+      "successes": 86,
+      "n": 86,
+      "posterior_mean": 0.9943,
+      "ci95": [
+       0.9572,
+       1.0
+      ]
+     },
+     "band=secondary|tier=exact_frontier": {
+      "successes": 645,
+      "n": 645,
+      "posterior_mean": 0.9992,
+      "ci95": [
+       0.9941,
+       1.0
+      ]
+     },
+     "band=secondary|tier=exact_non_adjacent": {
+      "successes": 200,
+      "n": 200,
+      "posterior_mean": 0.9975,
+      "ci95": [
+       0.9812,
+       1.0
+      ]
+     },
+     "band=secondary|tier=passthrough_low_agreement": {
+      "successes": 0,
+      "n": 5,
+      "posterior_mean": 0.0833,
+      "ci95": [
+       0.0,
+       0.4345
+      ]
+     },
+     "band=secondary|tier=passthrough_unrecognised": {
+      "successes": 0,
+      "n": 37,
+      "posterior_mean": 0.0132,
+      "ci95": [
+       0.0,
+       0.0941
+      ]
+     },
+     "band=secondary|tier=reject_field_mismatch": {
+      "successes": 1724,
+      "n": 1724,
+      "posterior_mean": 0.9997,
+      "ci95": [
+       0.9978,
+       1.0
+      ]
+     },
+     "band=secondary|tier=reject_malformed": {
+      "successes": 455,
+      "n": 455,
+      "posterior_mean": 0.9989,
+      "ci95": [
+       0.9916,
+       1.0
+      ]
+     },
+     "band=secondary|tier=valid_intermediate": {
+      "successes": 149,
+      "n": 149,
+      "posterior_mean": 0.9967,
+      "ci95": [
+       0.9749,
+       1.0
+      ]
+     },
+     "band=senior|tier=exact_frontier": {
+      "successes": 404,
+      "n": 404,
+      "posterior_mean": 0.9988,
+      "ci95": [
+       0.9906,
+       1.0
+      ]
+     },
+     "band=senior|tier=exact_non_adjacent": {
+      "successes": 128,
+      "n": 128,
+      "posterior_mean": 0.9961,
+      "ci95": [
+       0.9709,
+       1.0
+      ]
+     },
+     "band=senior|tier=passthrough_low_agreement": {
+      "successes": 0,
+      "n": 6,
+      "posterior_mean": 0.0714,
+      "ci95": [
+       0.0,
+       0.3903
+      ]
+     },
+     "band=senior|tier=reject_field_mismatch": {
+      "successes": 821,
+      "n": 821,
+      "posterior_mean": 0.9994,
+      "ci95": [
+       0.9953,
+       1.0
+      ]
+     },
+     "band=senior|tier=reject_malformed": {
+      "successes": 372,
+      "n": 372,
+      "posterior_mean": 0.9987,
+      "ci95": [
+       0.9898,
+       1.0
+      ]
+     },
+     "band=senior|tier=valid_intermediate": {
+      "successes": 6,
+      "n": 6,
+      "posterior_mean": 0.9286,
+      "ci95": [
+       0.6097,
+       1.0
+      ]
+     },
+     "tier=exact_frontier": {
+      "successes": 1628,
+      "n": 1628,
+      "posterior_mean": 0.9997,
+      "ci95": [
+       0.9976,
+       1.0
+      ]
+     },
+     "tier=exact_non_adjacent": {
+      "successes": 434,
+      "n": 434,
+      "posterior_mean": 0.9989,
+      "ci95": [
+       0.9912,
+       1.0
+      ]
+     },
+     "tier=passthrough_low_agreement": {
+      "successes": 0,
+      "n": 11,
+      "posterior_mean": 0.0417,
+      "ci95": [
+       0.0,
+       0.2588
+      ]
+     },
+     "tier=passthrough_unrecognised": {
+      "successes": 0,
+      "n": 37,
+      "posterior_mean": 0.0132,
+      "ci95": [
+       0.0,
+       0.0941
+      ]
+     },
+     "tier=reject_field_mismatch": {
+      "successes": 3818,
+      "n": 3818,
+      "posterior_mean": 0.9999,
+      "ci95": [
+       0.999,
+       1.0
+      ]
+     },
+     "tier=reject_malformed": {
+      "successes": 1253,
+      "n": 1253,
+      "posterior_mean": 0.9996,
+      "ci95": [
+       0.9969,
+       1.0
+      ]
+     },
+     "tier=valid_intermediate": {
+      "successes": 241,
+      "n": 241,
+      "posterior_mean": 0.9979,
+      "ci95": [
+       0.9843,
+       1.0
+      ]
+     }
+    }
+   },
+   "raw_signal": "engine verifier tier (decision path) \u00d7 grade band; VerifyResult.confidence kept as raw",
+   "label": "verdict equals construction truth, cross-checked by an independent sympy oracle (D109)",
+   "dataset": {
+    "cases": 7422,
+    "problems": 921,
+    "by_band": {
+     "middle": 2470,
+     "secondary": 3215,
+     "senior": 1737
+    },
+    "origins": {
+     "correct:frontier": 1386,
+     "distractor:distractor": 136,
+     "correct:swapped": 237,
+     "correct:intermediate_scaled": 198,
+     "slip:plus_one": 1239,
+     "slip:negate": 1214,
+     "malrule:answer_reciprocal": 126,
+     "malrule:answer_sign_flip": 150,
+     "malrule:transpose_without_sign_change": 148,
+     "malformed:malformed": 1253,
+     "correct:non_adjacent": 434,
+     "malrule:add_fractions_across": 12,
+     "malrule:add_negative_ignore_sign": 9,
+     "malrule:subtract_negative_as_subtract": 4,
+     "malrule:distribute_first_term_only": 103,
+     "malrule:distribute_sign_first_term_only": 10,
+     "malrule:divide_fractions_flip_dividend": 6,
+     "malrule:divide_fractions_without_reciprocal": 6,
+     "malrule:divide_one_side_only_term": 48,
+     "malrule:square_of_sum_as_sum_of_squares": 48,
+     "malrule:power_of_power_added": 7,
+     "malrule:exponents_multiplied_not_added": 8,
+     "proof:wrong_reason": 453,
+     "proof:premise_missing": 37,
+     "proof:false_statement": 37,
+     "correct:restated_given": 48,
+     "proof:correspondence": 11,
+     "malrule:sqrt_of_sum_as_sum_of_sqrts": 30,
+     "malrule:inequality_no_flip": 10,
+     "slip:double": 14
+    }
+   },
+   "evaluation": {
+    "raw_d86": {
+     "n": 7422,
+     "accuracy": 0.9935,
+     "mean_confidence": 0.988,
+     "ece": 0.012,
+     "mce": 0.5,
+     "brier": 0.0029,
+     "auroc": 1.0
+    },
+    "calibrated_oof": {
+     "n": 7422,
+     "accuracy": 0.9935,
+     "mean_confidence": 0.9925,
+     "ece": 0.0015,
+     "mce": 0.125,
+     "brier": 0.0,
+     "auroc": 1.0
+    }
+   },
+   "reliability_calibrated_oof": [
+    {
+     "bin": "[0.0, 0.1]",
+     "n": 43,
+     "mean_confidence": 0.0282,
+     "accuracy": 0.0
+    },
+    {
+     "bin": "[0.1, 0.2]",
+     "n": 5,
+     "mean_confidence": 0.125,
+     "accuracy": 0.0
+    },
+    {
+     "bin": "[0.8, 0.9]",
+     "n": 3,
+     "mean_confidence": 0.875,
+     "accuracy": 1.0
+    },
+    {
+     "bin": "[0.9, 1.0]",
+     "n": 7371,
+     "mean_confidence": 0.9988,
+     "accuracy": 1.0
+    }
+   ],
+   "verdict_errors_outside_passthrough": []
+  },
+  "classify_malrule": {
+   "calibrator": {
+    "type": "table",
+    "entries": {
+     "rule=ALG1-transpose-no-sign-change": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9966,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=ALG2-divide-one-term-only": {
+      "probability": 0.9994,
+      "ci95": [
+       0.9971,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=ALG3-inequality-no-flip": {
+      "probability": 0.9847,
+      "ci95": [
+       0.9255,
+       1.0
+      ],
+      "n": 42
+     },
+     "rule=ALG4-distribute-first-term-only": {
+      "probability": 0.9998,
+      "ci95": [
+       0.9991,
+       1.0
+      ],
+      "n": 2765
+     },
+     "rule=ALG5-minus-reaches-first-term-only": {
+      "probability": 0.9998,
+      "ci95": [
+       0.999,
+       1.0
+      ],
+      "n": 2765
+     },
+     "rule=ALG6-square-of-sum": {
+      "probability": 0.9998,
+      "ci95": [
+       0.9991,
+       1.0
+      ],
+      "n": 2723
+     },
+     "rule=ALG7-sqrt-of-sum": {
+      "probability": 0.9998,
+      "ci95": [
+       0.999,
+       1.0
+      ],
+      "n": 2723
+     },
+     "rule=ALG8-add-fractions-across": {
+      "probability": 0.9997,
+      "ci95": [
+       0.9988,
+       1.0
+      ],
+      "n": 2113
+     },
+     "rule=ALG9-exponents-multiplied": {
+      "probability": 0.9997,
+      "ci95": [
+       0.9985,
+       1.0
+      ],
+      "n": 1823
+     },
+     "rule=ALG10-divided-wrong-way": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9965,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=ALG11-answer-sign-flip": {
+      "probability": 0.9995,
+      "ci95": [
+       0.9976,
+       1.0
+      ],
+      "n": 1220
+     },
+     "rule=C06-angles-transpose_sign": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9966,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=C06-fractions-add_across": {
+      "probability": 0.9997,
+      "ci95": [
+       0.9988,
+       1.0
+      ],
+      "n": 2113
+     },
+     "rule=C06-integers-subtract_negative": {
+      "probability": 0.982,
+      "ci95": [
+       0.9138,
+       1.0
+      ],
+      "n": 33
+     },
+     "rule=C06-integers-drop_negative": {
+      "probability": 0.98,
+      "ci95": [
+       0.9048,
+       1.0
+      ],
+      "n": 33
+     },
+     "rule=C07-arithmetic_expressions-minus_bracket": {
+      "probability": 0.9998,
+      "ci95": [
+       0.999,
+       1.0
+      ],
+      "n": 2765
+     },
+     "rule=C07-letter_numbers-distribute_first": {
+      "probability": 0.9998,
+      "ci95": [
+       0.9991,
+       1.0
+      ],
+      "n": 2765
+     },
+     "rule=C07-angle_pairs-transpose_sign": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9966,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=C07-fraction_mul_div-no_reciprocal": {
+      "probability": 0.9128,
+      "ci95": [
+       0.8211,
+       0.977
+      ],
+      "n": 44
+     },
+     "rule=C07-fraction_mul_div-flip_dividend": {
+      "probability": 0.9795,
+      "ci95": [
+       0.8974,
+       1.0
+      ],
+      "n": 44
+     },
+     "rule=C07-integer_mul_div-sign_flip": {
+      "probability": 0.9995,
+      "ci95": [
+       0.9976,
+       1.0
+      ],
+      "n": 1220
+     },
+     "rule=C07-linear_equations-transpose": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9966,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=C07-linear_equations-reciprocal": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9965,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=C08-exponents-exponents_multiplied": {
+      "probability": 0.9997,
+      "ci95": [
+       0.9985,
+       1.0
+      ],
+      "n": 1823
+     },
+     "rule=C08-exponents-power_of_power_added": {
+      "probability": 0.9787,
+      "ci95": [
+       0.8999,
+       1.0
+      ],
+      "n": 30
+     },
+     "rule=C08-algebraic_products-square_of_sum": {
+      "probability": 0.9998,
+      "ci95": [
+       0.9991,
+       1.0
+      ],
+      "n": 2723
+     },
+     "rule=C08-pythagoras-sqrt_of_sum": {
+      "probability": 0.9998,
+      "ci95": [
+       0.999,
+       1.0
+      ],
+      "n": 2723
+     },
+     "rule=C08-linear_equations-transpose": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9966,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=C09-linear_polynomials-transpose": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9966,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=C09-algebraic_identities-cube_of_sum": {
+      "probability": 0.9998,
+      "ci95": [
+       0.9991,
+       1.0
+      ],
+      "n": 2723
+     },
+     "rule=C09-linear_two_variables-transpose": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9966,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=C10-polynomials-sign": {
+      "probability": 0.9995,
+      "ci95": [
+       0.9976,
+       1.0
+      ],
+      "n": 1220
+     },
+     "rule=C10-linear_pairs-transpose": {
+      "probability": 0.9993,
+      "ci95": [
+       0.9966,
+       1.0
+      ],
+      "n": 900
+     },
+     "rule=C10-quadratic_equations-sign": {
+      "probability": 0.9995,
+      "ci95": [
+       0.9976,
+       1.0
+      ],
+      "n": 1220
+     },
+     "rule=C11-linear_inequalities-no_flip": {
+      "probability": 0.9847,
+      "ci95": [
+       0.9255,
+       1.0
+      ],
+      "n": 42
+     },
+     "rule=PROOF-correspondence": {
+      "probability": 0.999,
+      "ci95": [
+       0.9951,
+       1.0
+      ],
+      "n": 538
+     },
+     "rule=PROOF-premise_missing": {
+      "probability": 0.999,
+      "ci95": [
+       0.995,
+       1.0
+      ],
+      "n": 538
+     },
+     "rule=PROOF-wrong_reason": {
+      "probability": 0.9942,
+      "ci95": [
+       0.971,
+       1.0
+      ],
+      "n": 538
+     },
+     "__pooled__": {
+      "probability": 0.9998,
+      "ci95": [
+       0.9996,
+       1.0
+      ],
+      "n": 20672
+     }
+    },
+    "method": "bayes(sensitivity,false_fire_rate;prior=0.5)"
+   },
+   "raw_signal": "fired malrule (by its transform) or proof-error verifier note",
+   "label": "fired rewrite == the rewrite that generated the invalid line (+1 slips: none)",
+   "prior": 0.5,
+   "dataset": {
+    "invalid_cases": 5119,
+    "injections_by_code": {
+     "answer_reciprocal": 126,
+     "answer_sign_flip": 150,
+     "transpose_without_sign_change": 148,
+     "add_fractions_across": 12,
+     "add_negative_ignore_sign": 9,
+     "subtract_negative_as_subtract": 4,
+     "distribute_first_term_only": 103,
+     "distribute_sign_first_term_only": 10,
+     "divide_fractions_flip_dividend": 6,
+     "divide_fractions_without_reciprocal": 6,
+     "divide_one_side_only_term": 48,
+     "square_of_sum_as_sum_of_squares": 48,
+     "power_of_power_added": 7,
+     "exponents_multiplied_not_added": 8,
+     "PROOF-wrong_reason": 453,
+     "PROOF-premise_missing": 37,
+     "PROOF-correspondence": 11,
+     "sqrt_of_sum_as_sum_of_sqrts": 30,
+     "inequality_no_flip": 10
+    }
+   },
+   "per_rule": [
+    {
+     "bug_code": "PROOF-correspondence",
+     "tp": 11,
+     "fn": 0,
+     "fp": 0,
+     "tn": 527,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9583,
+     "false_fire_rate": 0.0009,
+     "posterior_prior_0.5": 0.999,
+     "ci95": [
+      0.9951,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9971,
+     "posterior_prior_0.75": 0.9997
+    },
+    {
+     "bug_code": "PROOF-premise_missing",
+     "tp": 37,
+     "fn": 0,
+     "fp": 0,
+     "tn": 501,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9868,
+     "false_fire_rate": 0.001,
+     "posterior_prior_0.5": 0.999,
+     "ci95": [
+      0.995,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.997,
+     "posterior_prior_0.75": 0.9997
+    },
+    {
+     "bug_code": "PROOF-wrong_reason",
+     "tp": 453,
+     "fn": 0,
+     "fp": 0,
+     "tn": 85,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9989,
+     "false_fire_rate": 0.0058,
+     "posterior_prior_0.5": 0.9942,
+     "ci95": [
+      0.971,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9831,
+     "posterior_prior_0.75": 0.998
+    },
+    {
+     "bug_code": "add_fractions_across",
+     "tp": 12,
+     "fn": 0,
+     "fp": 0,
+     "tn": 2101,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9615,
+     "false_fire_rate": 0.0002,
+     "posterior_prior_0.5": 0.9997,
+     "ci95": [
+      0.9988,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9993,
+     "posterior_prior_0.75": 0.9999
+    },
+    {
+     "bug_code": "add_negative_ignore_sign",
+     "tp": 9,
+     "fn": 0,
+     "fp": 0,
+     "tn": 24,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.95,
+     "false_fire_rate": 0.02,
+     "posterior_prior_0.5": 0.98,
+     "ci95": [
+      0.9048,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9457,
+     "posterior_prior_0.75": 0.9931
+    },
+    {
+     "bug_code": "answer_reciprocal",
+     "tp": 115,
+     "fn": 11,
+     "fp": 0,
+     "tn": 774,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9094,
+     "false_fire_rate": 0.0006,
+     "posterior_prior_0.5": 0.9993,
+     "ci95": [
+      0.9965,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9979,
+     "posterior_prior_0.75": 0.9998
+    },
+    {
+     "bug_code": "answer_sign_flip",
+     "tp": 150,
+     "fn": 0,
+     "fp": 0,
+     "tn": 1070,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9967,
+     "false_fire_rate": 0.0005,
+     "posterior_prior_0.5": 0.9995,
+     "ci95": [
+      0.9976,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9986,
+     "posterior_prior_0.75": 0.9998
+    },
+    {
+     "bug_code": "distribute_first_term_only",
+     "tp": 103,
+     "fn": 0,
+     "fp": 0,
+     "tn": 2662,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9952,
+     "false_fire_rate": 0.0002,
+     "posterior_prior_0.5": 0.9998,
+     "ci95": [
+      0.9991,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9994,
+     "posterior_prior_0.75": 0.9999
+    },
+    {
+     "bug_code": "distribute_sign_first_term_only",
+     "tp": 10,
+     "fn": 0,
+     "fp": 0,
+     "tn": 2755,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9545,
+     "false_fire_rate": 0.0002,
+     "posterior_prior_0.5": 0.9998,
+     "ci95": [
+      0.999,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9994,
+     "posterior_prior_0.75": 0.9999
+    },
+    {
+     "bug_code": "divide_fractions_flip_dividend",
+     "tp": 4,
+     "fn": 2,
+     "fp": 0,
+     "tn": 38,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.6429,
+     "false_fire_rate": 0.0128,
+     "posterior_prior_0.5": 0.9795,
+     "ci95": [
+      0.8974,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9449,
+     "posterior_prior_0.75": 0.9929
+    },
+    {
+     "bug_code": "divide_fractions_without_reciprocal",
+     "tp": 6,
+     "fn": 0,
+     "fp": 3,
+     "tn": 35,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9286,
+     "false_fire_rate": 0.0897,
+     "posterior_prior_0.5": 0.9128,
+     "ci95": [
+      0.8211,
+      0.977
+     ],
+     "posterior_prior_0.25": 0.7832,
+     "posterior_prior_0.75": 0.9687
+    },
+    {
+     "bug_code": "divide_one_side_only_term",
+     "tp": 48,
+     "fn": 0,
+     "fp": 0,
+     "tn": 852,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9898,
+     "false_fire_rate": 0.0006,
+     "posterior_prior_0.5": 0.9994,
+     "ci95": [
+      0.9971,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9982,
+     "posterior_prior_0.75": 0.9998
+    },
+    {
+     "bug_code": "exponents_multiplied_not_added",
+     "tp": 8,
+     "fn": 0,
+     "fp": 0,
+     "tn": 1815,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9444,
+     "false_fire_rate": 0.0003,
+     "posterior_prior_0.5": 0.9997,
+     "ci95": [
+      0.9985,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9991,
+     "posterior_prior_0.75": 0.9999
+    },
+    {
+     "bug_code": "inequality_no_flip",
+     "tp": 10,
+     "fn": 0,
+     "fp": 0,
+     "tn": 32,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9545,
+     "false_fire_rate": 0.0152,
+     "posterior_prior_0.5": 0.9847,
+     "ci95": [
+      0.9255,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9576,
+     "posterior_prior_0.75": 0.9947
+    },
+    {
+     "bug_code": "power_of_power_added",
+     "tp": 7,
+     "fn": 0,
+     "fp": 0,
+     "tn": 23,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9375,
+     "false_fire_rate": 0.0208,
+     "posterior_prior_0.5": 0.9787,
+     "ci95": [
+      0.8999,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9425,
+     "posterior_prior_0.75": 0.9926
+    },
+    {
+     "bug_code": "sqrt_of_sum_as_sum_of_sqrts",
+     "tp": 30,
+     "fn": 0,
+     "fp": 0,
+     "tn": 2693,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9839,
+     "false_fire_rate": 0.0002,
+     "posterior_prior_0.5": 0.9998,
+     "ci95": [
+      0.999,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9994,
+     "posterior_prior_0.75": 0.9999
+    },
+    {
+     "bug_code": "square_of_sum_as_sum_of_squares",
+     "tp": 48,
+     "fn": 0,
+     "fp": 0,
+     "tn": 2675,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9898,
+     "false_fire_rate": 0.0002,
+     "posterior_prior_0.5": 0.9998,
+     "ci95": [
+      0.9991,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9994,
+     "posterior_prior_0.75": 0.9999
+    },
+    {
+     "bug_code": "subtract_negative_as_subtract",
+     "tp": 4,
+     "fn": 0,
+     "fp": 0,
+     "tn": 29,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9,
+     "false_fire_rate": 0.0167,
+     "posterior_prior_0.5": 0.982,
+     "ci95": [
+      0.9138,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.9508,
+     "posterior_prior_0.75": 0.9938
+    },
+    {
+     "bug_code": "transpose_without_sign_change",
+     "tp": 148,
+     "fn": 0,
+     "fp": 0,
+     "tn": 752,
+     "false_fires_by_origin": {},
+     "sensitivity": 0.9966,
+     "false_fire_rate": 0.0007,
+     "posterior_prior_0.5": 0.9993,
+     "ci95": [
+      0.9966,
+      1.0
+     ],
+     "posterior_prior_0.25": 0.998,
+     "posterior_prior_0.75": 0.9998
+    }
+   ]
   }
  },
  "rag": {},

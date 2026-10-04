@@ -13,10 +13,11 @@ from typing import Literal
 
 from studyhelp.calibration.artifact import (
     calibrate_binned,
+    calibrate_binned_first,
     calibrate_isotonic,
     calibrate_platt,
 )
-from studyhelp.calibration.stage import StageConfidence, uncalibrated
+from studyhelp.calibration.stage import StageConfidence
 from studyhelp.schemas.verify import VerifyResult
 
 VerifyTier = Literal[
@@ -27,6 +28,7 @@ VerifyTier = Literal[
     "reject_malformed",
     "reject_other",
     "valid_intermediate",
+    "passthrough_unrecognised",
 ]
 
 
@@ -39,8 +41,10 @@ def verify_tier(result: VerifyResult) -> VerifyTier:
             return "passthrough_low_agreement"
         if signal is not None and signal.note == "non_adjacent_valid_match":
             return "exact_non_adjacent"
-        if signal is not None and signal.note == "valid_intermediate_line":
+        if signal is not None and signal.note in ("valid_intermediate_line", "restated_given"):
             return "valid_intermediate"
+        if signal is not None and signal.note == "proof:unrecognised_statement":
+            return "passthrough_unrecognised"
         return "exact_frontier"
     if signal is not None and signal.kind == "field_mismatch":
         return "reject_field_mismatch"
@@ -54,14 +58,20 @@ def score_verify(result: VerifyResult, *, student_class: int = 5) -> StageConfid
     submission is a correct step at some reachable node" on the labeled
     verify evaluation set. Key: the verdict tier.
 
-    The committed calibrator was fitted on Class 5's verifiers only. A
-    Class 6–12 verdict comes from a different verifier (the engine, D91)
-    and is reported as its raw signal with `calibrated=false` until that
-    band's own evaluation set is fitted — never scored with a calibrator
-    fitted on a different population."""
+    Class 5's verifiers and the Class 6–12 engine (D91) are different
+    populations, so each has its own calibrator: `verify` (Class 5) and
+    `verify_engine` (D109), keyed by grade band × tier, falling back to the
+    tier pooled over bands — never one fitted on the other."""
     tier = verify_tier(result)
     if student_class != 5:
-        return uncalibrated(result.confidence, f"tier={tier}")
+        from studyhelp.curriculum.profiles import profile_for_class
+
+        band = profile_for_class(student_class).band
+        return calibrate_binned_first(
+            "verify_engine",
+            keys=[f"band={band}|tier={tier}", f"tier={tier}"],
+            raw=result.confidence,
+        )
     return calibrate_binned("verify", key=f"tier={tier}", raw=result.confidence)
 
 
@@ -72,8 +82,9 @@ def score_classify_rule(bug_code: str, *, student_class: int = 5) -> StageConfid
     those is penalised). Key: the rule's bug code; unseen codes fall back
     to the pooled estimate across all rules."""
     if student_class != 5:
-        # Class 6–12 malrules (D92) aren't in the Class 5 bug-injection set.
-        return uncalibrated(1.0, f"rule={bug_code}")
+        # Class 6–12 malrules (D92) and proof-error codes (D102) have their
+        # own bug-injection set and table (D109).
+        return calibrate_binned("classify_malrule", key=f"rule={bug_code}", raw=1.0)
     return calibrate_binned("classify_rule", key=f"rule={bug_code}", raw=1.0)
 
 

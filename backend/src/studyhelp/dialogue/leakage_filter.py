@@ -46,6 +46,7 @@ def contains_leakage(
     *,
     protected_math: Sequence[ProtectedMath] = (),
     visible_numbers: frozenset[Fraction] = frozenset(),
+    visible_choices: Sequence[str] = (),
 ) -> bool:
     """True if the message either (a) uses an explicit answer-revealing
     phrase at all, regardless of the specific number that follows, (b)
@@ -54,7 +55,12 @@ def contains_leakage(
     `protected_values`' non-alphabetic string values verbatim (e.g. a
     comparison symbol), or (d) — Classes 6–12, v2 — reveals one of
     `protected_math` in any notation (`dialogue/math_leakage.py`, D90).
-    With `protected_math` empty (every Class 5 step) this is exactly v1."""
+    With `protected_math` empty (every Class 5 step) this is exactly v1.
+
+    `visible_choices` (a `choice` node's options, on screen by design):
+    a draft that names *every* option — re-reading "Is 95 prime or
+    composite?" — gives nothing away, so the answer word doesn't count
+    there (found by the D109 offline evaluation)."""
     if protected_math and contains_math_leakage(
         message, protected_math, visible_numbers=visible_numbers
     ):
@@ -63,9 +69,22 @@ def contains_leakage(
         return True
     mentioned_numbers = {int(match) for match in _NUMBER_RE.findall(message)}
     lowered_message = message.lower()
+    if visible_choices and all(
+        re.search(rf"\b{re.escape(choice.lower())}\b", lowered_message)
+        for choice in visible_choices
+    ):
+        options = {choice.lower() for choice in visible_choices}
+        protected_values = [
+            v for v in protected_values if not (isinstance(v, str) and v.lower() in options)
+        ]
     for value in protected_values:
         if isinstance(value, int):
             if value in mentioned_numbers:
+                return True
+        elif value.lower() in ("yes", "no"):
+            # "with no gaps" / "no need to rush" isn't an answer; a "yes"/"no"
+            # that opens the message or a sentence is (D109 offline eval).
+            if re.search(rf"(^|[.!?]\s+)[\"']?{value.lower()}\b", lowered_message.strip()):
                 return True
         elif value.isalpha():
             if re.search(rf"\b{re.escape(value.lower())}\b", lowered_message):

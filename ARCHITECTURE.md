@@ -1333,3 +1333,50 @@ These payloads are verified against Compute Engine 0.147 and pinned in the contr
 **Affects:**
 - New: `mathexpr/calculus.py`, frontend `math/keyboard.test.ts`, `tests/unit/verification/engine/test_calculus_lines.py`.
 - Changed: `mathexpr/{mathjson,to_mathjson,render,builders,text_parser,equivalence}.py`, `verification/engine/matching.py`, frontend `math/keyboard.ts`, `content/library/class10.py`, `content/classes/c1{0,1,2}.py`.
+
+### D109 — Recalibration for every class (deterministic stages) and an offline evaluation suite; Groq-bound evaluations deferred (2026-10-04)
+**Request (Arnav):**
+1. Recalibrate the accuracy scores for every class.
+2. Add a TODO for RAGAS and the other metrics the Groq API limits.
+3. Run every evaluation that isn't constrained by Groq.
+
+**Calibrated stages.**
+- **`verify_engine` (new).** The Classes 6–12 engine verifier, binned by grade band × verdict tier. The tier pooled over bands is the fallback key (`calibrate_binned_first`).
+  - **Data:** 7,422 cases over all 916 engine problems. Truth is fixed by construction:
+    - valid: milestone, skip-ahead, swapped sides, scaled intermediate, correct choice, proof line with an accepted reason, restated given;
+    - invalid: +1 / negated slips, every eligible malrule's rewrite, wrong choice, wrong reason, premise missing, correspondence swap, false statement, malformed.
+  - **Independent oracle:** truth is cross-checked with plain-sympy `simplify` and `solveset`, never the verifier's own matcher. Ambiguous cases are dropped.
+  - **Result:** OOF ECE 0.0015, Brier ≈ 0, AUROC 1.0, against raw ECE 0.012. There are no verdict errors outside the passthrough tiers. The passthrough tiers (unrecognised proof statements, undecided maths) are 1–4% correct; this quantifies D2's false-negative bias for Classes 6–12, as D86 did for Class 5.
+- **`classify_malrule` (new).** Bayes posteriors from sensitivity and false-fire rate (prior 0.5, with a Monte Carlo 95% CI) for every malrule (keyed by each spec's bug code through its transform) and every proof-error code.
+  - **Data:** 5,119 invalid cases.
+  - **Control choice:** +1 slips are the neutral controls. A negated answer *is* the sign-flip rewrite, so it isn't counted as a false fire.
+  - **Weakest rules:** `divide_fractions_without_reciprocal` posterior 0.91 (3 false fires on 44 cases); `divide_fractions_flip_dividend` 0.98 (2 misses).
+- **Class 5:** `verify` and `classify_rule` were refitted with the same method as before (D86), giving OOF ECE 0.0007.
+- **Runtime:** `score_verify` / `score_classify_rule` route Class 6–12 to these calibrators. A Class 6–12 score is never computed with Class 5's calibrator, and the reverse never happens.
+
+**Verifier bugs the calibration found (fixed):**
+1. **Huge-number equality.** `5^36 + 1` was accepted as equal to `5^36`, because of a relative numeric tolerance. Exact rationals now compare exactly (`_evaluate` keeps them exact; `_close` compares them by `==`).
+2. **Swapped general solution.** `x³ + C = y` was rejected for a differential-equation general solution; the sides can now be either way round.
+
+**Offline evaluation suite (`scripts/run_offline_evals.py` → `docs/evaluation/offline_eval_report.md`).** These are the evaluations Groq does not limit, run for Classes 5–12:
+- **Retrieval with chapter-level silver labels**, with all of a class's passages pooled. Hit@1 is 0.62–0.97; Class 5 is lowest at 0.62.
+- **Leakage gate:** recall 0.93–0.97 and false-positive rate ≤0.3%, after the fixes below.
+- **Readability gate** on authored child-facing tutor turns.
+
+**Leakage-gate fixes the offline evaluation drove:**
+1. A protected number that carries a form (`5/6` *reduced*) is now checked structurally — same value **and** in the form. Before, the question's own `10/12` made its value "visible" and exempted the answer.
+2. A draft that names *every* option of a `choice` node (re-reading "prime or composite?") no longer counts the answer word as leaked. `visible_choices` is threaded from the sessions route through the orchestrator.
+3. A "yes"/"no" answer counts only when said as an answer (it opens the message or a sentence), not in "with no gaps".
+4. Math spans with a dangling prose dash are retried with it trimmed.
+
+**Deferred (TODO #10):** RAGAS, judged retrieval relevance (the `textbook_lookup` calibrator and threshold), `classify_llm`, `decide` and `generate` calibration, the LLM-judge dialogue rubric, the behavioural harness, per-band structured-output reliability, and human-agreement subsets. Each needs hundreds to thousands of Groq calls, which the on-demand tier rate-limits (TODO #1).
+
+**Finding surfaced, not changed:** 36% of Class 5's authored tutor lines exceed FK 5. This is pre-existing D9 behaviour and Class 5 is regression-pinned, so it is flagged for review in TODO #10 rather than altered.
+
+**Affects:**
+- New: `evaluation/engine_eval.py`, `scripts/run_offline_evals.py`, `docs/evaluation/offline_eval_report.md`.
+- Changed:
+  - `calibration/{artifact,scoring}.py`, `scripts/{run,report}_calibration.py`, `seed/fixtures/calibration/calibration.json`, `docs/evaluation/confidence_report.md`;
+  - `mathexpr/equivalence.py`;
+  - `verification/engine/matching.py`;
+  - `dialogue/{leakage_filter,math_leakage,orchestrator}.py`, `api/routes/sessions.py`.

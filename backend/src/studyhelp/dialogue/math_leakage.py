@@ -389,7 +389,14 @@ def extract_math_spans(message: str) -> list[MathValue]:
         try:
             values.append(parse_text(span))
         except ValueError:
-            continue
+            # Prose dashes and trailing operators ("5/6 - check it") glue
+            # onto a span; retry with dangling operators trimmed (D109).
+            trimmed = span.strip(" +-*/=<>×÷−·")
+            if trimmed and trimmed != span:
+                try:
+                    values.append(parse_text(trimmed))
+                except ValueError:
+                    continue
     return values
 
 
@@ -458,7 +465,7 @@ def _span_reveals(span: MathValue, item: ProtectedMath) -> bool:
         and statements_equivalent(span, target)
     ):
         return True
-    if isinstance(target, ExprValue) and target.expr.free_symbols:
+    if isinstance(target, ExprValue) and (target.expr.free_symbols or item.forms):
         for candidate in _span_candidates(span):
             if (
                 isinstance(candidate, ExprValue)
@@ -502,7 +509,11 @@ def contains_math_leakage(
         p
         for p in protected
         if not isinstance(p.value, TextValue)
-        and not (isinstance(p.value, ExprValue) and not p.value.expr.free_symbols)
+        # A plain number is handled by number matching above — unless the
+        # milestone has a form (`5/6` *in lowest terms*): then the question's
+        # own `10/12` makes the value "visible", and only a structural check
+        # (same value AND in the form) tells restating it from answering (D109).
+        and not (isinstance(p.value, ExprValue) and not p.value.expr.free_symbols and not p.forms)
     ]
     if not structural:
         return False

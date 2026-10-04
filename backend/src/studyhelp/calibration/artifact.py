@@ -106,6 +106,19 @@ def calibrate_binned(stage: str, *, key: str, raw: float) -> StageConfidence:
     return _from_value(value, raw=raw, signal=signal, method="binned(jeffreys)")
 
 
+def calibrate_binned_first(stage: str, *, keys: list[str], raw: float) -> StageConfidence:
+    """Like `calibrate_binned`, trying `keys` in order and using the first
+    the calibrator has data for — e.g. this grade band's tier, then the
+    tier pooled over bands (D109) — before the stage-wide pooled estimate."""
+    spec = _stage_calibrator(stage)
+    if spec is not None and spec.get("type") == "binned":
+        bins = spec.get("bins", {})
+        for key in keys:
+            if key in bins:
+                return calibrate_binned(stage, key=key, raw=raw)
+    return calibrate_binned(stage, key=keys[0], raw=raw)
+
+
 def calibrate_isotonic(stage: str, *, raw: float) -> StageConfidence:
     signal = f"score={raw:.4f}"
     spec = _stage_calibrator(stage)

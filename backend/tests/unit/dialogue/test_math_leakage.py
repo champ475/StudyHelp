@@ -116,3 +116,29 @@ def test_each_number_of_a_root_set_is_protected() -> None:
         protected_math=protected,
         visible_numbers=visible_numbers_in(["x^2 - 5x + 6 = 0"]),
     )
+
+
+def test_reduced_answer_leaks_even_when_its_value_is_visible_unreduced() -> None:
+    """The question shows 10/12, whose value is 5/6; only the form tells
+    restating it from answering it (D109)."""
+    protected = [ProtectedMath.from_text("5/6", ["reduced_fraction"])]
+    visible = visible_numbers_in(["Write 10/12 in simplest form"])
+    assert contains_leakage(
+        "It works out to 5/6 - check it!", [], protected_math=protected, visible_numbers=visible
+    )
+    assert not contains_leakage(
+        "Look at 10/12 again.", [], protected_math=protected, visible_numbers=visible
+    )
+
+
+def test_naming_every_option_of_a_choice_is_not_a_leak() -> None:
+    choices = ["prime", "composite"]
+    assert not contains_leakage(
+        "Read it again: is 95 prime or composite?", ["composite"], visible_choices=choices
+    )
+    assert contains_leakage("It's composite.", ["composite"], visible_choices=choices)
+
+
+def test_yes_no_answers_leak_only_when_said_as_an_answer() -> None:
+    assert contains_leakage("No, pentagons leave a gap.", ["no"])
+    assert not contains_leakage("Can pentagons tile a floor with no gaps?", ["no"])

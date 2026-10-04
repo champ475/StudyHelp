@@ -188,13 +188,11 @@ def _integral_body(value: MathValue) -> Any | None:
     solution)."""
     if isinstance(value, ExprValue):
         return value.expr
-    if (
-        isinstance(value, RelationValue)
-        and value.op == "="
-        and isinstance(value.lhs, sympy.Symbol)
-        and value.lhs not in value.rhs.free_symbols
-    ):
-        return value.rhs
+    if isinstance(value, RelationValue) and value.op == "=":
+        # `y = F(x) + C` or, sides swapped, `F(x) + C = y`.
+        for side, other in ((value.lhs, value.rhs), (value.rhs, value.lhs)):
+            if isinstance(side, sympy.Symbol) and side not in other.free_symbols:
+                return other
     return None
 
 

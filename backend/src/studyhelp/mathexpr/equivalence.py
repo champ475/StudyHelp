@@ -108,6 +108,8 @@ def _probe_points(symbols: list[Any]) -> list[dict[Any, Any]]:
 def _evaluate(expr: Any, point: dict[Any, Any]) -> Any | None:
     try:
         value = expr.xreplace(point) if point else expr
+        if isinstance(value, sympy.Rational):
+            return value  # exact: compared exactly in `_close`
         numeric = sympy.N(value, _PROBE_DPS)
     except (TypeError, ValueError, ZeroDivisionError, ArithmeticError, RecursionError):
         return None
@@ -119,6 +121,10 @@ def _evaluate(expr: Any, point: dict[Any, Any]) -> Any | None:
 
 
 def _close(a: Any, b: Any) -> bool:
+    if isinstance(a, sympy.Rational) and isinstance(b, sympy.Rational):
+        # Exact values compare exactly: a relative tolerance would call
+        # 5^36 + 1 equal to 5^36 (found by the D109 calibration run).
+        return bool(a == b)
     diff = abs(sympy.N(a - b, _PROBE_DPS))
     scale = max(sympy.Integer(1), abs(a), abs(b))
     return bool(diff <= _REL_TOLERANCE * scale)

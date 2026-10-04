@@ -927,3 +927,29 @@ See ARCHITECTURE.md D96 for the design rationale.
 | Integration | 30 passed |
 | Frontend | 199 passed |
 | ruff / mypy / tsc / eslint | clean |
+
+## 2026-10-04 — Recalibration for all classes, offline evaluation suite, Groq-bound evaluations deferred (D109)
+
+- **New calibrators for Classes 6–12:**
+  - `verify_engine`, by grade band × tier: 7,422 constructed cases, out-of-fold ECE 0.0015;
+  - `classify_malrule`: Bayes posteriors for every malrule and proof-error code.
+- **Class 5:** `verify` and `classify_rule` refitted.
+- **Runtime:** Class 6–12 scores now report as calibrated.
+- **Fixes found by the calibration:**
+  - exact comparison for exact numbers (`5^36 + 1` was accepted as `5^36`);
+  - a general solution written `F(x) + C = y` (sides swapped) is now accepted.
+- **New `scripts/run_offline_evals.py`:** retrieval with silver labels, leakage gate and readability gate, for every class (`docs/evaluation/offline_eval_report.md`).
+- **Leakage-gate fixes it drove:**
+  - reduced-form numeric answers checked structurally;
+  - naming every option of a choice question isn't a leak;
+  - "yes"/"no" counts only when said as an answer;
+  - spans with a dangling dash are retried without it.
+- **TODO #10:** every Groq-limited evaluation (RAGAS, judged retrieval, LLM-stage calibration, judge rubric, behavioural harness).
+- **Tests:**
+
+| Suite | Result |
+|---|---|
+| Unit + golden | 4203 passed |
+| Integration | 30 passed |
+| Frontend | 199 passed |
+| ruff / mypy | clean |

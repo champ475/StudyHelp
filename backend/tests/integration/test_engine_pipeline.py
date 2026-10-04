@@ -137,7 +137,9 @@ async def test_wrong_line_is_classified_by_malrule_and_gets_a_dialogue_turn(
     assert turn["message"]
     detail = turn["pipeline_confidence_detail"]
     assert isinstance(detail, dict)
-    assert detail["verify"]["calibrated"] is False  # Class 7: not the Class 5 calibrator
+    # Class 7 uses the engine's own calibrator (D109), never Class 5's.
+    assert detail["verify"]["calibrated"] is True
+    assert detail["verify"]["signal"].startswith(("band=middle|", "tier="))
 
 
 async def test_milestone_skip_ahead_and_intermediate_lines(client: AsyncClient) -> None:

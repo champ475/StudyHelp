@@ -184,3 +184,41 @@ class TestWithArtifact:
         use_artifact.write_text(json.dumps({"schema_version": 999, "stages": {}}), encoding="utf-8")
         artifact.load_artifact.cache_clear()
         assert artifact.load_artifact() is None
+
+
+class TestEngineBands:
+    """Classes 6–12 (D109): their own calibrators, keyed by grade band ×
+    tier with the tier pooled over bands as the fallback key."""
+
+    def test_band_key_then_pooled_tier(self, use_artifact: Path) -> None:
+        cal = BinnedCalibrator.fit(
+            ["band=middle|tier=reject_field_mismatch"] * 10 + ["tier=reject_field_mismatch"] * 10,
+            [True] * 10 + [True] * 9 + [False],
+        )
+        _write(use_artifact, {"verify_engine": cal.to_dict()})
+        middle = score_verify(_REJECT, student_class=7)
+        assert middle.calibrated and middle.signal == "band=middle|tier=reject_field_mismatch"
+        senior = score_verify(_REJECT, student_class=12)
+        assert senior.calibrated and senior.signal == "tier=reject_field_mismatch"
+        assert not senior.fallback
+
+    def test_class_5_never_uses_the_engine_calibrator(self, use_artifact: Path) -> None:
+        cal = BinnedCalibrator.fit(["tier=reject_field_mismatch"], [True])
+        _write(use_artifact, {"verify_engine": cal.to_dict()})
+        assert score_verify(_REJECT, student_class=5).calibrated is False
+
+    def test_malrule_posterior_from_its_own_table(self, use_artifact: Path) -> None:
+        table = {
+            "type": "table",
+            "entries": {
+                "rule=ALG1-transpose-no-sign-change": {
+                    "probability": 0.99,
+                    "ci95": [0.98, 1.0],
+                    "n": 900,
+                },
+                "__pooled__": {"probability": 0.97, "ci95": [0.95, 0.99], "n": 5000},
+            },
+        }
+        _write(use_artifact, {"classify_malrule": table})
+        conf = score_classify_rule("ALG1-transpose-no-sign-change", student_class=8)
+        assert conf.calibrated and conf.score == 0.99
