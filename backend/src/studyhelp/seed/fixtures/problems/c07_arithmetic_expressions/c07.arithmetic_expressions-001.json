@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.arithmetic_expressions-001",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 2,
+    "chapter_title": "Arithmetic Expressions",
+    "topic": "c07.arithmetic_expressions"
+  },
+  "display_label": "Find the value of 29 - 8 - 13",
+  "given": {
+    "start": "29 - 8 - 13"
+  },
+  "final_answer": {
+    "expr": "8"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "8"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

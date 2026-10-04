@@ -1,0 +1,48 @@
+{
+  "problem_id": "c07.triangles.third_angle-001",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 7,
+    "chapter_title": "A Tale of Three Intersecting Lines",
+    "topic": "c07.triangles"
+  },
+  "display_label": "Two angles of a triangle are 48° and 98°. Find the third angle x (in degrees).",
+  "given": {
+    "start": "x + 48 + 98 = 180"
+  },
+  "final_answer": {
+    "expr": "x = 34"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "x = 180 - 146"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 34"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

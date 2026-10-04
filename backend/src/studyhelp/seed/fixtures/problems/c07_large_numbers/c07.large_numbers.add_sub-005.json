@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.large_numbers.add_sub-005",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 1,
+    "chapter_title": "Large Numbers Around Us",
+    "topic": "c07.large_numbers"
+  },
+  "display_label": "Find 4578748 + 267070",
+  "given": {
+    "start": "4578748 + 267070"
+  },
+  "final_answer": {
+    "expr": "4845818"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "4845818"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

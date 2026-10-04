@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.letter_numbers.substitute",
+  "generator": "substitute_value",
+  "count": 6,
+  "seed": 731,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 4,
+    "chapter_title": "Expressions using Letter-Numbers",
+    "topic": "c07.letter_numbers"
+  },
+  "params": {}
+}

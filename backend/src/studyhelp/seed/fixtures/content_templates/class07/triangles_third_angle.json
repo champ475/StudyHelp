@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.triangles.third_angle",
+  "generator": "triangle_third_angle",
+  "count": 6,
+  "seed": 761,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 7,
+    "chapter_title": "A Tale of Three Intersecting Lines",
+    "topic": "c07.triangles"
+  },
+  "params": {}
+}

@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.triangles.inequality",
+  "generator": "triangle_inequality",
+  "count": 6,
+  "seed": 762,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 7,
+    "chapter_title": "A Tale of Three Intersecting Lines",
+    "topic": "c07.triangles"
+  },
+  "params": {}
+}

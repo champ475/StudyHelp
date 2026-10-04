@@ -1,0 +1,48 @@
+{
+  "problem_id": "c07.triangles.third_angle-004",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 7,
+    "chapter_title": "A Tale of Three Intersecting Lines",
+    "topic": "c07.triangles"
+  },
+  "display_label": "Two angles of a triangle are 60° and 34°. Find the third angle x (in degrees).",
+  "given": {
+    "start": "x + 60 + 34 = 180"
+  },
+  "final_answer": {
+    "expr": "x = 86"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "x = 180 - 94"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 86"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

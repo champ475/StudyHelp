@@ -1,0 +1,122 @@
+[
+  {
+    "topic": "c07.large_numbers",
+    "step_type_key": "answer",
+    "description": "Type the number (you can write working lines first).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.arithmetic_expressions",
+    "step_type_key": "answer",
+    "description": "Type the value (you can write working lines first).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.decimals_add_sub",
+    "step_type_key": "answer",
+    "description": "Type the answer as a decimal.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.letter_numbers",
+    "step_type_key": "working",
+    "description": "Write a working line, e.g. the expanded form.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.letter_numbers",
+    "step_type_key": "answer",
+    "description": "Type the value or the simplified expression.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.angle_pairs",
+    "step_type_key": "answer",
+    "description": "Write x = ... (in degrees).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.number_play",
+    "step_type_key": "answer",
+    "description": "Choose odd or even.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.triangles",
+    "step_type_key": "working",
+    "description": "Write a working line, e.g. x = 180 − (the two angles added).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.triangles",
+    "step_type_key": "answer",
+    "description": "Write the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.fraction_mul_div",
+    "step_type_key": "working",
+    "description": "Rewrite the division as multiplication by the reciprocal.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.fraction_mul_div",
+    "step_type_key": "answer",
+    "description": "Type the answer in its simplest form.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.congruence",
+    "step_type_key": "answer",
+    "description": "Choose the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.integer_mul_div",
+    "step_type_key": "answer",
+    "description": "Type the result.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.hcf_lcm",
+    "step_type_key": "answer",
+    "description": "Type the number.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.decimals_mul_div",
+    "step_type_key": "answer",
+    "description": "Type the answer as a decimal.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.averages",
+    "step_type_key": "working",
+    "description": "Write the working line (the total over the count, or the numbers in order).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.averages",
+    "step_type_key": "answer",
+    "description": "Type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.tilings",
+    "step_type_key": "answer",
+    "description": "Choose or type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.linear_equations",
+    "step_type_key": "working",
+    "description": "Write the next line of your working.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c07.linear_equations",
+    "step_type_key": "answer",
+    "description": "Write x = ...",
+    "structured_input_schema": {}
+  }
+]

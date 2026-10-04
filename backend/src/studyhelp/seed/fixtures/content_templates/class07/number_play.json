@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.number_play",
+  "generator": "parity_rule",
+  "count": 6,
+  "seed": 751,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 6,
+    "chapter_title": "Number Play",
+    "topic": "c07.number_play"
+  },
+  "params": {}
+}

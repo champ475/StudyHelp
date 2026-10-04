@@ -1,0 +1,35 @@
+{
+  "problem_id": "c07.congruence-002",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 9,
+    "chapter_title": "Geometric Twins",
+    "topic": "c07.congruence"
+  },
+  "display_label": "Two sides and the angle between them are equal in pairs. Which criterion applies?",
+  "given": {},
+  "final_answer": {
+    "answer": "SAS"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "SAS"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "SSS",
+          "SAS",
+          "ASA",
+          "RHS"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

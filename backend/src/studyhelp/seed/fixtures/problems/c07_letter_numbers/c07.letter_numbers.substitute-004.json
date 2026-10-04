@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.letter_numbers.substitute-004",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 4,
+    "chapter_title": "Expressions using Letter-Numbers",
+    "topic": "c07.letter_numbers"
+  },
+  "display_label": "Find the value of 6x - 4 when x = -3",
+  "given": {
+    "start": "6*(-3) - 4"
+  },
+  "final_answer": {
+    "expr": "-22"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-22"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

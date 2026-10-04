@@ -1,0 +1,48 @@
+{
+  "problem_id": "c07.triangles.third_angle-006",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 7,
+    "chapter_title": "A Tale of Three Intersecting Lines",
+    "topic": "c07.triangles"
+  },
+  "display_label": "Two angles of a triangle are 46° and 20°. Find the third angle x (in degrees).",
+  "given": {
+    "start": "x + 46 + 20 = 180"
+  },
+  "final_answer": {
+    "expr": "x = 114"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "x = 180 - 66"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 114"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x",
+          "integer"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

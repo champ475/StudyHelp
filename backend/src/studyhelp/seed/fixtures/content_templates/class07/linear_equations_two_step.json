@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.linear_equations.two_step",
+  "generator": "linear_equation_two_step",
+  "count": 8,
+  "seed": 842,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 15,
+    "chapter_title": "Finding the Unknown",
+    "topic": "c07.linear_equations"
+  },
+  "params": {}
+}

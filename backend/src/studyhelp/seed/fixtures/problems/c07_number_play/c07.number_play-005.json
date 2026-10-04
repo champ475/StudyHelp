@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.number_play-005",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 6,
+    "chapter_title": "Number Play",
+    "topic": "c07.number_play"
+  },
+  "display_label": "Is the product of an even number and an even number odd or even?",
+  "given": {},
+  "final_answer": {
+    "answer": "even"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "even"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "odd",
+          "even"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

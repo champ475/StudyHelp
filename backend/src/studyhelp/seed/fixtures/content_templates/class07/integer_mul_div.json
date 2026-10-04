@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.integer_mul_div",
+  "generator": "integer_mul_div",
+  "count": 10,
+  "seed": 791,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 10,
+    "chapter_title": "Operations with Integers",
+    "topic": "c07.integer_mul_div"
+  },
+  "params": {}
+}

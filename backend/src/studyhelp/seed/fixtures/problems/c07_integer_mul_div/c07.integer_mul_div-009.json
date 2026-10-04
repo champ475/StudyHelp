@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.integer_mul_div-009",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 10,
+    "chapter_title": "Operations with Integers",
+    "topic": "c07.integer_mul_div"
+  },
+  "display_label": "Find 14 ÷ (-2)",
+  "given": {
+    "start": "14 / (-2)"
+  },
+  "final_answer": {
+    "expr": "-7"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-7"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

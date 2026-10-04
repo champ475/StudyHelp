@@ -1,0 +1,49 @@
+{
+  "problem_id": "c07.fraction_mul_div-006",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 8,
+    "chapter_title": "Working with Fractions",
+    "topic": "c07.fraction_mul_div"
+  },
+  "display_label": "Find 4/4 ÷ 9/3",
+  "given": {
+    "start": "(4/4) / (9/3)"
+  },
+  "final_answer": {
+    "expr": "1/3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "4/4 * 3/9"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction_product"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1/3"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

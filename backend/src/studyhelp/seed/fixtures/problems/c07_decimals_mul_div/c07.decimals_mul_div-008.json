@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.decimals_mul_div-008",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 12,
+    "chapter_title": "Another Peek Beyond the Point",
+    "topic": "c07.decimals_mul_div"
+  },
+  "display_label": "Find 85.18 × 2",
+  "given": {
+    "start": "85.18 * 2"
+  },
+  "final_answer": {
+    "expr": "170.36"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "170.36"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "decimal"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

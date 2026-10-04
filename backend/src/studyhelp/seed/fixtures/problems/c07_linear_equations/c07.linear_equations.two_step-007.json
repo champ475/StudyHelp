@@ -1,0 +1,47 @@
+{
+  "problem_id": "c07.linear_equations.two_step-007",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 15,
+    "chapter_title": "Finding the Unknown",
+    "topic": "c07.linear_equations"
+  },
+  "display_label": "Solve 5x - 5 = -5",
+  "given": {
+    "start": "5x - 5 = -5"
+  },
+  "final_answer": {
+    "expr": "x = 0"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1_isolate_term",
+      "type": "working",
+      "expected_state": {
+        "expr": "5x = 0"
+      },
+      "next": [
+        "s2_solve"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2_solve",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 0"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

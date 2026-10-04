@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.fraction_mul_div-009",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 8,
+    "chapter_title": "Working with Fractions",
+    "topic": "c07.fraction_mul_div"
+  },
+  "display_label": "Find 6/4 × 2/2",
+  "given": {
+    "start": "6/4 * 2/2"
+  },
+  "final_answer": {
+    "expr": "3/2"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "3/2"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

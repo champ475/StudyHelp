@@ -369,3 +369,36 @@ def _add_negative_ignore_sign(ctx: MalruleContext) -> list[MathValue]:
         return None
 
     return _rewrite_everywhere(ctx.base, rewrite)
+
+
+@transform("divide_fractions_without_reciprocal")
+def _divide_fractions_without_reciprocal(ctx: MalruleContext) -> list[MathValue]:
+    """`a/b ÷ c/d` computed as `a/b × c/d`: the divisor isn't flipped
+    (Class 7 Working with Fractions)."""
+    if ctx.base is None:
+        return []
+
+    def rewrite(expr: Any) -> Any | None:
+        if (
+            isinstance(expr, sympy.Pow)
+            and expr.exp == -1
+            and not isinstance(expr.base, sympy.Integer)
+        ):
+            return expr.base
+        return None
+
+    return _rewrite_everywhere(ctx.base, rewrite)
+
+
+@transform("divide_fractions_flip_dividend")
+def _divide_fractions_flip_dividend(ctx: MalruleContext) -> list[MathValue]:
+    """`a/b ÷ c/d` computed as `b/a × c/d`: the wrong fraction is flipped."""
+    if not isinstance(ctx.base, ExprValue):
+        return []
+    expr = ctx.base.expr
+    if not isinstance(expr, sympy.Mul) or len(expr.args) != 2:
+        return []
+    dividend, divisor = expr.args
+    if not (isinstance(divisor, sympy.Pow) and divisor.exp == -1):
+        return []
+    return [ExprValue(builders.mul(builders.power(dividend, sympy.Integer(-1)), divisor.base))]

@@ -1,0 +1,420 @@
+[
+  {
+    "id": "c07.large_numbers.lakh_thousand_scale",
+    "topic": "c07.large_numbers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The size of a lakh or crore is mixed up — a lakh taken as 10,000 or a crore as 1,000,000.",
+    "explanation_strategy": "Count zeros together: a thousand has 3, a lakh 5, a crore 7.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many zeros are there in one lakh?"
+      },
+      {
+        "role": "student",
+        "text": "Five."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.large_numbers.column_misalignment",
+    "topic": "c07.large_numbers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Large numbers are added or subtracted with the digits lined up from the left instead of the right.",
+    "explanation_strategy": "Line the numbers up by their ones digits and work right to left.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which digits should sit in the same column?"
+      },
+      {
+        "role": "student",
+        "text": "The ones digits."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.arithmetic_expressions.left_to_right",
+    "topic": "c07.arithmetic_expressions",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The expression is worked strictly left to right, so multiplication is done after an earlier addition.",
+    "explanation_strategy": "Ask which operations are 'stronger' and should be done first, and which parts the brackets protect.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In 5 + 3 × 2, which part do we work out first?"
+      },
+      {
+        "role": "student",
+        "text": "3 × 2."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.arithmetic_expressions.minus_bracket",
+    "topic": "c07.arithmetic_expressions",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "A minus sign before a bracket is applied only to the first number inside it.",
+    "explanation_strategy": "Treat the bracket as one amount being taken away; everything inside is taken away.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "In 20 − (4 + 3), how much is taken away altogether?"
+      },
+      {
+        "role": "student",
+        "text": "7."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.decimals_add_sub.align_digits_not_points",
+    "topic": "c07.decimals_add_sub",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Decimals are lined up by their last digits instead of by the decimal point.",
+    "explanation_strategy": "Line up the decimal points first, filling empty places with zeros.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Where should the decimal points go when we write them one under the other?"
+      },
+      {
+        "role": "student",
+        "text": "In the same column."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.letter_numbers.coefficient_concatenation",
+    "topic": "c07.letter_numbers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "When substituting, 3x with x = 4 is read as 34 instead of 3 × 4.",
+    "explanation_strategy": "Remind that a number next to a letter means multiply.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What does 3x mean when x is 4?"
+      },
+      {
+        "role": "student",
+        "text": "3 times 4."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.letter_numbers.distribute_first_only",
+    "topic": "c07.letter_numbers",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The number outside the bracket multiplies only the first term inside.",
+    "explanation_strategy": "Use an area picture: k rows of (x + m) means k x's and k m's.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If you have 3 bags each with x + 2 sweets, how many 2s are there?"
+      },
+      {
+        "role": "student",
+        "text": "Three of them."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.angle_pairs.equal_vs_supplementary",
+    "topic": "c07.angle_pairs",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Angle pairs that add up to 180° are treated as equal, or equal pairs are subtracted from 180°.",
+    "explanation_strategy": "Ask the student to name the pair, then recall whether that pair is equal or adds to 180°.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Are co-interior angles equal, or do they add up to 180°?"
+      },
+      {
+        "role": "student",
+        "text": "They add up to 180°."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.number_play.odd_plus_odd_odd",
+    "topic": "c07.number_play",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Odd + odd is expected to be odd, by analogy with even + even = even.",
+    "explanation_strategy": "Pair up dots: two odd groups each leave one dot over, and the two leftovers make a pair.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What happens to the two leftover dots when we join two odd groups?"
+      },
+      {
+        "role": "student",
+        "text": "They make a pair."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.triangles.angle_sum_360",
+    "topic": "c07.triangles",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The angles of a triangle are taken to add up to 360°, like a quadrilateral.",
+    "explanation_strategy": "Tear the three corners of a paper triangle and place them side by side: they make a straight line.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "When the three corners are put together, what kind of angle do they make?"
+      },
+      {
+        "role": "student",
+        "text": "A straight angle, 180°."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.triangles.any_three_lengths",
+    "topic": "c07.triangles",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Any three lengths are assumed to make a triangle.",
+    "explanation_strategy": "Try with straws: if two short straws together are shorter than the long one, can they meet?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Can 2 cm and 3 cm sticks reach across a 10 cm stick?"
+      },
+      {
+        "role": "student",
+        "text": "No, they are too short."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.fraction_mul_div.no_reciprocal",
+    "topic": "c07.fraction_mul_div",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "Dividing by a fraction is done by multiplying straight across, without flipping the divisor.",
+    "explanation_strategy": "Ask how many halves fit into 3: dividing by 1/2 doubles, so we multiply by 2/1.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many halves are there in 3 whole cakes?"
+      },
+      {
+        "role": "student",
+        "text": "Six."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.fraction_mul_div.flip_dividend",
+    "topic": "c07.fraction_mul_div",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The first fraction is flipped instead of the divisor.",
+    "explanation_strategy": "Keep the first fraction, change ÷ to ×, flip only the second.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which fraction tells us how big each group is?"
+      },
+      {
+        "role": "student",
+        "text": "The second one."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.congruence.aaa_congruence",
+    "topic": "c07.congruence",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Equal angles are taken to guarantee congruence, ignoring size.",
+    "explanation_strategy": "Draw a small and a large equilateral triangle: same angles, different sizes.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Do a small and a big equilateral triangle have the same angles?"
+      },
+      {
+        "role": "student",
+        "text": "Yes, but different sizes."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.integer_mul_div.sign_rule",
+    "topic": "c07.integer_mul_div",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The sign rule is misapplied — a negative times a negative is taken as negative.",
+    "explanation_strategy": "Use the pattern 3 × (−2), 2 × (−2), 1 × (−2), 0 × (−2), (−1) × (−2): the product goes up by 2 each time.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What comes after 0 in −6, −4, −2, 0, ...?"
+      },
+      {
+        "role": "student",
+        "text": "2."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.hcf_lcm.hcf_lcm_swap",
+    "topic": "c07.hcf_lcm",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "HCF and LCM are swapped — the biggest common factor is confused with the smallest common multiple.",
+    "explanation_strategy": "Factors go into the numbers (so they're small); multiples come out of them (so they're big).",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is the HCF of 12 and 18 bigger or smaller than 12?"
+      },
+      {
+        "role": "student",
+        "text": "Smaller."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.decimals_mul_div.decimal_places_product",
+    "topic": "c07.decimals_mul_div",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The decimal point in a product is placed by lining up the points, not by counting the decimal places in both numbers.",
+    "explanation_strategy": "Estimate first: 2.5 × 3 is about 8, so 75 can't be right — it must be 7.5.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Roughly how big should 2.5 × 3 be?"
+      },
+      {
+        "role": "student",
+        "text": "About 7 or 8."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.averages.median_unsorted",
+    "topic": "c07.averages",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The middle value of the list as given is taken as the median, without sorting first.",
+    "explanation_strategy": "Line the values up from smallest to largest, then find the middle one.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What must we do to the numbers before picking the middle one?"
+      },
+      {
+        "role": "student",
+        "text": "Put them in order."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.averages.mean_wrong_count",
+    "topic": "c07.averages",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "The total is divided by the wrong number of values.",
+    "explanation_strategy": "Count the values out loud before dividing.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many numbers are in the list?"
+      },
+      {
+        "role": "student",
+        "text": "Six."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.tilings.tiling_angle_sum",
+    "topic": "c07.tilings",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "It isn't connected that shapes tile only if their angles at a point add up to exactly 360°.",
+    "explanation_strategy": "Ask how many copies of the angle fit around a point and whether they fill 360°.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many 108° angles fit around a point?"
+      },
+      {
+        "role": "student",
+        "text": "Three, with a gap."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.linear_equations.transpose_no_sign_change",
+    "topic": "c07.linear_equations",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "A term is moved to the other side without changing its sign.",
+    "explanation_strategy": "Use a balance: to remove 3 from the left pan, take 3 from the right pan too.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If you take 3 away from one side of a balance, what must you do to the other side?"
+      },
+      {
+        "role": "student",
+        "text": "Take 3 away too."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c07.linear_equations.divide_wrong_way",
+    "topic": "c07.linear_equations",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "To undo multiplication the coefficient is put on top: 2x = 7 becomes x = 2/7.",
+    "explanation_strategy": "Ask what single x is when two of them make 7.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If two x's make 7, how much is one x?"
+      },
+      {
+        "role": "student",
+        "text": "Half of 7."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  }
+]

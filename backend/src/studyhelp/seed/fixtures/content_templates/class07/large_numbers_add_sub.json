@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.large_numbers.add_sub",
+  "generator": "large_number_add_sub",
+  "count": 5,
+  "seed": 702,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 1,
+    "chapter_title": "Large Numbers Around Us",
+    "topic": "c07.large_numbers"
+  },
+  "params": {}
+}

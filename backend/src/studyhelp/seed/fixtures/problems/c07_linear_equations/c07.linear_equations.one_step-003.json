@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.linear_equations.one_step-003",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 15,
+    "chapter_title": "Finding the Unknown",
+    "topic": "c07.linear_equations"
+  },
+  "display_label": "Solve 7x = 77",
+  "given": {
+    "start": "7x = 77"
+  },
+  "final_answer": {
+    "expr": "x = 11"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 11"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

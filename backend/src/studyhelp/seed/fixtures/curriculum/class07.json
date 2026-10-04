@@ -1,0 +1,258 @@
+{
+  "id": "ncert.c07.ganita_prakash.2025",
+  "board": "cbse",
+  "ncert_class": 7,
+  "title": "Ganita Prakash (Class 7, Parts 1–2)",
+  "book_codes": [
+    "gegp1",
+    "gegp2"
+  ],
+  "first_session": "2025-26",
+  "is_current": true,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Large Numbers Around Us",
+      "treatment": "full_step"
+    },
+    {
+      "number": 2,
+      "title": "Arithmetic Expressions",
+      "treatment": "full_step"
+    },
+    {
+      "number": 3,
+      "title": "A Peek Beyond the Point",
+      "treatment": "full_step"
+    },
+    {
+      "number": 4,
+      "title": "Expressions using Letter-Numbers",
+      "treatment": "full_step"
+    },
+    {
+      "number": 5,
+      "title": "Parallel and Intersecting Lines",
+      "treatment": "full_step"
+    },
+    {
+      "number": 6,
+      "title": "Number Play",
+      "treatment": "answer_check"
+    },
+    {
+      "number": 7,
+      "title": "A Tale of Three Intersecting Lines",
+      "treatment": "full_step"
+    },
+    {
+      "number": 8,
+      "title": "Working with Fractions",
+      "treatment": "full_step"
+    },
+    {
+      "number": 9,
+      "title": "Geometric Twins",
+      "treatment": "answer_check",
+      "notes": "Congruence criteria are named, not proved, at Class 7."
+    },
+    {
+      "number": 10,
+      "title": "Operations with Integers",
+      "treatment": "full_step"
+    },
+    {
+      "number": 11,
+      "title": "Finding Common Ground",
+      "treatment": "full_step"
+    },
+    {
+      "number": 12,
+      "title": "Another Peek Beyond the Point",
+      "treatment": "full_step"
+    },
+    {
+      "number": 13,
+      "title": "Connecting the Dots",
+      "treatment": "full_step"
+    },
+    {
+      "number": 14,
+      "title": "Constructions and Tilings",
+      "treatment": "answer_check",
+      "notes": "Constructions are done on paper; the tutor checks the underlying facts."
+    },
+    {
+      "number": 15,
+      "title": "Finding the Unknown",
+      "treatment": "full_step"
+    }
+  ],
+  "skills": [
+    {
+      "id": "c07.large_numbers",
+      "topic": "c07.large_numbers",
+      "title": "Large numbers and the Indian place-value system",
+      "chapters": [
+        1
+      ],
+      "prerequisites": [
+        "c05.subtraction_with_borrowing"
+      ]
+    },
+    {
+      "id": "c07.arithmetic_expressions",
+      "topic": "c07.arithmetic_expressions",
+      "title": "Evaluating arithmetic expressions (order and brackets)",
+      "chapters": [
+        2
+      ],
+      "prerequisites": [
+        "c06.integers"
+      ]
+    },
+    {
+      "id": "c07.decimals_add_sub",
+      "topic": "c07.decimals_add_sub",
+      "title": "Adding and subtracting decimals",
+      "chapters": [
+        3
+      ],
+      "prerequisites": [
+        "c05.decimals"
+      ]
+    },
+    {
+      "id": "c07.letter_numbers",
+      "topic": "c07.letter_numbers",
+      "title": "Expressions with letter-numbers: substitute and simplify",
+      "chapters": [
+        4
+      ],
+      "prerequisites": [
+        "c07.arithmetic_expressions"
+      ]
+    },
+    {
+      "id": "c07.angle_pairs",
+      "topic": "c07.angle_pairs",
+      "title": "Angles formed by intersecting and parallel lines",
+      "chapters": [
+        5
+      ],
+      "prerequisites": [
+        "c06.angles"
+      ]
+    },
+    {
+      "id": "c07.number_play",
+      "topic": "c07.number_play",
+      "title": "Parity: odd and even reasoning",
+      "chapters": [
+        6
+      ],
+      "prerequisites": [
+        "c06.number_play"
+      ]
+    },
+    {
+      "id": "c07.triangles",
+      "topic": "c07.triangles",
+      "title": "Triangles: angle sum and triangle inequality",
+      "chapters": [
+        7
+      ],
+      "prerequisites": [
+        "c07.angle_pairs"
+      ]
+    },
+    {
+      "id": "c07.fraction_mul_div",
+      "topic": "c07.fraction_mul_div",
+      "title": "Multiplying and dividing fractions",
+      "chapters": [
+        8
+      ],
+      "prerequisites": [
+        "c06.fractions"
+      ]
+    },
+    {
+      "id": "c07.congruence",
+      "topic": "c07.congruence",
+      "title": "Congruent triangles: criteria",
+      "chapters": [
+        9
+      ],
+      "prerequisites": [
+        "c07.triangles"
+      ]
+    },
+    {
+      "id": "c07.integer_mul_div",
+      "topic": "c07.integer_mul_div",
+      "title": "Multiplying and dividing integers",
+      "chapters": [
+        10
+      ],
+      "prerequisites": [
+        "c06.integers"
+      ]
+    },
+    {
+      "id": "c07.hcf_lcm",
+      "topic": "c07.hcf_lcm",
+      "title": "HCF and LCM",
+      "chapters": [
+        11
+      ],
+      "prerequisites": [
+        "c06.prime_time"
+      ]
+    },
+    {
+      "id": "c07.decimals_mul_div",
+      "topic": "c07.decimals_mul_div",
+      "title": "Multiplying and dividing decimals",
+      "chapters": [
+        12
+      ],
+      "prerequisites": [
+        "c07.decimals_add_sub"
+      ]
+    },
+    {
+      "id": "c07.averages",
+      "topic": "c07.averages",
+      "title": "Mean and median",
+      "chapters": [
+        13
+      ],
+      "prerequisites": [
+        "c06.data_handling"
+      ]
+    },
+    {
+      "id": "c07.tilings",
+      "topic": "c07.tilings",
+      "title": "Facts behind constructions and tilings",
+      "chapters": [
+        14
+      ],
+      "prerequisites": [
+        "c06.constructions"
+      ]
+    },
+    {
+      "id": "c07.linear_equations",
+      "topic": "c07.linear_equations",
+      "title": "Finding the unknown: linear equations",
+      "chapters": [
+        15
+      ],
+      "prerequisites": [
+        "c07.letter_numbers"
+      ]
+    }
+  ]
+}

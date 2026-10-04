@@ -1,0 +1,47 @@
+{
+  "problem_id": "c07.linear_equations.two_step-003",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 15,
+    "chapter_title": "Finding the Unknown",
+    "topic": "c07.linear_equations"
+  },
+  "display_label": "Solve 3x - 2 = -26",
+  "given": {
+    "start": "3x - 2 = -26"
+  },
+  "final_answer": {
+    "expr": "x = -8"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1_isolate_term",
+      "type": "working",
+      "expected_state": {
+        "expr": "3x = -24"
+      },
+      "next": [
+        "s2_solve"
+      ],
+      "check": {
+        "kind": "equation",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2_solve",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = -8"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

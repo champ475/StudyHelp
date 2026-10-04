@@ -233,6 +233,28 @@ def _is_common_denominator(value: MathValue, _arg: str | None) -> bool:
     return len(denominators) == 1
 
 
+def _is_fraction(value: MathValue, _arg: str | None) -> bool:
+    """`168/6`: one integer over another, reduced or not — e.g. a mean's
+    "total over count" line."""
+    expr = _target(value)
+    return expr is not None and literal_fraction(expr) is not None
+
+
+def _is_fraction_product(value: MathValue, _arg: str | None) -> bool:
+    """`1/2 × 5/3`: a product with no division *by a fraction* — the
+    "multiply by the reciprocal" line of fraction division (Class 7)."""
+    expr = _target(value)
+    if not isinstance(expr, sympy.Mul):
+        return False
+    for factor in expr.args:
+        if isinstance(factor, sympy.Pow) and factor.exp == -1:
+            if not isinstance(factor.base, sympy.Integer):
+                return False
+        elif not isinstance(factor, sympy.Integer | sympy.Mul):
+            return False
+    return True
+
+
 def _is_prime_factorization(value: MathValue, _arg: str | None) -> bool:
     """`2^3 × 3 × 5` or `2 × 2 × 2 × 3 × 5`: every factor a prime (or a
     prime to a positive integer power) — Class 6 Prime Time."""
@@ -253,6 +275,8 @@ FORM_CHECKS: dict[str, Callable[[MathValue, str | None], bool]] = {
     "number": _is_number,
     "prime_factorization": _is_prime_factorization,
     "common_denominator": _is_common_denominator,
+    "fraction_product": _is_fraction_product,
+    "fraction": _is_fraction,
     "integer": _is_integer,
     "reduced_fraction": _is_reduced_fraction,
     "decimal": _is_decimal,

@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.linear_equations.one_step-004",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 15,
+    "chapter_title": "Finding the Unknown",
+    "topic": "c07.linear_equations"
+  },
+  "display_label": "Solve x + 14 = 20",
+  "given": {
+    "start": "x + 14 = 20"
+  },
+  "final_answer": {
+    "expr": "x = 6"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 6"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

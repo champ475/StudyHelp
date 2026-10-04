@@ -1,0 +1,50 @@
+{
+  "problem_id": "c07.letter_numbers.simplify-002",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 4,
+    "chapter_title": "Expressions using Letter-Numbers",
+    "topic": "c07.letter_numbers"
+  },
+  "display_label": "Simplify 2(x - 6) + 3x + 3",
+  "given": {
+    "start": "2(x - 6) + 3x + 3"
+  },
+  "final_answer": {
+    "expr": "5x - 9"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1_expand",
+      "type": "working",
+      "expected_state": {
+        "expr": "2x - 12 + 3x + 3"
+      },
+      "next": [
+        "s2_collect"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "expanded"
+        ]
+      }
+    },
+    {
+      "step_id": "s2_collect",
+      "type": "answer",
+      "expected_state": {
+        "expr": "5x - 9"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "collected",
+          "expanded"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

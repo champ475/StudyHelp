@@ -1,0 +1,49 @@
+{
+  "problem_id": "c07.averages.mean-006",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 13,
+    "chapter_title": "Connecting the Dots",
+    "topic": "c07.averages"
+  },
+  "display_label": "Find the mean of: 12, 28, 44, 20, 7, 29, 14",
+  "given": {
+    "start": "(12 + 28 + 44 + 20 + 7 + 29 + 14) / 7"
+  },
+  "final_answer": {
+    "expr": "22"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "154 / 7"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "22"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

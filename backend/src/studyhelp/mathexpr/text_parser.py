@@ -34,8 +34,6 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-import sympy
-
 from studyhelp.mathexpr import builders
 from studyhelp.mathexpr.limits import MAX_SOURCE_CHARS, check_limits
 from studyhelp.mathexpr.symbols import (
@@ -233,13 +231,17 @@ class _Parser:
                 denominator = _expr(self.parse_unary())
                 if denominator == 0:
                     raise ValueError("division by zero")
-                factors.append(builders.power(denominator, sympy.Integer(-1)))
+                # `/` binds to the factor before it: `8/4 * 4/7` is a product
+                # of two fractions — the same tree MathLive sends
+                # (`Multiply(Divide, Divide)`), so authored milestones and
+                # student input agree on literal form (D100).
+                factors[-1] = builders.div(_expr(factors[-1]), denominator)
             elif self._starts_implicit_factor():
                 factors.append(_expr(self.parse_unary()))
             else:
                 break
         if len(factors) == 1:
-            return first
+            return factors[0]
         return builders.mul(*(_expr(f) for f in factors))
 
     def _starts_implicit_factor(self) -> bool:

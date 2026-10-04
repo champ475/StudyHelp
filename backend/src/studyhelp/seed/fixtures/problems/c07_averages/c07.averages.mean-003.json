@@ -1,0 +1,49 @@
+{
+  "problem_id": "c07.averages.mean-003",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 13,
+    "chapter_title": "Connecting the Dots",
+    "topic": "c07.averages"
+  },
+  "display_label": "Find the mean of: 5, 28, 25, 55, 29, 34, 27",
+  "given": {
+    "start": "(5 + 28 + 25 + 55 + 29 + 34 + 27) / 7"
+  },
+  "final_answer": {
+    "expr": "29"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "203 / 7"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "29"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.angle_pairs",
+  "generator": "angle_pair",
+  "count": 10,
+  "seed": 741,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 5,
+    "chapter_title": "Parallel and Intersecting Lines",
+    "topic": "c07.angle_pairs"
+  },
+  "params": {}
+}

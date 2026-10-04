@@ -1,0 +1,29 @@
+{
+  "problem_id": "c07.hcf_lcm-005",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 11,
+    "chapter_title": "Finding Common Ground",
+    "topic": "c07.hcf_lcm"
+  },
+  "display_label": "Find the HCF of 60 and 51",
+  "given": {},
+  "final_answer": {
+    "expr": "3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "3"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

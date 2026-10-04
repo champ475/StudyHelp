@@ -1,0 +1,49 @@
+{
+  "problem_id": "c07.averages.mean-001",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 13,
+    "chapter_title": "Connecting the Dots",
+    "topic": "c07.averages"
+  },
+  "display_label": "Find the mean of: 26, 50, 22, 52, 12, 5, 29",
+  "given": {
+    "start": "(26 + 50 + 22 + 52 + 12 + 5 + 29) / 7"
+  },
+  "final_answer": {
+    "expr": "28"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "196 / 7"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "fraction"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "28"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

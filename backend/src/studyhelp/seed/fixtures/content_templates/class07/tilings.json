@@ -1,0 +1,52 @@
+{
+  "template_id": "c07.tilings",
+  "generator": "question_bank",
+  "count": 6,
+  "seed": 831,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 14,
+    "chapter_title": "Constructions and Tilings",
+    "topic": "c07.tilings"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "What is each interior angle of a regular hexagon (in degrees)?",
+        "a": 120,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "What is each interior angle of a square (in degrees)?",
+        "a": 90,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "What is each interior angle of an equilateral triangle (in degrees)?",
+        "a": 60,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "Can regular pentagons tile a floor with no gaps?",
+        "a": "no",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Can regular hexagons tile a floor with no gaps?",
+        "a": "yes",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "How many equilateral triangles meet at a point in a triangle tiling?",
+        "a": 6,
+        "kind": "numeric_value"
+      }
+    ]
+  }
+}

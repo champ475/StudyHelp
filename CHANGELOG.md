@@ -801,3 +801,12 @@ See ARCHITECTURE.md D96 for the design rationale.
 | Integration (fresh Postgres) | 27 passed |
 | ruff / mypy | clean |
 | `build_content --check` | clean |
+
+## 2026-10-04 — Class 7 (Ganita Prakash Parts 1–2) built
+
+- **Content:** 15 chapters (12 step-by-step, 3 answer-only), 142 problems, 15 topic skills, 21 misconceptions, 8 topic malrules (2 new transforms for fraction division), and RAG corpus and index. Details in ARCHITECTURE.md D100.
+- **Fixes caught by the walkthrough harness before commit:**
+  - An unreduced mean was being accepted as the final answer.
+  - The text grammar was flattening `a/b * c/d`, so it no longer matched the fraction structure MathLive sends. `/` now binds to the factor before it.
+  - Removed an `eval` from a generator.
+- **Tests:** unit and golden 2030 passed; integration 27 passed (fresh Postgres); ruff, mypy and `build_content --check` all clean.

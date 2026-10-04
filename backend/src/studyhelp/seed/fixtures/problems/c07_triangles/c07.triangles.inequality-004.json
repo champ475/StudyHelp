@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.triangles.inequality-004",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 7,
+    "chapter_title": "A Tale of Three Intersecting Lines",
+    "topic": "c07.triangles"
+  },
+  "display_label": "Can 6 cm, 11 cm and 6 cm be the sides of a triangle?",
+  "given": {},
+  "final_answer": {
+    "answer": "yes"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "yes"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

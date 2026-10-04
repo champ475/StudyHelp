@@ -1,0 +1,18 @@
+{
+  "template_id": "c07.decimals_mul_div",
+  "generator": "decimal_arithmetic",
+  "count": 8,
+  "seed": 811,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 12,
+    "chapter_title": "Another Peek Beyond the Point",
+    "topic": "c07.decimals_mul_div"
+  },
+  "params": {
+    "ops": [
+      "*",
+      "/"
+    ]
+  }
+}

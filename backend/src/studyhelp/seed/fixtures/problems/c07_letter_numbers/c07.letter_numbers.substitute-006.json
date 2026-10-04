@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.letter_numbers.substitute-006",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 4,
+    "chapter_title": "Expressions using Letter-Numbers",
+    "topic": "c07.letter_numbers"
+  },
+  "display_label": "Find the value of 5x - 4 when x = 4",
+  "given": {
+    "start": "5*4 - 4"
+  },
+  "final_answer": {
+    "expr": "16"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "16"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

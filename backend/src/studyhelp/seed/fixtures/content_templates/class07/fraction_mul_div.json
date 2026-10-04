@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.fraction_mul_div",
+  "generator": "fraction_mul_div",
+  "count": 10,
+  "seed": 771,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 8,
+    "chapter_title": "Working with Fractions",
+    "topic": "c07.fraction_mul_div"
+  },
+  "params": {}
+}

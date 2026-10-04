@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.decimals_mul_div-003",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 12,
+    "chapter_title": "Another Peek Beyond the Point",
+    "topic": "c07.decimals_mul_div"
+  },
+  "display_label": "Find 96.06 ÷ 4",
+  "given": {
+    "start": "96.06 / 4"
+  },
+  "final_answer": {
+    "expr": "24.015"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "24.015"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "decimal"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

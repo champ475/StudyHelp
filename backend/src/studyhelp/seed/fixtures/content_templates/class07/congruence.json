@@ -1,0 +1,72 @@
+{
+  "template_id": "c07.congruence",
+  "generator": "question_bank",
+  "count": 6,
+  "seed": 781,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 9,
+    "chapter_title": "Geometric Twins",
+    "topic": "c07.congruence"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "Two triangles have all three sides equal in pairs. Which criterion shows they are congruent?",
+        "a": "SSS",
+        "choices": [
+          "SSS",
+          "SAS",
+          "ASA",
+          "RHS"
+        ]
+      },
+      {
+        "q": "Two sides and the angle between them are equal in pairs. Which criterion applies?",
+        "a": "SAS",
+        "choices": [
+          "SSS",
+          "SAS",
+          "ASA",
+          "RHS"
+        ]
+      },
+      {
+        "q": "Two angles and the side between them are equal in pairs. Which criterion applies?",
+        "a": "ASA",
+        "choices": [
+          "SSS",
+          "SAS",
+          "ASA",
+          "RHS"
+        ]
+      },
+      {
+        "q": "Two right triangles have equal hypotenuses and one equal side. Which criterion applies?",
+        "a": "RHS",
+        "choices": [
+          "SSS",
+          "SAS",
+          "ASA",
+          "RHS"
+        ]
+      },
+      {
+        "q": "Are two triangles with all three angles equal always congruent?",
+        "a": "no",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Is 'SSA' (two sides and a non-included angle) a congruence criterion?",
+        "a": "no",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    ]
+  }
+}

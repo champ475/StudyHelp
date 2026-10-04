@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.hcf_lcm",
+  "generator": "hcf_lcm",
+  "count": 10,
+  "seed": 801,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 11,
+    "chapter_title": "Finding Common Ground",
+    "topic": "c07.hcf_lcm"
+  },
+  "params": {}
+}

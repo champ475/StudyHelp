@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.linear_equations.one_step-005",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 15,
+    "chapter_title": "Finding the Unknown",
+    "topic": "c07.linear_equations"
+  },
+  "display_label": "Solve 8x = -48",
+  "given": {
+    "start": "8x = -48"
+  },
+  "final_answer": {
+    "expr": "x = -6"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = -6"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

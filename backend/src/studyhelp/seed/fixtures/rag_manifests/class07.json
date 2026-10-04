@@ -1,0 +1,115 @@
+{
+  "ncert_class": 7,
+  "edition_id": "ncert.c07.ganita_prakash.2025",
+  "citation_prefix": "NCERT Ganita Prakash Class 7",
+  "textbook_subdir": "class07",
+  "chapters": {
+    "1": {
+      "title": "Large Numbers Around Us",
+      "file": "gegp101.pdf"
+    },
+    "2": {
+      "title": "Arithmetic Expressions",
+      "file": "gegp102.pdf"
+    },
+    "3": {
+      "title": "A Peek Beyond the Point",
+      "file": "gegp103.pdf"
+    },
+    "4": {
+      "title": "Expressions using Letter-Numbers",
+      "file": "gegp104.pdf"
+    },
+    "5": {
+      "title": "Parallel and Intersecting Lines",
+      "file": "gegp105.pdf"
+    },
+    "6": {
+      "title": "Number Play",
+      "file": "gegp106.pdf"
+    },
+    "7": {
+      "title": "A Tale of Three Intersecting Lines",
+      "file": "gegp107.pdf"
+    },
+    "8": {
+      "title": "Working with Fractions",
+      "file": "gegp108.pdf"
+    },
+    "9": {
+      "title": "Geometric Twins",
+      "file": "gegp201.pdf"
+    },
+    "10": {
+      "title": "Operations with Integers",
+      "file": "gegp202.pdf"
+    },
+    "11": {
+      "title": "Finding Common Ground",
+      "file": "gegp203.pdf"
+    },
+    "12": {
+      "title": "Another Peek Beyond the Point",
+      "file": "gegp204.pdf"
+    },
+    "13": {
+      "title": "Connecting the Dots",
+      "file": "gegp205.pdf"
+    },
+    "14": {
+      "title": "Constructions and Tilings",
+      "file": "gegp206.pdf"
+    },
+    "15": {
+      "title": "Finding the Unknown",
+      "file": "gegp207.pdf"
+    }
+  },
+  "topics": {
+    "c07.large_numbers": [
+      1
+    ],
+    "c07.arithmetic_expressions": [
+      2
+    ],
+    "c07.decimals_add_sub": [
+      3
+    ],
+    "c07.letter_numbers": [
+      4
+    ],
+    "c07.angle_pairs": [
+      5
+    ],
+    "c07.number_play": [
+      6
+    ],
+    "c07.triangles": [
+      7
+    ],
+    "c07.fraction_mul_div": [
+      8
+    ],
+    "c07.congruence": [
+      9
+    ],
+    "c07.integer_mul_div": [
+      10
+    ],
+    "c07.hcf_lcm": [
+      11
+    ],
+    "c07.decimals_mul_div": [
+      12
+    ],
+    "c07.averages": [
+      13
+    ],
+    "c07.tilings": [
+      14
+    ],
+    "c07.linear_equations": [
+      15
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.letter_numbers.substitute-001",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 4,
+    "chapter_title": "Expressions using Letter-Numbers",
+    "topic": "c07.letter_numbers"
+  },
+  "display_label": "Find the value of 3x + 10 when x = -3",
+  "given": {
+    "start": "3*(-3) + 10"
+  },
+  "final_answer": {
+    "expr": "1"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

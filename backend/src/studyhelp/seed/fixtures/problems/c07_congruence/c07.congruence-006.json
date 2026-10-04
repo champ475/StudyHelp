@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.congruence-006",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 9,
+    "chapter_title": "Geometric Twins",
+    "topic": "c07.congruence"
+  },
+  "display_label": "Is 'SSA' (two sides and a non-included angle) a congruence criterion?",
+  "given": {},
+  "final_answer": {
+    "answer": "no"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "no"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

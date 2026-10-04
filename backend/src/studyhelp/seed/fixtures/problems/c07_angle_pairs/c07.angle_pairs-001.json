@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.angle_pairs-001",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 5,
+    "chapter_title": "Parallel and Intersecting Lines",
+    "topic": "c07.angle_pairs"
+  },
+  "display_label": "For two intersecting lines, x and 30° are linear pair angles. Find x (in degrees).",
+  "given": {
+    "start": "x + 30 = 180"
+  },
+  "final_answer": {
+    "expr": "x = 150"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 150"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

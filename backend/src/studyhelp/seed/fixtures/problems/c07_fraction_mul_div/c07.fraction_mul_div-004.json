@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.fraction_mul_div-004",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 8,
+    "chapter_title": "Working with Fractions",
+    "topic": "c07.fraction_mul_div"
+  },
+  "display_label": "Find 9/9 × 5/6",
+  "given": {
+    "start": "9/9 * 5/6"
+  },
+  "final_answer": {
+    "expr": "5/6"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "5/6"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

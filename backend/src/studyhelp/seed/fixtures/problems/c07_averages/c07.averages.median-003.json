@@ -1,0 +1,43 @@
+{
+  "problem_id": "c07.averages.median-003",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 13,
+    "chapter_title": "Connecting the Dots",
+    "topic": "c07.averages"
+  },
+  "display_label": "Find the median of: 12, 46, 87, 88, 33, 40, 91, 50, 25",
+  "given": {},
+  "final_answer": {
+    "expr": "46"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(12, 25, 33, 40, 46, 50, 87, 88, 91)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "46"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

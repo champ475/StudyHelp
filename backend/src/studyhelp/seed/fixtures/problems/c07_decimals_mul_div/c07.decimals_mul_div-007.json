@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.decimals_mul_div-007",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 12,
+    "chapter_title": "Another Peek Beyond the Point",
+    "topic": "c07.decimals_mul_div"
+  },
+  "display_label": "Find 911.8 × 2.7",
+  "given": {
+    "start": "911.8 * 2.7"
+  },
+  "final_answer": {
+    "expr": "2461.86"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "2461.86"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "decimal"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

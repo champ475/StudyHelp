@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.averages.median",
+  "generator": "median_of_data",
+  "count": 6,
+  "seed": 822,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 13,
+    "chapter_title": "Connecting the Dots",
+    "topic": "c07.averages"
+  },
+  "params": {}
+}

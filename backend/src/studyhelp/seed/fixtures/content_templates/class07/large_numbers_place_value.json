@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.large_numbers.place_value",
+  "generator": "indian_place_value",
+  "count": 5,
+  "seed": 701,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 1,
+    "chapter_title": "Large Numbers Around Us",
+    "topic": "c07.large_numbers"
+  },
+  "params": {}
+}

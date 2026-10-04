@@ -1,0 +1,114 @@
+[
+  {
+    "id": "c07.arithmetic_expressions.minus_bracket",
+    "bug_code": "C07-arithmetic_expressions-minus_bracket",
+    "transform": "distribute_sign_first_term_only",
+    "topics": [
+      "c07.arithmetic_expressions"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c07.arithmetic_expressions.minus_bracket",
+    "typical_mindset": "A minus sign before a bracket is applied only to the first number inside it.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  },
+  {
+    "id": "c07.letter_numbers.distribute_first",
+    "bug_code": "C07-letter_numbers-distribute_first",
+    "transform": "distribute_first_term_only",
+    "topics": [
+      "c07.letter_numbers"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c07.letter_numbers.distribute_first_only",
+    "typical_mindset": "The number outside the bracket multiplies only the first term inside.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  },
+  {
+    "id": "c07.angle_pairs.transpose_sign",
+    "bug_code": "C07-angle_pairs-transpose_sign",
+    "transform": "transpose_without_sign_change",
+    "topics": [
+      "c07.angle_pairs"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c07.angle_pairs.equal_vs_supplementary",
+    "typical_mindset": "Angle pairs that add up to 180° are treated as equal, or equal pairs are subtracted from 180°.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  },
+  {
+    "id": "c07.fraction_mul_div.no_reciprocal",
+    "bug_code": "C07-fraction_mul_div-no_reciprocal",
+    "transform": "divide_fractions_without_reciprocal",
+    "topics": [
+      "c07.fraction_mul_div"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c07.fraction_mul_div.no_reciprocal",
+    "typical_mindset": "Dividing by a fraction is done by multiplying straight across, without flipping the divisor.",
+    "citation": "NCERT Class 7 Ch 8; Siegler et al. (2011) fraction-division misconceptions."
+  },
+  {
+    "id": "c07.fraction_mul_div.flip_dividend",
+    "bug_code": "C07-fraction_mul_div-flip_dividend",
+    "transform": "divide_fractions_flip_dividend",
+    "topics": [
+      "c07.fraction_mul_div"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c07.fraction_mul_div.flip_dividend",
+    "typical_mindset": "The first fraction is flipped instead of the divisor.",
+    "citation": "NCERT Class 7 Ch 8."
+  },
+  {
+    "id": "c07.integer_mul_div.sign_flip",
+    "bug_code": "C07-integer_mul_div-sign_flip",
+    "transform": "answer_sign_flip",
+    "topics": [
+      "c07.integer_mul_div"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c07.integer_mul_div.sign_rule",
+    "typical_mindset": "The sign rule is misapplied — a negative times a negative is taken as negative.",
+    "citation": "NCERT Class 7 Ch 10; Vlassis (2004)."
+  },
+  {
+    "id": "c07.linear_equations.transpose",
+    "bug_code": "C07-linear_equations-transpose",
+    "transform": "transpose_without_sign_change",
+    "topics": [
+      "c07.linear_equations"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c07.linear_equations.transpose_no_sign_change",
+    "typical_mindset": "A term is moved to the other side without changing its sign.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  },
+  {
+    "id": "c07.linear_equations.reciprocal",
+    "bug_code": "C07-linear_equations-reciprocal",
+    "transform": "answer_reciprocal",
+    "topics": [
+      "c07.linear_equations"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c07.linear_equations.divide_wrong_way",
+    "typical_mindset": "To undo multiplication the coefficient is put on top: 2x = 7 becomes x = 2/7.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  }
+]

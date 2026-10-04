@@ -1,0 +1,35 @@
+{
+  "problem_id": "c07.congruence-001",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 9,
+    "chapter_title": "Geometric Twins",
+    "topic": "c07.congruence"
+  },
+  "display_label": "Two triangles have all three sides equal in pairs. Which criterion shows they are congruent?",
+  "given": {},
+  "final_answer": {
+    "answer": "SSS"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "SSS"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "SSS",
+          "SAS",
+          "ASA",
+          "RHS"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

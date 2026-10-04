@@ -1,0 +1,13 @@
+{
+  "template_id": "c07.arithmetic_expressions",
+  "generator": "evaluate_arithmetic",
+  "count": 8,
+  "seed": 711,
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 2,
+    "chapter_title": "Arithmetic Expressions",
+    "topic": "c07.arithmetic_expressions"
+  },
+  "params": {}
+}

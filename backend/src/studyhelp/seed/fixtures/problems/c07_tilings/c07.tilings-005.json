@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.tilings-005",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 14,
+    "chapter_title": "Constructions and Tilings",
+    "topic": "c07.tilings"
+  },
+  "display_label": "Can regular hexagons tile a floor with no gaps?",
+  "given": {},
+  "final_answer": {
+    "answer": "yes"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "yes"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

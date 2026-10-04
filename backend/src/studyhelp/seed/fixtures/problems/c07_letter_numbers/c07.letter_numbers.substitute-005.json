@@ -1,0 +1,33 @@
+{
+  "problem_id": "c07.letter_numbers.substitute-005",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 4,
+    "chapter_title": "Expressions using Letter-Numbers",
+    "topic": "c07.letter_numbers"
+  },
+  "display_label": "Find the value of 8x - 12 when x = 8",
+  "given": {
+    "start": "8*8 - 12"
+  },
+  "final_answer": {
+    "expr": "52"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "52"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

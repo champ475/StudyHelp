@@ -1,0 +1,43 @@
+{
+  "problem_id": "c07.averages.median-006",
+  "ncert_ref": {
+    "class": 7,
+    "chapter": 13,
+    "chapter_title": "Connecting the Dots",
+    "topic": "c07.averages"
+  },
+  "display_label": "Find the median of: 80, 81, 19, 28, 88, 21, 49, 95, 37",
+  "given": {},
+  "final_answer": {
+    "expr": "49"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "(19, 21, 28, 37, 49, 80, 81, 88, 95)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "tuple",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "49"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

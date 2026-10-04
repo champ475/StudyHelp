@@ -1048,3 +1048,37 @@ The garble gate stays as the minimum. A structural-loss heuristic should be adde
 - Fixtures generated under `seed/fixtures/{curriculum,step_types,misconception_bank,malrules,content_templates,rag_manifests,problems}`.
 
 **Supersedes:** CLAUDE.md's per-grade audit confirmation stop, from Class 6 onward, by Arnav's explicit instruction.
+
+### D100 — Class 7 (Ganita Prakash Parts 1–2) built; `/` now binds to the factor before it in the text grammar (2026-10-04)
+**Class 7 audit** (15 chapters; Part 2's chapters are numbered 9–15 to follow on from Part 1):
+
+| Ch | Title | Treatment | What's built |
+|---|---|---|---|
+| 1 | Large Numbers Around Us | full_step | lakh/crore conversions; large-number ± |
+| 2 | Arithmetic Expressions | full_step | order of operations and brackets; minus-bracket malrule |
+| 3 | A Peek Beyond the Point | full_step | decimal ± (`decimal` form) |
+| 4 | Expressions using Letter-Numbers | full_step | substitution; expand → collect; distribution malrule |
+| 5 | Parallel and Intersecting Lines | full_step | vertically opposite / linear pair / corresponding / alternate / co-interior unknowns |
+| 6 | Number Play | answer_check | parity of sums and products |
+| 7 | A Tale of Three Intersecting Lines | full_step | third angle (working line → answer); triangle inequality |
+| 8 | Working with Fractions | full_step | ×, and ÷ via a reciprocal-product step (new `fraction_product` form); two new malrules (no reciprocal; flipped the dividend) |
+| 9 | Geometric Twins | answer_check | congruence criteria; RAG chapter skipped by the garble gate (2.3%) |
+| 10 | Operations with Integers | full_step | integer ×/÷; sign-rule malrule |
+| 11 | Finding Common Ground | full_step | HCF/LCM |
+| 12 | Another Peek Beyond the Point | full_step | decimal ×/÷ |
+| 13 | Connecting the Dots | full_step | mean (total/count line, new `fraction` form → answer in simplest form); median (sorted list → middle) |
+| 14 | Constructions and Tilings | answer_check | polygon angles and tiling facts |
+| 15 | Finding the Unknown | full_step | one- and two-step linear equations; transpose and divided-the-wrong-way malrules |
+
+**Result:** 142 problems. Every topic is prerequisite-linked to Class 5–7 skills.
+
+**Bugs the walkthrough harness caught before commit:**
+1. **Unreduced mean accepted as the answer.** The mean's final step used the generic `number` form, which an unreduced `168/6` also satisfies. The student's working line was therefore accepted as the final answer. The final step now requires `reduced_fraction`.
+2. **Text grammar lost fraction grouping (6 of 10 fraction-division problems failed).** The text grammar parsed `8/4 * 4/7` as one flat four-factor product, while MathLive sends `Multiply(Divide(8,4), Divide(4,7))`. The authored milestone and real student input disagreed in literal form, so the reciprocal-product step could never be matched. `/` now binds to the factor before it, in `text_parser.parse_term`. The only visible change elsewhere is that `6 × 4 ÷ 2` renders as `6(4/2)`, which has the same value and reparses identically. The Compute Engine contract fixtures are unaffected.
+
+Also fixed: `evaluate_arithmetic` used `eval` on its own templates. It now evaluates with the CAS, per D24's no-eval rule.
+
+**Affects:**
+- New: `content/library/{numbers7,algebra7}.py`, `content/classes/c07.py`.
+- Changed: `mathexpr/{forms,text_parser}.py`, `classification/malrules/transforms.py`.
+- Fixtures and the Class 7 RAG corpus/index generated.
