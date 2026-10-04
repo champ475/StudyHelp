@@ -219,8 +219,40 @@ def _is_number(value: MathValue, _arg: str | None) -> bool:
     return target is not None and is_number_literal(target)
 
 
+def _is_common_denominator(value: MathValue, _arg: str | None) -> bool:
+    """`3/12 + 2/12`: a sum of literal fractions over one denominator."""
+    expr = _target(value)
+    if not isinstance(expr, sympy.Add) or len(expr.args) < 2:
+        return False
+    denominators = set()
+    for term in expr.args:
+        fraction = literal_fraction(term)
+        if fraction is None:
+            return False
+        denominators.add(fraction[1])
+    return len(denominators) == 1
+
+
+def _is_prime_factorization(value: MathValue, _arg: str | None) -> bool:
+    """`2^3 × 3 × 5` or `2 × 2 × 2 × 3 × 5`: every factor a prime (or a
+    prime to a positive integer power) — Class 6 Prime Time."""
+    expr = _target(value)
+    if expr is None:
+        return False
+    factors = list(expr.args) if isinstance(expr, sympy.Mul) else [expr]
+    for factor in factors:
+        base, exponent = (factor.base, factor.exp) if isinstance(factor, sympy.Pow) else (factor, 1)
+        if not (isinstance(base, sympy.Integer) and sympy.isprime(int(base))):
+            return False
+        if not (isinstance(exponent, int | sympy.Integer) and int(exponent) >= 1):
+            return False
+    return True
+
+
 FORM_CHECKS: dict[str, Callable[[MathValue, str | None], bool]] = {
     "number": _is_number,
+    "prime_factorization": _is_prime_factorization,
+    "common_denominator": _is_common_denominator,
     "integer": _is_integer,
     "reduced_fraction": _is_reduced_fraction,
     "decimal": _is_decimal,

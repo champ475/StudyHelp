@@ -3,8 +3,10 @@ and the cross-references between step_types / misconception_bank /
 buggy_rule_library are internally consistent. DB upsert itself is exercised
 by an integration test (needs a real Postgres)."""
 
+from studyhelp.curriculum.ids import is_grade_scoped
 from studyhelp.seed.loader import (
     load_buggy_rules,
+    load_legacy_problems,
     load_misconceptions,
     load_problems,
     load_step_types,
@@ -13,7 +15,9 @@ from studyhelp.seed.loader import (
 
 def test_step_types_load_and_cover_every_registered_step_type() -> None:
     step_types = load_step_types()
-    keys = {(s.topic, s.step_type_key) for s in step_types}
+    # Class 5 (legacy, unscoped topic names); Classes 6–12 step types are
+    # checked against their problems by the content walkthrough (D99).
+    keys = {(s.topic, s.step_type_key) for s in step_types if not is_grade_scoped(s.topic)}
     assert keys == {
         ("subtraction_with_borrowing", "compare_column"),
         ("subtraction_with_borrowing", "borrow"),
@@ -56,7 +60,7 @@ def test_problems_load_and_pass_arithmetic_validation() -> None:
     """load_problems() itself calls validate_problem_arithmetic() on every
     fixture — if this doesn't raise, every seeded problem is internally
     consistent per the independent sympy cross-check."""
-    problems = load_problems()
+    problems = load_legacy_problems()
     assert len(problems) == 140
     problem_ids = {p.problem_id for p in problems}
     assert "subtraction-borrow-014" in problem_ids
@@ -67,7 +71,7 @@ def test_misconceptions_load_with_fifty_eight_seed_entries() -> None:
     baseline) to 58 as part of the misconception-bank expansion pass —
     roughly 4-6 entries per multi-step topic and 2-3 per single-step
     topic, per ARCHITECTURE.md's retrieval-bank sizing note."""
-    entries = load_misconceptions()
+    entries = [e for e in load_misconceptions() if not is_grade_scoped(e.topic)]
     assert len(entries) == 58
     ids = {e.id for e in entries}
     assert ids == {

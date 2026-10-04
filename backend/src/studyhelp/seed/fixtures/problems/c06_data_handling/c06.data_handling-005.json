@@ -1,0 +1,66 @@
+{
+  "problem_id": "c06.data_handling-005",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 4,
+    "chapter_title": "Data Handling and Presentation",
+    "topic": "c06.data_handling"
+  },
+  "display_label": "Books read by students: how many more for Kabir than Asha?",
+  "given": {
+    "diagram_spec": {
+      "type": "bar_chart",
+      "bars": [
+        {
+          "label": "Asha",
+          "value": 4
+        },
+        {
+          "label": "Ravi",
+          "value": 13
+        },
+        {
+          "label": "Meena",
+          "value": 25
+        },
+        {
+          "label": "Kabir",
+          "value": 16
+        },
+        {
+          "label": "Tara",
+          "value": 14
+        }
+      ],
+      "y_label": "Books read by students"
+    },
+    "table": {
+      "Asha": 4,
+      "Ravi": 13,
+      "Meena": 25,
+      "Kabir": 16,
+      "Tara": 14
+    },
+    "start": "16 - 4"
+  },
+  "final_answer": {
+    "expr": "12"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "12"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

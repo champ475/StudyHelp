@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.prime_time.factorise-001",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 5,
+    "chapter_title": "Prime Time",
+    "topic": "c06.prime_time"
+  },
+  "display_label": "Write the prime factorisation of 140",
+  "given": {
+    "start": "140"
+  },
+  "final_answer": {
+    "expr": "2^2 * 5 * 7"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "2^2 * 5 * 7"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "prime_factorization"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

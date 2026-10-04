@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.prime_time.classify-003",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 5,
+    "chapter_title": "Prime Time",
+    "topic": "c06.prime_time"
+  },
+  "display_label": "Is 64 prime or composite?",
+  "given": {},
+  "final_answer": {
+    "answer": "composite"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "composite"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "prime",
+          "composite"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

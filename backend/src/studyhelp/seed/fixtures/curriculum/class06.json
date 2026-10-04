@@ -1,0 +1,170 @@
+{
+  "id": "ncert.c06.ganita_prakash.2024",
+  "board": "cbse",
+  "ncert_class": 6,
+  "title": "Ganita Prakash (Class 6)",
+  "book_codes": [
+    "fegp1"
+  ],
+  "first_session": "2024-25",
+  "is_current": true,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Patterns in Mathematics",
+      "treatment": "full_step"
+    },
+    {
+      "number": 2,
+      "title": "Lines and Angles",
+      "treatment": "full_step"
+    },
+    {
+      "number": 3,
+      "title": "Number Play",
+      "treatment": "answer_check"
+    },
+    {
+      "number": 4,
+      "title": "Data Handling and Presentation",
+      "treatment": "answer_check"
+    },
+    {
+      "number": 5,
+      "title": "Prime Time",
+      "treatment": "full_step"
+    },
+    {
+      "number": 6,
+      "title": "Perimeter and Area",
+      "treatment": "full_step"
+    },
+    {
+      "number": 7,
+      "title": "Fractions",
+      "treatment": "full_step"
+    },
+    {
+      "number": 8,
+      "title": "Playing with Constructions",
+      "treatment": "answer_check",
+      "notes": "Constructions are done on paper; the tutor checks the underlying facts."
+    },
+    {
+      "number": 9,
+      "title": "Symmetry",
+      "treatment": "answer_check"
+    },
+    {
+      "number": 10,
+      "title": "The Other Side of Zero",
+      "treatment": "full_step"
+    }
+  ],
+  "skills": [
+    {
+      "id": "c06.number_patterns",
+      "topic": "c06.number_patterns",
+      "title": "Number patterns and sequences",
+      "chapters": [
+        1
+      ],
+      "prerequisites": [
+        "c05.patterns"
+      ]
+    },
+    {
+      "id": "c06.angles",
+      "topic": "c06.angles",
+      "title": "Types of angles and unknown angles",
+      "chapters": [
+        2
+      ],
+      "prerequisites": [
+        "c05.shapes_angles"
+      ]
+    },
+    {
+      "id": "c06.number_play",
+      "topic": "c06.number_play",
+      "title": "Number play: digits and sums",
+      "chapters": [
+        3
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "c06.data_handling",
+      "topic": "c06.data_handling",
+      "title": "Reading bar graphs",
+      "chapters": [
+        4
+      ],
+      "prerequisites": [
+        "c05.smart_charts"
+      ]
+    },
+    {
+      "id": "c06.prime_time",
+      "topic": "c06.prime_time",
+      "title": "Primes, composites and prime factorisation",
+      "chapters": [
+        5
+      ],
+      "prerequisites": [
+        "c05.lcm_hcf"
+      ]
+    },
+    {
+      "id": "c06.perimeter_area",
+      "topic": "c06.perimeter_area",
+      "title": "Perimeter and area of rectangles and squares",
+      "chapters": [
+        6
+      ],
+      "prerequisites": [
+        "c05.area_perimeter"
+      ]
+    },
+    {
+      "id": "c06.fractions",
+      "topic": "c06.fractions",
+      "title": "Adding and subtracting fractions; simplest form",
+      "chapters": [
+        7
+      ],
+      "prerequisites": [
+        "c05.fractions_addition"
+      ]
+    },
+    {
+      "id": "c06.constructions",
+      "topic": "c06.constructions",
+      "title": "Facts behind constructions",
+      "chapters": [
+        8
+      ],
+      "prerequisites": []
+    },
+    {
+      "id": "c06.symmetry",
+      "topic": "c06.symmetry",
+      "title": "Lines of symmetry and rotational symmetry",
+      "chapters": [
+        9
+      ],
+      "prerequisites": [
+        "c05.symmetry"
+      ]
+    },
+    {
+      "id": "c06.integers",
+      "topic": "c06.integers",
+      "title": "Adding and subtracting integers",
+      "chapters": [
+        10
+      ],
+      "prerequisites": []
+    }
+  ]
+}

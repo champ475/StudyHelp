@@ -1,0 +1,77 @@
+{
+  "problem_id": "c06.perimeter_area-005",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 6,
+    "chapter_title": "Perimeter and Area",
+    "topic": "c06.perimeter_area"
+  },
+  "display_label": "Find the perimeter of a rectangle with length 7 cm and width 6 cm (in cm).",
+  "given": {
+    "diagram_spec": {
+      "type": "polygon",
+      "vertices": [
+        {
+          "x": 0,
+          "y": 0,
+          "label": "A"
+        },
+        {
+          "x": 7,
+          "y": 0,
+          "label": "B"
+        },
+        {
+          "x": 7,
+          "y": 6,
+          "label": "C"
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "label": "D"
+        }
+      ],
+      "side_labels": [
+        "7 cm",
+        "6 cm",
+        null,
+        null
+      ]
+    }
+  },
+  "final_answer": {
+    "expr": "26"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "2(7 + 6)"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "26"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

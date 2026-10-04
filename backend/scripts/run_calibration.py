@@ -76,7 +76,7 @@ from studyhelp.evaluation.judge import RUBRIC_ITEMS, Judge
 from studyhelp.evaluation.llm_infra import DiskCache
 from studyhelp.evaluation.llm_stages import LLMCaseResult, evaluate_cases, select_cases
 from studyhelp.llm.client import build_llm_client
-from studyhelp.seed.loader import load_misconceptions, load_problems
+from studyhelp.seed.loader import load_legacy_problems, load_misconceptions
 
 BACKEND = Path(__file__).resolve().parents[1]
 ARTIFACT = BACKEND / "src" / "studyhelp" / "seed" / "fixtures" / "calibration" / "calibration.json"
@@ -288,7 +288,7 @@ def _posterior_entry(
 
 
 def run_deterministic(seed: int) -> tuple[dict[str, Any], dict[str, Any]]:
-    problems = load_problems()
+    problems = load_legacy_problems()
     verify_cases = build_verify_cases(problems)
     verify_out = run_verify_cases(problems, verify_cases)
     tiers = [o.tier for o in verify_out]
@@ -376,7 +376,7 @@ async def run_llm(args: argparse.Namespace) -> list[LLMCaseResult]:
     settings = get_settings()
     if settings.llm_provider != "groq" or not settings.groq_api_key:
         raise SystemExit("llm stage needs LLM_PROVIDER=groq and GROQ_API_KEY (real calls).")
-    problems = load_problems()
+    problems = load_legacy_problems()
     misconceptions = load_misconceptions()
     cases = select_cases(
         inject_all(problems), per_bug=args.per_bug, slips=args.slips, seed=args.seed
@@ -570,7 +570,7 @@ async def run_rag(
     settings = get_settings()
     if not settings.groq_api_key:
         raise SystemExit("rag stage needs GROQ_API_KEY for the judge.")
-    problems = load_problems()
+    problems = load_legacy_problems()
     queries = build_queries(problems)
     if not queries:
         raise SystemExit(

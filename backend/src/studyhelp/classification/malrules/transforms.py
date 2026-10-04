@@ -330,3 +330,42 @@ def _exponents_multiplied(ctx: MalruleContext) -> list[MathValue]:
         return None
 
     return _rewrite_everywhere(ctx.base, rewrite)
+
+
+@transform("subtract_negative_as_subtract")
+def _subtract_negative_as_subtract(ctx: MalruleContext) -> list[MathValue]:
+    """`a − (−b)` → `a − b`: subtracting a negative treated as subtracting
+    the number (Class 6 "The Other Side of Zero", Class 7 Operations with
+    Integers; Vlassis 2004)."""
+    if ctx.base is None:
+        return []
+
+    def rewrite(expr: Any) -> Any | None:
+        if (
+            isinstance(expr, sympy.Mul)
+            and len(expr.args) == 2
+            and expr.args[0] == -1
+            and isinstance(expr.args[1], sympy.Number)
+            and expr.args[1] < 0
+        ):
+            return expr.args[1]
+        return None
+
+    return _rewrite_everywhere(ctx.base, rewrite)
+
+
+@transform("add_negative_ignore_sign")
+def _add_negative_ignore_sign(ctx: MalruleContext) -> list[MathValue]:
+    """`a + (−b)` computed as `a + b`: the negative sign is dropped
+    (number-line direction not yet internalised)."""
+    if ctx.base is None:
+        return []
+
+    def rewrite(expr: Any) -> Any | None:
+        if isinstance(expr, sympy.Add):
+            terms = list(expr.args)
+            if any(isinstance(t, sympy.Number) and t < 0 for t in terms):
+                return builders.add(*(abs(t) if isinstance(t, sympy.Number) else t for t in terms))
+        return None
+
+    return _rewrite_everywhere(ctx.base, rewrite)

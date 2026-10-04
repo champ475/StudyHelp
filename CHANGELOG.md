@@ -772,3 +772,32 @@ See ARCHITECTURE.md D96 for the design rationale.
 
   One integration test was hardened for dev-DB isolation.
 - **Live check:** keystrokes `3alpha=90deg` became `3α = 90°`, accepted. The trig flow was solved, and the retyped question was rejected.
+
+## 2026-10-04 — Class 6 (Ganita Prakash) built; per-class content pipeline
+
+**Content pipeline** (ARCHITECTURE.md D99):
+- **One spec module per class.** Each class's content now lives in a single module that defines its chapters (with the treatment chosen for each), skills, prerequisites, step-type hints, misconceptions, malrules, problem templates and RAG mapping.
+- **One build script.** `scripts/build_content.py` emits every fixture, expands the templates into CAS-validated problems, cross-checks that everything is wired together, and removes orphaned files. CI runs it with `--check`.
+- **New generator library:** arithmetic, geometry, data and question-bank generators.
+- **New regression test.** The walkthrough test runs every engine problem through the real verifier in three ways: the full authored solution, a perturbed first step, and a wiring check.
+
+**Class 6 content:**
+- 10 chapters: 6 checked step by step, 4 checked on the answer only.
+- 97 problems, 10 topic skills linked to their Class 5 prerequisites.
+- 15 misconceptions and 4 topic malrules, including two new integer transforms.
+- RAG corpus and index built from the Class 6 PDFs.
+
+**Supporting changes:**
+- **New forms:** `common_denominator` and `prime_factorization`.
+- **Double negatives:** an expression like `−(−3)` is now kept exactly as written instead of being simplified away.
+
+**Class 5 harness:** the Class 5 calibration harness and the fixture-count tests are now scoped to the legacy Class 5 problems. The integration seed-count test now derives its expected counts from the loaders.
+
+**Tests:**
+
+| Suite | Result |
+|---|---|
+| Unit + golden | 1604 passed |
+| Integration (fresh Postgres) | 27 passed |
+| ruff / mypy | clean |
+| `build_content --check` | clean |

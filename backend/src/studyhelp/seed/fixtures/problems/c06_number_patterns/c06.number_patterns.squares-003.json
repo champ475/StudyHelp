@@ -1,0 +1,29 @@
+{
+  "problem_id": "c06.number_patterns.squares-003",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 1,
+    "chapter_title": "Patterns in Mathematics",
+    "topic": "c06.number_patterns"
+  },
+  "display_label": "Find the next number: 1, 4, 9, 16, 25, 36, ...",
+  "given": {},
+  "final_answer": {
+    "expr": "49"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "49"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

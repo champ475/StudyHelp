@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.fractions.simplest-001",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 7,
+    "chapter_title": "Fractions",
+    "topic": "c06.fractions"
+  },
+  "display_label": "Write 20/24 in its simplest form",
+  "given": {
+    "start": "20/24"
+  },
+  "final_answer": {
+    "expr": "5/6"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "5/6"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

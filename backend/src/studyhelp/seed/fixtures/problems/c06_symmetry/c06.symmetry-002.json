@@ -1,0 +1,29 @@
+{
+  "problem_id": "c06.symmetry-002",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 9,
+    "chapter_title": "Symmetry",
+    "topic": "c06.symmetry"
+  },
+  "display_label": "What is the order of rotational symmetry of a equilateral triangle?",
+  "given": {},
+  "final_answer": {
+    "expr": "3"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "3"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

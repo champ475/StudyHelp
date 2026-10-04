@@ -1,0 +1,64 @@
+{
+  "problem_id": "c06.data_handling-006",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 4,
+    "chapter_title": "Data Handling and Presentation",
+    "topic": "c06.data_handling"
+  },
+  "display_label": "Trees planted by classes: which has the most?",
+  "given": {
+    "diagram_spec": {
+      "type": "bar_chart",
+      "bars": [
+        {
+          "label": "6A",
+          "value": 13
+        },
+        {
+          "label": "6B",
+          "value": 17
+        },
+        {
+          "label": "6C",
+          "value": 26
+        },
+        {
+          "label": "6D",
+          "value": 18
+        }
+      ],
+      "y_label": "Trees planted by classes"
+    },
+    "table": {
+      "6A": 13,
+      "6B": 17,
+      "6C": 26,
+      "6D": 18
+    }
+  },
+  "final_answer": {
+    "answer": "6C"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "6C"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "6A",
+          "6B",
+          "6C",
+          "6D"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,77 @@
+{
+  "problem_id": "c06.perimeter_area-007",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 6,
+    "chapter_title": "Perimeter and Area",
+    "topic": "c06.perimeter_area"
+  },
+  "display_label": "Find the perimeter of a square with side 23 cm (in cm).",
+  "given": {
+    "diagram_spec": {
+      "type": "polygon",
+      "vertices": [
+        {
+          "x": 0,
+          "y": 0,
+          "label": "A"
+        },
+        {
+          "x": 23,
+          "y": 0,
+          "label": "B"
+        },
+        {
+          "x": 23,
+          "y": 23,
+          "label": "C"
+        },
+        {
+          "x": 0,
+          "y": 23,
+          "label": "D"
+        }
+      ],
+      "side_labels": [
+        "23 cm",
+        "23 cm",
+        null,
+        null
+      ]
+    }
+  },
+  "final_answer": {
+    "expr": "92"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "4*23"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "92"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.integers-006",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 10,
+    "chapter_title": "The Other Side of Zero",
+    "topic": "c06.integers"
+  },
+  "display_label": "Find (-12) - (-6)",
+  "given": {
+    "start": "(-12) - (-6)"
+  },
+  "final_answer": {
+    "expr": "-6"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "-6"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

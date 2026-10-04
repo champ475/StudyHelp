@@ -1,0 +1,36 @@
+{
+  "problem_id": "c06.angles.classify-001",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 2,
+    "chapter_title": "Lines and Angles",
+    "topic": "c06.angles"
+  },
+  "display_label": "What type of angle measures 139°?",
+  "given": {},
+  "final_answer": {
+    "answer": "obtuse"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "obtuse"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "acute",
+          "right",
+          "obtuse",
+          "straight",
+          "reflex"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

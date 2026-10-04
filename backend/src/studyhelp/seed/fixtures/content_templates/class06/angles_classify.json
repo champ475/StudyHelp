@@ -1,0 +1,13 @@
+{
+  "template_id": "c06.angles.classify",
+  "generator": "angle_classify",
+  "count": 6,
+  "seed": 611,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 2,
+    "chapter_title": "Lines and Angles",
+    "topic": "c06.angles"
+  },
+  "params": {}
+}

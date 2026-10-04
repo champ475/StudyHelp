@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.fractions.simplest-005",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 7,
+    "chapter_title": "Fractions",
+    "topic": "c06.fractions"
+  },
+  "display_label": "Write 2/22 in its simplest form",
+  "given": {
+    "start": "2/22"
+  },
+  "final_answer": {
+    "expr": "1/11"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "1/11"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

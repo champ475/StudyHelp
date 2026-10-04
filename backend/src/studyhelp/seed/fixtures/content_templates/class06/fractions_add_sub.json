@@ -1,0 +1,13 @@
+{
+  "template_id": "c06.fractions.add_sub",
+  "generator": "fraction_add_sub",
+  "count": 8,
+  "seed": 661,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 7,
+    "chapter_title": "Fractions",
+    "topic": "c06.fractions"
+  },
+  "params": {}
+}

@@ -148,7 +148,9 @@ class _Printer:
         for index, term in enumerate(expr.args):
             if index > 0 and _is_negative_term(term):
                 body, prec = self.expr(_negate_term(term))
-                parts.append(" - " + self.wrap(body, prec, _PREC_MUL))
+                # `5 - (-3)`: a subtracted negative keeps its brackets.
+                outer = _PREC_ATOM if body.startswith("-") else _PREC_MUL
+                parts.append(" - " + self.wrap(body, prec, outer))
             else:
                 body, prec = self.expr(term)
                 if index > 0:

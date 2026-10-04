@@ -1,0 +1,64 @@
+{
+  "problem_id": "c06.data_handling-001",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 4,
+    "chapter_title": "Data Handling and Presentation",
+    "topic": "c06.data_handling"
+  },
+  "display_label": "Votes for favourite sport: which has the most?",
+  "given": {
+    "diagram_spec": {
+      "type": "bar_chart",
+      "bars": [
+        {
+          "label": "Cricket",
+          "value": 12
+        },
+        {
+          "label": "Football",
+          "value": 29
+        },
+        {
+          "label": "Kabaddi",
+          "value": 8
+        },
+        {
+          "label": "Hockey",
+          "value": 7
+        }
+      ],
+      "y_label": "Votes for favourite sport"
+    },
+    "table": {
+      "Cricket": 12,
+      "Football": 29,
+      "Kabaddi": 8,
+      "Hockey": 7
+    }
+  },
+  "final_answer": {
+    "answer": "Football"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "Football"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "Cricket",
+          "Football",
+          "Kabaddi",
+          "Hockey"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

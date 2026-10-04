@@ -1,0 +1,58 @@
+[
+  {
+    "id": "c06.angles.transpose_sign",
+    "bug_code": "C06-angles-transpose_sign",
+    "transform": "transpose_without_sign_change",
+    "topics": [
+      "c06.angles"
+    ],
+    "applies_to_kinds": [
+      "equation"
+    ],
+    "misconception_id": "c06.angles.wrong_total",
+    "typical_mindset": "The angles are subtracted from the wrong total — 90° used for a straight line, or 180° for angles around a point.",
+    "citation": "Shared algebra malrule library (ARCHITECTURE.md D92)."
+  },
+  {
+    "id": "c06.fractions.add_across",
+    "bug_code": "C06-fractions-add_across",
+    "transform": "add_fractions_across",
+    "topics": [
+      "c06.fractions"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c06.fractions.add_across",
+    "typical_mindset": "Numerators are added and denominators are added, as if a fraction were two separate whole numbers.",
+    "citation": "Payne & Squibb (1990); continues Class 5 F2 (ARCHITECTURE.md D45)."
+  },
+  {
+    "id": "c06.integers.subtract_negative",
+    "bug_code": "C06-integers-subtract_negative",
+    "transform": "subtract_negative_as_subtract",
+    "topics": [
+      "c06.integers"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c06.integers.subtract_negative",
+    "typical_mindset": "Subtracting a negative number is treated as subtracting the number, so 5 − (−3) becomes 5 − 3.",
+    "citation": "Vlassis (2004), Learning and Instruction 14(5); NCERT Class 6 Ch 10."
+  },
+  {
+    "id": "c06.integers.drop_negative",
+    "bug_code": "C06-integers-drop_negative",
+    "transform": "add_negative_ignore_sign",
+    "topics": [
+      "c06.integers"
+    ],
+    "applies_to_kinds": [
+      "expression"
+    ],
+    "misconception_id": "c06.integers.drop_negative",
+    "typical_mindset": "The negative sign is dropped and the numbers are simply added.",
+    "citation": "Vlassis (2004), Learning and Instruction 14(5)."
+  }
+]

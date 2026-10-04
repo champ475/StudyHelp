@@ -1,0 +1,61 @@
+{
+  "problem_id": "c06.data_handling-004",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 4,
+    "chapter_title": "Data Handling and Presentation",
+    "topic": "c06.data_handling"
+  },
+  "display_label": "Trees planted by classes: what is the total?",
+  "given": {
+    "diagram_spec": {
+      "type": "bar_chart",
+      "bars": [
+        {
+          "label": "6A",
+          "value": 6
+        },
+        {
+          "label": "6B",
+          "value": 26
+        },
+        {
+          "label": "6C",
+          "value": 2
+        },
+        {
+          "label": "6D",
+          "value": 15
+        }
+      ],
+      "y_label": "Trees planted by classes"
+    },
+    "table": {
+      "6A": 6,
+      "6B": 26,
+      "6C": 2,
+      "6D": 15
+    },
+    "start": "6 + 26 + 2 + 15"
+  },
+  "final_answer": {
+    "expr": "49"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "49"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

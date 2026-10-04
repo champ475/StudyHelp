@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.angles.unknown-006",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 2,
+    "chapter_title": "Lines and Angles",
+    "topic": "c06.angles"
+  },
+  "display_label": "Two angles are the angles around a point. One is 97°. Find the other, x (in degrees).",
+  "given": {
+    "start": "x + 97 = 360"
+  },
+  "final_answer": {
+    "expr": "x = 263"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 263"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

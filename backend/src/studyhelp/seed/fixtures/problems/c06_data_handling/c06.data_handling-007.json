@@ -1,0 +1,66 @@
+{
+  "problem_id": "c06.data_handling-007",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 4,
+    "chapter_title": "Data Handling and Presentation",
+    "topic": "c06.data_handling"
+  },
+  "display_label": "Mangoes sold: what is the total?",
+  "given": {
+    "diagram_spec": {
+      "type": "bar_chart",
+      "bars": [
+        {
+          "label": "Mon",
+          "value": 13
+        },
+        {
+          "label": "Tue",
+          "value": 4
+        },
+        {
+          "label": "Wed",
+          "value": 25
+        },
+        {
+          "label": "Thu",
+          "value": 26
+        },
+        {
+          "label": "Fri",
+          "value": 24
+        }
+      ],
+      "y_label": "Mangoes sold"
+    },
+    "table": {
+      "Mon": 13,
+      "Tue": 4,
+      "Wed": 25,
+      "Thu": 26,
+      "Fri": 24
+    },
+    "start": "13 + 4 + 25 + 26 + 24"
+  },
+  "final_answer": {
+    "expr": "92"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "92"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

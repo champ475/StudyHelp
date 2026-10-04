@@ -1,0 +1,29 @@
+{
+  "problem_id": "c06.number_play-006",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 3,
+    "chapter_title": "Number Play",
+    "topic": "c06.number_play"
+  },
+  "display_label": "What is the sum of the digits of 46223?",
+  "given": {},
+  "final_answer": {
+    "expr": "17"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "17"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

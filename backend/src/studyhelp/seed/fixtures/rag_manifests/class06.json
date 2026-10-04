@@ -1,0 +1,80 @@
+{
+  "ncert_class": 6,
+  "edition_id": "ncert.c06.ganita_prakash.2024",
+  "citation_prefix": "NCERT Ganita Prakash Class 6",
+  "textbook_subdir": "class06",
+  "chapters": {
+    "1": {
+      "title": "Patterns in Mathematics",
+      "file": "fegp101.pdf"
+    },
+    "2": {
+      "title": "Lines and Angles",
+      "file": "fegp102.pdf"
+    },
+    "3": {
+      "title": "Number Play",
+      "file": "fegp103.pdf"
+    },
+    "4": {
+      "title": "Data Handling and Presentation",
+      "file": "fegp104.pdf"
+    },
+    "5": {
+      "title": "Prime Time",
+      "file": "fegp105.pdf"
+    },
+    "6": {
+      "title": "Perimeter and Area",
+      "file": "fegp106.pdf"
+    },
+    "7": {
+      "title": "Fractions",
+      "file": "fegp107.pdf"
+    },
+    "8": {
+      "title": "Playing with Constructions",
+      "file": "fegp108.pdf"
+    },
+    "9": {
+      "title": "Symmetry",
+      "file": "fegp109.pdf"
+    },
+    "10": {
+      "title": "The Other Side of Zero",
+      "file": "fegp110.pdf"
+    }
+  },
+  "topics": {
+    "c06.number_patterns": [
+      1
+    ],
+    "c06.angles": [
+      2
+    ],
+    "c06.number_play": [
+      3
+    ],
+    "c06.data_handling": [
+      4
+    ],
+    "c06.prime_time": [
+      5
+    ],
+    "c06.perimeter_area": [
+      6
+    ],
+    "c06.fractions": [
+      7
+    ],
+    "c06.constructions": [
+      8
+    ],
+    "c06.symmetry": [
+      9
+    ],
+    "c06.integers": [
+      10
+    ]
+  }
+}

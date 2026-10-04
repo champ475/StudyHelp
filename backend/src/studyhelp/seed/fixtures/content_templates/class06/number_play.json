@@ -1,0 +1,13 @@
+{
+  "template_id": "c06.number_play",
+  "generator": "digit_sum",
+  "count": 6,
+  "seed": 621,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 3,
+    "chapter_title": "Number Play",
+    "topic": "c06.number_play"
+  },
+  "params": {}
+}

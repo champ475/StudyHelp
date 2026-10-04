@@ -1,0 +1,13 @@
+{
+  "template_id": "c06.fractions.simplest",
+  "generator": "simplest_form",
+  "count": 5,
+  "seed": 662,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 7,
+    "chapter_title": "Fractions",
+    "topic": "c06.fractions"
+  },
+  "params": {}
+}

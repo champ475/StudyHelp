@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.number_patterns.odd_sum-001",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 1,
+    "chapter_title": "Patterns in Mathematics",
+    "topic": "c06.number_patterns"
+  },
+  "display_label": "Find 1 + 3 + 5 + 7 + 9",
+  "given": {
+    "start": "1 + 3 + 5 + 7 + 9"
+  },
+  "final_answer": {
+    "expr": "25"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "25"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

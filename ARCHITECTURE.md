@@ -993,3 +993,58 @@ So formula-bearing grounding for roughly Class 8–9 onward needs a math-aware e
 The garble gate stays as the minimum. A structural-loss heuristic should be added when the first math-heavy grade is built.
 
 **Affects:** local data only (gitignored, never committed, per D83). Recorded in `TODO.md` #3.
+
+### D99 — Per-class content specs plus one build pipeline; Class 6 (Ganita Prakash) built; per-grade audits proceed without stopping, per Arnav's 2026-10-04 instruction (2026-10-04)
+**Decision (process):** Arnav instructed that Classes 6–12 be built continuously: stop only when a decision is genuinely required or something is missing; commit and run every test after each class. That instruction **supersedes**, from Class 6 onward, CLAUDE.md's "confirm the Phase-0 topic choice before locking it in" stop for per-grade treatment audits.
+- Each class's chapter-by-chapter audit is instead recorded in its spec module's docstring and in that class's ARCHITECTURE entry, so it stays reviewable after the fact.
+- Every treatment choice follows the split already approved for Class 5 (D20/D41) and in the plan:
+  - procedural chapters → `full_step`;
+  - recognition, reading and construction chapters → `answer_check`;
+  - theorem chapters → `structured_proof`.
+
+**Decision (pipeline):**
+- **Specs.** `content/spec.py` defines `ClassSpec` → `Chapter`(treatment, PDF file) and `Topic`. A `Topic` carries step-type hints, misconceptions, topic malrules, templates and prerequisites. One reviewable module per class (`content/classes/cNN.py`) is the single source of all of that class's content.
+- **Emit.** `emit_class()` writes the ordinary fixtures every loader already reads: curriculum (D93), step types, misconception bank, malrules (D92), content templates (D95) and the RAG manifest (D94).
+- **Build.** `scripts/build_content.py` emits the fixtures, expands templates into CAS-validated problems, and cross-checks the wiring:
+  - every node's step type is declared by its topic;
+  - every misconception's step type exists;
+  - every malrule names a real transform and misconception.
+
+  It removes orphaned files, and CI runs it with `--check`, which replaces D95's `generate_problems --check`.
+- **Generator library.** `content/library/` holds domain modules: `arithmetic`, `geometry`, `data`, and `bank` (authored question/answer items for answer-check chapters, kept as data in the spec).
+  - Step-type convention: `working` and `answer`, defaulted by `builders.node`.
+  - A numeric answer the student may work towards is an `expression` node with a `number`/`reduced_fraction`/`prime_factorization` form, so free working lines are accepted and only a stated answer finishes. A one-shot fact is `numeric_value`.
+- **Walkthrough test.** `tests/unit/content/test_every_problem_walkthrough.py` is the per-class regression net. For **every** engine problem it checks that:
+  1. the authored solution, submitted exactly as MathLive would send it, walks node by node to the end;
+  2. a perturbed first step is never accepted as that step;
+  3. step types and misconception topics are wired.
+
+**Supporting changes:**
+- **New forms:** `common_denominator`, `prime_factorization`.
+- **Builder change:** `builders.neg` keeps `−(−3)` literal instead of folding it, and the renderer keeps its brackets, so integer work and its malrules see what the student wrote.
+- **New transforms:** `subtract_negative_as_subtract` (`a − (−b)` → `a − b`) and `add_negative_ignore_sign`.
+- **Class 5 harness scoping:** `load_legacy_problems()` scopes the Class 5 calibration/bug-injection harness and its renderers to the problems they were built for. The Class 5 count tests are scoped to legacy topics, and the integration seed-count test now derives its expectations from the loaders.
+
+**Class 6 audit** (Ganita Prakash, 10 chapters; topic skills prerequisite-linked to Class 5):
+
+| Ch | Title | Treatment | What's built |
+|---|---|---|---|
+| 1 | Patterns in Mathematics | full_step | arithmetic sequences (difference → next term), squares, triangular, odd sums |
+| 2 | Lines and Angles | full_step | angle-type choice; unknown angle on a line / at a point / in a right angle |
+| 3 | Number Play | answer_check | digit sums |
+| 4 | Data Handling and Presentation | answer_check | bar-graph reading (`diagram_spec`) |
+| 5 | Prime Time | full_step | prime factorisation (form-checked); prime/composite |
+| 6 | Perimeter and Area | full_step | formula line → value, with a rectangle diagram |
+| 7 | Fractions | full_step | unlike-denominator ± (common-denominator step → reduced answer); simplest form |
+| 8 | Playing with Constructions | answer_check | facts behind constructions (drawing is on paper) |
+| 9 | Symmetry | answer_check | lines and order of rotational symmetry of regular polygons |
+| 10 | The Other Side of Zero | full_step | integer ± with free working; two integer malrules |
+
+**Result:** 97 problems. All 97 walk through the real verifier and every perturbed first step is rejected. The RAG corpus and index were built from the Class 6 PDFs, and the garble gate passes for all 10 chapters. Spot-checked retrieval returns on-topic passages (cosine 0.48–0.61).
+
+**Affects:**
+- New: `content/{spec.py, library/, classes/}`, `scripts/build_content.py`, `tests/unit/content/test_every_problem_walkthrough.py`.
+- Changed: `content/{builders,generators}.py`, `mathexpr/{forms,builders,render}.py`, `classification/malrules/transforms.py`, `seed/loader.py`, `scripts/run_calibration.py`, `.github/workflows/ci.yml`, and the Class 5 count tests.
+- Fixtures generated under `seed/fixtures/{curriculum,step_types,misconception_bank,malrules,content_templates,rag_manifests,problems}`.
+
+**Supersedes:** CLAUDE.md's per-grade audit confirmation stop, from Class 6 onward, by Arnav's explicit instruction.

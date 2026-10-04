@@ -1,0 +1,13 @@
+{
+  "template_id": "c06.integers",
+  "generator": "integer_add_sub",
+  "count": 10,
+  "seed": 691,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 10,
+    "chapter_title": "The Other Side of Zero",
+    "topic": "c06.integers"
+  },
+  "params": {}
+}

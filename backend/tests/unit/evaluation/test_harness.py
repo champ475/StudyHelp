@@ -19,10 +19,10 @@ from studyhelp.evaluation.render import render
 from studyhelp.llm.client import ClassifyRequest
 from studyhelp.llm.providers.mock import MockLLMProvider
 from studyhelp.schemas.verify import ProblemState, StudentStep
-from studyhelp.seed.loader import load_misconceptions, load_problems
+from studyhelp.seed.loader import load_legacy_problems, load_misconceptions
 from studyhelp.verification import registry
 
-PROBLEMS = load_problems()
+PROBLEMS = load_legacy_problems()
 
 # Known verifier issue surfaced by this harness, flagged to the founder rather
 # than silently fixed (ARCHITECTURE.md D86): a wrong `combined_result_digit`

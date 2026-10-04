@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.angles.unknown-005",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 2,
+    "chapter_title": "Lines and Angles",
+    "topic": "c06.angles"
+  },
+  "display_label": "Two angles lie on a straight line. One is 89°. Find the other, x (in degrees).",
+  "given": {
+    "start": "x + 89 = 180"
+  },
+  "final_answer": {
+    "expr": "x = 91"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 91"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

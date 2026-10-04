@@ -1,0 +1,34 @@
+{
+  "problem_id": "c06.constructions-003",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 8,
+    "chapter_title": "Playing with Constructions",
+    "topic": "c06.constructions"
+  },
+  "display_label": "Which tool do we use to draw a circle?",
+  "given": {},
+  "final_answer": {
+    "answer": "compass"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "compass"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "compass",
+          "protractor",
+          "ruler"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

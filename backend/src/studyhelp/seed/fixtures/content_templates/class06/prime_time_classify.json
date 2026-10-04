@@ -1,0 +1,13 @@
+{
+  "template_id": "c06.prime_time.classify",
+  "generator": "prime_or_composite",
+  "count": 6,
+  "seed": 642,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 5,
+    "chapter_title": "Prime Time",
+    "topic": "c06.prime_time"
+  },
+  "params": {}
+}

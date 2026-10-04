@@ -1,0 +1,56 @@
+{
+  "template_id": "c06.constructions",
+  "generator": "question_bank",
+  "count": 6,
+  "seed": 671,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 8,
+    "chapter_title": "Playing with Constructions",
+    "topic": "c06.constructions"
+  },
+  "params": {
+    "items": [
+      {
+        "q": "How many right angles does a rectangle have?",
+        "a": 4,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "In a square, are the two diagonals equal in length?",
+        "a": "yes",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "q": "Which tool do we use to draw a circle?",
+        "a": "compass",
+        "choices": [
+          "compass",
+          "protractor",
+          "ruler"
+        ]
+      },
+      {
+        "q": "A circle has radius 4 cm. What is its diameter in cm?",
+        "a": 8,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "How many sides of a square are equal?",
+        "a": 4,
+        "kind": "numeric_value"
+      },
+      {
+        "q": "Do the diagonals of a rectangle bisect each other?",
+        "a": "yes",
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    ]
+  }
+}

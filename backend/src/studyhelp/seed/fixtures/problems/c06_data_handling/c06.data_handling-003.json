@@ -1,0 +1,66 @@
+{
+  "problem_id": "c06.data_handling-003",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 4,
+    "chapter_title": "Data Handling and Presentation",
+    "topic": "c06.data_handling"
+  },
+  "display_label": "Books read by students: what is the total?",
+  "given": {
+    "diagram_spec": {
+      "type": "bar_chart",
+      "bars": [
+        {
+          "label": "Asha",
+          "value": 18
+        },
+        {
+          "label": "Ravi",
+          "value": 25
+        },
+        {
+          "label": "Meena",
+          "value": 27
+        },
+        {
+          "label": "Kabir",
+          "value": 28
+        },
+        {
+          "label": "Tara",
+          "value": 3
+        }
+      ],
+      "y_label": "Books read by students"
+    },
+    "table": {
+      "Asha": 18,
+      "Ravi": 25,
+      "Meena": 27,
+      "Kabir": 28,
+      "Tara": 3
+    },
+    "start": "18 + 25 + 27 + 28 + 3"
+  },
+  "final_answer": {
+    "expr": "101"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "101"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

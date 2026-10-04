@@ -1,0 +1,43 @@
+{
+  "problem_id": "c06.number_patterns.arith-001",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 1,
+    "chapter_title": "Patterns in Mathematics",
+    "topic": "c06.number_patterns"
+  },
+  "display_label": "Find the next number: 7, 19, 31, 43, 55, 67, ...",
+  "given": {},
+  "final_answer": {
+    "expr": "79"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "difference",
+      "expected_state": {
+        "expr": "12"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "79"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

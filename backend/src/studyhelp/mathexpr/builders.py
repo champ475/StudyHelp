@@ -42,7 +42,10 @@ def number(raw: str | int | float) -> Any:
 
 
 def neg(a: Any) -> Any:
-    if isinstance(a, sympy.Integer | sympy.Float):
+    # Fold "-" into a positive literal (`-3` is the number -3), but keep
+    # the negation of an already-negative literal visible: `5 - (-3)` must
+    # stay "minus negative three" for integer work and its malrules (D99).
+    if isinstance(a, sympy.Integer | sympy.Float) and a >= 0:
         return -a
     return sympy.Mul(sympy.Integer(-1), a, evaluate=False)
 

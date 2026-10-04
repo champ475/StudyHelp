@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.angles.unknown-001",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 2,
+    "chapter_title": "Lines and Angles",
+    "topic": "c06.angles"
+  },
+  "display_label": "Two angles together make a right angle. One is 37°. Find the other, x (in degrees).",
+  "given": {
+    "start": "x + 37 = 90"
+  },
+  "final_answer": {
+    "expr": "x = 53"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "x = 53"
+      },
+      "next": [],
+      "check": {
+        "kind": "equation",
+        "forms": [
+          "solved_for:x"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

@@ -1,0 +1,13 @@
+{
+  "template_id": "c06.symmetry",
+  "generator": "polygon_symmetry",
+  "count": 6,
+  "seed": 681,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 9,
+    "chapter_title": "Symmetry",
+    "topic": "c06.symmetry"
+  },
+  "params": {}
+}

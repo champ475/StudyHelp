@@ -1,0 +1,49 @@
+{
+  "problem_id": "c06.fractions.add_sub-004",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 7,
+    "chapter_title": "Fractions",
+    "topic": "c06.fractions"
+  },
+  "display_label": "Find 11/12 - 2/10",
+  "given": {
+    "start": "11/12 - 2/10"
+  },
+  "final_answer": {
+    "expr": "43/60"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "55/60 - 12/60"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "common_denominator"
+        ]
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "43/60"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "reduced_fraction"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

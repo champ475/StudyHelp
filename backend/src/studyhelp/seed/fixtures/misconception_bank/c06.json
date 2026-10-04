@@ -1,0 +1,306 @@
+[
+  {
+    "id": "c06.number_patterns.difference_as_next_term",
+    "topic": "c06.number_patterns",
+    "step_type": "difference",
+    "bug_signature": null,
+    "typical_mindset": "The step between terms and the terms themselves get mixed up, so the next term is written where the difference was asked.",
+    "explanation_strategy": "Point at two neighbouring terms and ask what was added to get from one to the next; then ask what to add to the last term.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What did we add to 4 to get 7?"
+      },
+      {
+        "role": "student",
+        "text": "We added 3."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.number_patterns.counts_wrong_term",
+    "topic": "c06.number_patterns",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The pattern rule is right but it is applied to the wrong term, often the first instead of the last.",
+    "explanation_strategy": "Ask the student to say the last number shown out loud, then apply the rule to that one.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Which number is the last one in the list?"
+      },
+      {
+        "role": "student",
+        "text": "It is 19."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.angles.acute_obtuse_swap",
+    "topic": "c06.angles",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Acute and obtuse are swapped — the names are remembered but not which side of a right angle each one is.",
+    "explanation_strategy": "Anchor on the right angle (a square corner): is this angle narrower or wider than a square corner?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Is this angle narrower or wider than the corner of your notebook?"
+      },
+      {
+        "role": "student",
+        "text": "It is narrower."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.angles.wrong_total",
+    "topic": "c06.angles",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The angles are subtracted from the wrong total — 90° used for a straight line, or 180° for angles around a point.",
+    "explanation_strategy": "Ask what all the angles together make (a square corner, a straight line, or a full turn) and how many degrees that is.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If the two angles together make a straight line, how many degrees is that?"
+      },
+      {
+        "role": "student",
+        "text": "180 degrees."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.number_play.skipped_digit",
+    "topic": "c06.number_play",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "One digit is missed or added twice while adding the digits.",
+    "explanation_strategy": "Ask the student to list the digits one by one before adding.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Can you say each digit, one at a time?"
+      },
+      {
+        "role": "student",
+        "text": "5, 0, 3, 8."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.data_handling.misread_bar",
+    "topic": "c06.data_handling",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "A bar is read against the wrong label or the wrong gridline.",
+    "explanation_strategy": "Ask the student to put a finger on the top of the bar and slide across to the scale.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Where does the top of that bar meet the scale?"
+      },
+      {
+        "role": "student",
+        "text": "At 12."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.prime_time.composite_factor_left",
+    "topic": "c06.prime_time",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Factorisation stops too early, leaving a composite factor such as 4 or 9 in the product.",
+    "explanation_strategy": "Ask whether each factor can still be split; keep going until every factor is prime.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Can 4 be broken into smaller factors?"
+      },
+      {
+        "role": "student",
+        "text": "Yes, 2 times 2."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.prime_time.odd_means_prime",
+    "topic": "c06.prime_time",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Every odd number is assumed to be prime.",
+    "explanation_strategy": "Try dividing by small primes like 3, 5 and 7 before deciding.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Does 3 divide 51 exactly?"
+      },
+      {
+        "role": "student",
+        "text": "Yes, 51 is 3 times 17."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.perimeter_area.area_perimeter_swap",
+    "topic": "c06.perimeter_area",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "Perimeter (distance around) and area (space inside) are mixed up, so length × width is used for perimeter or the sides are added for area.",
+    "explanation_strategy": "Ask whether we are walking around the edge or covering the inside with squares.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Are we walking around the edge, or covering the inside?"
+      },
+      {
+        "role": "student",
+        "text": "Walking around the edge."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.perimeter_area.perimeter_once",
+    "topic": "c06.perimeter_area",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "Length and width are added once instead of twice for the perimeter.",
+    "explanation_strategy": "Trace all four sides: how many lengths and how many widths are there?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many long sides does a rectangle have?"
+      },
+      {
+        "role": "student",
+        "text": "Two."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.fractions.add_across",
+    "topic": "c06.fractions",
+    "step_type": "working",
+    "bug_signature": null,
+    "typical_mindset": "Numerators are added and denominators are added, as if a fraction were two separate whole numbers.",
+    "explanation_strategy": "Use same-sized pieces: can we add fourths and sixths before cutting them into equal pieces?",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Are a fourth and a sixth the same size?"
+      },
+      {
+        "role": "student",
+        "text": "No, a fourth is bigger."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.fractions.not_simplified",
+    "topic": "c06.fractions",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The value is right but the fraction is left with a common factor.",
+    "explanation_strategy": "Ask whether the numerator and denominator share a factor, and divide both by it.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "Do 6 and 8 share a factor?"
+      },
+      {
+        "role": "student",
+        "text": "Yes, 2."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.constructions.radius_diameter",
+    "topic": "c06.constructions",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Radius and diameter are confused — the diameter is taken as half the radius or equal to it.",
+    "explanation_strategy": "Ask the student to draw a line from the centre to the edge, then all the way across through the centre.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "How many radii fit across the circle through the centre?"
+      },
+      {
+        "role": "student",
+        "text": "Two."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.symmetry.diagonals_only",
+    "topic": "c06.symmetry",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Only the diagonals are counted as lines of symmetry, missing the lines through the middles of the sides.",
+    "explanation_strategy": "Fold a paper square both ways: along a diagonal and through the middle of two sides.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If you fold a square in half side to side, do the halves match?"
+      },
+      {
+        "role": "student",
+        "text": "Yes, they do."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.integers.subtract_negative",
+    "topic": "c06.integers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "Subtracting a negative number is treated as subtracting the number, so 5 − (−3) becomes 5 − 3.",
+    "explanation_strategy": "Use the number line or tokens: taking away a debt leaves you better off — subtracting a negative moves right.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "If you take away a debt of 3, are you richer or poorer?"
+      },
+      {
+        "role": "student",
+        "text": "Richer."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  },
+  {
+    "id": "c06.integers.drop_negative",
+    "topic": "c06.integers",
+    "step_type": "answer",
+    "bug_signature": null,
+    "typical_mindset": "The negative sign is dropped and the numbers are simply added.",
+    "explanation_strategy": "Use positive and negative tokens: each pair of +1 and −1 cancels out.",
+    "example_dialogue": [
+      {
+        "role": "tutor",
+        "text": "What happens when a +1 token meets a −1 token?"
+      },
+      {
+        "role": "student",
+        "text": "They cancel to zero."
+      }
+    ],
+    "source": "Topic-authored from the NCERT chapter; no direct literature-survey citation."
+  }
+]

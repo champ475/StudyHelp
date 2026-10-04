@@ -6,7 +6,13 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from studyhelp.db.models import BuggyRuleEntry, MisconceptionBankEntry, ProblemModel, StepType
-from studyhelp.seed.loader import seed_all
+from studyhelp.seed.loader import (
+    load_buggy_rules,
+    load_misconceptions,
+    load_problems,
+    load_step_types,
+    seed_all,
+)
 
 
 async def test_seed_all_is_idempotent(db_session: AsyncSession) -> None:
@@ -33,7 +39,14 @@ async def test_seed_all_is_idempotent(db_session: AsyncSession) -> None:
         return step_types, problems, misconceptions, buggy_rules
 
     first_pass = await counts()
-    assert first_pass == (34, 140, 58, 21)
+    # Every fixture, every class (ARCHITECTURE.md D99) — counted from the
+    # loaders so adding a class's content doesn't need this edited.
+    assert first_pass == (
+        len(load_step_types()),
+        len(load_problems()),
+        len(load_misconceptions()),
+        len(load_buggy_rules()),
+    )
 
     # Re-running must upsert by natural key, not duplicate rows.
     await seed_all(db_session)

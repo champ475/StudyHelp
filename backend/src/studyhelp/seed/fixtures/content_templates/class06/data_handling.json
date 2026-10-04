@@ -1,0 +1,13 @@
+{
+  "template_id": "c06.data_handling",
+  "generator": "bar_chart_question",
+  "count": 8,
+  "seed": 631,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 4,
+    "chapter_title": "Data Handling and Presentation",
+    "topic": "c06.data_handling"
+  },
+  "params": {}
+}

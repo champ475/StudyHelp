@@ -1,0 +1,15 @@
+{
+  "template_id": "c06.number_patterns.arith",
+  "generator": "sequence_next",
+  "count": 6,
+  "seed": 601,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 1,
+    "chapter_title": "Patterns in Mathematics",
+    "topic": "c06.number_patterns"
+  },
+  "params": {
+    "family": "arithmetic"
+  }
+}

@@ -108,6 +108,14 @@ def load_problems() -> list[Problem]:
     return problems
 
 
+def load_legacy_problems() -> list[Problem]:
+    """The Class 5 problems served by per-topic verifiers (no check specs).
+    The D86 calibration/bug-injection harness and its renderers are built
+    for exactly these; Classes 6–12 engine problems are covered by
+    `tests/unit/content/test_every_problem_walkthrough.py` instead (D99)."""
+    return [p for p in load_problems() if not is_engine_problem(p)]
+
+
 def load_misconceptions() -> list[MisconceptionEntry]:
     entries: list[MisconceptionEntry] = []
     for path in sorted((FIXTURES_ROOT / "misconception_bank").glob("*.json")):

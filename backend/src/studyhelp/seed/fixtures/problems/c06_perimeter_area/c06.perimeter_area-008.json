@@ -1,0 +1,77 @@
+{
+  "problem_id": "c06.perimeter_area-008",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 6,
+    "chapter_title": "Perimeter and Area",
+    "topic": "c06.perimeter_area"
+  },
+  "display_label": "Find the area of a rectangle with length 21 cm and width 3 cm (in sq cm).",
+  "given": {
+    "diagram_spec": {
+      "type": "polygon",
+      "vertices": [
+        {
+          "x": 0,
+          "y": 0,
+          "label": "A"
+        },
+        {
+          "x": 21,
+          "y": 0,
+          "label": "B"
+        },
+        {
+          "x": 21,
+          "y": 3,
+          "label": "C"
+        },
+        {
+          "x": 0,
+          "y": 3,
+          "label": "D"
+        }
+      ],
+      "side_labels": [
+        "21 cm",
+        "3 cm",
+        null,
+        null
+      ]
+    }
+  },
+  "final_answer": {
+    "expr": "63"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "working",
+      "expected_state": {
+        "expr": "21*3"
+      },
+      "next": [
+        "s2"
+      ],
+      "check": {
+        "kind": "expression",
+        "forms": []
+      }
+    },
+    {
+      "step_id": "s2",
+      "type": "answer",
+      "expected_state": {
+        "expr": "63"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

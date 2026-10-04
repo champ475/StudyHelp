@@ -1,0 +1,29 @@
+{
+  "problem_id": "c06.constructions-001",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 8,
+    "chapter_title": "Playing with Constructions",
+    "topic": "c06.constructions"
+  },
+  "display_label": "How many right angles does a rectangle have?",
+  "given": {},
+  "final_answer": {
+    "expr": "4"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "4"
+      },
+      "next": [],
+      "check": {
+        "kind": "numeric_value",
+        "forms": []
+      }
+    }
+  ],
+  "alt_paths": []
+}

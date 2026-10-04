@@ -1,0 +1,33 @@
+{
+  "problem_id": "c06.constructions-006",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 8,
+    "chapter_title": "Playing with Constructions",
+    "topic": "c06.constructions"
+  },
+  "display_label": "Do the diagonals of a rectangle bisect each other?",
+  "given": {},
+  "final_answer": {
+    "answer": "yes"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "yes"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "yes",
+          "no"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

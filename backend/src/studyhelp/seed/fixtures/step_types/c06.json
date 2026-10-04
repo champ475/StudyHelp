@@ -1,0 +1,80 @@
+[
+  {
+    "topic": "c06.number_patterns",
+    "step_type_key": "difference",
+    "description": "How much does each number go up by? Type that number.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.number_patterns",
+    "step_type_key": "answer",
+    "description": "Type the next number in the pattern.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.angles",
+    "step_type_key": "answer",
+    "description": "Type the answer (for unknown angles, write x = ...).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.number_play",
+    "step_type_key": "answer",
+    "description": "Type the number.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.data_handling",
+    "step_type_key": "answer",
+    "description": "Read the graph and type your answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.prime_time",
+    "step_type_key": "answer",
+    "description": "Type the answer (for factorisation, write it as a product of primes).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.perimeter_area",
+    "step_type_key": "working",
+    "description": "Write the calculation with the numbers, e.g. 2(8 + 5).",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.perimeter_area",
+    "step_type_key": "answer",
+    "description": "Type the final value.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.fractions",
+    "step_type_key": "working",
+    "description": "Rewrite both fractions with the same denominator, e.g. 3/12 + 2/12.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.fractions",
+    "step_type_key": "answer",
+    "description": "Type the answer in its simplest form.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.constructions",
+    "step_type_key": "answer",
+    "description": "Choose or type the answer.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.symmetry",
+    "step_type_key": "answer",
+    "description": "Type the number.",
+    "structured_input_schema": {}
+  },
+  {
+    "topic": "c06.integers",
+    "step_type_key": "answer",
+    "description": "Type the result (you can write working lines first).",
+    "structured_input_schema": {}
+  }
+]

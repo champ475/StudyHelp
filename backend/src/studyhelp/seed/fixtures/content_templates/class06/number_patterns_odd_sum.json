@@ -1,0 +1,15 @@
+{
+  "template_id": "c06.number_patterns.odd_sum",
+  "generator": "sequence_next",
+  "count": 4,
+  "seed": 604,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 1,
+    "chapter_title": "Patterns in Mathematics",
+    "topic": "c06.number_patterns"
+  },
+  "params": {
+    "family": "odd_sum"
+  }
+}

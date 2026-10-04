@@ -26,12 +26,17 @@ def node(
     expected: str,
     nxt: list[str],
     forms: list[str] | None = None,
+    *,
+    step_type: str | None = None,
     **check: Any,
 ) -> dict[str, Any]:
+    """`step_type` defaults to the content convention (D99): `answer` for a
+    terminal node, `working` for an intermediate one — every topic declares
+    hints for the step types its problems use."""
     key = "answer" if kind in ("short_answer", "choice") else "expr"
     return {
         "step_id": step_id,
-        "type": f"{kind}_line",
+        "type": step_type or ("working" if nxt else "answer"),
         "expected_state": {key: expected},
         "next": nxt,
         "check": {"kind": kind, "forms": forms or [], **check},

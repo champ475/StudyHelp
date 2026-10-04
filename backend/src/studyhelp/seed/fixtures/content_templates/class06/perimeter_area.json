@@ -1,0 +1,13 @@
+{
+  "template_id": "c06.perimeter_area",
+  "generator": "rectangle_measure",
+  "count": 8,
+  "seed": 651,
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 6,
+    "chapter_title": "Perimeter and Area",
+    "topic": "c06.perimeter_area"
+  },
+  "params": {}
+}

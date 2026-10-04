@@ -1,0 +1,70 @@
+{
+  "problem_id": "c06.data_handling-002",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 4,
+    "chapter_title": "Data Handling and Presentation",
+    "topic": "c06.data_handling"
+  },
+  "display_label": "Mangoes sold: which has the most?",
+  "given": {
+    "diagram_spec": {
+      "type": "bar_chart",
+      "bars": [
+        {
+          "label": "Mon",
+          "value": 28
+        },
+        {
+          "label": "Tue",
+          "value": 21
+        },
+        {
+          "label": "Wed",
+          "value": 8
+        },
+        {
+          "label": "Thu",
+          "value": 18
+        },
+        {
+          "label": "Fri",
+          "value": 30
+        }
+      ],
+      "y_label": "Mangoes sold"
+    },
+    "table": {
+      "Mon": 28,
+      "Tue": 21,
+      "Wed": 8,
+      "Thu": 18,
+      "Fri": 30
+    }
+  },
+  "final_answer": {
+    "answer": "Fri"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "answer": "Fri"
+      },
+      "next": [],
+      "check": {
+        "kind": "choice",
+        "forms": [],
+        "choices": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}

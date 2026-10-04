@@ -1,0 +1,61 @@
+{
+  "problem_id": "c06.data_handling-008",
+  "ncert_ref": {
+    "class": 6,
+    "chapter": 4,
+    "chapter_title": "Data Handling and Presentation",
+    "topic": "c06.data_handling"
+  },
+  "display_label": "Votes for favourite sport: what is the total?",
+  "given": {
+    "diagram_spec": {
+      "type": "bar_chart",
+      "bars": [
+        {
+          "label": "Cricket",
+          "value": 13
+        },
+        {
+          "label": "Football",
+          "value": 10
+        },
+        {
+          "label": "Kabaddi",
+          "value": 28
+        },
+        {
+          "label": "Hockey",
+          "value": 4
+        }
+      ],
+      "y_label": "Votes for favourite sport"
+    },
+    "table": {
+      "Cricket": 13,
+      "Football": 10,
+      "Kabaddi": 28,
+      "Hockey": 4
+    },
+    "start": "13 + 10 + 28 + 4"
+  },
+  "final_answer": {
+    "expr": "55"
+  },
+  "step_graph": [
+    {
+      "step_id": "s1",
+      "type": "answer",
+      "expected_state": {
+        "expr": "55"
+      },
+      "next": [],
+      "check": {
+        "kind": "expression",
+        "forms": [
+          "number"
+        ]
+      }
+    }
+  ],
+  "alt_paths": []
+}
